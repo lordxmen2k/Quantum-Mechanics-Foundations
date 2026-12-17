@@ -1,0 +1,326 @@
+\chapter{The Complex Numbers}
+\label{ch:03}
+\chapterlead{The amplitudes of a quantum theory are complex numbers, and the reason for that lies in interference. This chapter builds the field from the real numbers as ordered pairs, proves the arithmetic that the rest of the book uses, and states what of the geometry of the plane the field carries.}
+
+\section{Two questions about amplitudes}
+
+A probability is a real number between 0 and 1, and a theory that predicts probabilities has answered the question it was asked. It is fair to ask why the quantities that a quantum theory adds together are not probabilities. The answer is that probabilities do not cancel. In the experiment of Chapter~\ref{ch:09} two routes from a source to a detector are open at once; each route, run alone, delivers a definite number of particles, and with both open the count can fall to zero. Two non-negative numbers add to zero only when both are zero. So the quantities that are added, and that cancel, are not probabilities. They are called amplitudes, and an amplitude must at least carry a sign. \idx{amplitude}
+
+The second question is why an amplitude should lie in the plane rather than on the line. A sign gives cancellation, but it cannot record the continuous setting on which the pattern of Chapter~\ref{ch:09} depends: turning an apparatus moves the outcome steadily from cancellation through partial addition and back. What is needed is a magnitude together with a direction in a plane, and the arithmetic that carries both is the arithmetic of the complex numbers built in this chapter. A non-zero complex number has a modulus, which scales, and an argument, which turns; multiplication multiplies moduli and adds arguments. For two amplitudes $\phi$ and $\psi$, the squared modulus of $\phi+\psi$ need not be the sum of the squared moduli. That failure of additivity is interference, and Chapter~\ref{ch:09} says where it is measured.
+
+These two paragraphs are a motivation and not a theorem. Nothing in the arithmetic below forces a physical theory to take its amplitudes in $\C$: a formalism whose amplitudes are real is a different theory, with different consequences for some experiments, and it is not this book's subject. What this chapter proves is that $\C$ is a field in which a modulus with the multiplicative property $\abs{zw}=\abs{z}\abs{w}$ and a two-component phase coexist. The physics is later; the arithmetic is here.
+
+What the arithmetic has to supply is now fixed. There must be an addition of amplitudes that allows cancellation, a scaling by real constants, and a notion of size that behaves multiplicatively under composition. The chapter supplies these and proves that they are consistent with one another; the theorems below answer the questions asked here and no others.
+
+\section{The field of pairs}
+
+No real number has square $-1$, since the square of a real number is non-negative (Chapter~\ref{ch:02}). The complex numbers are built from the reals alone so that the missing square root exists.
+
+\begin{definition}[The complex numbers]
+\label{def:03-complex}
+On the set $\R^2$ of ordered pairs of real numbers define
+\[
+  (a,b)+(c,d) = (a+c,\, b+d), \qquad
+  (a,b)(c,d) = (ac-bd,\, ad+bc).
+\]
+The set $\R^2$ with these two operations is the field $\C$ of complex numbers\idx{complex numbers}, written $z=(a,b)$.
+\end{definition}
+
+The real numbers occur in $\C$ as the pairs $(a,0)$: the rules give $(a,0)+(c,0)=(a+c,0)$ and $(a,0)(c,0)=(ac,0)$, so the arithmetic of the pairs with second coordinate $0$ is the arithmetic of $\R$. Write $0=(0,0)$ and $1=(1,0)$.
+
+\begin{theorem}[$\C$ is a field]
+\label{thm:03-field}
+The set $\C$ with the operations of Definition~\ref{def:03-complex} satisfies the field axioms of Chapter~\ref{ch:02}.
+\end{theorem}
+\begin{proof}
+Addition and negation act coordinate by coordinate, so the associative and commutative laws, the zero $(0,0)$ and the negative $(-a,-b)$ of $(a,b)$ are the corresponding facts about $\R$. Multiplication is commutative, since $ac-bd=ca-db$ and $ad+bc=cb+da$, and $(1,0)$ is a unit: $(1,0)(a,b)=(a,b)$. The associative law is a calculation. With $p=ac-bd$ and $q=ad+bc$,
+\[
+  \begin{aligned}
+  \big((a,b)(c,d)\big)(e,f) &= (pe-qf,\, pf+qe) \\
+  &= (ace-bde-adf-bcf,\, acf-bdf+ade+bce),
+  \end{aligned}
+\]
+and multiplying in the other order gives the same two entries with the terms in a different order. The distributive law holds for the same reason: expanding $(a,b)\big((c,d)+(e,f)\big)$ gives the sum of the two products entry by entry. Last, a non-zero pair has an inverse. If $(a,b)\ne(0,0)$ then $a^2+b^2>0$, and
+\[
+  (a,b)\left(\frac{a}{a^2+b^2},\, \frac{-b}{a^2+b^2}\right)
+  = \left(\frac{a^2+b^2}{a^2+b^2},\, \frac{-ab+ab}{a^2+b^2}\right) = (1,0).
+\]
+Also $(1,0)\ne(0,0)$. Every axiom of a field is therefore satisfied.
+\end{proof}
+
+The pair notation is the definition, and the computations above justify the shorthand of the next section: one may calculate with a formal expression $a+b\ii$ by expanding products and replacing $\ii^2$ by $-1$, because the product of pairs does exactly that.
+
+\section{The imaginary unit, the conjugate and the modulus}
+
+\begin{definition}[The imaginary unit]
+\label{def:03-i}
+Put $\ii=(0,1)$. Then $\ii^2=(0\cdot0-1\cdot1,\, 0\cdot1+1\cdot0)=(-1,0)=-1$.
+\end{definition}
+
+Every pair can be written in terms of $\ii$:
+\[
+  (a,b) = (a,0) + (0,b) = (a,0) + (0,1)(b,0) = a + b\,\ii,
+\]
+and the representation $z=a+b\ii$ is unique. The real number $a$ is the real part of $z$ and $b$ its imaginary part. The operations in this notation read
+\[
+  (a+b\ii)+(c+d\ii) = (a+c)+(b+d)\ii, \qquad
+  (a+b\ii)(c+d\ii) = (ac-bd)+(ad+bc)\ii.
+\]
+The same computation solves $z^2=-1$: from $(a+b\ii)^2=(a^2-b^2)+2ab\ii$ one needs $a^2-b^2=-1$ and $2ab=0$; the second equation gives $a=0$ or $b=0$, the case $b=0$ needs $a^2=-1$ which has no real solution, and the case $a=0$ needs $b^2=1$. So the solutions are $\ii$ and $-\ii$.
+
+\begin{warning}
+Writing $\ii=\sqrt{-1}$ and then treating the square root as a function with a chosen sign invites the false step $\sqrt{-1}\,\sqrt{-1}=\sqrt{1}=1$, which would make $\ii^2=1$. The equation $z^2=-1$ has two solutions and the arithmetic distinguishes neither; the definition above chooses the pair $(0,1)$ and calls it $\ii$. The equally valid choice $(0,-1)$ is called $-\ii$, and calling one of them the square root would add a convention to a definition.
+\end{warning}
+
+\begin{definition}[Conjugate and modulus]
+\label{def:03-conjugate}
+For $z=a+b\ii$ define the conjugate\idx{conjugate} $\bar z=a-b\ii$ and the modulus\idx{modulus} $\abs{z}=\sqrt{a^2+b^2}$, the non-negative square root.
+\end{definition}
+
+Conjugation is reflection in the real axis and the modulus is the distance from the origin, as the figure of Section~\ref{sec:03-plane} shows. The next theorem is the chief computation of the chapter.
+
+\begin{theorem}
+\label{thm:03-modulus}
+For all $z,w\in\C$:
+\begin{enumerate}[label=(\roman*)]
+\item $z\bar z=a^2+b^2=\abs{z}^2$, so $\abs{z}\ge0$ with equality only for $z=0$;
+\item $\overline{z+w}=\bar z+\bar w$ and $\overline{zw}=\bar z\,\bar w$;
+\item $\abs{zw}=\abs{z}\abs{w}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Multiplying pairs, $(a,b)(a,-b)=(a^2+b^2,\,-ab+ab)=(a^2+b^2,0)$, which is the number $\abs{z}^2$; a sum of two squares of reals vanishes only when both are zero.
+
+(ii) The first identity is coordinatewise. For the second, $(a,b)(c,d)=(ac-bd,ad+bc)$, whose conjugate is $(ac-bd,-ad-bc)$; and $(c,-d)(a,-b)=(ca-db,\,-cb-da)$, which is the same pair, so $\overline{zw}=\bar w\,\bar z=\bar z\,\bar w$.
+
+(iii) From (i) and (ii), $\abs{zw}^2=(zw)\overline{(zw)}=(z\bar z)(w\bar w)=\abs{z}^2\abs{w}^2$. Both $\abs{zw}$ and $\abs{z}\abs{w}$ are non-negative real numbers and their squares agree, so they agree.
+\end{proof}
+
+Part (i) gives the reciprocal in the form used in practice: for $z\ne0$,
+\[
+  z^{-1}=\frac{\bar z}{\abs{z}^2}, \qquad\qquad
+  \frac{z}{w}=\frac{z\bar w}{\abs{w}^2} \quad (w\ne0).
+\]
+The first formula is the inverse computed in Theorem~\ref{thm:03-field}, written with the conjugate. From part (iii), $\abs{z/w}=\abs{z}/\abs{w}$ when $w\ne0$.
+
+A few identities of the modulus are worth recording. For every $z$, $\overline{\bar z}=z$ and $\abs{\bar z}=\abs{z}$; the real and imaginary parts are
+\[
+  a=\tfrac12(z+\bar z), \qquad b=\tfrac{1}{2\ii}(z-\bar z),
+\]
+which recover $a$ and $b$ from $z$ and $\bar z$; and $\abs{\mathrm{Re}\,z}\le\abs{z}$ and $\abs{\mathrm{Im}\,z}\le\abs{z}$, because $a^2\le a^2+b^2$ and $b^2\le a^2+b^2$.
+
+\section{The exponential, the circle and the argument}
+
+The arithmetic so far has used no trigonometry. The circle enters through the exponential.
+
+\begin{definition}[The complex exponential]
+\label{def:03-exp}
+For real $\theta$ put
+\[
+  \ee^{\ii\theta} = \sum_{n=0}^{\infty} \frac{(\ii\theta)^n}{n!}
+  = 1+\ii\theta-\frac{\theta^2}{2}-\ii\frac{\theta^3}{6}+\cdots .
+\]
+\end{definition}
+
+Since $\abs{\theta}^{n+1}/(n+1)! = \frac{\abs{\theta}}{n+1}\,\abs{\theta}^{n}/n!$ and $\abs{\theta}/(n+1)\le\frac12$ once $n\ge2\abs{\theta}$, the terms halve from some point on and the series converges absolutely for every $\theta$. The two facts used below, that an absolutely convergent series may be rearranged and that two such series may be multiplied term by term, are proved with the convergence theory of Chapter~\ref{ch:06}.
+
+Separating the terms of even and odd index, and using $\ii^{2k}=(-1)^k$ and $\ii^{2k+1}=(-1)^k\ii$,
+\[
+  \ee^{\ii\theta} = \sum_{k=0}^{\infty} \frac{(-1)^k\theta^{2k}}{(2k)!}
+  + \ii\sum_{k=0}^{\infty} \frac{(-1)^k\theta^{2k+1}}{(2k+1)!}.
+\]
+
+\begin{definition}[Cosine and sine]
+\label{def:03-cos}
+For real $\theta$,
+\[
+  \cos\theta=\sum_{k=0}^{\infty}\frac{(-1)^k\theta^{2k}}{(2k)!}, \qquad
+  \sin\theta=\sum_{k=0}^{\infty}\frac{(-1)^k\theta^{2k+1}}{(2k+1)!}.
+\]
+\end{definition}
+
+The two real series converge for the same reason, and the series give $\cos 0=1$ and $\sin 0=0$ at once. Thus $\ee^{\ii\theta}=\cos\theta+\ii\sin\theta$, and the complex exponential\idx{complex exponential} is the sum of the two functions defined here.
+
+\begin{theorem}[Addition of angles]
+\label{thm:03-addition}
+For real $\theta,\phi$,
+\[
+  \ee^{\ii\theta}\ee^{\ii\phi} = \ee^{\ii(\theta+\phi)},
+\]
+and consequently $\cos(\theta+\phi)=\cos\theta\cos\phi-\sin\theta\sin\phi$ and $\sin(\theta+\phi)=\sin\theta\cos\phi+\cos\theta\sin\phi$.
+\end{theorem}
+\begin{proof}
+Multiplying the two series term by term and collecting the terms of total degree $n$,
+\[
+  \ee^{\ii\theta}\ee^{\ii\phi}
+  = \sum_{p,q\ge0}\frac{(\ii\theta)^p}{p!}\frac{(\ii\phi)^q}{q!}
+  = \sum_{n=0}^{\infty}\frac{\ii^n}{n!}\sum_{p=0}^{n}\binom{n}{p}\theta^p\phi^{n-p}
+  = \sum_{n=0}^{\infty}\frac{(\ii(\theta+\phi))^n}{n!},
+\]
+using the binomial theorem. Comparing the real and imaginary parts of $\ee^{\ii(\theta+\phi)}$ with the parts of the product gives the two addition formulas.
+\end{proof}
+
+\begin{proposition}
+\label{prop:03-unit}
+For real $\theta$: $\overline{\ee^{\ii\theta}}=\ee^{-\ii\theta}$ and $\abs{\ee^{\ii\theta}}=1$; hence $\cos^2\theta+\sin^2\theta=1$.
+\end{proposition}
+\begin{proof}
+Conjugating the series term by term, using $\overline{\ii}=-\ii$ and the reality of the coefficients, gives $\overline{\ee^{\ii\theta}}=\ee^{-\ii\theta}$. By Theorem~\ref{thm:03-addition}, $\ee^{\ii\theta}\ee^{-\ii\theta}=\ee^{0}=1$, since the series of $\ee^{0}$ is $1$ with all other terms zero. So $\abs{\ee^{\ii\theta}}^2=\ee^{\ii\theta}\overline{\ee^{\ii\theta}}=1$, and the modulus is the non-negative root. Comparing real parts in $\ee^{\ii\theta}\ee^{-\ii\theta}=1$ gives $\cos^2\theta+\sin^2\theta=1$.
+\end{proof}
+
+\begin{corollary}[de Moivre]
+\label{cor:03-demoivre}
+For every real $\theta$ and every integer $n\ge1$,
+$(\cos\theta+\ii\sin\theta)^n=\cos n\theta+\ii\sin n\theta$.
+\end{corollary}
+\begin{proof}
+The left side is $(\ee^{\ii\theta})^n$. Induction on $n$ with Theorem~\ref{thm:03-addition}: for $n=1$ the claim is the definition, and stepping from $n$ to $n+1$ gives $\ee^{\ii n\theta}\ee^{\ii\theta}=\ee^{\ii(n+1)\theta}$.
+\end{proof}
+
+The map $\theta\mapsto\ee^{\ii\theta}$ carries addition of angles to multiplication of numbers of modulus one. That is the structural reason the arithmetic of amplitudes is the arithmetic of $\C$: phases compose by addition and amplitudes by multiplication, and Theorem~\ref{thm:03-addition} is the dictionary between the two.
+
+\begin{theorem}[Polar form]
+\label{thm:03-polar}
+Let $z\ne0$. Then $z=r(\cos\theta+\ii\sin\theta)$ for some $r>0$ and some real $\theta$. Necessarily $r=\abs{z}$, and $\theta$ is determined up to adding an integer multiple of $2\pi$.
+\end{theorem}
+\begin{proof}
+A number $r(\cos\theta+\ii\sin\theta)$ has modulus $r\abs{\ee^{\ii\theta}}=r$ by Proposition~\ref{prop:03-unit}, so $r=\abs{z}$ is forced. Conversely, take $r=\abs{z}$; then $a^2/r^2+b^2/r^2=1$, so the pair $(a/r,b/r)$ lies on the unit circle. That the pair $(\cos\theta,\sin\theta)$ runs once round the circle, periodically with period $2\pi$, as $\theta$ runs through an interval of length $2\pi$ is a property of the two series; it is proved with the continuity and the intermediate value theorem of Chapter~\ref{ch:06}. With it, some $\theta$ has $\cos\theta=a/r$ and $\sin\theta=b/r$, and then $z=r\,\ee^{\ii\theta}$. If $\cos\theta=\cos\theta'$ and $\sin\theta=\sin\theta'$, then $\ee^{\ii\theta}=\ee^{\ii\theta'}$ and, by Theorem~\ref{thm:03-addition}, $\ee^{\ii(\theta-\theta')}=1$, that is $\cos(\theta-\theta')=1$ and $\sin(\theta-\theta')=0$; the two series take those values only when $\theta-\theta'=2\pi k$ with $k\in\Z$, again by the continuity result of Chapter~\ref{ch:06}. So $\theta$ is determined modulo $2\pi$.
+\end{proof}
+
+The angle $\theta$ is the argument\idx{argument} of $z$, written $\arg z$. It is defined modulo $2\pi$, and no principal value is needed in this book. Since $\overline{\ee^{\ii\theta}}=\ee^{-\ii\theta}$ and $z^{-1}=\bar z/\abs{z}^2$, conjugation and reciprocation both change the sign of the argument.
+
+\begin{theorem}
+\label{thm:03-polar-product}
+If $z=r\,\ee^{\ii\theta}$ and $w=s\,\ee^{\ii\phi}$ are non-zero, then $zw=rs\,\ee^{\ii(\theta+\phi)}$. Multiplication therefore multiplies moduli and adds arguments.
+\end{theorem}
+\begin{proof}
+$zw=rs\,\ee^{\ii\theta}\ee^{\ii\phi}=rs\,\ee^{\ii(\theta+\phi)}$ by Theorem~\ref{thm:03-addition}; the modulus of the product is $rs$ and its argument is $\theta+\phi$ modulo $2\pi$, by Theorem~\ref{thm:03-polar}.
+\end{proof}
+
+\section{The roots of unity}
+
+\begin{theorem}[Roots of unity]
+\label{thm:03-roots}
+For $n\ge1$ the equation $z^n=1$ has exactly $n$ solutions in $\C$, namely the roots of unity\idx{roots of unity}
+\[
+  \zeta_k = \cos\frac{2\pi k}{n} + \ii\sin\frac{2\pi k}{n}, \qquad k=0,1,\dots,n-1.
+\]
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{cor:03-demoivre} and the periodicity of the two functions, $\zeta_k^n=\cos 2\pi k+\ii\sin 2\pi k=\cos 0+\ii\sin 0=1$, so the $n$ numbers are solutions. They are distinct: their arguments $2\pi k/n$ lie in $[0,2\pi)$ and differ by a multiple of $2\pi$ only if the indices agree, and the argument is determined modulo $2\pi$ by Theorem~\ref{thm:03-polar}.
+
+Let now $z$ be a solution. Then $z\ne0$; write $z=r\,\ee^{\ii\theta}$ by Theorem~\ref{thm:03-polar}. Since $z^n=r^n\,\ee^{\ii n\theta}=1=\ee^{\ii0}$, the polar and product theorems give $r^n=1$ and $n\theta=2\pi m$ for some integer $m$. A positive real $r$ with $r^n=1$ is $1$: if $r>1$ then $r^n>1$, and if $0<r<1$ then $r^n<1$, by the order of $\R$. So $r=1$ and $\theta=2\pi m/n$. Divide $m$ by $n$: $m=qn+k$ with $0\le k<n$, so $\theta=2\pi q+2\pi k/n$ and $z=\ee^{\ii\theta}=\zeta_k$. There are no other solutions.
+\end{proof}
+
+For $n=2$ the solutions are $1$ and $-1$; for $n=4$ direct computation shows that $1,\ii,-1,-\ii$ are solutions, and the theorem says there are four. Since $\zeta_1^n=1$ and $\zeta_1\ne1$ for $n\ge2$, the geometric sum $(1-\zeta_1)(1+\zeta_1+\cdots+\zeta_1^{n-1})=1-\zeta_1^n=0$ gives the next corollary.
+
+\begin{corollary}
+\label{cor:03-sum}
+For $n\ge2$, $\sum_{k=0}^{n-1}\zeta_k=0$.
+\end{corollary}
+\begin{proof}
+$\zeta_1^k=\zeta_k$ by Corollary~\ref{cor:03-demoivre}, so the sum is $1+\zeta_1+\cdots+\zeta_1^{n-1}$, which is $0$ by the calculation above.
+\end{proof}
+
+The roots lie on the unit circle by Proposition~\ref{prop:03-unit}, and $\zeta_{k+1}=\zeta_k\zeta_1$ by the addition theorem. Since $\zeta_1$ has modulus one and argument $2\pi/n$, successive roots are separated by the angle $2\pi/n$: the $n$ roots are the vertices of a regular $n$-gon inscribed in the unit circle.
+
+\section{The plane, rotations, and the absence of an order}
+\label{sec:03-plane}
+
+The pairs of Definition~\ref{def:03-complex} are the points of the real plane, and it is worth reading the two operations that way. Addition adds coordinates, so $z+w$ is the diagonal of the parallelogram on $z$ and $w$. The modulus $\abs{z}$ is the distance from the origin and $\abs{z-w}$ the distance between the two points. Conjugation reflects in the real axis.
+
+Multiplication is scaling and rotation. By Theorem~\ref{thm:03-polar-product}, $\abs{zw}=\abs{z}\abs{w}$ and $\arg(zw)=\arg z+\arg w$; multiplication by $w=s\,\ee^{\ii\phi}$ therefore stretches the plane by the factor $s$ and turns it through the angle $\phi$. The special case $w=\ii$ has $s=1$ and $\phi=\pi/2$: multiplication by $\ii$ sends $(a,b)$ to $(-b,a)$, a right angle counterclockwise.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.45,>=Stealth,font=\small]
+  \draw[->,inkdim] (-1.55,0) -- (1.75,0) node[below right] {$\mathrm{Re}$};
+  \draw[->,inkdim] (0,-1.25) -- (0,1.45) node[left] {$\mathrm{Im}$};
+  \coordinate (Z) at (1.15,0.68);
+  \coordinate (Zi) at (-0.68,1.15);
+  \coordinate (Zc) at (1.15,-0.68);
+  \draw[->,very thick,indigo] (0,0) -- (Z) node[above right] {$z=a+b\ii$};
+  \draw[->,very thick,rust] (0,0) -- (Zi) node[above left] {$\ii z$};
+  \draw[->,thick,seal,dashed] (0,0) -- (Zc) node[below right] {$\bar z$};
+  \draw[dotted,inkdim] (Z) -- (Zc);
+  \draw[->,thick] (0.327,0.193) arc[start angle=30.6, end angle=120.6, radius=0.38];
+  \node[inkdim,font=\scriptsize] at (-0.06,0.46) {$\pi/2$};
+\end{tikzpicture}
+\caption{Multiplication by $\ii$ is a rotation through a right angle: the point $z=a+b\ii$ goes to $\ii z=-b+a\ii$, and the dashed point $\bar z$ is the reflection of $z$ in the real axis. The modulus $\abs{z}$ is the distance from the origin.}
+\label{fig:03-plane}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{The operations of $\C$ in coordinates and in the plane.}
+\label{tab:03-arithmetic}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Formula & In the plane \\
+\midrule
+$z+w$ & $(a+c)+(b+d)\ii$ & vector sum \\
+$zw$ & $(ac-bd)+(ad+bc)\ii$ & scale and rotate \\
+$\bar z$ & $a-b\ii$ & reflection in $\R$ \\
+$\abs{z}$ & $\sqrt{a^2+b^2}$ & distance from $0$ \\
+$z^{-1}$, $z\ne0$ & $\bar z/\abs{z}^2$ & reciprocal \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The order on $\R$ (Chapter~\ref{ch:02}) is used constantly from this point onward, and it does not extend to $\C$.
+
+\begin{theorem}
+\label{thm:03-norder}
+There is no relation $<$ on $\C$ that makes $\C$ an ordered field\idx{ordered field} in the sense of Chapter~\ref{ch:02}.
+\end{theorem}
+\begin{proof}
+Suppose such an order exists. In an ordered field the square of a non-zero element is positive: if $x>0$ then $x^2>0$ by the product axiom, and if $x<0$ then $-x>0$, so $x^2=(-x)^2>0$. Since $1=1^2$ and $1\ne0$, this gives $1>0$. Now $\ii\ne0$, so totality gives either $\ii>0$ or $\ii<0$. In the first case $\ii^2=-1>0$; in the second, $-\ii>0$ and $(-\ii)^2=\ii^2=-1>0$. Either way $-1>0$, and then $0=1+(-1)>0$, since the sum of two positive elements is positive. That contradicts the requirement that $0$ is not positive.
+\end{proof}
+
+Nothing here prevents the comparison of lengths: $\abs{z}$ is a non-negative real number, and a statement $\abs{z}<\abs{w}$ is a statement about $\R$. What fails is an order compatible with the multiplication of $\C$ itself.
+
+\section{Complex tuples}
+
+For $n\ge1$, $\C^n$ is the set of ordered $n$-tuples $\psi=(\psi_1,\dots,\psi_n)$ of complex numbers, with addition and scaling coordinatewise:
+\[
+  \begin{aligned}
+  (\phi_1,\dots,\phi_n)+(\psi_1,\dots,\psi_n) &= (\phi_1+\psi_1,\dots,\phi_n+\psi_n), \\
+  \alpha(\psi_1,\dots,\psi_n) &= (\alpha\psi_1,\dots,\alpha\psi_n).
+  \end{aligned}
+\]
+Chapter~\ref{ch:04} organises $\C^n$ as a vector space; here only the notation and one pairing are needed. Conjugation acts coordinate by coordinate, $\overline{\psi}=(\bar\psi_1,\dots,\bar\psi_n)$.
+
+\begin{definition}
+\label{def:03-pairing}
+For $\phi,\psi\in\C^n$ put
+\[
+  \braket{\phi}{\psi} = \sum_{j=1}^{n}\bar\phi_j\psi_j .
+\]
+\end{definition}
+
+Three properties are immediate from the coordinatewise rules. The pairing is linear in the second argument, $\braket{\phi}{\alpha\psi+\beta\chi}=\alpha\braket{\phi}{\psi}+\beta\braket{\phi}{\chi}$; it is conjugate-linear in the first, $\braket{\alpha\phi}{\psi}=\bar\alpha\braket{\phi}{\psi}$; and $\braket{\psi}{\psi}=\sum_j\abs{\psi_j}^2$ is a non-negative real number, zero only for $\psi=0$. Also $\overline{\braket{\phi}{\psi}}=\braket{\psi}{\phi}$. The conjugate in the first slot is exactly what makes the last two statements true; the sum $\sum_j\psi_j^2$ without it is a complex number with no sign.
+
+As a check with $n=2$, take $\phi=(1,\ii)$ and $\psi=(2,1)$. Then $\braket{\phi}{\psi}=\bar1\cdot2+\bar\ii\cdot1=2-\ii$, while $\braket{\psi}{\phi}=2+\ii$, the conjugate; and $\braket{\psi}{\psi}=4+1=5$, a real number. The unbarred sum $\phi_1\psi_1+\phi_2\psi_2=2+\ii$ would have given the wrong value.
+
+This pairing is the inner product of Chapter~\ref{ch:05}, and Chapter~\ref{ch:09} reads $\abs{\braket{\phi}{\psi}}^2$ as a probability. The linear functional $\psi\mapsto\braket{\phi}{\psi}$ will be written $\bra{\phi}$, and a tuple will be written $\ket{\psi}$ once the vector space structure is in place.
+
+\begin{history}
+Section 3 of the 1932 text, Abstract Hilbert Space, runs from page 18 to page 101. It is built over the complex field from its first page: the space is a complex vector space and its inner product is complex-valued, with conjugation as part of the symmetry, so that the product of a vector with itself is a real number and is non-negative. The complex field is in place before the geometry begins: what the section builds is the space and its geometry, not the arithmetic. Everything in this chapter is a preparation for that construction: the arithmetic of pairs, the modulus, and the conjugate in the slot that will make the inner product real.
+\end{history}
+
+\begin{takeaway}
+A complex number is an ordered pair of reals with $(a,b)(c,d)=(ac-bd,ad+bc)$; the pairs form a field, $\ii=(0,1)$ has $\ii^2=-1$, and every $z$ is $a+b\ii$ with $z\bar z=\abs{z}^2$. The modulus is multiplicative, so $\C$ carries a scaling and a turn at once, and no order on $\C$ is compatible with its arithmetic. The equation $z^n=1$ has the $n$ roots $\ee^{2\pi\ii k/n}$, and $\ee^{\ii\theta}=\cos\theta+\ii\sin\theta$ has modulus one. In $\C^n$ the pairing $\sum_j\bar\phi_j\psi_j$ is conjugate-linear in the first slot and gives $\sum_j\abs{\psi_j}^2$ on the diagonal, a non-negative real number; Chapter~\ref{ch:05} makes it the inner product.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:03.1} Write $\dfrac{2+3\ii}{1-\ii}$ in the form $a+b\ii$.
+\item\label{ex:03.2} For $z=3-4\ii$ compute $z\bar z$, $\abs{z}^2$ and $z^{-1}$. Then show for a general $z=a+b\ii$ that $z\bar z=\abs{z}^2$.
+\item\label{ex:03.3} Prove the parallelogram identity
+\[
+  \abs{z+w}^2+\abs{z-w}^2 = 2\abs{z}^2+2\abs{w}^2
+\]
+for all $z,w\in\C$.
+\item\label{ex:03.4} Find the three solutions of $z^3=1$ in the form $a+b\ii$, and show that their sum is $0$.
+\item\label{ex:03.5} Take the values $\cos 0=1$, $\sin 0=0$, $\cos(\pi/2)=0$, $\sin(\pi/2)=1$, $\cos\pi=-1$, $\sin\pi=0$ from the geometry of the circle, and compute $\abs{\ee^{\ii\theta}}$ for $\theta=0$, $\pi/2$ and $\pi$, giving $\ee^{\ii\theta}$ in each case.
+\item\label{ex:03.6} Suppose that a total order on $\C$ makes it an ordered field in the sense of Chapter~\ref{ch:02}. Compare $\ii$ with $0$ and obtain a contradiction.
+\end{exercises}

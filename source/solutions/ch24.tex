@@ -1,0 +1,35 @@
+\begin{solution}{ex:24.1}
+Unitarity preserves inner products, so
+\[
+  \braket{0}{+}=\braket{U(\ket0\otimes\ket a)}{U(\ket+\otimes\ket a)}=\braket{\ket0\otimes\ket0}{\ket+\otimes\ket+}=\braket{0}{+}^2.
+\]
+The left side is $1/\sqrt2$ and the right side is $1/2$. Since $1/\sqrt2\ne1/2$, no such $U$ exists.
+\end{solution}
+
+\begin{solution}{ex:24.2}
+$U=\ketbra{0}{0}\otimes\id+\ketbra{1}{1}\otimes\sigma_1$, so $U(\ket x\otimes\ket0)=\ket x\otimes\ket x$ for $x=0,1$. On the superposition,
+\[
+  U(\ket+\otimes\ket0)=\tfrac1{\sqrt2}(\ket0\otimes\ket0+\ket1\otimes\ket1),
+\]
+whereas $\ket+\otimes\ket+=\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$. The two are different: the first is a Bell state, entangled, with marginals $\tfrac12\id$, and it is not a product.
+\end{solution}
+
+\begin{solution}{ex:24.3}
+Take inner products of the relations for $\ket0$ and $\ket+$, using that $U$ is an isometry:
+\[
+  \braket{\ket0\otimes\ket0}{\ket+\otimes\ket+}=\braket{U(\ket0\otimes\ket0)}{U(\ket+\otimes\ket+)}=\braket{\ket0\otimes\ket a}{\ket+\otimes\ket a}.
+\]
+The first term is $\braket{0}{+}^2=1/2$ and the last is $\braket{0}{+}=1/\sqrt2$. Since they are unequal, no such $U$ exists.
+\end{solution}
+
+\begin{solution}{ex:24.4}
+Let $\omega=\Lambda(\ketbra{\psi}{\psi})$ and let $\psi$ be pure. Both marginals of $\omega$ equal $\ketbra{\psi}{\psi}$, which is pure. A state of two systems with a pure marginal is a product: writing $\omega=\sum_kp_k\ketbra{\chi_k}{\chi_k}$ with pure $\chi_k$, the marginal $\sum_kp_k\Tr_B\ketbra{\chi_k}{\chi_k}$ is pure only if every term equals $\ketbra{\psi}{\psi}$, and a pure vector with pure marginal factors. Hence $\omega=\ketbra{\psi}{\psi}\otimes\ketbra{\psi}{\psi}$, so $\Lambda$ clones every pure state, which Theorem~\ref{thm:24-cloning} forbids.
+\end{solution}
+
+\begin{solution}{ex:24.5}
+In a kept round the bases agree. The eavesdropper guesses the basis correctly with probability one half; then her outcome is $x$ and she sends the correct state, so Bob makes no error. With probability one half she measures in the other basis; her outcome is a uniformly random bit and she sends an eigenstate of that basis, which measured in Bob's basis gives either outcome with probability one half. The error probability is therefore $\tfrac12\cdot0+\tfrac12\cdot\tfrac12=\tfrac14$.
+\end{solution}
+
+\begin{solution}{ex:24.6}
+The Bell measurement is a controlled-NOT with system 1 as control and system 2 as target, followed by a Hadamard on system 1. On the Bell basis it gives $\Phi^+\mapsto\ket{00}$, $\Phi^-\mapsto\ket{10}$, $\Psi^+\mapsto\ket{01}$ and $\Psi^-\mapsto\ket{11}$: the controlled-NOT sends $\ket{00}+\ket{11}$ to $\ket{00}+\ket{10}=\sqrt2\,\ket+\ket0$, and the Hadamard sends $\ket+$ to $\ket0$. After the outcome $\Psi^-$ system 3 holds $-\ii\sigma_2\ket\psi$; applying $\sigma_2$ gives $\sigma_2(-\ii\sigma_2)\ket\psi=-\ii\ket\psi$, which is $\ket\psi$ up to the phase $-\ii$.
+\end{solution}

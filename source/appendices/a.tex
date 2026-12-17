@@ -1,0 +1,177 @@
+\chapter{The Linear Algebra Toolkit}
+\label{app:a}
+
+This appendix collects the statements that Part~I uses, in the order of
+difficulty, so that a reader can find each one in one place. Where a chapter
+proves the statement in full, the entry says so and does not prove it again;
+where the proof is short and the statement is used constantly, the proof is
+here.
+
+The inner product is linear in the second argument and conjugate-linear in the
+first throughout, as in the text.
+
+\section{Norms and inner products}
+
+\begin{theorem}[Cauchy--Schwarz inequality]
+\label{thm:cauchy-schwarz}
+For any two vectors $\phi,\psi$ in an inner product space $\Hil$,
+\[
+  \abs{\braket{\phi}{\psi}}^{2} \le \braket{\phi}{\phi}\,\braket{\psi}{\psi},
+\]
+with equality if and only if $\phi$ and $\psi$ are linearly dependent.
+\end{theorem}
+
+\begin{proof}
+If $\psi=0$ both sides vanish and the two vectors are dependent. Otherwise put
+$\alpha=\braket{\psi}{\phi}/\braket{\psi}{\psi}$ and expand
+\[
+0\le\braket{\phi-\alpha\psi}{\phi-\alpha\psi}
+=\braket{\phi}{\phi}-\abs{\alpha}^{2}\braket{\psi}{\psi},
+\]
+which is the inequality. Equality forces $\phi=\alpha\psi$.
+\end{proof}
+
+\begin{theorem}[Parallelogram law]
+For all $\phi,\psi$ in an inner product space,
+\[
+  \norm{\phi+\psi}^2+\norm{\phi-\psi}^2=2\norm{\phi}^2+2\norm{\psi}^2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Expand both norms and add: the cross terms $\braket{\phi}{\psi}$ and
+$\braket{\psi}{\phi}$ appear once with each sign and cancel.
+\end{proof}
+
+\begin{proposition}[Polarization]
+In a complex inner product space the inner product is determined by the norm:
+\[
+  \braket{\phi}{\psi}=\tfrac14\Bigl(
+    \norm{\phi+\psi}^2-\norm{\phi-\psi}^2
+    +\ii\norm{\phi+\ii\psi}^2-\ii\norm{\phi-\ii\psi}^2\Bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Expand each of the four norms. The terms in $\braket{\phi}{\phi}$ and
+$\braket{\psi}{\psi}$ cancel in pairs, and the four cross terms add up to
+$4\braket{\phi}{\psi}$.
+\end{proof}
+
+\section{Orthogonal sets}
+
+\begin{theorem}[Gram--Schmidt]
+Let $\psi_1,\dots,\psi_n$ be linearly independent. Put $e_1=\psi_1/\norm{\psi_1}$
+and, for $k\ge2$,
+\[
+  v_k=\psi_k-\sum_{j<k}\braket{e_j}{\psi_k}e_j,\qquad e_k=v_k/\norm{v_k}.
+\]
+Then $e_1,\dots,e_n$ are orthonormal and span the same subspace as the
+$\psi_1,\dots,\psi_n$.
+\end{theorem}
+
+\begin{proof}
+$v_k\ne0$ because a vanishing $v_k$ would make $\psi_k$ a combination of the
+earlier vectors. Orthogonality of $e_k$ to $e_j$ for $j<k$ is
+$\braket{e_j}{v_k}=\braket{e_j}{\psi_k}-\braket{e_j}{\psi_k}=0$. The spans agree
+by construction.
+\end{proof}
+
+\begin{proposition}[Bessel's inequality, finite]
+If $e_1,\dots,e_n$ is an orthonormal set in an inner product space, then for
+every $\psi$
+\[
+  \sum_{k=1}^{n}\abs{\braket{e_k}{\psi}}^2\le\norm{\psi}^2,
+\]
+with equality when $\psi$ lies in the span of the $e_k$.
+\end{proposition}
+
+\begin{proof}
+Write $p=\sum_k\braket{e_k}{\psi}e_k$. Then $\braket{p}{\psi}=\sum_k\abs{\braket{e_k}{\psi}}^2$
+and $\braket{p}{p}$ is the same sum, so
+$\norm{\psi-p}^2=\norm{\psi}^2-\sum_k\abs{\braket{e_k}{\psi}}^2\ge0$.
+\end{proof}
+
+\begin{theorem}[Parseval, finite]
+An orthonormal set $e_1,\dots,e_n$ in a finite-dimensional space is a basis,
+and then $\norm{\psi}^2=\sum_{k=1}^n\abs{\braket{e_k}{\psi}}^2$ for every
+$\psi$.
+\end{theorem}
+
+\begin{proof}
+The span of the $e_k$ has dimension $n$; if it were smaller than the whole
+space there would be a non-zero vector orthogonal to all of them, contradicting
+the completeness of an orthonormal set of maximal size. Equality in Bessel is
+then the statement that the remainder $\psi-p$ is zero.
+\end{proof}
+
+\section{The two big theorems of Part~I}
+
+\begin{theorem}[Projection theorem]
+Let $M$ be a closed subspace of a Hilbert space $\Hil$. For each $\psi\in\Hil$
+there is exactly one $m\in M$ with $\norm{\psi-m}$ minimal, it satisfies
+$\psi-m\in M^{\perp}$, and consequently $\Hil=M\oplus M^{\perp}$.
+\end{theorem}
+
+This is proved as Theorem~7.4 by a minimizing sequence and the parallelogram
+law; the existence of the minimum is the only place where completeness is used.
+
+\begin{theorem}[Riesz representation]
+Let $\varphi$ be a bounded linear functional on a Hilbert space $\Hil$. There is
+exactly one $\phi\in\Hil$ with $\varphi(\psi)=\braket{\phi}{\psi}$ for every
+$\psi$, and $\norm{\varphi}=\norm{\phi}$.
+\end{theorem}
+
+This is proved as Theorem~7.8 by taking the orthogonal complement of the kernel
+and using the projection theorem.
+
+\begin{theorem}[Riesz--Fischer]
+The space $L^2([0,1])$ of square-integrable functions modulo equality almost
+everywhere, with the inner product $\braket{f}{g}=\int_0^1\bar f\,g$, is
+complete.
+\end{theorem}
+
+Not proved in this book. The proof is a theorem of measure and integration: a
+Cauchy sequence of square-integrable functions has a subsequence converging
+pointwise almost everywhere, by a volume estimate from the Cauchy property
+itself, and the limit is square-integrable. The statement is what makes
+Chapter~7's examples Hilbert spaces rather than merely inner product spaces.
+
+\begin{theorem}[Spectral theorem, finite-dimensional]
+Let $A$ be a Hermitian (self-adjoint) matrix. Then there is an orthonormal basis
+of eigenvectors and real eigenvalues $\lambda_1,\dots,\lambda_n$ with
+$A=\sum_k\lambda_k\ketbra{e_k}{e_k}$.
+\end{theorem}
+
+Proved by induction on the dimension in Chapter~8; the compact self-adjoint case
+is proved there too, and the general bounded self-adjoint case is stated as a
+quotation.
+
+\begin{theorem}[Stone]
+Let $t\mapsto U(t)$ be a strongly continuous one-parameter group of unitary
+operators on a Hilbert space. Then there is a unique self-adjoint operator $H$
+with $U(t)=\ee^{-\ii tH/\hbar}$.
+\end{theorem}
+
+Stated in Chapter~8 and used in Chapter~13; the proof constructs $H$ by
+differentiating the group at the origin on the domain where the derivative
+exists, and is not reproduced here.
+
+\section{Linear maps of finite-dimensional spaces}
+
+\begin{theorem}[Rank--nullity]
+For a linear map $T:V\to W$ of finite-dimensional spaces,
+\[
+  \dim\ker T+\dim\operatorname{im}T=\dim V .
+\]
+\end{theorem}
+
+Proved in Chapter~4 by extending a basis of the kernel to a basis of the space
+and showing that the added vectors map to a basis of the image.
+
+\begin{proposition}[Every functional on $\C^n$ is an inner product]
+For a linear functional $\varphi$ on $\C^n$ there is a unique $\phi\in\C^n$ with
+$\varphi(\psi)=\braket{\phi}{\psi}$ for all $\psi$.
+\end{proposition}
+
+Proved in Chapter~4 by evaluating $\varphi$ on the standard basis.

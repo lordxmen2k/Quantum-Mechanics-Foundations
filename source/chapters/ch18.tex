@@ -1,0 +1,205 @@
+\chapter{The Measuring Process as an Interaction}
+\label{ch:18}
+\chapterlead{A measurement has so far been a rule that assigns probabilities and a postulate that evolves the state. This chapter treats the apparatus as a quantum system, writes the measurement as a unitary interaction of object and apparatus, and works out what the interaction produces and what it leaves open.}
+
+\section{The object and the apparatus}
+
+A measurement has been described by a self-adjoint operator and a probability rule (Chapters~\ref{ch:10} and~\ref{ch:11}), and the apparatus has not occurred in either. Chapter~\ref{ch:13} evolves a closed system by a unitary. The programme of this chapter puts the two together: the apparatus is a system with a Hilbert space, object and apparatus interact by a unitary, and the question is how much of the statistical rule can be recovered from the interaction.
+
+The model has two systems. The object has Hilbert space $\Hil_1$, with an orthonormal basis $\ket{0},\dots,\ket{d-1}$; in the application these are the eigenstates of the observable $A$ that is to be measured, with distinct eigenvalues $a_0,\dots,a_{d-1}$. The apparatus has Hilbert space $\Hil_2$, a unit vector $\ket{M_0}$ called the ready state, and unit vectors $\ket{M_0},\dots,\ket{M_{d-1}}$ called pointer states, the intention being that $\ket{M_n}$ is the state of the apparatus when the object is in $\ket n$. The pointer state for the value $a_0$ is the ready state.
+
+\begin{definition}[Measurement interaction]
+\label{def:18-interaction}
+Let $\ket{0},\dots,\ket{d-1}$ be an orthonormal basis of $\Hil_1$ and let $\ket{M_0},\dots,\ket{M_{d-1}}$ be unit vectors of $\Hil_2$. A unitary $U$ on $\Hil_1\otimes\Hil_2$ is a \emph{measurement interaction}\idx{measurement interaction} for these data when
+\[
+  U\bigl(\ket n\otimes\ket{M_0}\bigr)=\ket n\otimes\ket{M_n}\qquad\text{for }n=0,\dots,d-1.
+\]
+\end{definition}
+
+Two remarks on the definition. Only the action of $U$ on $d$ vectors is prescribed: the vectors $\ket n\ket{M_0}$ are $d$ of the basis vectors of a product basis of $\Hil_1\otimes\Hil_2$, and a linear map is determined by its values on a basis. Whether a unitary with the prescribed action exists is settled by Theorem~\ref{thm:18-exists}. And the interaction leaves the object in $\ket n$ while the apparatus records $n$; the value of $A$ is not altered by the measurement, which is what an ideal repeatable measurement of an observable with a non-degenerate spectrum demands.
+
+\section{When the interaction exists}
+
+\begin{theorem}[Existence of the interaction]
+\label{thm:18-exists}
+Let $\ket{0},\dots,\ket{d-1}$ be an orthonormal basis of $\Hil_1$ and let $\ket{M_0},\dots,\ket{M_{d-1}}$ be unit vectors of $\Hil_2$ with $\langle M_n|M_m\rangle=\delta_{nm}$. Then there is a unitary $U$ on $\Hil_1\otimes\Hil_2$ with $U(\ket n\ket{M_0})=\ket n\ket{M_n}$ for every $n$.
+\end{theorem}
+\begin{proof}
+The vectors $\ket n\ket{M_0}$ are orthonormal, since their inner product is $\langle n|m\rangle\langle M_0|M_0\rangle=\delta_{nm}$. Their images $\ket n\ket{M_n}$ are orthonormal as well:
+\[
+  \langle n|M_n\,|\,m|M_m\rangle=\langle n|m\rangle\langle M_n|M_m\rangle=\delta_{nm}\delta_{nm}=\delta_{nm}.
+\]
+The linear map defined on the $d$-dimensional subspace spanned by the vectors $\ket n\ket{M_0}$ by $\ket n\ket{M_0}\mapsto\ket n\ket{M_n}$ therefore preserves inner products. Each of the two orthonormal families extends to an orthonormal basis of $\Hil_1\otimes\Hil_2$ (Chapter~\ref{ch:07}); enumerate the extensions and define $U$ to send the $k$-th vector of the first basis to the $k$-th vector of the second. A linear map that carries an orthonormal basis onto an orthonormal basis preserves inner products and is surjective, hence is unitary (Chapter~\ref{ch:08}). It has the prescribed action.
+\end{proof}
+
+The hypothesis can be weakened. If each $\ket{M_n}$ has norm one, without any orthogonality, the images $\ket n\ket{M_n}$ are still orthonormal, because the factor $\langle n|m\rangle$ vanishes for $n\ne m$ whatever $\langle M_n|M_m\rangle$ may be. A unitary $U$ with the prescribed action therefore exists for any choice of unit vectors $\ket{M_n}$. Orthogonality is not needed for the interaction; it is needed for the pointer to be read.
+
+\begin{proposition}[A certain reading forces orthogonal pointers]
+\label{prop:18-reading}
+Let $\ket{M_0},\dots,\ket{M_{d-1}}$ be unit vectors of $\Hil_2$ and let $U$ be a unitary with $U(\ket n\ket{M_0})=\ket n\ket{M_n}$. Suppose that some orthonormal family $\ket{e_0},\dots,\ket{e_{d-1}}$ of $\Hil_2$ is used to read the apparatus, and that a reading in this family returns $n$ with probability one whenever the object is in $\ket n$. Then $\langle M_n|M_m\rangle=\delta_{nm}$.
+\end{proposition}
+\begin{proof}
+With the object in $\ket n$ the state of the pair after the interaction is $\ket n\ket{M_n}$, so the apparatus is in the state $\ket{M_n}$. By the rule of Chapter~\ref{ch:11} the probability that a reading in the family $\ket{e_k}$ returns $k$ is $|\langle e_k|M_n\rangle|^2$. Certainty for $k=n$ gives $|\langle e_n|M_n\rangle|=1$, and equality in the Cauchy--Schwarz inequality for unit vectors forces $\ket{e_n}$ to be a phase multiple of $\ket{M_n}$. The $\ket{e_k}$ are orthonormal, so $\langle M_n|M_m\rangle$ vanishes for $n\ne m$.
+\end{proof}
+
+For a second reading to reproduce the first with certainty, in other words, the pointer states must be mutually orthogonal: the reading basis must be the pointer basis up to phases. The proposition is the exact sense in which the condition of Theorem~\ref{thm:18-exists} is a physical requirement.
+
+\idx{pointer state}\idx{repeatability} Exact orthogonality is a scheme's ideal, and the next result says what a departure from it costs, which is the form in which the condition is checked in practice.
+
+\begin{proposition}[Reading with imperfect pointers]
+\label{prop:18-imperfect}
+Let $U\ket n\ket{M_0}=\ket n\ket{M_n}$ with every $\ket{M_n}$ of norm one, let $\ket{e_0},\dots,\ket{e_{d-1}}$ be an orthonormal family of $\Hil_2$ in which the apparatus is read, and put $\delta_n=1-|\langle e_n|M_n\rangle|^2$. With the object in $\ket n$, the probability that this reading returns something other than $n$ is at most $\delta_n$.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:18-reduce} the apparatus is in the state $\ket{M_n}$, so the reading returns $k$ with probability $|\langle e_k|M_n\rangle|^2$. The family is orthonormal and may therefore be extended to an orthonormal basis of $\Hil_2$; Parseval's identity in that basis (Chapter~\ref{ch:07}) gives $\sum_k|\langle e_k|M_n\rangle|^2=1$. Removing the $k=n$ term leaves $\sum_{k\ne n}|\langle e_k|M_n\rangle|^2=\delta_n$, which is the sum of the probabilities of the wrong answers.
+\end{proof}
+
+The bound is attained: if $\ket{M_n}$ is not $\ket{e_n}$, the wrong answers carry exactly the mass that the intended answer does not. An interaction built from nearly orthogonal pointers, with $|\langle M_n|M_m\rangle|=s$ small for $n\ne m$, degrades the certainty of the second reading by an amount of order $s$, and is otherwise the same calculation.
+
+\section{Linearity and the state after the interaction}
+
+Let $\ket\psi=\sum_nc_n\ket n$ be a unit vector of $\Hil_1$. Then $\ket\psi\otimes\ket{M_0}=\sum_nc_n\ket n\ket{M_0}$, and since $U$ is linear,
+\[
+  \ket\Psi:=U\bigl(\ket\psi\otimes\ket{M_0}\bigr)=\sum_nc_n\,\ket n\ket{M_n}.
+\]
+Nothing but linearity has been used, and the coefficients have not been touched. The numbers $c_n$ are the coefficients with which the statistical rule of Chapter~\ref{ch:11} weights the outcomes $a_n$ in the state before the interaction; after it they are the coefficients of the vectors $\ket n\ket{M_n}$. The vector $\ket\Psi$ is the pre-measurement state\idx{pre-measurement state}: a superposition of product states, each carrying one value of the object together with the pointer state that matches it.
+
+A density operator of the object evolves in the same way, because the map $\rho\mapsto U(\rho\otimes\ketbra{M_0}{M_0})U^{*}$ is linear: if $\rho=\sum_ip_i\ketbra{\psi_i}{\psi_i}$ then the joint state is $\sum_ip_i\ketbra{\Psi_i}{\Psi_i}$, where $\Psi_i$ is the vector above for $\psi_i$. The whole discussion may therefore be carried out for a pure state of the object.
+
+\section{The two reductions}
+
+\begin{theorem}[Reductions after the interaction]
+\label{thm:18-reduce}
+Let $\ket\Psi=\sum_nc_n\ket n\ket{M_n}$, with $\ket{0},\dots,\ket{d-1}$ orthonormal in $\Hil_1$ and $\ket{M_0},\dots,\ket{M_{d-1}}$ orthonormal in $\Hil_2$. Then
+\[
+  \rho_1=\Tr_2\ketbra{\Psi}{\Psi}=\sum_n|c_n|^2\ketbra{n}{n},\qquad
+  \rho_2=\Tr_1\ketbra{\Psi}{\Psi}=\sum_n|c_n|^2\ketbra{M_n}{M_n}.
+\]
+\end{theorem}
+\begin{proof}
+Expand the dyad:
+\[
+  \ketbra{\Psi}{\Psi}=\sum_{n,m}c_n\bar c_m\,\ketbra{n}{m}\otimes\ketbra{M_n}{M_m}.
+\]
+By the defining property of the partial trace (Chapter~\ref{ch:16}), $\Tr_2(\ketbra{n}{m}\otimes\ketbra{M_n}{M_m})=\ketbra{n}{m}\braket{M_m}{M_n}=\delta_{nm}\ketbra{n}{n}$, because the pointer states are orthonormal. Summing over $n$ gives the first display. Interchanging the roles of the two systems gives $\Tr_1(\ketbra{n}{m}\otimes\ketbra{M_n}{M_m})=\braket{m}{n}\ketbra{M_n}{M_m}=\delta_{nm}\ketbra{M_n}{M_n}$, which gives the second.
+\end{proof}
+
+The two reductions are mixtures. For the object, $\rho_1$ is diagonal in the eigenbasis of $A$ with diagonal entries $|c_n|^2$. For the apparatus, $\rho_2$ is the mixture of pointer states with the same weights. Both are the states that a definite outcome would leave behind, and both carry the numbers of the statistical rule.
+
+\begin{corollary}[Outcome probabilities]
+\label{cor:18-born}
+After the interaction the probability that a measurement of $A$ on the object returns $a_n$ is $|c_n|^2$, and the probability that a reading of the apparatus in the pointer basis returns $n$ is $|c_n|^2$.
+\end{corollary}
+\begin{proof}
+The spectral projection of $A$ for $a_n$ is $\ketbra n n$, and $\Tr(\rho_1\ketbra n n)=|c_n|^2$; the statistical rule in the trace form (Chapter~\ref{ch:14}) gives the first claim. The projection $\ketbra{M_n}{M_n}$ on the apparatus has expectation $\Tr(\rho_2\ketbra{M_n}{M_n})=|c_n|^2$, which gives the second.
+\end{proof}
+
+So the rule of Chapter~\ref{ch:11} is obtained for the object from the interaction, and reproduced for the pointer. What the interaction produces, however, is not the mixture that these two reductions suggest. Written out, the joint state has the terms with $n\ne m$,
+\[
+  c_n\bar c_m\,\ketbra{n}{m}\otimes\ketbra{M_n}{M_m},
+\]
+whereas the mixture $\sum_n|c_n|^2\ketbra{M_n}{M_n}\otimes\ketbra{n}{n}$ has none. Every statistic of either subsystem alone is the same for the two; the difference is a correlation of the pair. That difference is a theorem in Chapter~\ref{ch:20}, and it is named here in one sentence so that the two claims are not run together.
+
+\section{Reading the pointer, and the regression}
+
+To learn the pointer's value the apparatus must itself be measured. If a second apparatus with Hilbert space $\Hil_3$ and pointer states $\ket{K_n}$ is coupled to the first by the same construction, with $U'(\ket{M_n}\ket{K_0})=\ket{M_n}\ket{K_n})$, the state of the three systems becomes
+\[
+  \sum_nc_n\,\ket n\ket{M_n}\ket{K_n}.
+\]
+Nothing has been gained in kind: the second pointer is in the same situation as the first, and its value would be read by a third interaction of the same form. This is the regression of the model. It is not a defect to be repaired inside the model; it says that every step of the form the model allows is again a unitary interaction, and none of them ends in a step that is not.
+
+The apparatus has a further freedom, its basis ambiguity. The interaction has selected the basis $\ket n$ for the object, because that is the basis in which the coupling is written, and it has produced the family $\ket{M_n}$ correlated with it. It contains no statement that the apparatus is read in that family. A reading of the apparatus in another orthonormal family $\ket{e_k}$ returns $k$ with probability $\sum_n|c_n|^2|\langle e_k|M_n\rangle|^2$ (Chapter~\ref{ch:19} treats the general reading), and the conditional state of the object given $k$ is not the state given by the pointer basis. Nothing in $U$ distinguishes one family from another except through the coupling, and the coupling names the pointer states only as the partners of the eigenstates of $A$.
+
+\section{Two qubits: the controlled-NOT}
+
+Let $\Hil_1=\Hil_2=\C^2$ with the basis $\ket0,\ket1$, let $A=\sigma_z$, with eigenvalues $+1$ and $-1$ for $\ket0$ and $\ket1$, and let the pointer states be $\ket{M_0}=\ket0$ and $\ket{M_1}=\ket1$, the ready state being $\ket0$. The unitary with $U(\ket n\ket0)=\ket n\ket n$ is the controlled-NOT with the object as control and the apparatus as target:
+\[
+  U=\ketbra{0}{0}\otimes\id+\ketbra{1}{1}\otimes\sigma_x.
+\]
+On the two vectors prescribed by Definition~\ref{def:18-interaction} it acts as $U\ket{00}=\ket{00}$ and $U\ket{10}=\ket1\sigma_x\ket0=\ket{11}$. It is unitary, since
+\[
+  U^{*}U=\ketbra{0}{0}\otimes\id+\ketbra{1}{1}\otimes\sigma_x^2=\id,
+\]
+the cross terms vanishing because $\ketbra{0}{0}\ketbra{1}{1}=0$ and $\sigma_x^2=\id$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+  \draw[inkdim] (0,1.0) -- (4.6,1.0);
+  \draw[inkdim] (0,0) -- (4.6,0);
+  \fill[ink] (1.5,1.0) circle (2.2pt);
+  \draw[ink] (1.5,1.0) -- (1.5,0.36);
+  \draw[ink,thick] (1.5,0) circle (0.36);
+  \draw[ink] (1.14,0) -- (1.86,0);
+  \draw[ink] (1.5,-0.36) -- (1.5,0.36);
+  \node[anchor=east] at (-0.1,1.0) {$\ket n$};
+  \node[anchor=east] at (-0.1,0) {$\ket{M_0}$};
+  \node[anchor=west] at (4.7,1.0) {$\ket n$};
+  \node[anchor=west] at (4.7,0) {$\ket{M_n}$};
+  \node[inkdim,font=\fontsize{7.6}{9}\selectfont] at (2.3,-0.92) {object as control, pointer as target};
+\end{tikzpicture}
+\caption{The controlled-NOT read as a measurement interaction. With the pointer ready in $\ket0$, the two basis inputs are carried to $\ket{00}$ and $\ket{11}$, which is the condition of Definition~\ref{def:18-interaction} with $\ket{M_0}=\ket0$ and $\ket{M_1}=\ket1$. Linearity carries the input $2^{-1/2}(\ket0+\ket1)\ket0$ to $2^{-1/2}(\ket{00}+\ket{11})$.}
+\label{fig:18-cnot}
+\end{figure}
+
+Take the input $\ket+\ket0=2^{-1/2}(\ket{00}+\ket{10})$. By linearity $U$ carries it to $2^{-1/2}(\ket{00}+\ket{11})$. By Theorem~\ref{thm:18-reduce} the reductions are
+\[
+  \rho_1=\rho_2=\tfrac12\ketbra{0}{0}+\tfrac12\ketbra{1}{1}=\tfrac12\id,
+\]
+so a measurement of $\sigma_z$ on the object returns each value with probability $\tfrac12$, and a reading of the pointer returns $0$ or $1$ with probability $\tfrac12$ each. The conditional states are the product states $\ket{00}$ and $\ket{11}$: a reading of the pointer that returns $0$ leaves the object in $\ket0$, and a reading that returns $1$ leaves it in $\ket1$. A reading of the object in the $\sigma_z$ basis does the same in the other order. If instead the apparatus is read in the $\sigma_x$ basis, the outcomes have the same probabilities and the conditional state of the object is $\ket+$ or $\ket-$, which is not what the marginal $\tfrac12\id$ is. The reading in the pointer basis and the reading in a rotated basis are two different questions about one state.
+
+\section{The two processes}
+
+The 1932 text distinguishes two kinds of change in the state and treats them differently \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}. Process 2 is the continuous change of a closed system: the solution of the equation of motion, a unitary, and the subject of Chapter~\ref{ch:13}. Process 1 is the change that a measurement makes: the state is replaced by one of a family of states, each attached to an outcome, with the probabilities of the statistical rule. The theory provides an equation for process 2 and a rule for process 1, and in the 1932 text the rule for process 1 is taken as a separate kind of evolution for which no equation is given.
+
+Section 7 analyses the measurement as process 2: the object and the apparatus together form a system whose evolution is unitary, and the state after the interaction is the superposition of this chapter. The discussion ends with the question that the superposition leaves: the unitary interaction produces the correlated sum, and the passage from the sum to one term is process 1, for which the theory has a rule and no equation. Section 7 does not derive process 1 from process 2; it exhibits the interaction and states the further assumption. The English translation of 2018 renders the title of Section 7 as The Measuring Process \sref{Mathematical Foundations of Quantum Mechanics}{Beyer's translation, von Neumann, 2018}.
+
+\section{What the model assumes and what it establishes}
+
+The assumptions can now be counted. There are three, and only the first is a
+substantial claim about the world.
+
+First, the apparatus starts in a definite ready state $\ket{M_0}$ and the object
+is uncorrelated with it, so the initial state of the pair is a product. Second,
+there is an orthonormal pointer family $\ket{M_n}$, the interaction is the unitary
+of Definition~\ref{def:18-interaction}, and the dynamics that supplies it is the
+third postulate of Chapter~\ref{ch:13}. Orthogonality is a requirement only
+because a certain second reading is wanted, as
+Proposition~\ref{prop:18-reading} shows. Third, the values read off are those
+attached to the basis $\ket n$ in which the coupling is written.
+
+What the model establishes is a list. The interaction exists whenever the
+pointer states are orthonormal, or even whenever they are unit vectors, by
+Theorem~\ref{thm:18-exists}. A state of the object before the interaction is
+carried to the correlated sum, by linearity alone. The two reductions are the
+diagonal mixtures with the weights $|c_n|^2$, by Theorem~\ref{thm:18-reduce}, so
+the statistical rule of Chapter~\ref{ch:11} is recovered for the object and
+reproduced for the pointer. And a certain second reading is possible exactly when
+the pointer states are orthogonal, by Proposition~\ref{prop:18-reading}.
+
+What the model does not establish is one item: that one term of the correlated sum
+occurs. That question is the content of Chapter~\ref{ch:20}. It is not an
+assumption hidden inside the calculation, and the calculation does not decide it;
+the interaction is a unitary and a unitary has no term in it that selects a term
+of the vector it acts on.
+
+\begin{warning}
+One says that the apparatus is macroscopic, so it is classical, so the superposition of this chapter does not occur. The model uses no notion of size. The apparatus is described by a Hilbert space and a vector, the joint evolution is unitary, and the linearity used in the calculation applies to a sum of two terms or of any number of terms with the same equality. The proof of Theorem~\ref{thm:18-reduce} uses orthogonality of the pointer states and the partial trace, and the dimension of $\Hil_2$ occurs nowhere in it. A pointer described by such a vector is a solution of the evolution as much as a pointer state is; what the theory says about its being observed is the measurement problem, not a failure of the superposition.
+\end{warning}
+
+\begin{history}
+Section 7, The Measuring Process (pages 222--237), is the first place where an apparatus is treated as a quantum system. The object and the apparatus are composed into one, the interaction between them is a unitary on the composite, and linearity produces the superposition of correlated states. The state of the object afterwards is read from the mixture that the apparatus induces, and the statistical rule of Section 4 appears as the statistics of that mixture. Twenty-five pages in a book of 237; the whole interpretation of the theory is compressed into them.
+\end{history}
+
+\begin{takeaway}
+An apparatus is a quantum system. With orthonormal pointer states $\ket{M_n}$, a ready state $\ket{M_0}$ and a unitary $U$ carrying $\ket n\ket{M_0}$ to $\ket n\ket{M_n}$, linearity carries $\sum_nc_n\ket n\ket{M_0}$ to $\sum_nc_n\ket n\ket{M_n}$. The reductions are $\sum_n|c_n|^2\ketbra n n$ for the object and $\sum_n|c_n|^2\ketbra{M_n}{M_n}$ for the apparatus, so the Born probabilities appear in both, while the joint state is a superposition of correlated terms and not the mixture. Reading the pointer is a second interaction of the same form, and the unitary interaction does not supply the single outcome.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:18.1} Apply the controlled-NOT interaction to $\ket+\ket0$ and write the joint state; give the probability of each pointer value.
+\item\label{ex:18.2} From the state of Exercise~\ref{ex:18.1}, compute $\rho_1$ and $\rho_2$ by the partial trace and check Theorem~\ref{thm:18-reduce}.
+\item\label{ex:18.3} Show that the controlled-NOT is its own inverse, and that a reading of the pointer in the pointer basis, repeated at once, returns the same value with certainty.
+\item\label{ex:18.4} Let $\ket{M_0},\ket{M_1}$ be unit vectors with $\langle M_0|M_1\rangle=\gamma\ne0$. Show that a unitary with $U(\ket n\ket{M_0})=\ket n\ket{M_n}$ still exists, and that a reading in the orthonormal family $\{\ket{M_0},\ket e\}$ with $\ket e\perp\ket{M_0}$ reports $0$ in the branch $n=1$ with probability $|\gamma|^2$.
+\item\label{ex:18.5} Couple a second apparatus to the pointer of the state in Exercise~\ref{ex:18.1}, by $U'(\ket{M_n}\ket{K_0})=\ket{M_n}\ket{K_n}$. Write the three-system state and its three reductions.
+\item\label{ex:18.6} For the state of Exercise~\ref{ex:18.1}, compute the probability that $\sigma_x$ on the object and $\sigma_x$ on the apparatus are both $+1$, and compare with the pointer mixture $\tfrac12\ketbra{00}{00}+\tfrac12\ketbra{11}{11}$.
+\end{exercises}

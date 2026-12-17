@@ -1,0 +1,235 @@
+\chapter{The Statistical Rule}
+\label{ch:11}
+\chapterlead{The previous chapter gave an observable a spectrum and a family of projections, and left the probability of an outcome unstated. This chapter states the rule that supplies the probability, and proves what follows from it about means, spreads and certainty.}
+
+\section{The rule}
+
+Let $\Hil$ be the Hilbert space of a system, let $\psi$ be a unit vector in it, and let $A$ be a self-adjoint operator with spectral measure $E_A$ as in Chapter~\ref{ch:10}. The second postulate said which numbers a measurement of $A$ can return. The rule below says how often each is returned.
+
+One letter is used in two ways here, and the usage is fixed once. In $E_A(\Delta)$ the symbol $\Delta$ is a set of real numbers, a set of possible outcomes. In $\Delta A$ it is a spread, a number computed from a state. The letter is never asked to be both at once, and the two readings are distinguished by what follows it: a set in parentheses, an operator next to it.
+
+\begin{definition}[The statistical rule]
+\label{def:11-rule}
+Let $\psi$ be a unit vector in $\Hil$ and let $A$ be a self-adjoint operator with spectral measure $E_A$. For a set $\Delta$ of real numbers the probability that a measurement of $A$ in the state $\psi$ returns a value in $\Delta$ is
+\[
+p_\psi(\Delta)=\braket{\psi}{E_A(\Delta)\psi}.
+\]
+\end{definition}
+
+\idx{statistical rule}
+
+In the discrete case the rule is a sum. If $A$ has distinct eigenvalues $a_n$ with spectral projections $P_n$, then $E_A(\Delta)$ is the sum of the $P_n$ over the values $a_n$ that lie in $\Delta$, and
+\[
+p_\psi(\Delta)=\sum_{a_n\in\Delta}p_n,\qquad p_n=\braket{\psi}{P_n\psi}.
+\]
+If the eigenspace of $a_n$ has an orthonormal basis $\{\phi_{n,j}\}_{j=1}^{d_n}$, then $P_n=\sum_j\ketbra{\phi_{n,j}}{\phi_{n,j}}$ and
+\[
+p_n=\sum_{j=1}^{d_n}\abs{\braket{\phi_{n,j}}{\psi}}^2 .
+\]
+When each eigenvalue is simple, with one normalised eigenvector $\phi_n$ for each, this is
+\[
+p_n=\abs{\braket{\phi_n}{\psi}}^2 ,
+\]
+the form in which the rule is usually quoted.
+
+The rule is a postulate. Nothing in the Hilbert space of Chapter~\ref{ch:07} or the spectral theorem of Chapter~\ref{ch:08} forces the number $\braket{\psi}{E_A(\Delta)\psi}$. What can be said for it is that it is the assignment von Neumann makes, that the form of the probabilities determines it (Chapter~\ref{ch:15}), and that the rest of the theory is built on it. This chapter takes it as given. A state is a unit vector throughout, except in the section on the trace form; the mixed case is proved in Chapter~\ref{ch:14}.
+
+Two properties are used without further comment. First, $p_\psi(\R)=1$, because $E_A(\R)=\id$. Second, $p_\psi(\Delta)\ge0$, because $E_A(\Delta)$ is a projection and $\braket{\psi}{E\psi}=\norm{E\psi}^2$ for a projection $E$. Additivity over disjoint sets is the additivity of the spectral measure: if $\Delta\cap\Delta'=\emptyset$ then $E_A(\Delta\cup\Delta')=E_A(\Delta)+E_A(\Delta')$ and the numbers add.
+
+\section{Mean and spread}
+
+A distribution on the real line has a mean and a variance. In the operator language they take the following form; the theorem after the definition says that this is the form the distribution gives.
+
+\begin{definition}[Expectation and spread]
+\label{def:11-spread}
+For a unit vector $\psi$ and a self-adjoint operator $A$ for which $A\psi$ is defined, the expectation of $A$ in $\psi$ is the number
+\[
+\langle A\rangle_\psi=\braket{\psi}{A\psi},
+\]
+and the spread of $A$ in $\psi$ is the number $\Delta A\ge0$ whose square is
+\[
+(\Delta A)^2=\braket{\psi}{(A-\langle A\rangle_\psi\id)^2\psi}
+=\langle A^2\rangle_\psi-\langle A\rangle_\psi^2 .
+\]
+\end{definition}
+
+\idx{expectation}
+\idx{variance}
+
+Both numbers are real. The expectation is real because $\braket{\psi}{A\psi}$ equals its own conjugate $\braket{A\psi}{\psi}$, which is $\braket{\psi}{A\psi}$ again by self-adjointness. The square of the spread is non-negative because $(A-\langle A\rangle\id)^2$ is a positive operator.
+
+\begin{theorem}[The mean and the variance from the distribution]
+\label{thm:11-expectation}
+Let $A$ be self-adjoint with distinct eigenvalues $a_n$ and spectral projections $P_n$ satisfying $\sum_nP_n=\id$, and let $\psi$ be a unit vector. Put $p_n=\braket{\psi}{P_n\psi}$. Then
+(i) $\sum_np_n=1$;
+(ii) $\langle A\rangle_\psi=\sum_na_np_n$;
+(iii) $(\Delta A)^2=\sum_n(a_n-\langle A\rangle_\psi)^2p_n$.
+In finite dimension the sums are finite. In general they are sums over the spectral measure, absolutely convergent when $\psi$ is in the domain of $A$, and read as integrals in the sense of Chapter~\ref{ch:10}.
+\end{theorem}
+\begin{proof}
+For (i), $\sum_np_n=\sum_n\braket{\psi}{P_n\psi}=\braket{\psi}{(\sum_nP_n)\psi}=\braket{\psi}{\psi}=1$, where the partial sums of $\sum_nP_n$ converge strongly to $\id$ because the $P_n$ are mutually orthogonal projections. For (ii), $A=\sum_na_nP_n$ in the same sense, so $\braket{\psi}{A\psi}=\sum_na_n\braket{\psi}{P_n\psi}$; the terms are non-negative and their sum is one, so the series converges absolutely. For (iii), $(A-\langle A\rangle\id)^2=\sum_n(a_n-\langle A\rangle)^2P_n$, and the calculation of (ii) applies to it. In finite dimension each step is a finite sum and no question of convergence arises.
+\end{proof}
+
+In the language of the spectral measure the three statements say that $\mu_\psi(\Delta)=\braket{\psi}{E_A(\Delta)\psi}$ is a probability measure on the line with $\int a\,\dd\mu_\psi(a)=\langle A\rangle_\psi$ and $\int(a-\langle A\rangle_\psi)^2\,\dd\mu_\psi(a)=(\Delta A)^2$.
+
+Take $A=\sigma_x$ and $\psi=\ket{0}$. The spectral projections of $\sigma_x$ are $P_\pm=\tfrac12(\id\pm\sigma_x)$, with eigenvectors $\ket\pm=\tfrac1{\sqrt2}(\ket{0}\pm\ket{1})$. Since $\sigma_x\ket{0}=\ket{1}$ and $\braket{0}{1}=0$, the expectation is $\langle\sigma_x\rangle=0$. Since $\sigma_x$ interchanges $\ket{0}$ and $\ket{1}$ we have $\sigma_x^2=\id$, so $\langle\sigma_x^2\rangle=1$ and $(\Delta\sigma_x)^2=1-0=1$; the spread is $\Delta\sigma_x=1$. The distribution gives the same answer: $p_+=\abs{\braket{+}{0}}^2=\tfrac12$ and $p_-=\tfrac12$, whence $\sum_na_np_n=(1)(\tfrac12)+(-1)(\tfrac12)=0$ and $\sum_n(a_n-0)^2p_n=\tfrac12+\tfrac12=1$. In the state $\ket{+}$ the same computation gives $p_+=1$, $p_-=0$, $\langle\sigma_x\rangle=1$ and $\Delta\sigma_x=0$.
+
+For a general unit vector $\psi=c_0\ket{0}+c_1\ket{1}$ the three expectations are
+\[
+\langle\sigma_z\rangle=\abs{c_0}^2-\abs{c_1}^2,\qquad
+\langle\sigma_x\rangle=2\operatorname{Re}(\bar c_0c_1),\qquad
+\langle\sigma_y\rangle=2\operatorname{Im}(\bar c_0c_1).
+\]
+The first uses $\sigma_z\ket{0}=\ket{0}$ and $\sigma_z\ket{1}=-\ket{1}$. The second uses $\sigma_x\ket{0}=\ket{1}$ and $\sigma_x\ket{1}=\ket{0}$, so $\langle\sigma_x\rangle=\bar c_0c_1+\bar c_1c_0$. The third uses $\sigma_y\ket{0}=\ii\ket{1}$ and $\sigma_y\ket{1}=-\ii\ket{0}$, giving $\langle\sigma_y\rangle=-\ii\bar c_0c_1+\ii\bar c_1c_0$. These formulas produce the table.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\caption{Expectations and spreads of the three Pauli operators in the four states $\ket{0}$, $\ket{1}$, $\ket{+}$, $\ket{-}$, computed from Definition~\ref{def:11-spread}. No row has two zero spreads.}
+\label{tab:11-moments}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{2}{c}{$\sigma_x$} & \multicolumn{2}{c}{$\sigma_y$} & \multicolumn{2}{c}{$\sigma_z$}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+state & $\langle\sigma_x\rangle$ & $\Delta\sigma_x$ & $\langle\sigma_y\rangle$ & $\Delta\sigma_y$ & $\langle\sigma_z\rangle$ & $\Delta\sigma_z$\\
+\midrule
+$\ket{0}$ & 0 & 1 & 0 & 1 & 1 & 0\\
+$\ket{1}$ & 0 & 1 & 0 & 1 & $-1$ & 0\\
+$\ket{+}$ & 1 & 0 & 0 & 1 & 0 & 1\\
+$\ket{-}$ & $-1$ & 0 & 0 & 1 & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table makes the next section concrete. The four states that are certain for one component have spread one for the other two. The column for $\sigma_y$ is the same in all four rows because the four states have real coordinates and $\langle\sigma_y\rangle=2\operatorname{Im}(\bar c_0c_1)$ vanishes for real coefficients. And no row has zero spread in two columns, which is the inequality of Theorem~\ref{thm:11-robertson} on the extremal cases: in each row where $\Delta\sigma_x$ or $\Delta\sigma_z$ is zero the product of the spreads is zero, and the right side of that inequality is zero as well because $\langle\sigma_y\rangle=0$.
+
+\section{Certainty}
+
+Probability one for a value means that the state lies in the subspace of that value, and nothing weaker.
+
+\begin{theorem}[Certainty and the eigenspace]
+\label{thm:11-certainty}
+Let $A$ be self-adjoint and let $E=E_A(\{a\})$ be its spectral projection for the value $a$. For a unit vector $\psi$, $p_\psi(\{a\})=1$ if and only if $\psi$ lies in the range of $E$. If $a$ is an eigenvalue of $A$ with eigenspace $M_a$, the range of $E$ is $M_a$.
+\end{theorem}
+\begin{proof}
+Since $E$ is a projection, $p_\psi(\{a\})=\braket{\psi}{E\psi}=\braket{E\psi}{E\psi}=\norm{E\psi}^2$. Write $\psi=E\psi+(\id-E)\psi$; the two terms are orthogonal, so $\norm{\psi}^2=\norm{E\psi}^2+\norm{(\id-E)\psi}^2$, and the left side is one. If $p_\psi(\{a\})=1$ then the second norm is zero, so $(\id-E)\psi=0$ and $\psi=E\psi$ lies in the range of $E$. Conversely, if $E\psi=\psi$ then $p_\psi(\{a\})=\norm{\psi}^2=1$. The last sentence is the definition of the spectral projection of an eigenvalue, in Chapter~\ref{ch:10}.
+\end{proof}
+
+\idx{certainty}
+
+This is the only sense in which a state has a value of an observable in this book. The state has the value $a$ of $A$ when it lies in the subspace $M_a$, which is the same thing as saying that the probability of $a$ is one. In a state that gives probability strictly less than one to every value, there is no value; there is a distribution, and $\Delta A$ measures its width. The word certain is used for probability one and for nothing else.
+
+No state has a value of the position $Q$ in this sense. The operator $Q$ of Chapter~\ref{ch:07} has no eigenvalues in $L^2(\R)$: $E_Q(\{x\})=0$ for every $x$, so the range of the spectral projection of a point is zero and no unit vector lies in it. Position is spoken of with intervals and with densities, which is the next section.
+
+\section{Born's rule}
+
+For a particle on the line the Hilbert space is $L^2(\R)$ and the position operator $Q$ acts by multiplication, $(Q\psi)(x)=x\psi(x)$. Its spectral measure is multiplication by the indicator of a set, $(E_Q(\Delta)\psi)(x)=\mathbf{1}_\Delta(x)\psi(x)$ (Chapter~\ref{ch:07}). Substituting in Definition~\ref{def:11-rule} gives
+\[
+p_\psi(\Delta)=\braket{\psi}{E_Q(\Delta)\psi}=\int_\Delta\abs{\psi(x)}^2\,\dd x .
+\]
+The squared modulus $\abs{\psi(x)}^2$ is a probability density for the position of the particle, and the normalisation $\int\abs{\psi}^2\,\dd x=1$ of Chapter~\ref{ch:07} is what makes $p_\psi(\R)=1$.
+
+Born's paper of 1926 proposes the reading of the squared modulus of the wave function as a probability density \sref{Zur Quantenmechanik der Stoßvorgänge}{Born, 1926}. The paper analyses a collision of a particle with a target and reads the squared modulus of the asymptotic wave function as the density for the direction in which the scattered particle is found. The statement, in that paper, is a statement about a scattering experiment.
+
+Read through the formula above, the general rule is the same statement with the projection $E_A(\Delta)$ in place of the indicator of $\Delta$ and the inner product in place of the integral. Born's rule is the case $A=Q$ of Definition~\ref{def:11-rule}; there is no second rule. What Born's paper adds to the mathematics is the interpretation of the density, and the interpretation is what the rest of the book examines.
+
+\section{Robertson's inequality}
+
+Two observables in one state have two spreads. The following inequality bounds their product by the expectation of their commutator.
+
+\begin{theorem}[Robertson's inequality]
+\label{thm:11-robertson}
+Let $A$ and $B$ be self-adjoint operators on $\Hil$, and let $\psi$ be a unit vector such that $A\psi$, $B\psi$, $A^2\psi$ and $B^2\psi$ are defined. Then
+\[
+\Delta A\,\Delta B\ge\frac12\abs{\braket{\psi}{[A,B]\psi}},
+\]
+where $[A,B]=AB-BA$.
+\end{theorem}
+\begin{proof}
+Write $\langle A\rangle$ for $\langle A\rangle_\psi$ and put $A'=A-\langle A\rangle\id$, $B'=B-\langle B\rangle\id$. Both are self-adjoint, $A'B'-B'A'=[A,B]$, and $\norm{A'\psi}=\Delta A$, $\norm{B'\psi}=\Delta B$. By Cauchy--Schwarz,
+\[
+(\Delta A)^2(\Delta B)^2=\norm{A'\psi}^2\norm{B'\psi}^2\ge\abs{\braket{A'\psi}{B'\psi}}^2 .
+\]
+Call the number inside the modulus $z$. Since the inner product is conjugate-linear in the first argument and $A'$ is self-adjoint, $\braket{A'\psi}{B'\psi}=\braket{\psi}{A'B'\psi}$. Also $\bar z=\overline{\braket{\psi}{A'B'\psi}}=\braket{A'B'\psi}{\psi}=\braket{B'\psi}{A'\psi}=\braket{\psi}{B'A'\psi}$, where the middle step moves $A'$ and the last moves $B'$. Therefore
+\[
+z-\bar z=\braket{\psi}{(A'B'-B'A')\psi}=\braket{\psi}{[A,B]\psi}.
+\]
+For any complex number $z$ one has $\abs z\ge\abs{\operatorname{Im}z}=\tfrac12\abs{z-\bar z}$, so $\abs z^2\ge\tfrac14\abs{\braket{\psi}{[A,B]\psi}}^2$. Comparing with the Cauchy--Schwarz bound and taking square roots gives the inequality.
+\end{proof}
+
+A corollary for position and momentum. Let $Q$ and $P$ be the position and momentum operators on $L^2(\R)$, defined on the smooth functions of rapid decrease (Chapter~\ref{ch:07}); on that common domain $[Q,P]=\ii\hbar\id$. Theorem~\ref{thm:11-robertson} then gives
+\[
+\Delta Q\,\Delta P\ge\frac\hbar2
+\]
+for every state in the domain of both squares. The commutator is a statement about domains: $Q$ and $P$ are unbounded, neither is defined on all of $L^2(\R)$, and the relation is claimed only where both products are defined. That qualification is the whole of the difficulty in the position--momentum case, and Chapter~\ref{ch:07} is where the domains are discussed.
+
+\idx{uncertainty relation}
+
+The inequality is a bound on the product of two spreads in one state. The right side depends on the state through the expectation of the commutator and may vanish: it vanishes whenever $A$ and $B$ commute, and it can vanish in a particular state of a non-commuting pair (Exercise~\ref{ex:11.2}). The inequality does not forbid one of the spreads from being zero. If $\Delta A=0$ the inequality requires $\braket{\psi}{[A,B]\psi}=0$, and this is automatic: from $A\psi=a\psi$ with $A$ self-adjoint one gets $\braket{\psi}{AB\psi}=a\braket{\psi}{B\psi}=\braket{\psi}{BA\psi}$, so the two terms of the commutator cancel.
+
+\section{Heisenberg's argument and Robertson's theorem}
+
+Two papers are named together for the inequality of the last section, and they establish different things.
+
+Heisenberg's paper of 1927 \sref{Über den anschaulichen Inhalt der quantentheoretischen Kinematik und Mechanik}{Heisenberg, 1927} argues from thought experiments about measurement. To see where a particle is, light must be scattered from it. The light has a wavelength, and the sharpness of the image is limited by that wavelength; the light also carries momentum of order $h/\lambda$, which is transferred to the particle in an amount that is not controlled. A shorter wavelength gives a sharper position and a larger unknown transfer of momentum. The same paper discusses a beam passing through a slit: the width of the slit fixes the spread of position at the passage, and diffraction spreads the beam in momentum in inverse proportion to the width. Each argument is an analysis of one measurement disturbing another. Neither is a derivation of an inequality between two spreads; neither makes a claim about a state in which no measurement is taking place.
+
+Robertson's paper of 1929 \sref{The Uncertainty Principle}{Robertson, 1929} derives the inequality of Theorem~\ref{thm:11-robertson} from the formalism, by the Cauchy--Schwarz step of the proof. That statement is a theorem, and it concerns two spreads in one state; no apparatus occurs in it.
+
+The two are often run together under one name. The distinction to keep is this. A statement whose left side is $\Delta A\,\Delta B$ is a statement about a state, and it is a theorem. A statement about the error of a measurement and the disturbance that the measurement produces has a model of the apparatus inside it; such statements can be derived from the formalism once the model is fixed, and they belong with the measuring process, Chapter~\ref{ch:19}. Neither kind of statement implies the other, and the second is not proved in this chapter.
+
+\section{The trace form}
+
+When the state is a density operator $\rho$, positive with $\Tr\rho=1$ (Chapter~\ref{ch:14}), the rule and the two moments take the trace form
+\[
+p_\rho(\Delta)=\Tr(\rho E_A(\Delta)),\qquad
+\langle A\rangle_\rho=\Tr(\rho A),\qquad
+(\Delta A)_\rho^2=\Tr\bigl(\rho(A-\langle A\rangle_\rho\id)^2\bigr).
+\]
+For a pure state $\rho=\ketbra{\psi}{\psi}$ each of the three reduces to Definition~\ref{def:11-rule} or Definition~\ref{def:11-spread}, since $\Tr(\ketbra{\psi}{\psi}E)=\braket{\psi}{E\psi}$. The passage from the pure to the mixed case, and the proof that these are the formulas a mixture requires, is Chapter~\ref{ch:14}. The trace form is the one in which the statistics is written in the 1932 text \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}.
+
+\section{One observable at a time}
+
+Everything said so far concerns one measurement of one observable. The rule assigns to the spectral measure $E_A$ a probability for each set $\Delta$. The joint probabilities of two different observables are not in the rule, and when the observables are incompatible there are none to have (Chapter~\ref{ch:10}).
+
+Two further things are outside the rule. The first is the state after a measurement. The rule has no output other than a number, and to speak of the state in which a second measurement is made a further assumption is needed, relating the state after the first to its outcome. The projection postulate, which sets the state after a measurement of $A$ with outcome $a$ equal to the normalised projection of $\psi$ onto the eigenspace of $a$, is one such assumption, and it is an assumption. The second is the time at which a measurement occurs: the rule is stated in a state, and how the state changes between measurements is the subject of Chapter~\ref{ch:13}.
+
+This is said here so that nothing later comes as a surprise. The statistics of a single measurement are the whole of what the postulates of Chapters 9 to 11 assert about a measurement. The apparatus, the disturbance of one measurement by another, and the state after a measurement each need a further rule, and Chapter~\ref{ch:19} is where they are treated.
+
+\section{Continuity of the statistics}
+
+Two states that are close in norm cannot have very different statistics.
+
+\begin{theorem}[Continuity of the distribution]
+\label{thm:11-continuity}
+Let $A$ be self-adjoint, let $\Delta$ be a set of real numbers and let $E=E_A(\Delta)$. For unit vectors $\psi$ and $\phi$,
+\[
+\abs{p_\psi(\Delta)-p_\phi(\Delta)}\le\norm{\psi-\phi}\,(\norm{\psi}+\norm{\phi})\le2\norm{\psi-\phi}.
+\]
+\end{theorem}
+\begin{proof}
+Since $E$ is a projection, $p_\psi(\Delta)=\norm{E\psi}^2$ and $p_\phi(\Delta)=\norm{E\phi}^2$. Write $\norm{E\psi}=\norm{E\phi}+(\norm{E\psi}-\norm{E\phi})$ and use the triangle inequality and the reverse triangle inequality: $\abs{\norm{E\psi}^2-\norm{E\phi}^2}=\abs{\norm{E\psi}-\norm{E\phi}}(\norm{E\psi}+\norm{E\phi})\le\norm{E(\psi-\phi)}\cdot2\le2\norm{\psi-\phi}$, because $\norm{E}\le1$ for a projection and both norms are at most one. The same bound $\le\norm{\psi-\phi}(\norm{\psi}+\norm{\phi})$ holds without the unit normalisation.
+\end{proof}
+
+The bound does not depend on $\Delta$, so a sequence of states converging in norm has distributions converging uniformly over the sets of outcomes. Continuity of the map is not injectivity: $\psi$ and $\ee^{\ii\theta}\psi$ give the same distribution for every observable, and the statement that nothing else does is the ray lemma of Chapter~\ref{ch:09}.
+
+\begin{history}
+Section 4, The Quantum Statistics (pages 101--157), is where the numbers of this chapter are produced. Von Neumann attaches to a preparation a vector in the Hilbert space of Section 3 and to an observable a self-adjoint operator, and the statistical assertions about the preparation become statements about expectations of operators. The expectation is written as a trace against a statistical operator, a positive operator of trace one, so that the pure states and the mixtures are one formula. The conditions such an assignment must meet are stated in the same section. The apparatus is not part of the discussion; the measuring process is reserved for Section 7.
+\end{history}
+
+\begin{warning}
+Probability one is read as the existence of a value, and then as the uniqueness of the state. The first step is Theorem~\ref{thm:11-certainty}; the second is false. The theorem puts the state in the eigenspace of the value, and an eigenspace can have dimension greater than one. For an operator on $\C^3$ with matrix $\operatorname{diag}(a,a,b)$ and $a\ne b$, every unit vector $c_1\ket{1}+c_2\ket{2}$ with $\abs{c_1}^2+\abs{c_2}^2=1$ gives probability one to $a$, and these are different states. The outcome fixes a value; a complete set of commuting observables is what fixes a state (Chapter~\ref{ch:10}).
+\end{warning}
+
+\begin{takeaway}
+In a unit state $\psi$ the probability that a measurement of $A$ returns a value in $\Delta$ is $\braket{\psi}{E_A(\Delta)\psi}$, and in an eigenbasis $p_n=\abs{\braket{\phi_n}{\psi}}^2$. The mean is $\sum a_np_n$ and the spread is the square root of $\sum(a_n-\langle A\rangle)^2p_n$. Probability one means the state lies in the eigenspace, and that is the only sense in which a state has a value. Robertson's inequality is proved from Cauchy--Schwarz and concerns two spreads in one state; Heisenberg's microscope argument concerns disturbance and is not its proof. The rule covers one observable at a time, and the state after a measurement is a further assumption.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:11.1} For $A=\sigma_x$ compute $\langle\sigma_x\rangle_\psi$ in the states $\ket{0}$ and $\ket{+}$ in two ways: from the probabilities of the spectral projections $P_\pm=\tfrac12(\id\pm\sigma_x)$ and directly from $\braket{\psi}{\sigma_x\psi}$.
+\item\label{ex:11.2} Verify Robertson's inequality for $A=\sigma_x$ and $B=\sigma_z$ in the states $\ket{0}$ and $\tfrac15(3\ket{0}+4\ii\ket{1})$. Use $[\sigma_x,\sigma_z]=-2\ii\sigma_y$.
+\item\label{ex:11.3} Compute the spread of $\sigma_z$ in the state $\ket{+}$ in two ways, from the outcome probabilities and from $(\Delta A)^2=\langle A^2\rangle-\langle A\rangle^2$.
+\item\label{ex:11.4} Let $A$ be self-adjoint with eigenvalue $a$, and let $\psi$ be a unit vector with $p_\psi(\{a\})=1$. Show that $A\psi=a\psi$.
+\item\label{ex:11.5} Let $A$ have matrix $\operatorname{diag}(2,2,-1)$ on $\C^3$ and let $\psi=\tfrac12\ket{1}+\tfrac12\ket{2}+\tfrac1{\sqrt2}\ket{3}$. Compute $p_\psi(\{2\})$, $p_\psi(\{-1\})$, $\langle A\rangle_\psi$ and $\Delta A$.
+\item\label{ex:11.6} Show that replacing $\psi$ by $\ee^{\ii\theta}\psi$ leaves every $p_\psi(\Delta)$, every expectation and every spread unchanged.
+\end{exercises}

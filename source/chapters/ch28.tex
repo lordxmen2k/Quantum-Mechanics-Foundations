@@ -1,0 +1,246 @@
+\chapter{No-Go Theorems and What They Cost}
+\label{ch:28}
+\chapterlead{Each theorem of this part excludes a class of theories rather than the theory itself. This chapter puts them in the shape they share, proves the one that uses no inequality, states the two that ask whether the state is complete, and tabulates what each one costs.}
+
+\section{The shape of a no-go theorem}
+
+A no-go theorem is a sentence of a fixed form. Some hypotheses are laid down; a class of theories is defined as the theories that satisfy them; and it is proved that no member of the class reproduces the statistical predictions of the formalism. It does not say the formalism is false, or that the class is empty: it says that the class and the predictions cannot both be kept, and the reader's work is to find which hypothesis the proof has spent.
+
+\idx{no-go theorem} Three questions serve for every case in this part. Which hypothesis is doing the work? What is left of a theory when that hypothesis is dropped? And is the hypothesis a claim about the world, or a constraint on the kind of theory one is prepared to consider at all?
+
+Chapter~\ref{ch:26} proved the first theorem of the part: no theory that assigns each outcome a value in advance through a hidden variable, and whose value on one side is independent of the setting chosen on the other, reproduces the correlations of the singlet. What the proof contradicts is an inequality on frequencies. Chapter~\ref{ch:27} proved the second: no assignment of $0$ and $1$ to the projections of a space of dimension three or more, independent of which other projections are measured with them, satisfies the addition rule on orthogonal projections. What the proof contradicts is a parity count on nine observables, and no frequency occurs in it. The two classes are different, so a hidden-variable account must fail in two independent ways: it is excluded by Bell if it is local, and by Kochen and Specker if it is noncontextual.
+
+This chapter adds four theorems of the same shape. Hardy's argument is the first theorem reached without an inequality, from probabilities that are exactly zero. The theorem of Pusey, Barrett and Rudolph excludes a class that is not a class of hidden-variable models in the sense of Chapter~\ref{ch:26} at all: models that reproduce the statistics while treating the state as incomplete information about something else. Colbeck and Renner reach a similar conclusion from other hypotheses. Frauchiger and Renner exclude a conjunction of three assumptions about agents who reason about one another.
+
+\section{Hardy's argument without an inequality}
+
+Hardy's argument \sref{Quantum mechanics, local realistic theories, and Lorentz-invariant realistic theories}{Hardy, 1992} is the one theorem of the group that needs no inequality and no measured frequency. It uses four events whose probabilities the theory predicts exactly: three of them are zero and one of them is positive. The contradiction is between those four numbers and the possibility of a local hidden-variable account of them.
+
+The systems are two qubits, $A$ and $B$. Each is measured in one of two orthonormal bases: the computational basis $\{\ket0,\ket1\}$, and the diagonal basis $\{\ket+,\ket-\}$ with
+\[
+  \ket+=\tfrac{1}{\sqrt2}\bigl(\ket0+\ket1\bigr),\qquad
+  \ket-=\tfrac{1}{\sqrt2}\bigl(\ket0-\ket1\bigr).
+\]
+The state is
+\[
+  \ket{\psi}=\tfrac{1}{\sqrt3}\bigl(\ket{00}+\ket{01}+\ket{10}\bigr).
+\]
+It is entangled: its coefficient matrix is $3^{-1/2}\begin{pmatrix}1&1\\1&0\end{pmatrix}$, whose determinant is $-1/3$, so by Corollary~\ref{cor:17-rank} the state is entangled. There is no $\ket{11}$ term in it, and that absence is where the argument starts.
+
+The four events are in Table~\ref{tab:28-hardy}. The four probabilities are computed from the state.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The four events of Hardy's argument for the state $\ket{\psi}=3^{-1/2}(\ket{00}+\ket{01}+\ket{10})$. The first three have probability zero, so in a deterministic hidden-variable model each is produced by a null set of hidden variables; the fourth has probability $1/12$, so it is not. Read in order as a chain, the four rows are the contradiction.}
+\label{tab:28-hardy}
+\begin{tabular}{@{}llll@{}}
+\toprule
+event & setting on $A$ & setting on $B$ & probability \\
+\midrule
+1 & $\{\ket0,\ket1\}$, outcome $1$ & $\{\ket0,\ket1\}$, outcome $1$ & $0$ \\
+2 & $\{\ket0,\ket1\}$, outcome $0$ & $\{\ket+,\ket-\}$, outcome $-$ & $0$ \\
+3 & $\{\ket+,\ket-\}$, outcome $-$ & $\{\ket0,\ket1\}$, outcome $0$ & $0$ \\
+4 & $\{\ket+,\ket-\}$, outcome $-$ & $\{\ket+,\ket-\}$, outcome $-$ & $1/12$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The arithmetic is short. Event 1 is $\braket{11}{\psi}=0$ because the term is absent. For event 2, $\bra{0-}=2^{-1/2}(\bra{00}-\bra{01})$ and
+\[
+  \braket{0-}{\psi}=\tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt3}(1-1)=0 .
+\]
+For event 3, $\bra{-0}=2^{-1/2}(\bra{00}-\bra{10})$ gives $\tfrac{1}{\sqrt2}\tfrac{1}{\sqrt3}(1-1)=0$ in the same way. For event 4,
+\[
+  \bra{--}=\tfrac12\bigl(\bra{00}-\bra{01}-\bra{10}+\bra{11}\bigr),
+  \qquad
+  \braket{--}{\psi}=\tfrac12\cdot\tfrac{1}{\sqrt3}(1-1-1+0)=-\tfrac{1}{2\sqrt3},
+\]
+so the probability is the square of that modulus, $1/(4\cdot3)=1/12$. The remaining entries of the four tables of probabilities are fixed by the same amplitudes:
+\[
+  \begin{array}{c|cccc}
+  \text{bases} & \multicolumn{4}{c}{\text{probabilities}}\\
+  \hline
+  (1,1) & \tfrac13 & \tfrac13 & \tfrac13 & 0\\
+  (1,2) & \tfrac23 & 0 & \tfrac16 & \tfrac16\\
+  (2,1) & \tfrac23 & 0 & \tfrac16 & \tfrac16\\
+  (2,2) & \tfrac34 & \tfrac1{12} & \tfrac1{12} & \tfrac1{12}
+  \end{array}
+\]
+Each row sums to one, and the two rows for a single choice of setting on one side and both on the other agree with the marginals.
+
+\begin{theorem}[Hardy's zero-probability argument]
+\label{thm:28-hardy}
+Let a model assign to each side and to each of its two settings a definite outcome depending on a hidden variable $\lambda$, with $\lambda$ distributed by $\rho$, and suppose that the value assigned on one side does not depend on the setting chosen on the other side. If the probabilities of events 1, 2 and 3 of Table~\ref{tab:28-hardy} are zero, then the probability of event 4 is zero.
+\end{theorem}
+\begin{proof}
+Write $a_1(\lambda)\in\{0,1\}$ and $a_2(\lambda)\in\{+,-\}$ for the values on side $A$ in its two settings, and $b_1(\lambda)\in\{0,1\}$, $b_2(\lambda)\in\{+,-\}$ for those on side $B$. One function of $\lambda$ per setting is all the assumption of the theorem needs: the value on one side is not a function of the other side's setting. A pair of outcomes has the probability that $\rho$ gives the set of $\lambda$ which produce it, so an event of probability zero is produced by a null set. The three null sets are
+\[
+  N_1=\{\lambda : a_1(\lambda)=1,\ b_1(\lambda)=1\},\quad
+  N_2=\{\lambda : a_1(\lambda)=0,\ b_2(\lambda)=-\},\quad
+  N_3=\{\lambda : a_2(\lambda)=-,\ b_1(\lambda)=0\},
+\]
+and the set of event 4 is $E_4=\{\lambda: a_2(\lambda)=-,\ b_2(\lambda)=-\}$.
+
+Take $\lambda\in E_4$. Since $b_2(\lambda)=-$, the pair $\bigl(a_1(\lambda),b_2(\lambda)\bigr)$ cannot be $(0,-)$, or $\lambda$ would lie in $N_2$; hence $a_1(\lambda)=1$. Since $a_2(\lambda)=-$, the pair $\bigl(a_2(\lambda),b_1(\lambda)\bigr)$ cannot be $(-,0)$, or $\lambda$ would lie in $N_3$; hence $b_1(\lambda)=1$. Then $\lambda\in N_1$. So $E_4\subseteq N_1$, and $E_4$ is null.
+\end{proof}
+
+The theory gives $1/12$ for event 4 and zero for the other three, so the model and the theory cannot both be kept. This is the theorem of Chapter~\ref{ch:26} once more, with the same class and a different derivation. Three remarks.
+
+The first is the absence of an inequality. Bell's argument computes an average and finds that it must satisfy a bound; the violation is a number larger than the bound and smaller than the largest value the formalism allows. Hardy's argument computes four probabilities, three of which are exactly zero, and the contradiction is that a set of hidden variables cannot be null and non-null at once. Nullity of a set, not the size of an average, is the whole content: the proof above uses the arithmetic $1/12$ only to show that $E_4$ is not null. \idx{Hardy's argument}
+
+The second is what the argument assumes: that values are defined for the settings not chosen as well as for those chosen, and that the value on one side does not depend on the other side's setting. These are the determinism and the locality of Chapter~\ref{ch:26}, and nothing else is used. The state need not be the singlet: the singlet saturates a bound, and this argument has no bound to saturate.
+
+The third is the shape of the conclusion: it concerns the support of a distribution on $\Lambda$ and not its values. A model that makes the three probabilities zero must make the fourth zero too.
+
+\section{States as catalogues of statistics}
+
+A hidden variable has so far been a variable that decides outcomes. A different question about the state of a system is whether the state is itself such a catalogue: whether the density operator, or the vector, is a summary of incomplete information about a variable that exists independently of it. The two questions have the same vocabulary and different content, and the next theorem is about the second.
+
+\begin{definition}[Model of the statistics]
+\label{def:28-model}
+A model of the statistics consists of a set $\Lambda$ with a probability measure, a probability distribution $\mu_\psi$ on $\Lambda$ for every pure state $\psi$ that can be prepared, and for every measurement a family of functions $\xi_k:\Lambda\to[0,1]$, one for each outcome, with $\sum_k\xi_k(\lambda)=1$ for every $\lambda$, such that
+\[
+  \int_\Lambda \xi_k(\lambda)\,\dd\mu_\psi(\lambda)
+\]
+is the probability that the measurement returns $k$ in the state $\psi$. The elements of $\Lambda$ are the ontic state\idx{ontic state}s of the model.
+\end{definition}
+
+The definition says nothing about locality and nothing about outcomes being decided in advance: $\xi_k(\lambda)$ may be any number between $0$ and $1$. What it assumes is that the outcome distribution depends on the preparation only through $\lambda$.
+
+\begin{definition}[Ontic and epistemic states]
+\label{def:28-ontic}
+The model is \emph{ontic}, or $\psi$-ontic\idx{psi-ontic}, if the supports of $\mu_\psi$ and $\mu_\phi$ are disjoint whenever $\psi\ne\phi$: no state of reality is compatible with two distinct pure states. It is \emph{epistemic}, or $\psi$-epistemic\idx{psi-epistemic}, if there is a set $\Delta$ of ontic states and two distinct pure states with $\mu_\psi(\Delta)>0$ and $\mu_\phi(\Delta)>0$.
+\end{definition}
+
+In the epistemic case the state is a summary of incomplete information: two distinct states describe the same state of reality, and the state of the system is then like a probability distribution over an unknown fact. In the ontic case the state is part of the description of reality, in the sense that to know $\lambda$ is to know $\psi$. The two definitions are exact negations of one another for a model that reproduces the statistics, and the question of this chapter is which of them the statistics forces.
+
+Bell's theorem has no bearing on this question. A model in the sense of Definition~\ref{def:28-model} need be neither local nor deterministic, so the class excluded by Chapter~\ref{ch:26} and the class of epistemic models are different classes; and the same holds for Chapter~\ref{ch:27}. The next theorem is a constraint of a third kind.
+
+\section{The theorem of Pusey, Barrett and Rudolph}
+
+Two distinct pure states $\psi_0$ and $\psi_1$ with overlap $s=\abs{\braket{\psi_0}{\psi_1}}<1$; and $n$ independent copies of each. There are four preparations of $2n$ systems,
+\[
+  \psi_x^{\otimes n}\otimes\psi_y^{\otimes n},\qquad (x,y)\in\{0,1\}^2,
+\]
+and the argument is about telling the four apart, beginning with a measurement that does.
+
+\begin{lemma}[The four states can be told apart]
+\label{lem:28-four}
+Let $\psi_0$ and $\psi_1$ be pure states with $s=\abs{\braket{\psi_0}{\psi_1}}<1$. For every $n$ there is a measurement on the $2n$ systems that identifies which of the four states above was prepared with error probability at most $2s^{2n}$.
+\end{lemma}
+\begin{proof}
+Measure the first $n$ systems with the two outcomes of the projection onto $\psi_1^{\otimes n}$ and its complement. Guess $x=0$ if the complement is found and $x=1$ if the projection is found. When $x=1$ the state is $\psi_1^{\otimes n}$, which the complement annihilates, so the guess $x=1$ is right with certainty. When $x=0$ the projection is found with probability $\abs{\braket{\psi_1^{\otimes n}}{\psi_0^{\otimes n}}}^2=s^{2n}$, and that is the probability of the wrong guess. So the error in $x$ is at most $s^{2n}$. Repeat the same measurement on the other $n$ systems for $y$. The two errors cannot both occur, so the probability that the pair is reported wrongly is at most $2s^{2n}$.
+\end{proof}
+
+The second lemma is the step at which the ontic state enters. Its hypothesis is the one that gives the theorem its force.
+
+\begin{proposition}[The overlap step]
+\label{prop:28-overlap}
+Suppose the model reproduces the statistics of the four preparations of $2n$ systems, and suppose that the distribution of $n$ systems prepared independently is the $n$-fold product $\mu_\psi^{\otimes n}$. If $\mu_{\psi_0}(\lambda)\ge a$ and $\mu_{\psi_1}(\lambda)\ge b$ at some $\lambda$, with $a,b>0$, then at every $n$ the success probability of any measurement that identifies which of the four preparations was made is at most $1-\tfrac34(ab)^n$.
+\end{proposition}
+\begin{proof}
+Under the preparation $(x,y)$ the ontic state $\lambda^{\otimes n}\otimes\lambda^{\otimes n}$ of the $2n$ systems has probability $\mu_{\psi_x}(\lambda)^n\mu_{\psi_y}(\lambda)^n$, which is at least $(ab)^n$ in each of the four cases. The response of a measurement depends on the ontic state alone, so conditional on that ontic state the distribution of the outcome is the same whichever of the four preparations was made. A rule that assigns to each outcome one of the four labels can therefore be right for one preparation only, and with the four equally likely its success probability conditional on that ontic state is at most $\tfrac14$. Averaging, the success probability is at most
+\[
+  (ab)^n\cdot\tfrac14+\bigl(1-(ab)^n\bigr)\cdot 1=1-\tfrac34(ab)^n .
+\]
+\end{proof}
+
+The two bounds cannot both hold. The measurement of Lemma~\ref{lem:28-four} gives success at least $1-2s^{2n}$, so
+\[
+  1-\tfrac34(ab)^n\ \ge\ 1-2s^{2n},
+  \qquad\text{that is}\qquad
+  ab\ \le\ (8/3)^{1/n}s^2
+\]
+for every $n$. Taking $n$-th roots and letting $n$ grow gives the bound.
+
+\begin{corollary}[The overlap bound]
+\label{cor:28-overlap}
+In a model that satisfies the hypotheses of Proposition~\ref{prop:28-overlap}, $\mu_{\psi_0}(\lambda)\,\mu_{\psi_1}(\lambda)\le s^2$ at every ontic state $\lambda$.
+\end{corollary}
+\begin{proof}
+From $(ab)^n\le(8/3)s^{2n}$ one has $ab\le(8/3)^{1/n}s^2$ for every $n$, with $a=\mu_{\psi_0}(\lambda)$ and $b=\mu_{\psi_1}(\lambda)$. Since $(8/3)^{1/n}\to1$ as $n\to\infty$, the number $ab$ is at most $s^2$.
+\end{proof}
+
+The theorem of Pusey, Barrett and Rudolph is stronger than the bound: what they prove is that the supports of $\mu_{\psi_0}$ and $\mu_{\psi_1}$ are disjoint, which is to say that a model of the statistics cannot be epistemic at all \sref{On the reality of the quantum state}{Pusey, Barrett \& Rudolph, 2012}. The passage from the inequality above to disjointness uses the same construction for a family of states at once and is the part of their proof this book does not reproduce; the step that is written out here is the one on which it turns.
+
+One remark on the argument. The subtle hypothesis is the one in the first sentence of Proposition~\ref{prop:28-overlap}: that the distribution of $n$ independently prepared systems is the $n$-fold product. It is a claim about what independence means for two preparations, and it is what makes $\lambda^{\otimes n}$ a common ontic state for four preparations whose quantum states are different. Without it the argument does not begin. Above all it is the hypothesis that an epistemic model of the qubit has to fail, and Exercise~\ref{ex:28.3} exhibits such a model which reproduces the single-copy statistics of the theory exactly and fails this hypothesis. \idx{preparation independence}
+
+The argument does not proceed by showing that the statistics of one system pin the state down; Chapter~\ref{ch:15} shows that in dimension two they do not.
+
+\section{Colbeck and Renner}
+
+Colbeck and Renner approach the same question from a different side \sref{Is a System's Wave Function in One-to-One Correspondence with Its Elements of Reality?}{Colbeck \& Renner, 2012}. Their conclusion is that the wave function is in one-to-one correspondence with the elements of reality, which is the ontic conclusion in other words. Their hypotheses are not those of the theorems above. They assume that the settings of a measurement are free, in the sense that they are not determined by the past, so that no hidden variable controls them; and they assume that the prediction of the theory cannot be improved, so that the Born probabilities are the best that any information about the system allows.
+
+The conclusions of the two papers agree, so a reader who compares them should compare the assumptions: where two proofs exclude one class from different hypotheses, a preference between them is a preference about which assumption one is prepared to defend.
+
+\section{Frauchiger and Renner}
+
+The last argument of the chapter \sref{Quantum theory cannot consistently describe the use of itself}{Frauchiger \& Renner, 2018} is about the use of the theory by agents, and its conclusion is not the exclusion of a hidden-variable model but the incompatibility of three assumptions about reasoning.
+
+(Q) the theory is valid everywhere: it applies to every physical system, including a system that contains an agent and that agent's laboratory.
+(C) the inferences of one agent about another agent's record, when they are certain, are consistent with one another and can be used in a longer chain of reasoning.
+(S) a measurement has one definite outcome, which is the outcome that the agent records.
+
+The paper exhibits a protocol of four agents, in which one prepares a spin, a second measures the first agent's laboratory, a third measures the second's laboratory, and a fourth measures the third's. Each agent who obtains a particular outcome can infer something about another agent's record with certainty, and the certainties chain: one leans on another. Applied around the four, the chain leads an agent to certainty about the outcome of a measurement on which the theory, applied to that agent, gives a different prediction. Every step of the chain is a certainty and not a probability. The circuit is short, it is given in the paper as a few gates on a few qubits and a recording device per agent, and this book does not reproduce it: a reader who is going to use the argument should read the protocol there, where the preparation and the four measurements are fixed. What the book does give is the two-agent case, which is Wigner's friend of Chapter~\ref{ch:20} in the same form; the argument of the paper is that structure iterated.
+
+\begin{proposition}[The two-agent chain]
+\label{prop:28-twoagent}
+Let $S$ be prepared in $\ket{+}$ and let $F$ measure it in the basis $\{\ket0,\ket1\}$ with a record $M$ in the state $\ket0_M$. After the interaction the pair is in $\ket{\Psi}=2^{-1/2}(\ket{00}+\ket{11})$. Then: (i)~$F$'s record is definitive, and if the record is $0$ then the pair is $\ket{0}\ket0_M$; (ii)~a measurement of $M$ in the basis $\{\ket+_M,\ket-_M\}$ by an agent outside returns $+$ with probability $\tfrac12$ and leaves the pair in $\ket{+}_S\ket+_M$; (iii)~the statement that $S$ is in $\ket+$ and the statement that the record is $0$ cannot both be true of one preparation.
+\end{proposition}
+\begin{proof}
+(i) is the definition of the measurement interaction of Chapter~\ref{ch:18} in the case of a definite outcome: the record takes the value that was written. (ii) is
+\[
+  \bigl(\id\otimes\ketbra{+}{+}\bigr)\ket{\Psi}
+  =\tfrac12\bigl(\ket{0}+\ket{1}\bigr)\ket+ =\tfrac{1}{\sqrt2}\ket{+}\ket+,
+\]
+which has norm squared $\tfrac12$ and, after normalisation, is the product state $\ket{+}\ket+$. (iii) If $S$ is in $\ket+$ then a measurement in the basis $\{\ket0,\ket1\}$ returns $1$ with probability $\abs{\braket{+}{1}}^2=\tfrac12$; if the record is $0$ then the pair is $\ket{0}\ket0_M$ by (i) and that probability is $0$. Two numbers that differ cannot both be the prediction for one preparation.
+\end{proof}
+
+The chain is now visible in two steps. $F$, inside, is certain of the record and therefore certain of the state of $S$ in the computational basis. $W$, outside, measures the record in the diagonal basis and, with outcome $+$ of probability $\tfrac12$, is certain that $S$ is in $\ket+$, which by (iii) is incompatible with $F$'s certainty. Nothing in the formalism is inconsistent: the two certainties concern different measurements made at different times. What the chain shows is that the two agents, both applying the theory, reach certainties that cannot both be true of one preparation, and that each certainty was obtained by an application of the theory to a system that contains the other.
+
+That is the shape of the four-agent argument, and the price is stated by the three assumptions. To keep the theory valid everywhere and the outcomes definite, one must give up (C) and deny that a certainty of one agent is available to another; to keep (Q) and (C), one must give up (S) and let an agent's record be one term of a superposition; to keep (C) and (S), one must give up (Q) and deny that the theory applies to an agent's laboratory. The argument has been discussed widely since its publication, and the disagreements are about those three assumptions, which the paper states explicitly. It does not prove the theory inconsistent; it exhibits which assumption an interpretation has to drop.
+
+\section{The table of costs}
+
+Table~\ref{tab:28-costs} sets out the theorems of the part in one place. Read it as the answer to the question of which assumption a position gives up. A position that gives up none of the assumptions of a theorem is excluded by that theorem, whatever else it says.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The no-go theorems of Parts~VI and this chapter, with the class of theories each excludes and the assumption a theory must give up to escape it. Each row is a constraint on a class; the table is a map and not a ranking.}
+\label{tab:28-costs}
+\begin{tabularx}{\textwidth}{@{}p{3.05cm}p{3.55cm}X@{}}
+\toprule
+theorem & class excluded & what a theory must give up \\
+\midrule
+Bell, Chapter~\ref{ch:26} & models giving each outcome a value in advance & locality, or measurement independence \\
+Kochen--Specker, Chapter~\ref{ch:27} & value assignments to all projections at once & noncontextuality \\
+Hardy & the class of Bell, without an inequality & locality, as in the first row \\
+Pusey--Barrett--Rudolph & models in which the state is incomplete information & preparation independence \\
+Colbeck--Renner & the class of the row above, from other hypotheses & freedom of the settings, or the completeness of the state \\
+Frauchiger--Renner & theories obeying (Q), (C) and (S) together & one of the three \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The first three rows exclude theories in which there is something besides the state: a hidden variable, a value, a context. The fourth and fifth exclude theories in which there is nothing besides the state and the state is nevertheless a summary; the price there is paid in what one says about independent preparations or about free settings. The last row mentions neither a hidden variable nor incompleteness, and its price is paid in logic.
+
+\idx{Frauchiger--Renner argument} The theory has no room for a local value assignment, none for a noncontextual one, none for an incomplete state, and none for two agents each applying the theory to the other with a definite outcome. Which vacancy is the real one is for Chapter~\ref{ch:30}.
+
+\begin{warning}
+One hears that the theorem of Pusey, Barrett and Rudolph proves that the wave function is real. What it proves, given its assumptions, is that the state is not a probability distribution over an underlying state, and that is a statement about a class of models. It does not say that the state is a field in space, or a substance, or a wave in a medium. Nor does it say that epistemic models are impossible when the assumptions fail: the model of Exercise~\ref{ex:28.3} is a model of the qubit that reproduces every single-system prediction of the theory and is epistemic, and it fails exactly the hypothesis of Proposition~\ref{prop:28-overlap}.
+\end{warning}
+
+\begin{takeaway}
+A no-go theorem is a triple of hypotheses, a class of theories and a contradiction, and the reader's task is to find the hypothesis spent. Hardy's argument reaches the conclusion of Chapter~\ref{ch:26} from three probabilities that are exactly zero and one that is $1/12$, with no inequality. Pusey, Barrett and Rudolph exclude models in which the state is incomplete information: four $n$-copy preparations that the theory tells apart with error at most $2s^{2n}$ cannot have a common ontic state, and the bound that survives is $\mu_{\psi_0}(\lambda)\mu_{\psi_1}(\lambda)\le s^2$; preparation independence is the hypothesis it rests on. Colbeck and Renner reach the ontic conclusion from other hypotheses. Frauchiger and Renner exclude the conjunction of universal validity, consistency of agents' inferences, and single outcomes; the two-agent case is Wigner's friend. Each theorem is a constraint on a class, not a refutation of the theory.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:28.1} For $\ket{\psi}=3^{-1/2}(\ket{00}+\ket{01}+\ket{10})$ and the bases $\{\ket0,\ket1\}$ and $\{\ket+,\ket-\}$, compute the four probabilities of Table~\ref{tab:28-hardy}. Then compute the whole row $(1,2)$ of the table of probabilities and check that it sums to one.
+\item\label{ex:28.2} Take $s=\tfrac12$ in Lemma~\ref{lem:28-four}. Compute the error bound $2s^{2n}$ and the bound $1-\tfrac34(ab)^n$ of Proposition~\ref{prop:28-overlap} for $n=1$, $n=10$ and $n=100$, and say what the value $ab\le(8/3)^{1/n}s^2$ tends to.
+\item\label{ex:28.3} Let the ontic states be the rays of $\C^2$, let the preparation of $\ket{\psi}$ have density $2\abs{\braket{\lambda}{\psi}}^2$ with respect to the uniform measure on the sphere, and let a measurement of the projection onto $\ket{\phi}$ return $1$ when the ray $\lambda$ lies in the hemisphere whose axis is the Bloch vector of $\phi$. Show that the outcome probability is $\abs{\braket{\psi}{\phi}}^2$, that the model is epistemic, and say which hypothesis of Proposition~\ref{prop:28-overlap} it fails.
+\item\label{ex:28.4} For each of the six theorems in Table~\ref{tab:28-costs}, name the assumption it negates and give one sentence saying what a theory that keeps the other assumptions must look like.
+\item\label{ex:28.5} Write the state of Proposition~\ref{prop:28-twoagent} from the point of view of an agent outside, measure the record in the diagonal basis, and compute the probability of each outcome and the state of the pair afterwards.
+\item\label{ex:28.6} In the two-agent case take $F$'s record to be $0$. Compute the probability that a repeat measurement of $S$ in the computational basis returns $0$, the probability that a measurement of $M$ in the diagonal basis returns $+$, and the state of $S$ after that outcome. Say which of the two numbers is the certainty in the chain.
+\end{exercises}

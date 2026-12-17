@@ -1,0 +1,55 @@
+\begin{solution}{ex:19.1}
+Here $K_0=\operatorname{diag}(1,\sqrt{1-\lambda})$ and $K_1=\operatorname{diag}(0,\sqrt\lambda)$, so $K_0^{*}K_0=\operatorname{diag}(1,1-\lambda)$ and $K_1^{*}K_1=\operatorname{diag}(0,\lambda)$, whose sum is $\id$. Multiplying out,
+\[
+  K_0\rho K_0^{*}=\begin{pmatrix}a&\sqrt{1-\lambda}\,b\\\sqrt{1-\lambda}\,\bar b&(1-\lambda)d\end{pmatrix},
+  \qquad
+  K_1\rho K_1^{*}=\begin{pmatrix}0&0\\0&\lambda d\end{pmatrix},
+\]
+and the sum is $\begin{pmatrix}a&\sqrt{1-\lambda}\,b\\\sqrt{1-\lambda}\,\bar b&d\end{pmatrix}$: the diagonal entries are unchanged and $b$ is multiplied by $\sqrt{1-\lambda}$.
+\end{solution}
+
+\begin{solution}{ex:19.2}
+Since $\Phi_p(\rho)=(1-p)\rho+p\,\Tr(\rho)\tfrac12\id$ and $(\id\otimes\operatorname{Tr})(\ketbra{\Omega}{\Omega})=\id$, linearity gives
+\[
+  C_{\Phi_p}=(1-p)\ketbra{\Omega}{\Omega}+\tfrac12p\,\id_4 ,
+\]
+where $\id_4$ is the identity on $\C^4$. The operator $\ketbra{\Omega}{\Omega}$ has eigenvalue $\braket{\Omega}{\Omega}=2$ on $\Omega$ and $0$ on its orthogonal complement, of dimension three. Hence the eigenvalues of $C_{\Phi_p}$ are $2(1-p)+\tfrac12p=2-\tfrac32p$ once and $\tfrac12p$ three times. All are non-negative exactly when $p\le\tfrac43$.
+\end{solution}
+
+\begin{solution}{ex:19.3}
+$K_0^{*}K_0=\ketbra{0}{0}+(1-\gamma)\ketbra{1}{1}$ and $K_1^{*}K_1=\gamma\ketbra{1}{1}$, whose sum is $\id$. Further $K_0\ket{1}=\sqrt{1-\gamma}\,\ket{1}$ and $K_1\ket{1}=\sqrt\gamma\,\ket{0}$, so
+\[
+  K_0\ketbra{1}{1}K_0^{*}+K_1\ketbra{1}{1}K_1^{*}=(1-\gamma)\ketbra{1}{1}+\gamma\ketbra{0}{0}.
+\]
+For $\rho=\tfrac12(\id+r\cdot\sigma)$ one has $\rho_{00}=\tfrac12(1+r_z)$ and $\rho_{11}=\tfrac12(1-r_z)$. The channel adds $\gamma\rho_{11}$ to $\rho_{00}$ and removes it from $\rho_{11}$, so $\braket{\sigma_z}=\rho_{00}-\rho_{11}$ becomes $r_z+2\gamma\rho_{11}=r_z+\gamma(1-r_z)$.
+\end{solution}
+
+\begin{solution}{ex:19.4}
+Write $F=(\id\otimes T)(\ketbra{\Omega}{\Omega})$. Applying $\id\otimes T$ term by term,
+\[
+  F=\sum_{j,k}\ketbra{j}{k}\otimes\ketbra{k}{j}=\sum_{j,k}\ketbra{jk}{kj}.
+\]
+On a product vector, $F\ket{ab}=\ket{ba}$, so $F$ swaps the two factors: $F^{2}=\id$ and $F^{*}=F$, hence $F$ is unitary and its eigenvalues are $\pm1$. The $+1$ eigenspace is the symmetric subspace, spanned by the $\ket{jj}$ and the $(\ket{jk}+\ket{kj})/\sqrt2$ for $j<k$, of dimension $d+d(d-1)/2=\tfrac12d(d+1)$; the $-1$ eigenspace is spanned by the $(\ket{jk}-\ket{kj})/\sqrt2$, of dimension $\tfrac12d(d-1)\ge1$ for $d\ge2$. So $C_T$ has a negative eigenvalue and $T$ is not completely positive.
+\end{solution}
+
+\begin{solution}{ex:19.5}
+$E_+=\operatorname{diag}(\tfrac34,\tfrac14)$ and $E_-=\operatorname{diag}(\tfrac14,\tfrac34)$, so
+\[
+  E_+^{1/2}=\begin{pmatrix}\tfrac{\sqrt3}{2}&0\\0&\tfrac12\end{pmatrix},
+  \qquad
+  E_-^{1/2}=\begin{pmatrix}\tfrac12&0\\0&\tfrac{\sqrt3}{2}\end{pmatrix}.
+\]
+In $\ket0$ the probabilities are $p_+=\tfrac34$ and $p_-=\tfrac14$ for both instruments, since $L_\pm^{*}L_\pm=E_\pm$. The Lüders instrument leaves $K_+\ketbra{0}{0}K_+^{*}/p_+=\ketbra{0}{0}$. For the other, $L_+=\sigma_xE_+^{1/2}$ has first column $(0,\tfrac{\sqrt3}{2})$, so $L_+\ket{0}=\tfrac{\sqrt3}{2}\ket{1}$ and the conditional state is $\ketbra{1}{1}$.
+\end{solution}
+
+\begin{solution}{ex:19.6}
+For all $\phi,\psi$,
+\[
+  \braket{V\phi}{V\psi}=\braket{\phi}{K_0^{*}K_0\psi}+\braket{\phi}{K_1^{*}K_1\psi}=\braket{\phi}{\psi}
+\]
+by Exercise~\ref{ex:19.1}, so $V^{*}V=\id$. With $\psi=\ket+$ one has $K_0\ket{+}=(\ket0+\sqrt{1-\lambda}\,\ket1)/\sqrt2$ and $K_1\ket{+}=\sqrt\lambda\,\ket1/\sqrt2$, so
+\[
+  V\ket{+}=\tfrac{1}{\sqrt2}\bigl(\ket{00}+\sqrt{1-\lambda}\,\ket{10}+\sqrt\lambda\,\ket{11}\bigr).
+\]
+Tracing out the ancilla gives $\tfrac12\bigl(\ketbra{0}{0}+\sqrt{1-\lambda}(\ketbra{0}{1}+\ketbra{1}{0})+\ketbra{1}{1}\bigr)=\tfrac12(\id+\sqrt{1-\lambda}\,\sigma_x)$, whose Bloch vector $(\sqrt{1-\lambda},0,0)$ is the table's entry for $r=(1,0,0)$.
+\end{solution}

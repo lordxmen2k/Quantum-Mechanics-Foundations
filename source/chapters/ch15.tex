@@ -1,0 +1,224 @@
+\chapter{Why Probabilities Have the Form They Do}
+\label{ch:15}
+\chapterlead{An earlier chapter took the Born rule as an assumption. This chapter asks whether that assumption is a free choice, and shows that in dimension three and above it is the only way to assign probabilities to the projections that adds over orthogonal alternatives.}
+
+\section{The question}
+
+Chapter~\ref{ch:11} wrote the Born rule as a postulate: for a unit vector $\psi$ and a projection $P$ the probability of the outcome marked by $P$ is $\braket{\psi}{P\psi}$, and no argument for the formula was given. Chapter~\ref{ch:14} rewrote the same rule as $p=\Tr(\rho P)$, with a density operator in place of the vector. The question here is whether the rewrite hid a postulate or removed one. Suppose that nothing at all is assumed about the formula, and require only what a probability assignment must have. What is left?
+
+The alternatives of a measurement are carried by projections. A projection $P$ marks a question with the answers yes and no, and $\id-P$ marks the opposite answer. A probability rule is then a function on the projections of the Hilbert space $\Hil$. Write $\M$ for the set of projections.
+
+\begin{definition}[Measure on the projections]
+\label{def:15-measure}
+A \emph{measure on the projections}\idx{measure on the projections} of $\Hil$ is a function $f\colon\M\to\R$ with the following properties: $f(P)\ge0$ for every projection $P$; $f(\id)=1$; $f(P+Q)=f(P)+f(Q)$ whenever $PQ=0$; and $f(0)=0$.
+\end{definition}
+
+Two remarks on the list. The last condition follows from the third, since $P+0=P$ and $P\,0=0$ give $f(P)=f(P)+f(0)$; it is written down because a probability function is expected to vanish on the impossible event. The additivity in the third is required for orthogonal projections only, and that restriction is the centre of the chapter. When $PQ=0$ the outcomes marked by $P$ and $Q$ exclude one another, the alternative whose yes-answer is either outcome is marked by the projection $P+Q$, and a rule that respects exclusion must add the two values. When $PQ\ne0$ there is no projection $P+Q$ at all: a sum of two non-orthogonal projections is not a projection, so no additive relation is being demanded of it, and none is true. Alternatives that are not orthogonal interfere, amplitudes rather than probabilities add, and the cross term that a probability sum would omit is what Chapter~\ref{ch:09} computed. The condition is not a weakened form of something stronger. It is the exact content of probability for alternatives that exclude one another\idx{additivity on orthogonal projections}.
+
+That the sum for non-exclusive alternatives is not one is easy to see and worth putting a number on. For the state $\ket{+}$ the values on the projections $P=\ketbra{0}{0}$ and $Q=\ketbra{+}{+}$ are $\tfrac12$ and $1$: the sum is $\tfrac32$, and there is no projection $P+Q$ to carry it. The state is certain for the second question and undecided about the first, which is what it means for the two questions to fail to exclude one another. Where a probability for non-exclusive alternatives is computed, the amplitudes are added and the modulus squared is taken afterwards; that is the interference of Chapter~\ref{ch:09}, and no probability sum is taken.
+
+\section{What the trace rule satisfies}
+
+\begin{lemma}[The trace rule is a measure]
+\label{lem:15-trace}
+Let $\rho$ be a density operator on $\Hil$ and put $f(P)=\Tr(\rho P)$. Then $f$ is a measure on the projections, and $0\le f(P)\le1$ for every projection $P$.
+\end{lemma}
+\begin{proof}
+Both $\rho$ and $P$ are positive, so $\rho^{1/2}P\rho^{1/2}$ is positive; the trace of a positive operator is the sum of its diagonal entries, all non-negative, hence $f(P)\ge0$. For $P=\id$ the same computation gives $f(\id)=\Tr\rho=1$, and $f(0)=\Tr 0=0$. If $PQ=0$ then $P+Q$ is a projection and
+\[
+  \Tr(\rho(P+Q))=\Tr(\rho P)+\Tr(\rho Q)
+\]
+by linearity of the trace: here the additivity axiom is nothing but the linearity of the trace. Finally $P+(\id-P)=\id$ with $P(\id-P)=0$, so $f(P)+f(\id-P)=1$ and both terms are non-negative; hence $f(P)\le1$.
+\end{proof}
+
+One special case of the same computation is used repeatedly. Let $\psi$ be a unit vector and let $P_\psi=\ketbra{\psi}{\psi}$ be the rank-one projection onto its line. Choosing an orthonormal basis that begins with $\psi$,
+\[
+  \Tr(\rho P_\psi)=\sum_k\braket{e_k}{\rho P_\psi e_k}=\braket{\psi}{\rho\psi},
+\]
+because $P_\psi e_k$ vanishes for $k\ne1$. Two density operators that agree on every rank-one projection therefore agree on every projection.
+
+\begin{lemma}[The density operator is determined by its measure]
+\label{lem:15-unique}
+If $\Tr(\rho P)=\Tr(\sigma P)$ for every rank-one projection $P$, then $\rho=\sigma$.
+\end{lemma}
+\begin{proof}
+Let $D=\rho-\sigma$, which is self-adjoint. The computation above gives $\braket{\psi}{D\psi}=0$ for every unit vector $\psi$, and hence for every $\psi$ by scaling. The polarization identity of Appendix~\ref{app:a} writes $\braket{\phi}{D\psi}$ as a quarter of the alternating sum of the four numbers $\braket{\phi\pm\psi}{D(\phi\pm\psi)}$ and $\braket{\phi\pm\ii\psi}{D(\phi\pm\ii\psi)}$; each of them is zero, so $\braket{\phi}{D\psi}=0$ for all $\phi$ and $\psi$. Taking $\phi=D\psi$ gives $\norm{D\psi}^2=0$, and $D=0$.
+\end{proof}
+
+So the map $\rho\mapsto\bigl(P\mapsto\Tr(\rho P)\bigr)$ is injective: the measure determines the state\idx{density operator!determined by the measure}. What remains open is which measures arise in this way.
+
+\section{Dimension two}
+
+In a two-dimensional space the four conditions are far too weak to single out the trace, and the reason is not subtle: there are almost no orthogonal alternatives to be additive over.
+
+\begin{theorem}[The axioms do not force a trace in dimension two]
+\label{thm:15-dim-two}
+There is a measure on the projections of $\C^2$ that is not of the form $f(P)=\Tr(\rho P)$ for any density operator $\rho$.
+\end{theorem}
+\begin{proof}
+Every rank-one projection of $\C^2$ is determined by its ray, and the rays are indexed by their Bloch vectors $n\in S^2$; the orthogonal complement of the ray with axis $n$ is the ray with axis $-n$ (Chapter~\ref{ch:14}). A family of pairwise orthogonal non-zero projections has at most two members, and when it has two they are rank-one and sum to $\id$: two rank-one projections are orthogonal exactly when their axes are opposite, and $\C^2$ contains no three mutually orthogonal vectors. Hence the additivity axiom holds for all orthogonal pairs exactly when
+\[
+  f(P_n)+f(P_{-n})=1
+\]
+for every unit vector $n$, with $f(0)=0$.
+
+Choose one axis from each pair by the rule: take $n$ when $n_3>0$; if $n_3=0$ take $n$ when $n_1>0$; if $n_3=n_1=0$ take $n$ when $n_2>0$. Exactly one of $n$ and $-n$ is chosen, because $(-n)_3=-n_3$. Put $f(P_n)=1$ when $n$ is chosen and $f(P_n)=0$ otherwise, and $f(0)=0$. Then $f\ge0$; the two values on a pair sum to one, so $f(\id)=f(P_n)+f(P_{-n})=1$; additivity on an orthogonal pair is the same equation; and $f(0)=0$ by definition. So $f$ is a measure on the projections, and its values are $0$ and $1$ only.
+
+Suppose that $f(P)=\Tr(\rho P)$ for a density operator $\rho$. The unit vector $\psi$ with axis $(0,0,1)$ would then satisfy $\braket{\psi}{\rho\psi}=\Tr(\rho P_\psi)=f(P_\psi)=1$. For a density operator $0\le\rho\le\id$: expanding any unit $\eta$ in an orthonormal basis gives $\braket{\eta}{\rho\eta}\le\sum_k\braket{e_k}{\rho e_k}=1$. So $\id-\rho$ is positive and
+\[
+  0=\braket{\psi}{(\id-\rho)\psi}=\norm{(\id-\rho)^{1/2}\psi}^2,
+\]
+which forces $(\id-\rho)\psi=0$ and $\rho\psi=\psi$. A positive operator of trace one with $\psi$ as eigenvector of eigenvalue $1$ is $P_\psi$, since its remaining eigenvalues are non-negative and sum to zero. The same argument applied to the unit vector with axis $(1,0,0)$ gives $\rho=P_{(1,0,0)}$. The two axes differ, so $P_{(0,0,1)}\ne P_{(1,0,0)}$, a contradiction. No such $\rho$ exists.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{The values of the measure of Theorem~\ref{thm:15-dim-two} on the six states named in Chapter~\ref{ch:14}. The rule of the proof gives $1$ to the chosen member of each orthogonal pair and $0$ to its axis reversed.}
+\label{tab:15-dim2}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+state & Bloch vector $n$ & $f(P_n)$ \\
+\midrule
+$\ket{0}$      & $(0,0,1)$  & $1$ \\
+$\ket{1}$      & $(0,0,-1)$ & $0$ \\
+$\ket{+}$      & $(1,0,0)$  & $1$ \\
+$\ket{-}$      & $(-1,0,0)$ & $0$ \\
+$\ket{+\ii}$   & $(0,1,0)$  & $1$ \\
+$\ket{-\ii}$   & $(0,-1,0)$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table makes the failure visible. The rule decides each orthogonal pair on its own, and the decisions are not tied to any operator: the rays $\ket{0}$ and $\ket{+}$ both receive $1$, while a density operator that is certain on one ray is the projection onto that ray and cannot be certain on a non-orthogonal ray. In dimension two the lattice of projections is a circle of orthogonal pairs and nothing more, so the axioms relate no pair to another and every set of decisions is allowed. Such a set of decisions is what a deterministic assignment of values to the questions of a two-dimensional system would look like. In dimension three the pairs overlap, and the next section begins to say how.
+
+\begin{warning}
+The mistake is to read Gleason's theorem without its hypothesis and conclude that additivity forces the Born rule in any Hilbert space. It does not. In $\C^2$ the orthogonal pairs are the whole of the structure and the axioms reduce to $f(P)+f(\id-P)=1$; the selection of one ray from each pair that is carried out in Theorem~\ref{thm:15-dim-two} satisfies all four conditions with the values $0$ and $1$. The trace rule is one measure among very many there. In dimension three and higher the overlap of the two-planes removes the others: that is Theorem~\ref{thm:15-gleason}, proved in the section after next.
+\end{warning}
+
+\section{Three vectors in a plane}
+
+The part of Gleason's argument that is elementary is a statement about three directions in a plane.
+
+\begin{theorem}[Three unit vectors summing to zero]
+\label{thm:15-three-vectors}
+Let $V$ be the real span of two vectors of $\Hil$ whose inner product is real, let $u,v,w\in V$ be unit vectors with $u+v+w=0$, and let $W$ be the complex span of $V$. Then, as operators on $W$,
+\[
+  \ketbra{u}{u}+\ketbra{v}{v}+\ketbra{w}{w}=\tfrac32\,\id_W .
+\]
+\end{theorem}
+\begin{proof}
+Since $\norm{u+v}=\norm{-w}=1$, the expansion $\norm{u+v}^2=2+2\operatorname{Re}\braket{u}{v}$ gives $\operatorname{Re}\braket{u}{v}=-\tfrac12$, and similarly for the other two pairs. Take $e_1=u$. Then $v-\alpha u$ with $\alpha=\braket{u}{v}$ is orthogonal to $u$, and $\alpha$ is real by hypothesis, so $e_2=(v-\alpha u)/\beta$ is a unit vector orthogonal to $u$ with $\beta=(1-\alpha^2)^{1/2}=\tfrac{\sqrt3}{2}$. In the orthonormal basis $(e_1,e_2)$ of $W$,
+\[
+  u=e_1,\qquad v=-\tfrac12 e_1+\tfrac{\sqrt3}{2}e_2,\qquad w=-u-v=-\tfrac12 e_1-\tfrac{\sqrt3}{2}e_2,
+\]
+and the three rank-one projections are the matrices
+\[
+  \ketbra{u}{u}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+  \ketbra{v}{v}=\begin{pmatrix}\tfrac14&-\tfrac{\sqrt3}{4}\\-\tfrac{\sqrt3}{4}&\tfrac34\end{pmatrix},\quad
+  \ketbra{w}{w}=\begin{pmatrix}\tfrac14&\tfrac{\sqrt3}{4}\\\tfrac{\sqrt3}{4}&\tfrac34\end{pmatrix}.
+\]
+Their sum is $\begin{pmatrix}\tfrac32&0\\0&\tfrac32\end{pmatrix}=\tfrac32\,\id_W$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=2.3,>=Stealth]
+  \draw[->,inkdim] (-1.25,0) -- (1.25,0);
+  \draw[->,inkdim] (0,-1.15) -- (0,1.2);
+  \coordinate (O) at (0,0);
+  \coordinate (U) at (0.95,0);
+  \coordinate (V) at (-0.475,0.8227);
+  \coordinate (W) at (-0.475,-0.8227);
+  \draw[->,rust,very thick] (O) -- (U) node[pos=1.05,right] {$u$};
+  \draw[->,seal,very thick] (O) -- (V) node[pos=1.08,above left] {$v$};
+  \draw[->,indigo,very thick] (O) -- (W) node[pos=1.08,below left] {$w$};
+  \draw[dashed] (V) -- (W);
+  \draw[inkdim] (0.34,0) arc (0:120:0.34);
+  \node[inkdim,font=\fontsize{7}{8}\selectfont] at (0.12,0.36) {$120^\circ$};
+  \fill[ink] (-0.475,0) circle (1.1pt) node[below,font=\fontsize{7}{8}\selectfont] {$-\tfrac12 u$};
+\end{tikzpicture}
+\caption{Three unit vectors of a real two-plane with $u+v+w=0$. They stand at mutual angles of $120$ degrees, the dashed segment from $v$ to $w$ meets the axis at $-u/2$, and Theorem~\ref{thm:15-three-vectors} says that the three rank-one projections sum to $\tfrac32$ times the identity of the plane.}
+\label{fig:15-frame}
+\end{figure}
+
+The identity is a statement about the geometry of the triple, and its use in the argument is through the sum over a frame.
+
+\begin{lemma}[The sum over a frame depends only on its span]
+\label{lem:15-frame}
+Let $f$ be a measure on the projections of $\Hil$, and let $e_1,\dots,e_k$ be an orthonormal family with span $M$ and projection $P_M$. Then $f(P_M)=\sum_{j=1}^k f(P_{e_j})$. In particular every orthonormal basis of $\Hil$ satisfies $\sum_{j=1}^n f(P_{e_j})=1$.
+\end{lemma}
+\begin{proof}
+The projections $P_{e_1},\dots,P_{e_k}$ are pairwise orthogonal and their sum is the projection onto the sum of their ranges, which is $M$. Additivity on orthogonal pairs, applied $k-1$ times, gives the formula. A basis of $\Hil$ spans $\Hil$, where $f(\id)=1$.
+\end{proof}
+
+Two things follow, and one non-consequence is worth stating. First, under the trace rule the identity of Theorem~\ref{thm:15-three-vectors} evaluates the sum on a triple: linearity of the trace gives $f(P_u)+f(P_v)+f(P_w)=\tfrac32\Tr(\rho P_W)$. Second, the identity alone does not do this for an arbitrary measure, because $u$ and $v$ are not orthogonal and additivity is not available for $P_u+P_v$. A measure on the projections of a two-dimensional space can take the value $1$ on one ray of a plane and $0$ on its neighbour, as Theorem~\ref{thm:15-dim-two} shows, so no identity on the individual rays of a plane follows from the axioms. The identity names the quantity that a trace rule fixes and says where the three rays sit; what is missing is a reason why the values on single rays are related at all. That reason is continuity.
+
+\section{Continuity, and the passage to an operator}
+
+Two steps separate the axioms from the trace formula, and neither is algebraic. The statement they complete is the following, proved in 1957\idx{Gleason's theorem}.
+
+\begin{theorem}[Gleason]
+\label{thm:15-gleason}
+Let $\Hil$ be a Hilbert space of dimension at least three and let $f$ be a measure on its projections. Then there is exactly one density operator $\rho$ with $f(P)=\Tr(\rho P)$ for every projection $P$.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:15-unique} gives uniqueness: at most one $\rho$ occurs. Existence has three parts. The first is continuity: a measure on the projections of a space of dimension at least three satisfies $f(P_{x_m})\to f(P_x)$ whenever the unit vectors $x_m$ converge to $x$. Nothing in the four axioms mentions limits, and the conclusion is false in dimension two, where Theorem~\ref{thm:15-dim-two} exhibits measures that jump between $0$ and $1$ on neighbouring rays. This part is the longest of Gleason's paper and is not reproduced here. The second is that a continuous frame function\idx{frame function} is quadratic: the expansion of $x\mapsto f(P_x)$ in spherical harmonics on the unit sphere of a real three-dimensional subspace has only the constant term and the harmonics of degree two, because an orthonormal triad sums to the identity and the degree-two harmonics of a traceless operator sum to zero over any triad. A function of the directions with only those harmonics is $x\mapsto\braket{x}{Ax}$ for a self-adjoint $A$ on that subspace \sref{Measures on the Closed Subspaces of a Hilbert Space}{Gleason, 1957}. This part is also not reproduced. The third part, from the quadratic form to the operator on the whole space, is Theorem~\ref{thm:15-quadratic} below and is proved.
+\end{proof}
+
+What the two imported parts cost is worth naming, because it explains why dimension two is the exception. A complex space of dimension three contains a real six-dimensional space of vectors, and the real three-dimensional subspaces inside it overlap in every possible way: a real two-plane lies in many of them, and a pair of them meets in a line. Moving along the triples of Theorem~\ref{thm:15-three-vectors} inside one three-space and then to a neighbouring three-space, the value of $f$ on a ray is compared with its value on rays whose relation was decided elsewhere; the comparisons accumulate and leave one number per ray, quadratic in the ray. In dimension two there is nothing to compare: the two-planes do not overlap, every orthogonal pair is the whole space, and the freedom of Theorem~\ref{thm:15-dim-two} survives. The same mechanism is why the argument needs $\dim\Hil\ge3$ and not merely $\dim\Hil\ge2$.
+
+Continuity is easy to watch failing for the measure of Theorem~\ref{thm:15-dim-two}. For any phase $\phi$ and any $\varepsilon>0$ the vector $(\cos\phi,0,\varepsilon)$ is chosen by the rule of that theorem, while $(\cos\phi,0,-\varepsilon)$ is not; the two vectors are $2\varepsilon$ apart on the sphere, and the measure takes the values $1$ and $0$ there. So the measure of dimension two is discontinuous along the equator of chosen and unchosen rays, and no expansion of it in spherical harmonics is available. In dimension three the axioms leave no room for a selection of one ray from each pair, because the orthogonal pairs sit inside two-planes and the two-planes overlap.
+
+\begin{definition}[Effect]
+\label{def:15-effect}
+An \emph{effect}\idx{effect} on $\Hil$ is a self-adjoint operator $E$ with $0\le E\le\id$. A function $g$ on the effects is a \emph{measure on the effects} when $g(E)\ge0$, $g(\id)=1$, and $g(E+F)=g(E)+g(F)$ whenever $E+F\le\id$.
+\end{definition}
+
+The effects include the projections and many operators besides; a component of a positive operator-valued measure is an effect, and Chapter~\ref{ch:12} took them to be the general components of a measurement \sref{Quantum States and Generalized Observables: A Simple Proof of Gleason's Theorem}{Busch, 2003}. Additivity for sums of effects is a stronger requirement than additivity for orthogonal projections, since a sum of effects need not be a projection, and it is available in dimension two as well as in higher dimensions.
+
+\begin{theorem}[Gleason for effects]
+\label{thm:15-effects}
+Let $\Hil$ have dimension at least two and let $g$ be a measure on its effects. Then there is exactly one density operator $\rho$ with $g(E)=\Tr(\rho E)$ for every effect $E$.
+\end{theorem}
+
+The theorem is due to Busch, whose proof is much shorter than Gleason's and uses no dimension hypothesis beyond two: additivity, homogeneity for rational multiples obtained by splitting an effect into pieces, and a limiting argument give a linear functional on the finite-dimensional space of self-adjoint operators; positivity then gives $\Tr(\rho E)$ \sref{Quantum States and Generalized Observables: A Simple Proof of Gleason's Theorem}{Busch, 2003}. The proof is not reproduced here. It is the version that matches Chapter~\ref{ch:12}, where the outcomes of a measurement are labelled by effects; and it shows that the freedom of dimension two belongs to the projections, not to probability itself.
+
+\begin{theorem}[From a quadratic frame function to a density operator]
+\label{thm:15-quadratic}
+Let $\Hil$ be finite-dimensional of dimension $n$ and let $f$ be a measure on its projections. Put $q(\psi)=\norm{\psi}^2f(P_\psi)$ for $\psi\ne0$, where $P_\psi$ denotes the projection onto the line spanned by $\psi$, and put $q(0)=0$, and suppose that
+\[
+  q(\phi+\psi)+q(\phi-\psi)=2q(\phi)+2q(\psi)
+\]
+for all $\phi,\psi\in\Hil$. Then $f(P)=\Tr(\rho P)$ for exactly one density operator $\rho$, and $\rho$ is the operator $A$ constructed below.
+\end{theorem}
+\begin{proof}
+The argument is a sketch in the sense of the preface: the steps are given, and the algebra in the first step is a substitution that is not printed line by line. Put
+\[
+  B(\phi,\psi)=\tfrac14\bigl(q(\phi+\psi)-q(\phi-\psi)-\ii\,q(\phi+\ii\psi)+\ii\,q(\phi-\ii\psi)\bigr).
+\]
+This is the polarization formula of Appendix~\ref{app:a}, used here as a definition. Let $D(x,y)=q(x+y)-q(x-y)$. Two applications of the parallelogram hypothesis, to the pairs $(x+z,y)$ and $(x-z,y)$, give $D(x+y,z)+D(x-y,z)=2D(x,z)$ and $D(x+y,z)-D(x-y,z)=2D(y,z)$; adding and halving, $D(x+y,z)=D(x,z)+D(y,z)$. Since $D$ is symmetric in its two arguments, the additivity holds in each argument. Replacing $y$ by $\ii y$ gives the same additivity for the imaginary part, so $B$ is additive in each argument. Homogeneity follows in the same way: $D(x,ky)=kD(x,y)$ for integers $k$ by repetition, for rationals by dividing, and for real scalars by the continuity of $q$ at $0$, which holds because $0\le f\le1$ gives $0\le q(\psi)\le\norm{\psi}^2$. Hence $B$ is conjugate-linear in the first argument and linear in the second.
+
+Let $e_1,\dots,e_n$ be an orthonormal basis of $\Hil$ and define $A$ by its matrix $A_{ij}=B(e_i,e_j)$; then sesquilinearity gives $B(\phi,\psi)=\braket{\phi}{A\psi}$ for all $\phi,\psi$. Since $q$ is real-valued, $B(\psi,\phi)=\overline{B(\phi,\psi)}$, so $A$ is self-adjoint. Since $B(\psi,\psi)=q(\psi)\ge0$, the operator $A$ is positive. Its trace is $\sum_i\braket{e_i}{Ae_i}=\sum_i q(e_i)=\sum_i f(P_{e_i})=1$ by Lemma~\ref{lem:15-frame}. For any projection $P$, take an orthonormal family spanning its range and extend it to an orthonormal family: then $f(P)=\sum_j f(P_{e_j})=\sum_j\braket{e_j}{Ae_j}=\Tr(AP)$, again by Lemma~\ref{lem:15-frame}. So $A$ is a density operator with $f(P)=\Tr(AP)$ for every $P$, and uniqueness is Lemma~\ref{lem:15-unique}.
+\end{proof}
+
+\section{What the theorem does and does not say}
+
+In dimension three and above the Born rule is not an independent postulate. Take the projections of a complex Hilbert space of dimension at least three, require of a probability assignment only that it be additive over orthogonal families and normalised, and the assignment is $\Tr(\rho P)$ for a unique density operator. The trace formula that von Neumann wrote as the statistical rule of the theory is, in those dimensions, the only rule compatible with the alternatives the lattice of projections provides. In dimension two the axioms are satisfied by assignments that are not of that form, and the Born rule there is still a choice.
+
+The theorem does not derive quantum mechanics from logic, and it should not be described that way. What is assumed is a complex Hilbert space, its dimension, and the lattice of its projections with orthogonality; what is shown is that on that lattice there is one way to assign probabilities. A different lattice admits different measures: the lattice of events of a classical system is a Boolean algebra, where every finitely additive probability on the sample space is a measure, and there is no trace to select. The result is a rigidity statement about a structure that is given; it says that no freedom remains inside the structure, not that the structure itself is forced. The choice of $\C$ rather than $\R$ is untouched by the argument, and the infinite-dimensional case, where countable additivity replaces the four conditions and a continuity hypothesis is needed, is the subject of Gleason's paper and is not treated here.
+
+\begin{history}
+Section~4, The Quantum Statistics (pages 101--157), sets up the statistical statement the book had been preparing. To a preparation von Neumann attaches an operator rather than a list of states: the statistical operator $R$ is self-adjoint, positive and of trace one, and the expectation of an observable $A$ in that preparation is $\Tr(AR)$. Probabilities for a projection are the case in which the observable is the projection. The formula, and the use of the trace for it, are his; in the 1932 text the rule is part of the formalism and is not derived from anything more primitive. Gleason's theorem of 1957 is the statement that in dimension three or more no other rule of that kind exists.
+\end{history}
+
+\begin{takeaway}
+In dimension three and above, a probability assignment on the projections that is additive over orthogonal families and normalised is $\Tr(\rho P)$ for exactly one density operator: that is Gleason's theorem. The same axioms in dimension two admit assignments taking only the values $0$ and $1$, so the Born rule there remains an assumption. The Hilbert space, its dimension and the additivity axiom are still assumptions; what the theorem removes is the freedom to assign probabilities on the projections in any other way.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:15.1} Carry out the construction of Theorem~\ref{thm:15-dim-two} in full: choose one axis from each orthogonal pair of rays of $\C^2$, define $f$ to be $1$ on the chosen rays and $0$ on their complements, and check all four conditions of Definition~\ref{def:15-measure} directly.
+\item\label{ex:15.2} Let $e_1,e_2$ be orthonormal, and put $u=e_1$, $v=-\tfrac12e_1+\tfrac{\sqrt3}{2}e_2$, $w=-\tfrac12e_1-\tfrac{\sqrt3}{2}e_2$. Verify that $u,v,w$ are unit vectors with $u+v+w=0$, and compute the three rank-one projections as $2\times2$ matrices to confirm that their sum is $\tfrac32\id$.
+\item\label{ex:15.3} Let $\rho$ be a density operator on $\C^3$ and let $P,Q$ be orthogonal projections with $PQ=0$. Verify that $f(P)=\Tr(\rho P)$ satisfies $f(P+Q)=f(P)+f(Q)$, and show that $0\le f(P)\le1$.
+\item\label{ex:15.4} Let $\rho=\tfrac12(\id+r\cdot\sigma)$ be the density operator of a qubit with Bloch vector $r$, and let $P_n=\tfrac12(\id+n\cdot\sigma)$ be the projection onto the ray with axis $n$. Using $\Tr\sigma_k=0$ and $\Tr(\sigma_j\sigma_k)=2\delta_{jk}$, show that $\Tr(\rho P_n)=\tfrac12(1+r\cdot n)$.
+\item\label{ex:15.5} Show that a measure on the projections of $\C^2$ is determined by its values on one ray from each orthogonal pair, that any choice of a value in $[0,1]$ for each pair can be made, and that the trace rules form a three-parameter family among them.
+\end{exercises}

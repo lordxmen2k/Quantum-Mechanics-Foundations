@@ -1,0 +1,146 @@
+\chapter{Where the Foundations Stand}
+\label{ch:30}
+\chapterlead{The mathematics of this book is a finished theory and the no-go theorems of the last part are theorems. What the theory is about is not settled. This chapter sets out the positions with what each adds and what each costs, and stops without choosing.}
+
+\section{The state of play}
+
+The formalism of Chapters~\ref{ch:09} to \ref{ch:25} is a finished mathematical theory. A system has a Hilbert space; an observable is a self-adjoint operator, more generally a POVM; a state is a density operator, positive and of trace one; the probability of an outcome is a trace; a measurement changes the state by a completely positive map, a closed system evolves by a unitary group; composite systems are tensor products and their statistics are the partial traces. Each of these has been defined, and each has been proved to have the properties the theory needs. The no-go theorems of Part~VI are theorems in the same sense: their hypotheses are explicit, their proofs are short, and their conclusions are about classes of theories and not about the weather.
+
+What is not settled is what the theory is about. The question is not whether the mathematics is correct, and it is not a question about taste. It is the question of what, if anything, the words of the formalism name: whether the state is a description of a system or a summary of an agent's information or a catalogue of the statistics of an ensemble; what a measurement does; why the trace rule gives the probabilities it gives; and whether the unitary dynamics is exact. A position on these questions is a mathematical position in this book when it adds, removes or reinterprets a piece of the formalism. Chapters~\ref{ch:20} and~\ref{ch:28} proved that the three claims of Definition~\ref{def:20-claims} cannot all be kept as stated, so a position has to say which of them it adjusts and how. That is a mathematical obligation, not a verbal one.
+
+\idx{interpretation of quantum mechanics}Six positions answer the question. Each is stated here with three things: what it adds to the formalism, what it costs, and what it gains. None of them is refuted by the mathematics of this book, and the reason is not indifference: each of them gives up, or reads differently, an assumption that one of the theorems of Part~VI uses, and the table below is where that is recorded.
+
+\idx{collapse model}\section{Collapse}
+
+The collapse position \sref{Unified dynamics for microscopic and macroscopic systems}{Ghirardi, Rimini \& Weber, 1986} adds a term to the dynamics. Between such terms the state evolves unitarily as in Chapter~\ref{ch:13}. At random times, in a way governed by a stochastic law, the state of a particle is multiplied by a Gaussian localisation of a fixed width, centred at a random point, so that a superposition of two macroscopically separated positions is driven to one of the two. The rate is proportional to the mass, and the two constants of the theory, one a rate per particle and one a length, are fixed by requiring that the predictions agree with what is observed for microscopic systems; they are of order $10^{-16}$ per second per particle and $10^{-7}$ metres.
+
+The gain is that the outcome is in the dynamics. A measurement is an interaction as in Chapter~\ref{ch:18}, the interaction plus the stochastic term produces a state that is localised at one pointer value, and no further rule is needed to say which value occurred. The Born rule is not postulated in addition but is recovered as the statistics of the stochastic dynamics over many runs.
+
+The price is threefold. The evolution is not linear, so the superposition principle of Chapter~\ref{ch:06} holds only in the unitary part; a theory whose evolution is nonlinear in the state also has the consequence that two systems cannot be combined by taking the state of the pair to be built from the states of the parts. The energy of an isolated system is not exactly conserved, because the localisation term injects a small amount of energy, and that is a prediction. And the term is not Lorentz invariant in its original form, so the relativistic version is a further problem and one reason the constants are constrained so strongly. The gain is that no interpretation is needed beyond the dynamics; the price is that the dynamics of Chapter~\ref{ch:13} is not exact.
+
+\idx{de Broglie--Bohm theory}\section{Hidden variables}
+
+The hidden-variable position \sref{A Suggested Interpretation of the Quantum Theory in Terms of Hidden Variables. I}{Bohm, 1952} adds particle positions and a law that moves them. For one particle with wave function written in polar form $\psi=R\,\ee^{\ii S/\hbar}$, with $R\ge0$ real, the position $\mathbf{x}(t)$ satisfies
+\[
+  m\frac{\dd\mathbf{x}}{\dd t}=\nabla S(\mathbf{x},t),
+\]
+and the velocity is therefore determined by the phase of the state. The state evolves by the Schrödinger equation and is not altered by the guidance law. The statistics of the theory are reproduced exactly: if the positions of a collection of particles are initially distributed with density $|\psi|^2$, then under the guidance law they are distributed with density $|\psi|^2$ at all later times, a property established by computing the divergence of the velocity field, which is $\partial|\psi|^2/\partial t$ by the identity $\partial|R^2|/\partial t+\nabla\cdot(R^2\nabla S/m)=0$ that the Schrödinger equation implies.
+
+The gain is that single outcomes are definite at all times. The positions of particles are always some positions, a pointer has some pointer position whether or not anyone looks, and the measurement problem of Chapter~\ref{ch:20} does not arise: a measurement is an interaction that happens to correlate the pointer position with the position of the measured particle. The Born rule is recovered as the statistics of an ensemble of initial positions with density $|\psi|^2$, which is an assumption about initial conditions in the same way that the statistics of any deterministic theory is.
+
+The price is what Chapters~\ref{ch:26} and~\ref{ch:27} proved. The guidance law is nonlocal: the velocity of one particle depends on the phase of the configuration-space wave function of the whole system, so the setting chosen for a measurement on one side enters the motion on the other side at the same time. That is the way the theory escapes Bell's inequality, and it is a real price, since it is a preferred time ordering and an explicit dependence of simultaneous events on each other. The theory is also contextual in the sense of Chapter~\ref{ch:27}, and its predictions are those of the formalism for position; for other observables the theory says that a measurement is a position measurement of a pointer, with the result that the statistics of a measurement of momentum depend on the apparatus, which is the contextuality of Chapter~\ref{ch:27} in physical terms.
+
+\idx{many worlds}\section{Many worlds}
+
+The relative-state position \sref{Relative State Formulation of Quantum Mechanics}{Everett, 1957} adds nothing to the formalism. The unitary dynamics of Chapter~\ref{ch:13} is exact, the state of the universe is the vector it always was, and the other terms of a superposition such as the state of Chapter~\ref{ch:20} are read as descriptions of the same vector relative to the record that a given system has. After the interaction the state is $\sum_nc_n\ket{n}\ket{M_n}$; a system whose record is $\ket{M_n}$ reads the term it is in, and the other terms are present in the vector and not in that system's future.
+
+The gain is the absence of any added rule: no extra term in the dynamics, no extra variable, no collapse. The price is two questions that the formalism does not answer by itself. The preferred basis of Chapter~\ref{ch:20} is one: what selects the terms in which a record is written down? Chapter~\ref{ch:21} shows that interaction with an environment singles out a basis in which interference is not observable, and that is real progress on the question; but a basis being selected by decoherence is a claim about a state of a subsystem being a mixture, and the mixture does not say which terms are the branches. The second question is the probability rule. If every term occurs, the weight $|c_n|^2$ needs an account of why a subject should expect an outcome with that weight, and the accounts that exist --- decision-theoretic ones, in which the weights are the ones a rational agent's preferences must respect --- are contested. A reader should know that the question is live, and that a position which says the weights are the relative frequencies across branches owes an argument for why there are many branches with those relative frequencies.
+
+\idx{consistent histories}\section{Consistent histories}
+
+The consistent-histories position \sref{Consistent histories and the interpretation of quantum mechanics}{Griffiths, 1984} assigns probabilities to histories rather than to states at a time. A history is a sequence of propositions at successive times, each a projection or a POVM effect. For a family of histories the theory defines a decoherence functional: for two histories $h$, $h'$ a number $D(h,h')$ which is the trace of a product of the projections in the two histories with the state, and it is a probability measure on the histories exactly when $D(h,h')=0$ for every pair of distinct $h,h'$. The condition is the analogue of the vanishing of off-diagonal terms for two alternatives at one time, and it is the condition under which the probabilities of the histories add.
+
+\begin{definition}[Histories and the decoherence functional]
+\label{def:30-history}
+Fix a state $\rho$, two times $t_1<t_2$ with unitary evolution $U$ between them, a family $\{P_k\}$ of mutually orthogonal projections summing to $\id$ at $t_1$, and a family $\{Q_j\}$ of the same kind at $t_2$. A \emph{history} is a pair $(k,j)$. The \emph{decoherence functional} is
+\[
+  D(kj,k'j')=\Tr\bigl(Q_j\,U\,P_k\,\rho\,P_{k'}\,U^{*}\,Q_{j'}\bigr).
+\]
+The family is consistent\idx{consistent} when $D(kj,k'j')=0$ for every pair of distinct histories, and then $p(kj)=D(kj,kj)$ is a probability distribution on the histories.
+\end{definition}
+
+The gain is a theory of probabilities for a sequence of events in which there is no need to pick one time as the moment of the outcome. The probabilities of the theory are recovered for any family that satisfies the condition, and the interference phenomena are recovered by the families that do not: two alternatives that interfere are not a consistent family, and are not assigned one of the classical probability sums.
+
+The price is that a framework must be chosen for each question, and that different frameworks cannot always be combined. One family may give a probability to a proposition about a particle's position at one time and another about a particle's momentum at a later time, and each family is consistent in itself; but a question that joins the two into one family is not consistent, and the theory has no answer to it. This is the same limitation as the one that Chapter~\ref{ch:09} records about noncommuting observables at one time, moved to sequences. A reader should see this not as a defect of the position but as its price: it gives up the thought that there is one consistent family of histories that answers every question.
+
+\idx{QBism}\section{QBism}
+
+The position of Fuchs, Mermin and Schack \sref{An introduction to QBism with an application to the locality of quantum mechanics}{Fuchs, Mermin \& Schack, 2014} reads the state as an agent's probability assignment. A state is what an agent believes about the consequences of the actions available to it: it is a betting strategy, and the Born rule is the strategy that is impervious to sure loss against a bookmaker who knows the same state. The derivation of the rule from the no-Dutch-book condition is the technical content of the position: the trace rule is not a fact about a system but the unique way of assigning numbers to future experiences that is coherent.
+
+The gain is that the measurement problem does not arise in the form of Chapter~\ref{ch:20}: a measurement is an action, the outcome is an experience, and there is no question of the mathematics having failed to say which one occurred. The price is that the formalism becomes a normative theory of agents: what the state is a probability of is a future experience of that agent, and the theory does not describe a world as it is in itself. Another way to put the price is in the terms of Chapter~\ref{ch:28}: the universal validity assumption of the argument there is dropped, since the theory is a rule for the reasoning of an agent and not a claim about every system including that agent. The position is not solipsism, and it does not say that the world is made of experiences; it says that the state is a summary of what one is entitled to believe.
+
+\idx{statistical interpretation}\section{The statistical reading}
+
+The position closest to the text of the 1932 book \sref{Mathematical Foundations of Quantum Mechanics}{von Neumann, 2018} is the statistical reading: the state catalogues the statistics of a preparation, the trace rule is the rule that turns the catalogue into predictions, and a measurement is an interaction that produces a new preparation, whose statistics are obtained by the projection rule of Chapter~\ref{ch:19}. On this reading there is no further ontology claimed, and there is nothing hidden: the state is complete as a catalogue and nothing more is asserted.
+
+This is a position and not a refusal to take one. It says what the state is (a summary of statistics), what a measurement is (a disturbance and a new preparation), and it has a cost that is exact: an account of why a single run has one outcome is not given, and the rule that says a second measurement gives the Born weights for a single run is taken as a rule about ensembles. A reader who holds it owes two things. The first is an explanation of why a rule about ensembles gives the right answer for an experiment that is done once. The second is a reply to Chapter~\ref{ch:28}: the reflection of the statistical reading is that the state of Chapter~\ref{ch:15} is determined by statistics in dimension three and above, and the argument there shows what happens in dimension two when only the statistics of one system are available.
+
+\section{The positions side by side}
+
+Table~\ref{tab:30-positions} collects the six positions with the two things a reader needs, what each adds and what each gives up. The last column is the question which each position must answer and which the formalism does not.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The six positions of this chapter, with what each adds to the formalism, which assumption of the theorems of Part~VI it gives up, and the question it must still answer. No row is refuted by the mathematics of this book, and the table is not a ranking.}
+\label{tab:30-positions}
+\begin{tabularx}{\textwidth}{@{}p{1.95cm}p{2.95cm}p{2.55cm}X@{}}
+\toprule
+position & what it adds & gives up & still to explain \\
+\midrule
+collapse & a stochastic, nonlinear, mass-dependent localisation term & unitarity, (U) of Chapter~\ref{ch:20} & why the constants take the values they do, and the relativistic form \\
+hidden variables & particle positions and a guidance law & locality, and noncontextuality & a preferred time, and the statistics of measurements in other bases \\
+many worlds & nothing: only the unitary dynamics & single outcomes, (O) & the preferred basis, and the weight of a branch \\
+consistent histories & a decoherence functional on sequences & single outcomes without a framework & why one framework is the framework for a question \\
+QBism & a normative theory of an agent's betting & universal validity, (Q) of Chapter~\ref{ch:28} & why an agent's weighing is subject-relative and reproducible \\
+statistical reading & nothing: a reading of the 1932 text & completeness of the state, (C) & why one run has an outcome, and why the rule works \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Read the table as the answer to the question of which theorem constrains which position. A position that gives up none of the assumptions of a theorem is excluded by it, and every row of Table~\ref{tab:30-positions} gives up at least one: that is the constraint that Part~VI imposes on Chapter~\ref{ch:30}. The rows are consistent with the theorems, and a reader who has understood the four theorems can see how.
+
+\section{Decoherence is not an answer}
+
+One candidate for an answer deserves a theorem, because it is the one that is most often mistaken for one. Chapters~\ref{ch:21} and~\ref{ch:24} show that interaction with an environment destroys interference between the terms of a superposition of pointer states; the question is whether that destruction is an account of which term occurred.
+
+\begin{theorem}[Decoherence leaves a mixture]
+\label{thm:30-decoherence}
+Let the object and apparatus be in the state of Chapter~\ref{ch:20}, $\ket{\Psi}=\sum_nc_n\ket{n}\ket{M_n}$, and let it interact with an environment in a state $\ket{E_0}$ by a unitary $V$ with $V(\ket{n}\ket{M_n}\ket{E_0})=\ket{n}\ket{M_n}\ket{E_n}$, the $\ket{E_n}$ orthonormal. Then the reduced state of the object and apparatus is
+\[
+  \rho_{12}=\sum_n\abs{c_n}^2\ketbra{n}{n}\otimes\ketbra{M_n}{M_n},
+\]
+which is the same as the reduced state of a preparation in which one value $n$ was realised with probability $\abs{c_n}^2$ and the environment was left to record it. No statistic of the object and apparatus distinguishes the two descriptions.
+\end{theorem}
+\begin{proof}
+Expand $\ketbra{\Psi_E}{\Psi_E}$ and trace over the environment. In the term with $n$ and $m$, the partial trace is $\braket{E_m}{E_n}\ketbra{n}{m}\otimes\ketbra{M_n}{M_m}$, which vanishes unless $n=m$ by the orthogonality of the environment states. The remainder is the sum over $n$ of $\abs{c_n}^2\ketbra{n}{n}\otimes\ketbra{M_n}{M_n}$. For the comparison, the state of a preparation in which the value $n$ was recorded with probability $p_n$ is $\sum_np_n\ketbra{n}{n}\otimes\ketbra{M_n}{M_n}$ after the record is forgotten, which is the same operator when $p_n=\abs{c_n}^2$. Every statistic of a subsystem is the value of a trace against a reduced state, and the two reduced states are equal.
+\end{proof}
+
+The theorem says what the calculation of Chapter~\ref{ch:21} constructs and no more: a reduced state that is diagonal in the pointer basis, indistinguishable by any measurement of object and apparatus from the reduced state of a definite outcome. What it does not do is say that an outcome occurred, and it cannot: the total state after the interaction is still the pure superposition $\sum_nc_n\ket{n}\ket{M_n}\ket{E_n}$, of which the two descriptions of the object and apparatus are two reductions. Chapter~\ref{ch:20} proved that no rank-one projection of the apparatus has probability one in the reduced state; the theorem above adds that the environment does not change the reduced state's openness. A basis has been selected by the environment, and that is a genuine result; a single outcome has not been selected, and that is not a result the calculation contains.
+
+\section{What would count as progress}
+
+Four directions are live, and it is worth being modest about each.
+
+An experiment that discriminates. The collapse position is the only one of the six that makes predictions differing from the formalism at an accessible scale: the localisation term predicts a slight spontaneous heating and a slight radiation from isolated matter, and the constants are constrained by looking for it. No such deviation has been seen; the bounds on the constants have improved, and the search continues. A confirmed deviation would be the first evidence that the unitary dynamics of Chapter~\ref{ch:13} is not exact.
+
+A derivation of the formalism from operational principles. The programme asks for the Hilbert space, the tensor product and the trace rule to be derived from axioms about what agents can do and what they can communicate. Information causality of Chapter~\ref{ch:23} is one such principle, and it constrains the correlations as the theorem there proves. The programme has recovered some of the structure; it has not derived the formalism from principles alone, and a reader should not expect that it has.
+
+A sharpening of the no-go theorems. The theorems of Part~VI have been sharpened in the last decade, and Chapter~\ref{ch:28} describes two of the sharpenings. The Pusey--Barrett--Rudolph and Frauchiger--Renner arguments are of this kind: they close a class that earlier theorems left open, and they do so by making the hypotheses precise. This is the direction in which the mathematics of the foundations has most visibly moved.
+
+A better account of the probability rule. Chapter~\ref{ch:15} proved that the trace rule is the only measure on the projections of a Hilbert space of dimension three or more that adds on orthogonal projections. That is a uniqueness theorem for the rule's form, and it is a progress of the first rank. It does not say what the probabilities are probabilities of, and the accounts that do say --- decision theory, relative frequencies, personalist coherence --- are the subject of the positions of this chapter. A better account is still missing, and the reader should treat this as the question of the foundations at the present time.
+
+\section{The tradition}
+
+Hilbert's sixth problem of 1900 asks for a mathematical treatment of the axioms of physics, and the book of 1932 is its most successful instance: a physical theory presented as a mathematical structure with axioms, proofs and a domain of application. What the reconstruction programme of the last section asks is that the structure itself be forced by physical principles, which is the same demand one level down; and the no-go theorems of Part~VI are the place where the demand meets its limits. The line of work is a hundred years old, it is not finished, and its unfinished part is what this chapter has been about.
+
+\begin{history}
+The 1932 book ends its treatment of measurement with an assumption and not with a derivation. Section~7 sets the unitary interaction of object and apparatus beside the rule that a measurement changes the state in one of a family of ways, and the theory has no equation for the second kind of change; the question is raised there and left open. The edition of 2018 adds an introduction to the translation, and the question is still open in it. None of the six positions of this chapter existed in its present form when the book was written: the position of hidden variables was stated in 1952, many worlds in 1957, consistent histories in 1984, the collapse term in 1986, and the agent-based reading in the last decade. Von Neumann's own text is closest to the statistical reading, the last of them.
+\end{history}
+
+\begin{warning}
+It is said that \enquote{shut up and calculate} is not an interpretation, since it does not say what the calculus is about. The remark is half right. What it is right about is that the instruction declines to answer the first and third of the questions of Section~1. What it is wrong about is that the declining is itself a position: it says the questions have no answer that matters for prediction, which is a claim about the theory and not an evasion of one. A reader who holds that position has the same obligation as the others, which is to say why a rule about probabilities gives the right answer for one run.
+\end{warning}
+
+\begin{takeaway}
+The formalism of this book is a finished mathematical theory and its no-go theorems are theorems; what the theory is about is not settled. Six positions answer for it: collapse adds a stochastic localisation term and pays with unitarity; hidden variables add particle positions and pay with locality; many worlds adds nothing and pays with a preferred basis and a probability rule; consistent histories assign probabilities to sequences and pay with a choice of framework per question; QBism reads the state as an agent's betting strategy and pays with universal validity; the statistical reading of the 1932 text catalogues statistics and pays with an account of the single outcome. Each gives up an assumption of one of the theorems of Part~VI, and decoherence, which is derived from the formalism, selects a basis and not an outcome. The mathematics is settled enough to be taught from nothing, and that is what this book has done; where the interpretation begins, the book has tried to say exactly.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:30.1} For each of the six positions of Table~\ref{tab:30-positions}, name the assumption it gives up and the theorem of Part~VI that uses it.
+\item\label{ex:30.2} Let $L_0=\ketbra00+\epsilon\ketbra11$ with $0<\epsilon<1$, and let $F(\psi)=L_0\psi/\norm{L_0\psi}$ be the localisation followed by normalisation. Show that $F$ is not linear: take $\psi=2^{-1/2}(\ket0+\ket1)$ and $\phi=2^{-1/2}(\ket0-\ket1)$, compute $F(\psi+\phi)$ and $F(\psi)+F(\phi)$, and compare. Say what the failure of linearity means for the superposition principle of Chapter~\ref{ch:06}.
+\item\label{ex:30.3} Write the guidance equation of the hidden-variable position for a free particle in one dimension with $\psi=R\,\ee^{\ii S/\hbar}$, and compute the velocity for $\psi=(2\pi\sigma^2)^{-1/4}\ee^{(-\ii kx)}$ with constant $k$.
+\item\label{ex:30.4} Take $\rho=\ketbra{+}{+}$, $U=\id$, the family $\{P_0=\ketbra00,P_1=\ketbra11\}$ at $t_1$ and $\{Q_+=\ketbra++\,Q_-=\ketbra--\}$ at $t_2$. Compute $D$ for the history $(0,+)$ with itself and with $(1,+)$, and decide whether the family is consistent. Compute the four numbers $p(k,j)$ as well and compare their sum with one.
+\item\label{ex:30.5} Say which of the four theorems of Chapters~\ref{ch:26} to \ref{ch:28} constrains which position, and justify the answer in one sentence for each.
+\item\label{ex:30.6} Explain in two sentences why decoherence cannot be the whole answer to the measurement problem, using Theorem~\ref{thm:30-decoherence}.
+\end{exercises}

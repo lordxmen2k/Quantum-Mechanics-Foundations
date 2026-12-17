@@ -1,0 +1,211 @@
+\chapter{No-Cloning}
+\label{ch:24}
+\chapterlead{A single system in an unknown state cannot be copied. This chapter proves that fact, separates what it forbids from what it allows, and follows the consequences through deletion, key distribution and teleportation.}
+
+
+\section{The theorem}
+
+A copier would be a device with one input slot and two output slots: an unknown state enters, two systems leave, and each of the two is in that state. The theory describes such a device as a unitary interaction of the input with an ancilla prepared in a fixed state, the ancilla being the fresh system that is to become the second copy. Nothing is traced out and no outcome is recorded. The theorem says that no unitary does this.
+
+\begin{definition}[Copier]
+\label{def:24-cloning}
+Let $\Hil$ be a Hilbert space with $\dim\Hil\ge2$. A \emph{copier}\idx{copier} on $\Hil$ is a unitary $U$ on $\Hil\otimes\Hil$ and a unit vector $\ket a$ such that $U(\ket\psi\otimes\ket a)=\ket\psi\otimes\ket\psi$ for every unit vector $\psi$.
+\end{definition}
+
+\begin{theorem}[No cloning]
+\label{thm:24-cloning}
+There is no copier on a Hilbert space of dimension at least two.
+\end{theorem}
+\begin{proof}
+Suppose $U$ and $\ket a$ exist, and let $\phi,\psi$ be unit vectors. The inner product is preserved by $U$, and the hypothesis gives
+\[
+  \braket{\phi}{\psi}=\braket{\phi}{\psi}\braket{a}{a}=\braket{\phi\otimes a}{\psi\otimes a}=\braket{U(\phi\otimes a)}{U(\psi\otimes a)}=\braket{\phi\otimes\phi}{\psi\otimes\psi}=\braket{\phi}{\psi}^2.
+\]
+The middle steps are the multiplicativity of the inner product on a tensor product and the application of the rule to both vectors. So $s=\braket{\phi}{\psi}$ satisfies $s=s^2$, whose solutions are $s=0$ and $s=1$: every pair of unit vectors would have to be orthogonal or equal. In dimension at least two take $\psi=\ket0$ and $\phi=\ket+$; the overlap is $1/\sqrt2$, which is neither. Contradiction.
+\end{proof}
+
+The same fact can be read from linearity alone. Suppose the rule holds for $\ket0$, $\ket1$ and $\ket+$. Linearity sends $\ket0+\ket1$ with the ancilla to $\ket0\otimes\ket0+\ket1\otimes\ket1$. The rule applied to $\ket+=(\ket0+\ket1)/\sqrt2$ demands instead
+\[
+  \sqrt2\,\ket+\otimes\ket+=(\ket0\otimes\ket0+\ket0\otimes\ket1+\ket1\otimes\ket0+\ket1\otimes\ket1)/\sqrt2.
+\]
+The two expressions differ in the cross terms, which are absent from the first. No linear map satisfies both.
+
+The content of the theorem is not that a particular circuit fails. Any circuit of gates is linear on the state space, and any interaction of the system with an ancilla is a unitary on the joint space, so the argument applies to whatever sequence of operations is proposed. A copier would be a linear map whose value on every unit vector is a product of that vector with itself; the overlap computation says that no such linear map exists.
+
+The no-cloning theorem\idx{no-cloning theorem} uses only linearity and the inner product; unitarity enters only to preserve the inner product, so an isometry fails in the same way. A channel that cloned every pure state is ruled out by the same argument applied to its Stinespring dilation, in the proof of Theorem~\ref{thm:24-broadcast} below. The theorem is due to Wootters and Zurek \sref{A single quantum cannot be cloned}{Wootters \& Zurek, 1982} and, independently, to Dieks \sref{Communication by EPR devices}{Dieks, 1982}.
+
+
+\section{What is allowed}
+
+The theorem forbids a copier that works for all states at once. It does not forbid copying a state that is known, nor copying the members of a fixed orthonormal basis. Table~\ref{tab:24-ops} lists the operations that occur most often, with the reason each is allowed or forbidden.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\toprule
+Operation & Possible & What decides it\\[2pt]
+\midrule
+Copy a fixed orthonormal basis & yes & a controlled-NOT with a fresh target; a unitary that fails on superpositions\\[3pt]
+Copy an unknown state $\ket\psi$ & no & Theorem~\ref{thm:24-cloning}\\[3pt]
+Swap two systems & yes & a unitary; it moves one state and creates no second copy\\[3pt]
+Delete one of two unknown copies & no & Theorem~\ref{thm:24-delete}\\[3pt]
+Broadcast: two outputs, both with the input state & no & Theorem~\ref{thm:24-broadcast}; for mixed families only commuting sets\\[3pt]
+Measure one copy once & yes & the state is destroyed; one classical outcome remains\\[3pt]
+Prepare many copies of a state known classically & yes & uses the description, not a sample\\
+\bottomrule
+\end{tabularx}
+\caption{What an unknown state permits. The possible rows use either a basis fixed in advance or a classical description; the forbidden rows would each produce a second copy from one sample}
+\label{tab:24-ops}
+\end{table}
+
+The copy of a basis. Let $U$ be the controlled-NOT\idx{controlled-NOT} on two qubits,
+\[
+  U=\ketbra{0}{0}\otimes\id+\ketbra{1}{1}\otimes\sigma_1,
+\]
+so that $U(\ket x\otimes\ket y)=\ket x\otimes\ket{x\oplus y}$ for $x,y\in\{0,1\}$. Its action fixes the first factor and adds it modulo two to the second. With a target in $\ket0$,
+\[
+  U(\ket0\otimes\ket0)=\ket0\otimes\ket0,\qquad U(\ket1\otimes\ket0)=\ket1\otimes\ket1.
+\]
+The map copies both basis states. It is unitary: $U$ is self-adjoint, and $U^2=\id$ because $\sigma_1^2=\id$ and the two terms are orthogonal projections. On the superposition it fails:
+\[
+  U(\ket+\otimes\ket0)=\tfrac1{\sqrt2}(\ket{00}+\ket{11}),
+\]
+which is not $\ket+\otimes\ket+=\tfrac12(\ket{00}+\ket{01}+\ket{10}+\ket{11})$. The circuit is a legitimate unitary that is a copier on one basis and not a copier.
+
+Swapping. The swap sends $\ket x\otimes\ket y$ to $\ket y\otimes\ket x$. It is unitary because it squares to the identity. It is not a copier: the first output is the state that was in the second input, so one state has been moved and none duplicated. Three controlled-NOTs make it: with the first as control and the second as target, then reversed, then the first again,
+\[
+  \ket{x,y}\mapsto\ket{x,y\oplus x}\mapsto\ket{y,y\oplus x}\mapsto\ket{y,x}.
+\]
+
+A state that is known. A state whose vector is known from a classical description can be prepared in as many fresh systems as one has. This uses the description and not a copy of a sample, and the theorem has nothing to say about it. What is forbidden is the operation that takes a single sample and returns two, with no description anywhere in the procedure.
+
+\section{No deletion}
+
+The time reverse of copying is deletion\idx{deletion}: two copies of an unknown state go in, and one copy with a blank ancilla comes out. The same inner-product argument forbids it.
+
+\begin{theorem}[No deleting]
+\label{thm:24-delete}
+Let $\dim\Hil\ge2$. There is no unitary $U$ on $\Hil\otimes\Hil$ and no unit vector $\ket a$ with $U(\ket\psi\otimes\ket\psi)=\ket\psi\otimes\ket a$ for every unit vector $\psi$.
+\end{theorem}
+\begin{proof}
+If such a $U$ exists then for unit vectors $\phi,\psi$, preservation of the inner product gives
+\[
+  \braket{\phi}{\psi}^2=\braket{\phi\otimes\phi}{\psi\otimes\psi}=\braket{U(\phi\otimes\phi)}{U(\psi\otimes\psi)}=\braket{\phi\otimes a}{\psi\otimes a}=\braket{\phi}{\psi}.
+\]
+So $s=s^2$ for every pair, and $\psi=\ket0$ with $\phi=\ket+$ contradicts it as in the proof of Theorem~\ref{thm:24-cloning}.
+\end{proof}
+
+The two statements are equivalent in a theory with reversible dynamics: the inverse of a deleter is a copier, since from $U(\ket\psi\otimes\ket\psi)=\ket\psi\otimes\ket a$ and the unitarity of $U$ one gets $U^{*}(\ket\psi\otimes\ket a)=\ket\psi\otimes\ket\psi$. The direct argument is given because it shows that the obstruction is the same inner product. Neither the copying nor the erasing of an unknown state is a process the theory contains. An arrow of time cannot come from a process that erases an unknown state into a fixed blank system, because no such process exists; irreversibility has to enter from elsewhere. The statement is that of Pati and Braunstein \sref{Impossibility of deleting an unknown quantum state}{Pati \& Braunstein, 2000}.
+
+
+\section{Broadcasting}
+
+Cloning asks for a second system in the same pure state. Broadcasting asks for a joint state of two systems whose two marginals both equal the input, which is a weaker demand, since the joint state may be mixed.
+
+\begin{definition}[Broadcasting]
+\label{def:24-broadcast}
+A channel $\Lambda$ from $\Hil$ to $\Hil\otimes\Hil$ \emph{broadcasts}\idx{broadcasting} a density operator $\rho$ if both marginal states of $\Lambda(\rho)$ equal $\rho$.
+\end{definition}
+
+\begin{theorem}[No broadcasting]
+\label{thm:24-broadcast}
+Let $\dim\Hil\ge2$. No channel broadcasts every density operator.
+\end{theorem}
+\begin{proof}
+Let $\Lambda$ be a channel from $\Hil$ to $\Hil\otimes\Hil$ and let $V$ be its Stinespring isometry, so that $V$ maps $\Hil$ into $\Hil\otimes\Hil\otimes\mathcal{K}$ and $\Lambda(\rho)=\Tr_{\mathcal{K}}(V\rho V^{*})$. Suppose that $\Lambda$ broadcasts every pure state, and let $\psi$ be a unit vector. The state $\Lambda(\ketbra{\psi}{\psi})$ has both marginals equal to $\ketbra{\psi}{\psi}$, and one of them is pure. A state of two systems with a pure marginal is a product. To see it, write the state as a mixture $\sum_k p_k\ketbra{\chi_k}{\chi_k}$ of pure states; the marginal $\sum_k p_k\Tr_B\ketbra{\chi_k}{\chi_k}$ is pure only if every term equals $\ketbra{\psi}{\psi}$, and a pure vector whose marginal is pure is itself a product (the Schmidt decomposition of Chapter~\ref{ch:17}). In both cases one gets $\Lambda(\ketbra{\psi}{\psi})=\ketbra{\psi}{\psi}\otimes\ketbra{\psi}{\psi}$.
+
+The reduced state of $V\psi$ on the two output systems is therefore pure, so $V\psi=\ket\psi\otimes\ket\psi\otimes\ket{e_\psi}$ for a unit vector $e_\psi$ of $\mathcal{K}$. For two unit vectors,
+\[
+  \braket{\phi}{\psi}=\braket{V\phi}{V\psi}=\braket{\phi}{\psi}^2\braket{e_\phi}{e_\psi}.
+\]
+With $s=\braket{\phi}{\psi}$ this reads $s=s^2\braket{e_\phi}{e_\psi}$, and $\abs{\braket{e_\phi}{e_\psi}}\le1$ gives $\abs s\le\abs{s}^2$. So $\abs s$ is zero or one, whereas $\psi=\ket0$ and $\phi=\ket+$ give $\abs s=1/\sqrt2$. Contradiction.
+\end{proof}
+
+The form for mixed states is stated and not proved: a channel broadcasts a family of density operators only when all of them are diagonal in a common orthonormal basis. For such a family the copy is made on the diagonal probabilities, which are classical. The content of the statement is that nothing non-commuting can be broadcast.
+
+\section{A single copy and its measurement}
+
+The first consequence is practical: a state cannot be backed up. There is no procedure that takes one sample of an unknown state and returns two, so an experiment with a system in an unknown state cannot keep a copy for a later test. A measurement of the system gives one outcome and a new state, and the state that entered is gone.
+
+The second consequence concerns tomography. To learn an unknown state one needs many copies, prepared independently by the same procedure. A measurement is made on each copy, and because a copy is destroyed the copies must be distinct systems. The frequencies of the outcomes estimate the probabilities $\Tr(\rho E)$ of the effects of Chapter~\ref{ch:12}, and hence $\rho$. The error of the estimate falls as the error of a frequency falls, as one over the square root of the number of copies. No finite number of copies determines $\rho$ exactly: two states that are close give close distributions for any fixed measurement, and a finite sample is compatible with both. State tomography returns an estimate and an error, not a state.
+
+The third consequence concerns distinguishing. A single copy of one of two non-orthogonal pure states cannot be identified with certainty, and Chapter~\ref{ch:23} computed the best success probability, $\tfrac12(1+\sqrt{1-s^2})$ for pure states of overlap $s$. With $n$ copies the two possibilities are told apart with error falling to zero as $n$ grows, because the overlap of the two product states is $s^n$.
+
+The three consequences have one source: the only channel that could supply a second sample is a copier, and none exists. A laboratory that prepares many systems by the same described procedure has many samples; the procedure is the copy, and its description is available before the first sample. This is why a preparation can be repeated while a state cannot be copied.
+
+
+\section{Key distribution by two bases}
+
+Bennett and Brassard proposed the protocol\idx{quantum key distribution} called BB84 in 1984; the paper is cited in its 2014 journal printing \sref{Quantum cryptography: Public key distribution and coin tossing}{Bennett \& Brassard, 2014}. Alice chooses a bit $x$ and a basis $b$ at random. If $b=0$ she sends $\ket x$; if $b=1$ she sends $\ket+$ for $x=0$ and $\ket-$ for $x=1$. Bob chooses a basis $b'$ at random and measures, obtaining $y$. After a block of rounds they compare the bases in public and keep the rounds in which $b=b'$; in those rounds $y=x$ when nothing has interfered. They then compare the values of a random sample of the kept bits. If the sample shows no disagreement, the remaining bits are the key. The bases agree in one round in two, so a block of $m$ rounds yields about $m/2$ kept bits before the sample is removed; the price is a factor two in the length of the key.
+
+The eavesdropper receives the system in a state that depends on $x$ and $b$ and must pass a system on to Bob. By Theorem~\ref{thm:24-cloning} she cannot keep a copy, so what she learns must come from an interaction that changes the system she passes on. In the simplest attack she measures in a basis of her choice, records the outcome, and prepares a fresh system in the state that outcome indicates. She does not know $b$, and a random choice of basis is right with probability one half. Consider a kept round, in which $b=b'$.
+
+If her basis equals $b$, her outcome is $x$ and the state she sends is the corresponding basis state, so Bob's measurement gives $y=x$ with no error. If her basis differs from $b$, her outcome is a uniformly random bit and the state she sends is an eigenstate of the other basis; measured in Bob's basis that state gives a uniformly random outcome, which equals $x$ with probability one half. The probability of an error in a kept round is therefore
+\[
+  \tfrac12\cdot0+\tfrac12\cdot\tfrac12=\tfrac14.
+\]
+Eve disturbs one kept round in four. The parties estimate the error rate from the sample and reject the block when it is not compatible with zero.
+
+This is the mechanism of the protocol and not a security proof. A proof must cover attacks in which the eavesdropper couples each passing system to an ancilla of her own, keeps the ancilla, and delays her measurement; the disturbance of such an attack is more delicate to estimate, and that argument is a separate matter. What the protocol rests on is that no attack leaves both an undisturbed set of outcomes and a copy of the states in the eavesdropper's hands.
+
+\section{Teleportation}
+
+No-cloning forbids copying, and teleportation\idx{teleportation} looks at first as if it did the forbidden thing. It moves a state from one laboratory to another without sending the system, and it destroys the state at the source.
+
+The setup. Alice holds a system 1 in an unknown state $\ket\psi=\alpha\ket0+\beta\ket1$ with $\abs\alpha^2+\abs\beta^2=1$. Alice and Bob share systems 2 and 3 in the Bell state
+\[
+  \ket{\Phi^+}_{23}=\tfrac1{\sqrt2}(\ket{00}+\ket{11}),
+\]
+with system 2 at Alice's and system 3 at Bob's. The pair is the resource and it is used up.
+
+The measurement and the identity. Alice measures systems 1 and 2 in the Bell basis
+\[
+  \ket{\Phi^{\pm}}=\tfrac1{\sqrt2}(\ket{00}\pm\ket{11}),\qquad \ket{\Psi^{\pm}}=\tfrac1{\sqrt2}(\ket{01}\pm\ket{10}).
+\]
+Expanding the three-qubit state in that basis,
+\[
+  \ket\psi_1\ket{\Phi^+}_{23}=\tfrac12\Bigl(\ket{\Phi^+}_{12}\ket\psi_3+\ket{\Phi^-}_{12}\sigma_3\ket\psi_3+\ket{\Psi^+}_{12}\sigma_1\ket\psi_3+\ket{\Psi^-}_{12}(-\ii\sigma_2)\ket\psi_3\Bigr),
+\]
+where the operator in each term acts on system 3. The expansion is a direct calculation in the four Bell states; they are orthonormal and span the two-qubit space, and each is maximally entangled, so no measurement of either qubit alone distinguishes the four terms. The four Bell states are orthonormal, so the four terms are the four possible outcomes, and the state of system 3 after an outcome is the factor multiplying that term. Alice sends Bob two classical bits naming the outcome. He then applies the inverse of that operator: $\id$ for $\Phi^+$, $\sigma_3$ for $\Phi^-$, $\sigma_1$ for $\Psi^+$, and $\sigma_2$ for $\Psi^-$. The last is correct up to an unobservable phase, because $-\ii\sigma_2$ and $\sigma_2$ differ by the factor $\ii$. After the correction system 3 is in $\ket\psi$.
+
+Why no copy is made. After the Bell measurement systems 1 and 2 are in one of the four Bell states; system 1 alone has reduced operator $\tfrac12\id$ in every branch, so no copy of $\ket\psi$ is left at Alice's. The state exists once, at system 3 after the correction. One copy entered and one copy left; nothing was cloned, and Theorem~\ref{thm:24-cloning} is respected.
+
+The classical channel. Before the two bits arrive, Bob's description of system 3 is the average over the four possibilities:
+\[
+  \tfrac14\Bigl(\ketbra{\psi}{\psi}+\sigma_3\ketbra{\psi}{\psi}\sigma_3+\sigma_1\ketbra{\psi}{\psi}\sigma_1+\sigma_2\ketbra{\psi}{\psi}\sigma_2\Bigr)=\tfrac12\id.
+\]
+The identity is a computation of the proof of Theorem~\ref{thm:23-bloch}: for every state $\rho$ of a qubit, $\rho+\sum_j\sigma_j\rho\sigma_j=2\id$, which for $\rho=\ketbra{\psi}{\psi}$ gives the line above. The average does not depend on $\psi$, so before the message Bob has no information about Alice's state. The two classical bits carry the information, and they travel no faster than light. Teleportation is therefore not a signalling device: what protects it is the independence of the average state from the outcome.
+
+Teleportation and no-cloning do not contradict each other. Teleportation spends one shared Bell pair and two classical bits to move one state, and it leaves one copy of the state rather than two. The theorem forbids a process that leaves two copies; the two statements describe different tasks.
+
+
+\section{Approximate cloning}
+
+No-cloning forbids an error-free copy of every state. It leaves room for an approximate copy, and the best approximation has been computed. A channel $\Lambda$ from one qubit to two is a universal cloner with fidelity $F$ if for every pure input $\ket\psi$ the two marginal states $\rho_1,\rho_2$ of $\Lambda(\ketbra{\psi}{\psi})$ satisfy $\braket{\psi}{\rho_1\psi}=\braket{\psi}{\rho_2\psi}=F$. The optimal value is
+\[
+  F=\tfrac56,
+\]
+attained by the universal symmetric cloner of Bužek and Hillery \sref{Quantum copying: Beyond the no-cloning theorem}{Bužek \& Hillery, 1996}. The value is below one, as Theorem~\ref{thm:24-cloning} requires; that $5/6$ is the largest attainable fidelity, and not merely one attainable value, is a separate result of the same literature. Neither the construction nor the bound is proved here.
+
+\begin{warning}
+A common reading of the theorem is that copying a state one has written down is forbidden. It is not: the theorem excludes a copier of an unknown state of a single system. The basis states $\ket0$ and $\ket1$ are copied by the controlled-NOT of this chapter, two systems prepared by the same known procedure are two copies of a known state, and a state that has been measured can be prepared again from the record. What cannot be copied is a state supplied once and not described.
+\end{warning}
+
+\begin{takeaway}
+No process of the theory produces a second copy of an unknown state: the inner product would have to satisfy $s=s^2$. The same argument forbids deleting one of two unknown copies and forbids broadcasting a non-commuting family. Basis states are copied by a controlled-NOT, two systems can be swapped, and a state known from a classical description can be prepared again. In two-basis key distribution an intercept-resend attack disturbs one kept round in four. Teleportation moves a state by destroying it at the source, and its two classical bits do not signal. Approximate cloning reaches fidelity $5/6$.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:24.1} Suppose that a unitary $U$ and a unit vector $\ket a$ satisfy $U(\ket\psi\otimes\ket a)=\ket\psi\otimes\ket\psi$ for $\psi=\ket0$ and for $\psi=\ket+$. Use preservation of inner products to show that this is impossible.
+
+\item\label{ex:24.2} Write the controlled-NOT that copies $\ket0$ and $\ket1$ when the second qubit starts in $\ket0$, and apply it to $\ket+\otimes\ket0$. Compare the result with $\ket+\otimes\ket+$.
+
+\item\label{ex:24.3} Prove no-deleting: suppose that $U(\ket\psi\otimes\ket\psi)=\ket\psi\otimes\ket a$ for every unit $\psi$ and a fixed unit vector $\ket a$. Use preservation of inner products with $\psi=\ket0$ and $\phi=\ket+$, and conclude.
+
+\item\label{ex:24.4} Suppose that a channel $\Lambda$ from a qubit to two qubits has both marginals equal to the input for every pure state. Show that $\Lambda$ then clones every pure state, and conclude that no such channel exists.
+
+\item\label{ex:24.5} In the two-basis protocol of this chapter the eavesdropper measures in a randomly chosen basis and sends on the state she found. Compute the probability of an error in a round in which Alice's and Bob's bases agree.
+
+\item\label{ex:24.6} Describe the circuit for the Bell measurement of the teleportation scheme, by which a controlled-NOT and a Hadamard turn a measurement in the Bell basis into a measurement of two qubits in the computational basis, and check the correction step for the outcome $\Psi^-$.
+\end{exercises}

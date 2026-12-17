@@ -1,0 +1,79 @@
+\begin{solution}{ex:20.1}
+With $c_0=\tfrac35$ and $c_1=\tfrac45$ the state is $\ket{\Psi}=\tfrac35\ket{00}+\tfrac45\ket{11}$, and in the basis $\ket{00},\ket{01},\ket{10},\ket{11}$
+\[
+  \ketbra{\Psi}{\Psi}=\begin{pmatrix}9/25&0&0&12/25\\0&0&0&0\\0&0&0&0\\12/25&0&0&16/25\end{pmatrix}.
+\]
+The two non-zero off-diagonal entries are the $12/25$ in positions $(1,4)$ and $(4,1)$, that is the matrix elements between $\ket{00}$ and $\ket{11}$. They equal $c_0\bar c_1$ and $c_1\bar c_0$ with $c_0c_1=\tfrac35\cdot\tfrac45=\tfrac{12}{25}$, which is the computation of Theorem~\ref{thm:20-superposition}. The mixture has the same diagonal and zeros elsewhere,
+\[
+  \tfrac{9}{25}\ketbra{00}{00}+\tfrac{16}{25}\ketbra{11}{11}
+  =\operatorname{diag}\bigl(\tfrac9{25},0,0,\tfrac{16}{25}\bigr).
+\]
+\end{solution}
+
+\begin{solution}{ex:20.2}
+Write $\ket{\Psi}=\sum_nc_n\ket n\ket{M_n}$ with $\ket{M_n}$ orthonormal. For any operator $A$ on $\Hil$, expansion of the dyad before taking the trace gives
+\[
+  \Tr\bigl((A\otimes\id)\ketbra{\Psi}{\Psi}\bigr)
+  =\sum_{n,m}c_n\bar c_m\braket{n}{Am}\braket{M_m}{M_n}
+  =\sum_n\abs{c_n}^2\braket{n}{An},
+\]
+since $\braket{M_m}{M_n}=\delta_{nm}$. The right side is $\Tr(\rho_1A)$ for $\rho_1=\sum_n\abs{c_n}^2\ketbra nn$, so $\rho_1=\Tr_2\ketbra{\Psi}{\Psi}$ by the defining property of the partial trace. Exchanging the two systems gives $\rho_2=\sum_n\abs{c_n}^2\ketbra{M_n}{M_n}$. For the coefficients of Exercise~\ref{ex:20.1}, the composite is pure and $\Tr\rho^2=1$, while a reduction gives
+\[
+  \Tr\rho_1^2=\tfrac{81}{625}+\tfrac{256}{625}=\tfrac{337}{625}=0.5392<1,
+\]
+so the reduction is mixed (Chapter~\ref{ch:14}) while the composite is not. The inequality is the subject of Theorem~\ref{thm:20-superposition} in numerical form.
+\end{solution}
+
+\begin{solution}{ex:20.3}
+The state is $\ket{\Psi_C}=2^{-1/2}(\ket{u}\ket{\text{alive}}+\ket{d}\ket{\text{dead}})$ with the two product vectors orthonormal, so Theorem~\ref{thm:20-reduction} gives
+\[
+  \rho_{\text{cat}}=\tfrac12\ketbra{\text{alive}}{\text{alive}}+\tfrac12\ketbra{\text{dead}}{\text{dead}},
+  \qquad
+  \rho_{\text{atom}}=\tfrac12\ketbra uu+\tfrac12\ketbra dd .
+\]
+Both are maximally mixed qubit states, so by Chapter~\ref{ch:22} both have entropy $-2\cdot\tfrac12\log_2\tfrac12=1$ bit. A measurement of the cat in the pointer basis is the effect $\id\otimes\ketbra{\text{alive}}{\text{alive}}$: its probability is $|c_u|^2=\tfrac12$, and the conditional state is the product $\ket{u}\ket{\text{alive}}$ (Chapter~\ref{ch:19}), so the atom is left in $\ket u$; the other outcome leaves $\ket d\ket{\text{dead}}$. For the joint measurement take $\ket{\Phi_\pm}=2^{-1/2}(\ket{u}\ket{\text{alive}}\pm\ket d\ket{\text{dead}})$. Then
+\[
+  \braket{\Phi_+}{\Psi_C}=\tfrac12(1+1)=1,
+\]
+so this effect has probability one and the pair is left in $\ket{\Phi_+}$. The reduction shows no sign of it: $\braket{\text{alive}}{\rho\text{alive}}=\braket{dd}{\rho d}=0$ for the component, and $\rho_{\text{cat}}$ is diagonal. The coherence is in the pair, not in either part.
+\end{solution}
+
+\begin{solution}{ex:20.4}
+With the system as control and the memory in $\ket{+}$, the interaction sends $\ket{x}\ket y\mapsto\ket x\ket{y\oplus x}$. Hence
+\[
+  U\ket{+}\ket{+}=\tfrac12\bigl(\ket{00}+\ket{01}+\ket{11}+\ket{10}\bigr)=\ket{+}\ket{+},
+\]
+which is the original product state: the vector $\ket{+}\ket{+}$ is fixed by the controlled-NOT. The reduced state of the memory is $\tfrac12\id$, and the joint state is a product, so no correlation has been established and a reading of the memory in any basis is independent of the system. This is not a model of a measurement because the apparatus did not begin in a ready state singled out by the coupling: $\ket{M_0}$ must be a fixed vector, and here the memory begins in a superposition of the two pointer values. The construction of Chapter~\ref{ch:18} requires the apparatus in a definite state and correlates the alternatives with it; with a correlated-free initial state the interaction produces no correlation.
+\end{solution}
+
+\begin{solution}{ex:20.5}
+Let $f$ be the rule and suppose it is linear. Since $f$ fixes $\ket0$ and $\ket1$, linearity would give
+\[
+  f(\ket0+\ket1)=f(\ket0)+f(\ket1)=\ket0+\ket1,
+\]
+which is not a multiple of $\ket0$ or of $\ket1$. So $f$ is not linear: it cannot be the action of an operator, and in particular it is not a unitary.
+
+On $\ket{\psi}=\tfrac{\sqrt3}{2}\ket0+\tfrac12\ket1$ the rule returns one of the two terms, say $\ket0$, for that vector, that is with probability one. The statistical rule of Chapter~\ref{ch:11} gives the probability
+\[
+  |\braket{0}{\psi}|^2=\Bigl(\tfrac{\sqrt3}{2}\Bigr)^2=\tfrac34,
+\]
+so the rule contradicts the statistics unless the other term is never produced. Written in the basis $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$ the same vector has coefficients
+\[
+  \braket{+}{\psi}=\frac{\sqrt3+1}{2\sqrt2},\qquad \braket{-}{\psi}=\frac{\sqrt3-1}{2\sqrt2},
+\]
+whose squares are $(2+\sqrt3)/4=0.933$ and $(2-\sqrt3)/4=0.067$. In that basis the same vector is a superposition with a dominant term $\ket+$ and no term $\ket0$ at all, so a rule of the stated kind would have to return $\ket+$. The rule therefore needs a basis to be given to it before it can be applied, which is the preferred-basis question of Section~\ref{sec:20-cat}'s chapter, and different bases give different answers for one vector.
+\end{solution}
+
+\begin{solution}{ex:20.6}
+With $\ket{\Psi}=c_0\ket{00}+c_1\ket{11}$ and the effect $\id\otimes\ketbra{\pm}{\pm}$, the probability is
+\[
+  \bigl\|(\id\otimes\ketbra{\pm}{\pm})\ket{\Psi}\bigr\|^2
+  =\tfrac12\bigl(|c_0|^2|\braket{\pm}{0}|^2+|c_1|^2|\braket{\pm}{1}|^2\bigr)=\tfrac12,
+\]
+using $|\braket{\pm}{0}|^2=|\braket{\pm}{1}|^2=\tfrac12$ and $|c_0|^2+|c_1|^2=1$: the answer is independent of the coefficients. The conditional state is the normalised vector
+\[
+  (\id\otimes\ketbra{\pm}{\pm})\ket{\Psi}
+  =\tfrac{1}{\sqrt2}\bigl(c_0\ket0\pm c_1\ket1\bigr)\ket{\pm},
+\]
+of norm $1/\sqrt2$, so dividing by that norm leaves $(c_0\ket0\pm c_1\ket1)\ket{\pm}$, a product state, with the object in $c_0\ket0+c_1\ket1$ or in $c_0\ket0-c_1\ket1$. The object is not left in an eigenstate of the pointer basis: its conditional state is the same superposition up to a sign, which is the coherence that the pointer mixture of Theorem~\ref{thm:20-reduction} cannot see.
+\end{solution}

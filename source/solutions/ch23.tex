@@ -1,0 +1,28 @@
+\begin{solution}{ex:23.1}
+The depolarising channel sends $r$ to $(1-p)r$. With $p=\tfrac14$ and $r=(0,0,1)$ the output has Bloch vector $(0,0,\tfrac34)$. In matrix form $\rho=\tfrac12(\id+\tfrac34\sigma_3)$, so the diagonal entries are $\tfrac12(1+\tfrac34)=\tfrac78$ and $\tfrac12(1-\tfrac34)=\tfrac18$: the output is $\mathrm{diag}(\tfrac78,\tfrac18)$. Its Bloch length is $\tfrac34<1$, so the output is mixed, which is what a channel with $0<p<1$ makes of a pure state.
+\end{solution}
+
+\begin{solution}{ex:23.2}
+$\rho-\sigma=\tfrac12\id-\ketbra{0}{0}=\mathrm{diag}(-\tfrac12,\tfrac12)$, with eigenvalues $\pm\tfrac12$. Hence $\Tr\abs{\rho-\sigma}=\tfrac12+\tfrac12=1$ and $D(\rho,\sigma)=\tfrac12$. By Theorem~\ref{thm:23-guess} the best success probability is $\tfrac12(1+D)=\tfrac34$. It is attained by measuring in the basis $\ket0,\ket1$: outcome $1$ answers $\rho=\tfrac12\id$ and outcome $0$ answers $\sigma=\ketbra{0}{0}$, and $\tfrac12(1)+\tfrac12(\tfrac12)=\tfrac34$.
+\end{solution}
+
+\begin{solution}{ex:23.3}
+For $\ket0$ and $\ket1$ with weights one half the average is $\tfrac12\id$, whose entropy is one bit, and both states are pure: $\chi=1$ bit.
+For $\ket0$ and $\ket+$ the overlap is $s=1/\sqrt2$. The average is $\tfrac12(|0\rangle\langle0|+|+\rangle\langle+|)=\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$, with trace one and determinant $\tfrac18$; its eigenvalues are $\tfrac12(1\pm s)=\tfrac12(1\pm1/\sqrt2)$. Hence $\chi=h(\tfrac12(1+1/\sqrt2))\approx0.60$ bits.
+\end{solution}
+
+\begin{solution}{ex:23.4}
+Let $\omega=\Lambda(\ketbra{\psi}{\psi})$ on two qubits. Its first marginal is pure, so in the Schmidt decomposition $\omega=\sum_k p_k\ketbra{e_k}{e_k}\otimes\ketbra{f_k}{f_k}$ the first marginal $\sum_kp_k\ketbra{e_k}{e_k}$ has rank one only if one $p_k$ equals one and the rest vanish. Hence $\omega=\ketbra{\psi}{\psi}\otimes\ketbra{\psi}{\psi}$. The channel therefore clones every pure state, which is what Theorem~\ref{thm:24-cloning} forbids.
+\end{solution}
+
+\begin{solution}{ex:23.5}
+The overlap is $s=\abs{\braket{0}{+}}=1/\sqrt2$, so by Corollary~\ref{cor:23-pure} the trace distance is $D=\sqrt{1-s^2}=1/\sqrt2$ and the best probability is $\tfrac12(1+1/\sqrt2)\approx0.8536$. The measurement is the projection onto the eigenvector of $\rho-\sigma$ with positive eigenvalue: with $\rho=\ketbra{0}{0}$ and $\sigma=\ketbra{+}{+}$, the matrix $\rho-\sigma$ has eigenvalues $\pm1/\sqrt2$, and the effect for the answer $\rho$ is the projection onto the positive eigenvector, that is onto the state with Bloch vector $(-1,0,1)/\sqrt2$.
+\end{solution}
+
+\begin{solution}{ex:23.6}
+$K_0\ket1=\sqrt{1-\gamma}\ket1$ and $K_1\ket1=\sqrt{\gamma}\ket0$. Hence
+\[
+  \Phi(\ketbra{1}{1})=K_0\ketbra{1}{1}K_0^{*}+K_1\ketbra{1}{1}K_1^{*}=(1-\gamma)\ketbra{1}{1}+\gamma\ketbra{0}{0}.
+\]
+Its Bloch vector is $(0,0,\gamma-(1-\gamma))=(0,0,2\gamma-1)$. The map of the table at $r_3=-1$ gives $(1-\gamma)(-1)+\gamma=2\gamma-1$, which agrees.
+\end{solution}

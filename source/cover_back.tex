@@ -1,0 +1,113 @@
+% =====================================================================
+%  Back cover — Mathematical Foundations of Quantum Mechanics
+%  Same ground, same rules, same type as the front. The blurb is set in a
+%  column from the head; the credits sit in a node anchored to the foot.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usetikzlibrary{calc}
+
+\newfontfamily\displayfont{Libertinus Serif Display}[
+  Path=../fonts/, Extension=.otf, UprightFont=LibertinusSerifDisplay-Regular]
+\setmainfont{Libertinus Serif}[Path=../fonts/, Extension=.otf,
+  UprightFont=LibertinusSerif-Regular, ItalicFont=LibertinusSerif-Italic,
+  BoldFont=LibertinusSerif-Bold]
+\setsansfont{Libertinus Sans}[Path=../fonts/, Extension=.otf,
+  UprightFont=LibertinusSans-Regular, ItalicFont=LibertinusSans-Italic,
+  BoldFont=LibertinusSans-Bold]
+\setmonofont{Libertinus Mono}[Path=../fonts/, Extension=.otf,
+  UprightFont=LibertinusMono-Regular, Scale=0.92]
+
+\input{identity.tex}
+
+\definecolor{ground}{HTML}{131C31}
+\definecolor{cream}{HTML}{F2EDE0}
+\definecolor{faint}{HTML}{8FA0BF}
+\definecolor{ember}{HTML}{C2542D}
+\definecolor{teal}{HTML}{5F9E8B}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[ground] (current page.south west) rectangle (current page.north east);
+\end{tikzpicture}
+
+\vspace*{0.50in}
+\hspace{0.46in}\begin{minipage}{5.08in}
+
+{\sffamily\bfseries\fontsize{7.2}{9}\selectfont\addfontfeature{LetterSpace=13}%
+ \textcolor{ember}{THE STATISTICS, THE OPERATORS, AND THE LIMITS}\par}
+
+\vspace{9pt}
+{\displayfont\fontsize{16.6}{20}\selectfont\color{cream}%
+ Mathematical Foundations of Quantum Mechanics\par}
+\vspace{4pt}
+{\itshape\fontsize{11}{14}\selectfont\textcolor{teal}{For Non Physicists}\par}
+
+\vspace{13pt}
+{\color{ember}\rule{1.7in}{1.5pt}}\par
+\vspace{11pt}
+
+{\fontsize{9.5}{13.2}\selectfont\color{cream}
+In 1932 John von Neumann put quantum mechanics on a Hilbert space, wrote the
+statistics as a trace, and treated the measuring process as an interaction of
+two systems. This book is that programme, brought to where the subject now
+stands, for a reader who has never written a proof.\par}
+
+\vspace{9pt}
+{\fontsize{9.5}{13.2}\selectfont\color{cream}
+It begins at nothing: sets, proof, the real numbers, the complex plane, vector
+spaces, inner products, limits, Hilbert space and the spectral theorem. Then it
+states the postulates, derives the statistics, and follows them to the theorems
+that bound what the theory can say --- Gleason's theorem, Bell's theorem, the
+Kochen--Specker theorem, and the no-go results of the last decade.\par}
+
+\vspace{12pt}
+{\small\textcolor{faint}\itshape What it does, in seven parts\par}
+\vspace{5pt}
+{\fontsize{8.7}{11.6}\selectfont\color{cream}
+\textcolor{teal}{I}\quad The mathematics, from the first sentence of set theory to the spectral theorem.\par
+\textcolor{teal}{II}\quad States, observables, the statistical rule, POVMs, and time.\par
+\textcolor{teal}{III}\quad Density operators, Gleason's theorem, products of systems, entanglement.\par
+\textcolor{teal}{IV}\quad The measuring process, instruments, the measurement problem, decoherence.\par
+\textcolor{teal}{V}\quad Entropy, channels, no-cloning, and the repair of information.\par
+\textcolor{teal}{VI}\quad Bell, Kochen--Specker, and what no hidden variable can do.\par
+\textcolor{teal}{VII}\quad Reading von Neumann today, and where the foundations stand.\par}
+
+\vspace{12pt}
+{\small\textcolor{faint}\itshape What is in the back\par}
+\vspace{5pt}
+{\fontsize{8.7}{11.6}\selectfont\color{cream}
+A linear algebra toolkit with its proofs; a solution to every exercise, in the
+order the chapters stand; the eight programs that recompute the book's numbers,
+with their output; the sources, sixty-three of them, each checked against its
+registration record and listed with its DOI; a glossary; an index.\par}
+
+\end{minipage}
+
+% ---- the foot block, anchored to the page ------------------------------
+\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west, inner sep=0pt, align=left]
+    at ($(current page.south west)+(0.46in,0.55in)$) {%
+    \begin{minipage}{5.08in}
+      {\color{ember}\rule{5.08in}{1.2pt}}\par
+      \vspace{3pt}
+      \vspace{8pt}
+      {\sffamily\bfseries\fontsize{9}{11}\selectfont\addfontfeature{LetterSpace=4}%
+       \textcolor{cream}{GERALD ENRIQUE NELSON MC KENZIE}\par}
+      \vspace{5pt}
+      {\sffamily\fontsize{8}{10}\selectfont\textcolor{faint}{%
+       Tico Internet LLC \quad\textperiodcentered\quad \bookEdition \quad\textperiodcentered\quad
+       \texttt{DOI \bookDOI}}\par}
+      \vspace{3pt}
+      {\sffamily\fontsize{8}{10}\selectfont\textcolor{faint}{%
+       \texttt{\bookRepo}}\par}
+    \end{minipage}};
+\end{tikzpicture}
+\end{document}

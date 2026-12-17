@@ -1,0 +1,27 @@
+\begin{solution}{ex:14.1}
+The density operator is $\rho=\tfrac12\ketbra{0}{0}+\tfrac12\ketbra{+}{+}$. With $\ketbra{0}{0}=\begin{pmatrix}1&0\\0&0\end{pmatrix}$ and $\ketbra{+}{+}=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$ this is $\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$. Hence $r_z=\rho_{11}-\rho_{22}=\tfrac12$, $r_x=2\operatorname{Re}\rho_{12}=\tfrac12$, $r_y=0$, and $\abs r=1/\sqrt2$. The purity is $\Tr\rho^2=\tfrac{9}{16}+\tfrac{1}{16}+\tfrac{1}{16}+\tfrac{1}{16}=\tfrac34$, which agrees with $\tfrac12(1+\abs r^2)$.
+\end{solution}
+
+\begin{solution}{ex:14.2}
+The operator $\rho$ is self-adjoint, so in an orthonormal eigenbasis $\rho=\sum_j\lambda_j\ketbra{\phi_j}{\phi_j}$ with real $\lambda_j\ge0$ and $\sum_j\lambda_j=\Tr\rho=1$. Orthogonality gives $\Tr\rho^2=\sum_j\lambda_j^2$. Since $\lambda_j\in[0,1]$,
+\[
+\sum_j\lambda_j^2=\sum_j\lambda_j-\sum_j\lambda_j(1-\lambda_j)=1-\sum_j\lambda_j(1-\lambda_j)\le1,
+\]
+with equality exactly when $\lambda_j(1-\lambda_j)=0$ for every $j$. Then each $\lambda_j$ is $0$ or $1$, and the sum being one leaves one term equal to $1$, so $\rho=\ketbra{\phi_j}{\phi_j}$ is pure.
+\end{solution}
+
+\begin{solution}{ex:14.3}
+By Theorem~\ref{thm:14-ensembles} both ensembles have $\rho=\tfrac12\id$, so for any observable $A$ the expectation is $\Tr(\tfrac12\id\,A)=\tfrac12\Tr A$ and agrees. For the three Pauli operators the trace is zero: $\Tr\sigma_x=\Tr\sigma_y=\Tr\sigma_z=0$, so all three expectations vanish in both ensembles. The same can be checked without the theorem: in the first, $\langle\sigma_z\rangle=\tfrac12(1)+\tfrac12(-1)=0$; in the second, $\langle\sigma_z\rangle=\tfrac12(0)+\tfrac12(0)=0$. The agreement holds for every $A$, not only these three.
+\end{solution}
+
+\begin{solution}{ex:14.4}
+The matrix is $\rho=\tfrac12\begin{pmatrix}1&\tfrac12\\\tfrac12&1\end{pmatrix}=\begin{pmatrix}\tfrac12&\tfrac14\\\tfrac14&\tfrac12\end{pmatrix}$. Then $r_z=\rho_{11}-\rho_{22}=0$, $r_x=2\operatorname{Re}\rho_{12}=\tfrac12$ and $r_y=2\operatorname{Im}\rho_{21}=0$, so $r=(\tfrac12,0,0)$ and $\abs r=\tfrac12$. The purity is $\Tr\rho^2=\tfrac14+\tfrac14+\tfrac1{16}+\tfrac1{16}=\tfrac58$, and $\tfrac12(1+\abs r^2)=\tfrac12(1+\tfrac14)=\tfrac58$.
+\end{solution}
+
+\begin{solution}{ex:14.5}
+Let $\rho=t\rho_1+(1-t)\rho_2$ with $0\le t\le1$. Self-adjointness is linear; positivity holds because $\braket{\phi}{\rho\phi}=t\braket{\phi}{\rho_1\phi}+(1-t)\braket{\phi}{\rho_2\phi}\ge0$; and $\Tr\rho=t+(1-t)=1$. For the absorption, if $\rho_1=\sum_ip_i\ketbra{\psi_i}{\psi_i}$ and $\rho_2=\sum_jq_j\ketbra{\phi_j}{\phi_j}$, then $\rho$ is the single ensemble with weights $tp_i$ and $(1-t)q_j$, which are non-negative and sum to $t+(1-t)=1$. So the convex combination is a mixture at once of both lists.
+\end{solution}
+
+\begin{solution}{ex:14.6}
+Suppose $\abs r<1$ and put $\Delta=\varepsilon n$ with $n$ a unit vector and $0<\varepsilon<1-\abs r$. Then $\abs{r\pm\Delta}\le\abs r+\varepsilon<1$, so by Theorem~\ref{thm:14-bloch} the operators $\rho_\pm=\tfrac12(\id+(r\pm\Delta)\cdot\sigma)$ are density operators, and $\rho=\tfrac12(\rho_+ +\rho_-)$ with $\rho_+\ne\rho_-$ because $\Delta\ne0$. Hence $\rho$ is not extreme. If $\abs r=1$ the state is pure by Theorem~\ref{thm:14-bloch} and extreme by Theorem~\ref{thm:14-extreme}. So the surface and only the surface consists of extreme points.
+\end{solution}

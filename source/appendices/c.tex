@@ -1,0 +1,178 @@
+\chapter{Checking the Numbers}
+\label{app:c}
+
+Every numerical claim in this book is recomputed by a program in the
+repository's 	exttt{code/} directory. The eight programs listed below
+were run to produce the text of this appendix: what is printed is their
+output, captured rather than copied, and the build re-runs each one and
+compares the result with what is printed here, so the appendix cannot
+drift away from the code.
+
+The programs use only the standard library and 	exttt{numpy}. They are
+short enough to read in full, and they are meant to be read: each one
+computes a quantity that a theorem of the text predicts, and prints the
+value so that the theorem can be checked against arithmetic.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\RaggedRight\arraybackslash}Xc@{}}
+\toprule
+\textbf{Program} & \textbf{What it checks} & \textbf{Chapter} \\
+\midrule
+\texttt{bell\_chsh.py} & The CHSH value of the singlet at four settings, the best value any deterministic assignment can reach, and the comparison with the Tsirelson bound \(2\sqrt2\). & \ref{ch:26} \\
+\texttt{uncertainty.py} & Robertson's inequality for \(\sigma_x\) and \(\sigma_z\) in four states, including the state \(\ket{+\ii}\) where the bound is attained. & \ref{ch:11} \\
+\texttt{entropy.py} & The von Neumann entropy of a Bell pair, of its reductions, the mutual information and the negative conditional entropy. & \ref{ch:22} \\
+\texttt{povm\_discrimination.py} & The unambiguous-discrimination POVM for two non-orthogonal qubit states: that it sums to the identity, is positive, and succeeds with probability \(1-s\). & \ref{ch:12} \\
+\texttt{decoherence.py} & The collision model: the factor by which the off-diagonal element survives \(N\) collisions, and the solution of the dephasing master equation. & \ref{ch:21} \\
+\texttt{no\_cloning.py} & What cloning would require of the inner product, and the demonstration that a controlled-NOT copies \(\ket0,\ket1\) and not \(\ket+\) . & \ref{ch:24} \\
+\texttt{codes.py} & The three-qubit code: that its error spaces are orthogonal to each other and to the code space, that the Knill--Laflamme conditions hold, and the four syndromes. & \ref{ch:25} \\
+\texttt{magic\_square.py} & The Mermin--Peres square: that the nine operators commute inside each of the six contexts, that the context products are \(+1\) five times and \(-1\) once, and that the parity contradiction therefore follows. & \ref{ch:27} \\
+\bottomrule
+\end{tabularx}
+\caption{The programs of Appendix~C and the chapters whose claims they check.}
+\label{tab:c-programs}
+\end{table}
+
+\section*{\texttt{bell\_chsh.py}}
+\addcontentsline{toc}{section}{\texttt{bell\_chsh.py}}
+The CHSH value of the singlet at four settings, the best value any deterministic assignment can reach, and the comparison with the Tsirelson bound \(2\sqrt2\).
+{\small
+\begin{verbatim}
+singlet CHSH, settings a=0, a'=90, b=45, b'=135 degrees
+E(a,b)  = -0.707107
+E(a,b') = 0.707107
+E(a',b) = -0.707107
+E(a',b')= -0.707107
+S       = -2.828427
+|S|     = 2.828427
+2*sqrt(2) = 2.828427
+largest |S| over the 16 deterministic assignments = 2
+\end{verbatim}}
+
+\section*{\texttt{uncertainty.py}}
+\addcontentsline{toc}{section}{\texttt{uncertainty.py}}
+Robertson's inequality for \(\sigma_x\) and \(\sigma_z\) in four states, including the state \(\ket{+\ii}\) where the bound is attained.
+{\small
+\begin{verbatim}
+state |0>      Delta sigma_x = 1.000000, Delta sigma_z = 0.000000
+          product = 0.000000, Robertson bound = 0.000000, holds: True
+state |+>      Delta sigma_x = 0.000000, Delta sigma_z = 1.000000
+          product = 0.000000, Robertson bound = 0.000000, holds: True
+state |+i>     Delta sigma_x = 1.000000, Delta sigma_z = 1.000000
+          product = 1.000000, Robertson bound = 1.000000, holds: True
+state generic  Delta sigma_x = 0.879700, Delta sigma_z = 0.951057
+          product = 0.836645, Robertson bound = 0.823639, holds: True
+\end{verbatim}}
+
+\section*{\texttt{entropy.py}}
+\addcontentsline{toc}{section}{\texttt{entropy.py}}
+The von Neumann entropy of a Bell pair, of its reductions, the mutual information and the negative conditional entropy.
+{\small
+\begin{verbatim}
+|Phi+>: S(AB) = 0.000000 bits
+reduction S(A) = S(B) = 1.000000 bits
+purity Tr(rho_A^2) = 0.500000
+mutual information I(A:B) = 2.000000 bits
+conditional entropy S(A|B) = -1.000000 bits
+S of diag(0.25, 0.75) = 0.811278 bits
+\end{verbatim}}
+
+\section*{\texttt{povm\_discrimination.py}}
+\addcontentsline{toc}{section}{\texttt{povm\_discrimination.py}}
+The unambiguous-discrimination POVM for two non-orthogonal qubit states: that it sums to the identity, is positive, and succeeds with probability \(1-s\).
+{\small
+\begin{verbatim}
+overlap s = 0.707107
+  POVM sums to the identity: True
+  E_? is positive: True
+  outcome 1 on psi_2: 0.000000
+  outcome 1 on psi_1: 0.292893  (equals 1-s = 0.292893)
+overlap s = 0.866025
+  POVM sums to the identity: True
+  E_? is positive: True
+  outcome 1 on psi_2: 0.000000
+  outcome 1 on psi_1: 0.133975  (equals 1-s = 0.133975)
+overlap s = 0.965926
+  POVM sums to the identity: True
+  E_? is positive: True
+  outcome 1 on psi_2: 0.000000
+  outcome 1 on psi_1: 0.034074  (equals 1-s = 0.034074)
+\end{verbatim}}
+
+\section*{\texttt{decoherence.py}}
+\addcontentsline{toc}{section}{\texttt{decoherence.py}}
+The collision model: the factor by which the off-diagonal element survives \(N\) collisions, and the solution of the dephasing master equation.
+{\small
+\begin{verbatim}
+c = 0.90, N =    10: off-diagonal factor = 3.486784e-01
+c = 0.90, N =   100: off-diagonal factor = 2.656140e-05
+c = 0.90, N =  1000: off-diagonal factor = 1.747871e-46
+c = 0.90, N = 10000: off-diagonal factor = 0.000000e+00
+c = 0.90: N for a factor of 1e-3 is 65.6
+c = 0.99, N =    10: off-diagonal factor = 9.043821e-01
+c = 0.99, N =   100: off-diagonal factor = 3.660323e-01
+c = 0.99, N =  1000: off-diagonal factor = 4.317125e-05
+c = 0.99, N = 10000: off-diagonal factor = 2.248775e-44
+c = 0.99: N for a factor of 1e-3 is 687.3
+dephasing gamma = 0.5, t = 1.0: exp(-gamma t) = 0.606531
+dephasing gamma = 0.5, t = 2.0: exp(-gamma t) = 0.367879
+dephasing gamma = 0.5, t = 5.0: exp(-gamma t) = 0.082085
+\end{verbatim}}
+
+\section*{\texttt{no\_cloning.py}}
+\addcontentsline{toc}{section}{\texttt{no\_cloning.py}}
+What cloning would require of the inner product, and the demonstration that a controlled-NOT copies \(\ket0,\ket1\) and not \(\ket+\) .
+{\small
+\begin{verbatim}
+overlap 0.707107: cloning would need 0.707107 = 0.500000
+overlap 0.866025: cloning would need 0.866025 = 0.750000
+overlap 0.965926: cloning would need 0.965926 = 0.933013
+basis copy of |0>: |psi>|psi> reproduced: True
+basis copy of |1>: |psi>|psi> reproduced: True
+basis copy applied to |+>: distance from |+>|+> = 0.765367
+\end{verbatim}}
+
+\section*{\texttt{codes.py}}
+\addcontentsline{toc}{section}{\texttt{codes.py}}
+The three-qubit code: that its error spaces are orthogonal to each other and to the code space, that the Knill--Laflamme conditions hold, and the four syndromes.
+{\small
+\begin{verbatim}
+the four error spaces are mutually orthogonal:
+  pairwise orthogonal: True
+each error space is orthogonal to the code space:
+  X on 1  <0_L|E|0_L> = 0.000000, <1_L|E|1_L> = 0.000000, <0_L|E|1_L> = 0.000000
+  X on 2  <0_L|E|0_L> = 0.000000, <1_L|E|1_L> = 0.000000, <0_L|E|1_L> = 0.000000
+  X on 3  <0_L|E|0_L> = 0.000000, <1_L|E|1_L> = 0.000000, <0_L|E|1_L> = 0.000000
+Knill-Laflamme conditions hold for all pairs of the four errors: True
+syndrome of 0_L: (Z1Z2, Z2Z3) = (+1, +1)
+syndrome of 1_L: (Z1Z2, Z2Z3) = (+1, +1)
+syndrome after X on 1 : (Z1Z2, Z2Z3) = (-1, +1)
+syndrome after X on 2 : (Z1Z2, Z2Z3) = (-1, -1)
+syndrome after X on 3 : (Z1Z2, Z2Z3) = (+1, -1)
+\end{verbatim}}
+
+\section*{\texttt{magic\_square.py}}
+\addcontentsline{toc}{section}{\texttt{magic\_square.py}}
+The Mermin--Peres square: that the nine operators commute inside each of the six contexts, that the context products are \(+1\) five times and \(-1\) once, and that the parity contradiction therefore follows.
+{\small
+\begin{verbatim}
+commutation inside the six contexts:
+  row 1 (X x I, I x X, X x X): all commute = True
+  row 2 (I x Y, Y x I, Y x Y): all commute = True
+  row 3 (X x Y, Y x X, Z x Z): all commute = True
+  column 1: all commute = True
+  column 2: all commute = True
+  column 3: all commute = True
+products along the six contexts:
+  row 1: product = I
+  row 2: product = I
+  row 3: product = I
+  column 1: product = I
+  column 2: product = I
+  column 3: product = -I
+product of the six context signs = -1
+each of the nine appears in exactly two contexts, so the value
+assignments force the product to be +1: contradiction = True
+\end{verbatim}}
+

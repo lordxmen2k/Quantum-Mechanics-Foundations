@@ -1,0 +1,27 @@
+\begin{solution}{ex:03.1}
+Multiply numerator and denominator by $1+\ii$, the conjugate of $1-\ii$. The denominator becomes $(1-\ii)(1+\ii)=1+1=2$. The numerator is
+$ (2+3\ii)(1+\ii) = 2+2\ii+3\ii+3\ii^2 = 2+5\ii-3 = -1+5\ii $.
+Hence the quotient is $\frac{-1+5\ii}{2}=-\frac12+\frac52\ii$. Check: $(1-\ii)(-1+5\ii)= -1+5\ii+\ii-5\ii^2 = 4+6\ii$, and $(4+6\ii)/2=2+3\ii$.
+\end{solution}
+
+\begin{solution}{ex:03.2}
+For $z=3-4\ii$ the conjugate is $\bar z=3+4\ii$, so $z\bar z=9+16=25$ and $\abs{z}=\sqrt{25}=5$, giving $\abs{z}^2=25$ as well. The reciprocal is $z^{-1}=\bar z/\abs{z}^2=(3+4\ii)/25$. In general, multiplying out, $(a+b\ii)(a-b\ii)=a^2-ab\ii+ab\ii-b^2\ii^2=a^2+b^2$, since $\ii^2=-1$; and $\abs{z}^2=a^2+b^2$ by definition. The two sides agree.
+\end{solution}
+
+\begin{solution}{ex:03.3}
+Expand the first square using $\abs{\xi}^2=\xi\bar\xi$:
+$x\,\abs{z+w}^2 = (z+w)(\bar z+\bar w) = \abs{z}^2+\abs{w}^2+z\bar w+\overline{z\bar w} = \abs{z}^2+\abs{w}^2+2\mathrm{Re}(z\bar w)$,
+since $w\bar z=\overline{z\bar w}$. Replacing $w$ by $-w$ leaves $\abs{w}^2$ unchanged and reverses the sign of $2\mathrm{Re}(z\bar w)$, so $\abs{z-w}^2=\abs{z}^2+\abs{w}^2-2\mathrm{Re}(z\bar w)$. Adding the two identities, the cross terms cancel and the result is $2\abs{z}^2+2\abs{w}^2$.
+\end{solution}
+
+\begin{solution}{ex:03.4}
+By Theorem~\ref{thm:03-roots} with $n=3$ the solutions are $\zeta_k=\cos(2\pi k/3)+\ii\sin(2\pi k/3)$ for $k=0,1,2$. At $k=0$ this is $1$. At $k=1$ and $k=2$ the standard values give $\zeta_1=-\frac12+\frac{\sqrt3}{2}\ii$ and $\zeta_2=-\frac12-\frac{\sqrt3}{2}\ii$. Their sum is $1-\frac12-\frac12=0$ for the real parts, and $\frac{\sqrt3}{2}-\frac{\sqrt3}{2}=0$ for the imaginary parts. The theorem also gives three distinct solutions, so these are all.
+\end{solution}
+
+\begin{solution}{ex:03.5}
+At $\theta=0$: $\ee^{\ii0}=\cos 0+\ii\sin 0=1$, whose modulus is $1$. At $\theta=\pi/2$: $\ee^{\ii\pi/2}=\cos(\pi/2)+\ii\sin(\pi/2)=\ii$, whose modulus is $\sqrt{0+1}=1$. At $\theta=\pi$: $\ee^{\ii\pi}=\cos\pi+\ii\sin\pi=-1$, whose modulus is $1$. Each agrees with Proposition~\ref{prop:03-unit}, which gives $\abs{\ee^{\ii\theta}}^2=\cos^2\theta+\sin^2\theta=1$ for every $\theta$; the three cases check the real and imaginary parts against the values of the two functions.
+\end{solution}
+
+\begin{solution}{ex:03.6}
+Suppose such an order exists. Since $\ii\ne0$, totality makes $\ii>0$ or $\ii<0$. If $\ii>0$, the product axiom gives $\ii^2>0$, that is $-1>0$. If $\ii<0$ then $-\ii>0$, and again $-1=\ii^2=(-\ii)^2>0$. So $-1>0$ in either case. Also $1=1^2>0$ because $1\ne0$. Then $0=1+(-1)>0$, since the sum of two positive elements is positive, which contradicts the requirement that $0$ is not positive.
+\end{solution}

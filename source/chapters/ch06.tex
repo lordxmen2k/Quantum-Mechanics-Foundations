@@ -1,0 +1,318 @@
+\chapter{Limits, Convergence and Completeness}
+\label{ch:06}
+\chapterlead{The rationals can measure the distance between any two of their points and still have a hole where the square root of two belongs. This chapter states what it means for a space to have no such hole, and decides which of the spaces of the book have none.}
+
+\section{Sequences and convergence}
+
+Chapter~\ref{ch:05} gave every space with an inner product a distance. A distance says how far apart two points are. It becomes a tool of analysis only when one asks whether the terms of a sequence approach a point.
+
+\begin{definition}[Sequence]
+\label{def:06-sequence}
+A sequence in a set $X$ is a function $\N\to X$. Its value at $n$ is written $x_n$, and $(x_n)$ denotes the whole sequence.
+\end{definition}
+
+\begin{definition}[Convergence]
+\label{def:06-convergence}
+Let $X$ carry a distance $d$. A sequence $(x_n)$ converges to $x$ in $X$ if for every $\varepsilon>0$ there is $N$ in $\N$ such that $d(x_n,x)<\varepsilon$ for all $n\ge N$. One writes $x_n\to x$ and calls $x$ a limit. A sequence with no limit diverges.
+\end{definition}
+
+The order of the quantifiers is the content of the definition of convergence\idx{convergence}: the tolerance $\varepsilon$ is chosen first, and $N$ may depend on it. Once $x_n\to x$ has been proved, the same assertion is written $x=\lim_{n\to\infty}x_n$.
+
+\begin{theorem}[Limits are unique]
+\label{thm:06-unique}
+In a space with a distance, a sequence has at most one limit.
+\end{theorem}
+\begin{proof}
+Suppose $x_n\to x$ and $x_n\to y$ with $x\ne y$, and put $\varepsilon=d(x,y)/2>0$. There is $N_1$ with $d(x_n,x)<\varepsilon$ for $n\ge N_1$ and $N_2$ with $d(x_n,y)<\varepsilon$ for $n\ge N_2$; take $n$ at least both. Then
+\[
+d(x,y)\le d(x,x_n)+d(x_n,y)<\varepsilon+\varepsilon=d(x,y),
+\]
+which is impossible.
+\end{proof}
+
+\section{Cauchy sequences and completeness}
+
+\begin{definition}[Cauchy sequence]
+\label{def:06-cauchy}
+A sequence $(x_n)$ in a space with distance $d$ is a Cauchy sequence\idx{Cauchy sequence} if for every $\varepsilon>0$ there is $N$ in $\N$ with $d(x_n,x_m)<\varepsilon$ for all $n,m\ge N$.
+\end{definition}
+
+The Cauchy condition speaks about the terms of the sequence and nothing else; no candidate limit appears in it. That is what lets the condition be checked in a space whose limit may be missing.
+
+\begin{theorem}
+\label{thm:06-convergent-cauchy}
+Every convergent sequence is Cauchy.
+\end{theorem}
+\begin{proof}
+If $x_n\to x$ and $\varepsilon>0$, choose $N$ with $d(x_n,x)<\varepsilon/2$ for $n\ge N$. For $n,m\ge N$ the triangle inequality gives $d(x_n,x_m)\le d(x_n,x)+d(x,x_m)<\varepsilon$.
+\end{proof}
+
+The converse of Theorem~\ref{thm:06-convergent-cauchy} is not a theorem about distances. It is an extra property of a space, and it gets a name.
+
+\begin{definition}[Complete space]
+\label{def:06-complete}
+A space with a distance is \idx{complete} if every Cauchy sequence in it converges to a point of the space.
+\end{definition}
+
+\section{The rationals are not complete}
+
+The rationals carry the distance $d(p,q)=\abs{p-q}$, and they fail completeness. Chapter~\ref{ch:02} proved that no rational number squares to 2. A Cauchy sequence can be built that closes on that missing number, and its terms can be written down.
+
+\begin{theorem}
+\label{thm:06-Q-not-complete}
+There is a Cauchy sequence in $\Q$ with no limit in $\Q$.
+\end{theorem}
+\begin{proof}
+For each $n$ let $s_n$ be the largest rational of the form $k/10^n$, with $k$ an integer, satisfying $s_n^2<2$. Such a $k$ exists: $k=0$ works, and $k$ is below $2\cdot10^n$, since $k/10^n\ge2$ would give $k^2/10^{2n}\ge4>2$. So the admissible integers form a non-empty set bounded above, and it has a largest member. The choice gives
+\[
+s_n^2<2\le(s_n+10^{-n})^2.
+\]
+First, $(s_n)$ is Cauchy. Let $m\ge n$. The number $s_n$ is admissible for the denominator $10^m$, so $s_n\le s_m$; and $s_m<s_n+10^{-n}$, since otherwise $s_m^2\ge(s_n+10^{-n})^2\ge2$, against $s_m^2<2$. Hence
+\[
+0\le s_m-s_n<10^{-n}\qquad(m\ge n).
+\]
+Given $\varepsilon>0$, choose $n$ with $10^{-n}<\varepsilon$; the Archimedean property of Chapter~\ref{ch:02} allows this, since $10^n>n$. Then $\abs{s_m-s_n}<\varepsilon$ once $m,n\ge n$, so the sequence is Cauchy.
+
+Second, no rational number is its limit. Suppose $s_n\to L$ with $L$ in $\Q$. Since $1^2<2$, the integer $10$ is admissible at $n=1$, so $1\le s_n$; and $s_n^2<2$ gives $s_n<2$. Hence $L\ge1$. From $s_n^2<2\le(s_n+10^{-n})^2$,
+\[
+0\le2-s_n^2\le2s_n10^{-n}+10^{-2n}\le4\cdot10^{-n}+10^{-2n},
+\]
+which is below any given bound for $n$ large, so $s_n^2\to2$. Also $\abs{s_n^2-L^2}=\abs{s_n-L}(s_n+L)\le5\abs{s_n-L}$ for large $n$, so $s_n^2\to L^2$. A limit is unique, so $L^2=2$, and Chapter~\ref{ch:02} showed that no rational number has square $2$. This contradiction completes the proof.
+\end{proof}
+
+The terms $s_n$ are the decimal truncations of $\sqrt2$ carried to $n$ places. The number they approach exists in $\R$, which the next section establishes, and not in $\Q$.
+
+\section{The reals are complete}
+
+Chapter~\ref{ch:02} took the least-upper-bound axiom as the property that separates $\R$ from $\Q$: a non-empty set of reals which is bounded above has a least upper bound. The completeness of $\R$ is a consequence of that axiom, and the proof passes through a statement about nested intervals.
+
+\begin{theorem}[Nested intervals]
+\label{thm:06-nested}
+Let $I_n=[a_n,b_n]$ be closed intervals of reals with $I_{n+1}\subseteq I_n$ for every $n$ and $b_n-a_n\to0$. Then there is exactly one real number $L$ which lies in every $I_n$, and for any choice of $x_n$ in $I_n$ one has $x_n\to L$.
+\end{theorem}
+\begin{proof}
+The set $\{a_n\}$ is non-empty and bounded above by $b_1$, so $L=\sup_na_n$ exists. For $m\ge n$ one has $a_n\le a_m\le b_m\le b_n$, and for $m<n$ one has $a_m\le b_m\le b_n$; in both cases $a_m\le b_n$. So $L\le b_n$ for every $n$, while $a_n\le L$ because $L$ bounds every $a_m$ from above. Hence $L$ lies in $I_n$ for all $n$. If $L'$ also lies in every $I_n$, then $\abs{L-L'}\le b_n-a_n$ for every $n$, and the right side tends to $0$, so $L'=L$. Last, for $x_n$ in $I_n$ we have $\abs{x_n-L}\le b_n-a_n\to0$.
+\end{proof}
+
+\begin{theorem}[Completeness of $\R$]
+\label{thm:06-R-complete}
+Every Cauchy sequence of real numbers converges.
+\end{theorem}
+\begin{proof}
+Let $(x_n)$ be Cauchy in $\R$. It is bounded: beyond some index $N$, $\abs{x_n}\le\abs{x_N}+1$, and only finitely many terms precede $N$. For each $k$ put $A_k=\{x_n:n\ge k\}$, $a_k=\inf A_k$ and $b_k=\sup A_k$; all exist because each tail is non-empty and bounded. Since $A_{k+1}\subseteq A_k$, the intervals $[a_k,b_k]$ nest. Given $\varepsilon>0$, pick $K$ with $\abs{x_n-x_m}<\varepsilon$ for $n,m\ge K$. Then every $y$ in $A_K$ satisfies $y\le z+\varepsilon$ for each $z$ in $A_K$; taking the infimum over $z$ and then the supremum over $y$ gives $b_K\le a_K+\varepsilon$, and the same holds for every $k\ge K$. Thus $b_k-a_k\to0$, and Theorem~\ref{thm:06-nested} supplies the limit and the convergence $x_n\to L$.
+\end{proof}
+
+\section{Metric, normed and Banach spaces}
+
+\begin{definition}[Metric space]
+\label{def:06-metric}
+A metric space\idx{metric space} is a set $X$ together with a function $d:X\times X\to\R$ such that, for all $x,y,z$,
+$d(x,y)\ge0$, with $d(x,y)=0$ exactly when $x=y$; $d(x,y)=d(y,x)$; and $d(x,z)\le d(x,y)+d(y,z)$.
+\end{definition}
+
+\begin{definition}[Normed space]
+\label{def:06-normed}
+A normed space\idx{normed space} is a complex vector space $V$ with a function $\norm{\cdot}:V\to\R$ such that $\norm{x}\ge0$, with $\norm{x}=0$ exactly when $x=0$; $\norm{\alpha x}=\abs{\alpha}\norm{x}$; and $\norm{x+y}\le\norm{x}+\norm{y}$.
+\end{definition}
+
+\begin{proposition}
+\label{prop:06-norm-metric}
+Let $V$ be a normed space. Then $d(x,y)=\norm{x-y}$ is a distance on $V$.
+\end{proposition}
+\begin{proof}
+$d(x,y)\ge0$, and $d(x,y)=0$ exactly when $x=y$. Also $\norm{-v}=\abs{-1}\norm{v}=\norm{v}$, so $d(y,x)=d(x,y)$. Last, $d(x,z)=\norm{(x-y)+(y-z)}\le\norm{x-y}+\norm{y-z}=d(x,y)+d(y,z)$.
+\end{proof}
+
+So every normed space is a metric space, and the definitions of convergence and of completeness reach it through Proposition~\ref{prop:06-norm-metric}. The converse fails.
+
+\begin{example}[A distance that is not from a norm]
+\label{exm:06-discrete}
+On $\R$ let $d(x,y)=1$ when $x\ne y$ and $d(x,x)=0$. The three conditions are immediate, so $d$ is a distance: the discrete metric. If it came from a norm then $\norm{1}=d(1,0)=1$ and $\norm{2}=d(2,0)=1$, while homogeneity forces $\norm{2}=2\norm{1}=2$. So no norm on $\R$ gives this distance.
+\end{example}
+
+\begin{definition}[Banach space]
+\label{def:06-banach}
+A Banach space\idx{Banach space} is a complete normed space.
+\end{definition}
+
+The space $\C^n$ with the norm of Definition~\ref{def:05-norm} is complete: a sequence in $\C^n$ converges in that norm exactly when each of its $n$ coordinates converges in $\C$, and $\C$ is complete because $\R$ is, a complex number being a pair of reals. Two further examples, $\ell^2$ and $L^2$, are the subject of the next two sections, and one example of a normed space that is not complete is at the end of the chapter.
+
+\section{Series}
+
+\begin{definition}[Series]
+\label{def:06-series}
+Let $(x_n)$ be a sequence in a normed space and put $s_N=x_1+\cdots+x_N$. The series\idx{series} $\sum_{n\ge1}x_n$ converges when $(s_N)$ converges, and its sum is then the limit. It converges absolutely\idx{absolute convergence} when the series of real numbers $\sum_{n\ge1}\norm{x_n}$ converges.
+\end{definition}
+
+\begin{theorem}[Geometric series]
+\label{thm:06-geometric}
+Let $r$ be a complex number with $\abs{r}<1$. Then $\sum_{n\ge0}r^n$ converges and its sum is $1/(1-r)$.
+\end{theorem}
+\begin{proof}
+Multiplying by $1-r$ telescopes, $(1-r)s_N=1-r^{N+1}$, so $s_N=(1-r^{N+1})/(1-r)$ and only the behaviour of $r^{N+1}$ is in question. Write $\abs{r}=1/(1+a)$ with $a>0$. Induction on $m$ gives $(1+a)^m\ge1+ma$, whence $\abs{r}^{m}\le1/(1+ma)$. Given $\varepsilon>0$, the Archimedean property supplies $m$ with $(m+1)a>1/\varepsilon$, so $\abs{r^{N+1}}<\varepsilon$ for $N$ large, and $s_N\to1/(1-r)$.
+\end{proof}
+
+\begin{theorem}[Absolute convergence in a Banach space]
+\label{thm:06-absolute}
+Let $V$ be a Banach space and let $\sum_n\norm{x_n}<\infty$. Then $\sum_nx_n$ converges.
+\end{theorem}
+\begin{proof}
+Write $t_N=\sum_{n=1}^N\norm{x_n}$. Given $\varepsilon>0$, the convergence of $(t_N)$ gives $N$ with $t_M-t_N<\varepsilon$ for $M\ge N$. For such $M$, the triangle inequality gives
+\[
+\norm{s_M-s_N}=\norm{\sum_{n=N+1}^{M}x_n}\le\sum_{n=N+1}^{M}\norm{x_n}=t_M-t_N<\varepsilon .
+\]
+So $(s_N)$ is Cauchy, and $V$ is complete, so $(s_N)$ converges.
+\end{proof}
+
+\section{The space of square-summable sequences}
+
+\begin{definition}[The space $\ell^2$]
+\label{def:06-l2}
+Let $\ell^2$ be the set of complex sequences $\psi=(\psi_1,\psi_2,\dots)$ with $\sum_{n\ge1}\abs{\psi_n}^2<\infty$, the sum being the limit of its increasing partial sums. For such a sequence put $\norm{\psi}^2=\sum_{n\ge1}\abs{\psi_n}^2$.
+\end{definition}
+
+\begin{theorem}
+\label{thm:06-l2-vector}
+Let $\phi$ and $\psi$ belong to $\ell^2$ and let $\alpha$ be a complex number. Then $\alpha\psi$ and $\phi+\psi$ belong to $\ell^2$.
+\end{theorem}
+\begin{proof}
+For scaling, $\sum_n\abs{\alpha\psi_n}^2=\abs{\alpha}^2\sum_n\abs{\psi_n}^2$. For the sum, fix $N$ and apply the triangle inequality of Chapter~\ref{ch:05} in $\C^N$ to the truncated sequences:
+\[
+\Big(\sum_{n\le N}\abs{\phi_n+\psi_n}^2\Big)^{1/2}
+\le\Big(\sum_{n\le N}\abs{\phi_n}^2\Big)^{1/2}+\Big(\sum_{n\le N}\abs{\psi_n}^2\Big)^{1/2}
+\le\norm{\phi}+\norm{\psi}.
+\]
+Squaring and letting $N$ grow gives $\sum_n\abs{\phi_n+\psi_n}^2\le(\norm{\phi}+\norm{\psi})^2<\infty$.
+\end{proof}
+
+\begin{theorem}[Inner product on $\ell^2$]
+\label{thm:06-l2-inner}
+For $\phi,\psi$ in $\ell^2$ the series $\sum_n\bar\phi_n\psi_n$ converges absolutely, and $\braket{\phi}{\psi}=\sum_n\bar\phi_n\psi_n$ is an inner product on $\ell^2$ whose norm is the $\norm{\psi}$ above.
+\end{theorem}
+\begin{proof}
+By the Cauchy--Schwarz inequality in $\C^N$, $\sum_{n\le N}\abs{\phi_n\psi_n}\le\big(\sum_{n\le N}\abs{\phi_n}^2\big)^{1/2}\big(\sum_{n\le N}\abs{\psi_n}^2\big)^{1/2}$, and each factor is at most $\norm{\phi}$ and $\norm{\psi}$. The partial sums of $\sum_n\abs{\phi_n\psi_n}$ increase and are bounded, so they converge; hence the series converges absolutely. The three axioms of Definition~\ref{def:05-inner-product} pass from finite sums to limits: conjugate symmetry because conjugation commutes with limits, linearity in the second argument because convergent series add term by term, and positivity because $\sum_n\abs{\psi_n}^2$ is a sum of non-negative terms and vanishes only when every $\psi_n$ is zero.
+\end{proof}
+
+\begin{theorem}[$\ell^2$ is complete]
+\label{thm:06-l2-complete}
+Every Cauchy sequence in $\ell^2$ converges to an element of $\ell^2$.
+\end{theorem}
+\begin{proof}
+Let $(\psi^{(k)})$ be Cauchy in $\ell^2$, with $k$ indexing the sequence and $n$ the coordinates. Let $\varepsilon>0$ and choose $K$ with $\norm{\psi^{(k)}-\psi^{(m)}}<\varepsilon$ for $k,m\ge K$.
+
+Step 1: a candidate. For each fixed $n$, $\abs{\psi^{(k)}_n-\psi^{(m)}_n}\le\norm{\psi^{(k)}-\psi^{(m)}}$, so the numbers $\psi^{(k)}_n$ are Cauchy in $\C$ and converge. Write $\psi_n$ for the limit and $\psi=(\psi_n)$.
+
+Step 2: $\psi$ lies in $\ell^2$. For $k\ge K$ one has $\norm{\psi^{(k)}}\le\norm{\psi^{(K)}}+\varepsilon$, and for each $N$
+\[
+\sum_{n\le N}\abs{\psi_n}^2=\lim_{k}\sum_{n\le N}\abs{\psi^{(k)}_n}^2\le(\norm{\psi^{(K)}}+\varepsilon)^2 .
+\]
+The left side increases with $N$ and is bounded, so $\sum_n\abs{\psi_n}^2\le(\norm{\psi^{(K)}}+\varepsilon)^2$ and $\psi\in\ell^2$.
+
+Step 3: the convergence is in the norm. For $k\ge K$ and each $N$,
+\[
+\sum_{n\le N}\abs{\psi^{(k)}_n-\psi_n}^2=\lim_{m}\sum_{n\le N}\abs{\psi^{(k)}_n-\psi^{(m)}_n}^2\le\varepsilon^2,
+\]
+because the terms of the Cauchy sequence are within $\varepsilon$ of one another for $m\ge K$. Letting $N$ grow gives $\norm{\psi^{(k)}-\psi}\le\varepsilon$ for every $k\ge K$. So $\psi^{(k)}\to\psi$ in $\ell^2$.
+\end{proof}
+
+\begin{remark}
+The space of sequences with only finitely many non-zero terms, written $c_{00}$, inherits the inner product and the norm of $\ell^2$, and it is not complete. Indeed $\psi=(1,1/2,1/3,\dots)$ lies in $\ell^2$, since $1/n^2\le1/(n(n-1))$ for $n\ge2$ and the latter sums by telescoping to $1$; and the truncations $\psi^{(k)}=(1,\dots,1/k,0,0,\dots)$ of $\psi$ satisfy $\norm{\psi-\psi^{(k)}}^2=\sum_{n>k}1/n^2\to0$. They are Cauchy and their only limit in $\ell^2$ is $\psi$, which has all coordinates non-zero and so is not in $c_{00}$.
+\end{remark}
+
+\section{The spaces $L^2$}
+
+Let $L^2([0,1])$ be the set of complex-valued functions $f$ on $[0,1]$ for which the integral $\int_0^1\abs{f(x)}^2\dd x$ is finite, with
+\[
+\braket{f}{g}=\int_0^1\overline{f(x)}\,g(x)\,\dd x,\qquad \norm{f}^2=\int_0^1\abs{f(x)}^2\dd x .
+\]
+The same definitions with $[0,1]$ replaced by $\R$ give $L^2(\R)$, where the integrals run over the whole line. The integral here is the Lebesgue integral. The axioms are the ones of Definition~\ref{def:05-inner-product}, with one qualification on axiom 3 that the next paragraph supplies.
+
+Two functions which differ on a set of measure zero have $\int_0^1\abs{f-g}^2\dd x=0$. If such an $f$ and $g$ were counted as different, a non-zero element of the space would have norm zero, and axiom 3 would fail. So the elements of $L^2$ are taken to be functions up to equality almost everywhere, which is to say that $\int_0^1\abs{f-g}^2\dd x=0$ counts as $f=g$. The convention is forced by the axioms, not chosen for elegance: a function which is non-zero at one point, or on the rationals, contributes nothing to any integral in this book.
+
+\begin{theorem}[Riesz--Fischer]
+\label{thm:06-riesz-fischer}
+The spaces $L^2([0,1])$ and $L^2(\R)$, with the inner product above, are complete.
+\end{theorem}
+
+This is the one fact of the chapter that is stated and not proved. Its proof costs the construction of Lebesgue measure and of the integral, the monotone and dominated convergence theorems, and the theorem that a sequence Cauchy in the mean has a subsequence which converges almost everywhere. None of that machinery is used elsewhere in the book beyond the statement itself, and the statement is what the later chapters need. The shape of the proof is this. Choose a subsequence with $\norm{f^{(k+1)}-f^{(k)}}<2^{-k}$; the sum of the norms of the increments converges, so the series of increments converges almost everywhere by the monotone convergence theorem; its sum is the candidate limit and the Cauchy sequence converges to it in the mean.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllc@{}}
+\toprule
+Space & Inner product & Norm & Complete \\
+\midrule
+$\C^n$ & $\sum_{i=1}^{n}\bar\phi_i\psi_i$ & $\big(\sum_i\abs{\psi_i}^2\big)^{1/2}$ & yes \\
+$\ell^2$ & $\sum_{n\ge1}\bar\phi_n\psi_n$ & $\big(\sum_n\abs{\psi_n}^2\big)^{1/2}$ & yes \\
+$L^2([0,1])$ & $\int_0^1\bar f\,g\,\dd x$ & $\big(\int_0^1\abs{f}^2\dd x\big)^{1/2}$ & yes \\
+$c_{00}$ & as in $\ell^2$ & as in $\ell^2$ & no \\
+\bottomrule
+\end{tabular}
+\caption{Three complete inner-product spaces and one normed subspace that is not complete. In each row the norm is the one determined by the inner product, as in Definition~\ref{def:05-norm}; $c_{00}$ is the space of sequences with only finitely many non-zero terms.}
+\label{tab:06-spaces}
+\end{table}
+
+\section{Separability}
+
+\begin{definition}[Separable space]
+\label{def:06-separable}
+A space $X$ with a distance is separable\idx{separable} when there is a countable set $D\subseteq X$ such that for every $x$ in $X$ and every $\varepsilon>0$ some $d$ in $D$ satisfies $d(x,d)<\varepsilon$.
+\end{definition}
+
+The reals are separable: $\Q$ is countable by Chapter~\ref{ch:01}, and between any two reals lies a rational by Chapter~\ref{ch:02}.
+
+\begin{theorem}[$\ell^2$ is separable]
+\label{thm:06-l2-separable}
+The set of sequences whose entries have rational real and imaginary parts, only finitely many of them different from zero, is countable and lies dense in $\ell^2$.
+\end{theorem}
+\begin{proof}
+The set is a countable union over $N$ of the sets of $N$-tuples of such numbers, each of which is countable, so it is countable. Let $\psi$ be in $\ell^2$ and $\varepsilon>0$. The partial sums of $\sum_n\abs{\psi_n}^2$ converge, so there is $N$ with $\sum_{n>N}\abs{\psi_n}^2<\varepsilon^2/4$. Choose numbers $q_1,\dots,q_N$ with rational real and imaginary parts and $\abs{q_i-\psi_i}<\varepsilon/(2\sqrt{N})$, and let $q$ be the sequence $(q_1,\dots,q_N,0,0,\dots)$. Then
+\[
+\norm{\psi-q}^2=\sum_{n\le N}\abs{\psi_n-q_n}^2+\sum_{n>N}\abs{\psi_n}^2<\tfrac14\varepsilon^2+\tfrac14\varepsilon^2<\varepsilon^2 .
+\]
+So every point of $\ell^2$ is within $\varepsilon$ of the countable set.
+\end{proof}
+
+The space $L^2([0,1])$ is separable as well. The polynomials whose coefficients have rational real and imaginary parts are countable, and they lie dense in $L^2([0,1])$. The steps are three. A function in $L^2$ is approximated in the mean by a continuous function; a continuous function on $[0,1]$ is approximated uniformly by polynomials (the Weierstrass approximation theorem, quoted here and not proved); and the coefficients of a polynomial may be replaced by such rational ones without moving it on $[0,1]$ by more than a prescribed amount, since $[0,1]$ is bounded. A uniform approximation is an approximation in the mean, because $\int_0^1\abs{f}^2\dd x$ is at most the square of the supremum of $\abs{f}$. So the countable set of rational polynomials meets every ball of every radius around every point.
+
+\section{Closed subspaces and the closest point}
+
+\begin{definition}[Closed subspace]
+\label{def:06-closed}
+A subspace $M$ of a normed space is closed if every sequence with terms in $M$ which converges in the ambient space has its limit in $M$.
+\end{definition}
+
+$c_{00}$ is a subspace of $\ell^2$ and is not closed, and it has no closest-point property. The failure is the reason the next chapter states its projection theorem for closed subspaces.
+
+\begin{theorem}
+\label{thm:06-no-closest}
+Let $M=c_{00}\subset\ell^2$ and let $\psi=(1,1/2,1/3,\dots)$. Then $\psi\in\ell^2$, the distance from $\psi$ to $M$ is $0$, and no element of $M$ is closest to $\psi$.
+\end{theorem}
+\begin{proof}
+$\psi$ lies in $\ell^2$ as in the remark above, and $M$ is closed under addition and scaling because a finite list of non-zero coordinates stays finite. The truncations $\psi^{(k)}$ belong to $M$ and satisfy $\norm{\psi-\psi^{(k)}}^2=\sum_{n>k}1/n^2\to0$, so the infimum of $\norm{\psi-\eta}$ over $\eta$ in $M$ is $0$. If some $\eta$ in $M$ had $\norm{\psi-\eta}=0$ then $\psi=\eta$ would lie in $M$, but every coordinate of $\psi$ is non-zero. So no element of $M$ is closest to $\psi$.
+\end{proof}
+
+In Chapter~\ref{ch:05} a finite-dimensional subspace had a closest point, because it had a finite orthonormal basis and the projection was a finite sum. An infinite list of orthonormal vectors produces an infinite sum, and the limit of its partial sums lies in the subspace only when the subspace is closed. That is what the limit notion was introduced for: the projection theorem of Chapter~\ref{ch:07} asserts that every closed subspace of a complete space has a closest point, and Theorem~\ref{thm:06-no-closest} shows that closedness cannot be dropped.
+
+\begin{history}
+Section 3 of the 1932 text, Abstract Hilbert Space, assumes on its first pages that the space is complete: a Cauchy sequence of vectors is required to have a limit in the space. The projection theorem proved there, that a closed linear subspace contains a unique vector of smallest distance from a given vector, is false without the assumption, and it is likewise false for a subspace that is not closed. In finite dimension both requirements cost nothing, because a finite-dimensional space with an inner product is $\C^n$ in orthonormal coordinates and every subspace is closed. The length of the section is the price of the infinite dimension, where completeness and closedness are hypotheses to be checked.
+\end{history}
+
+\begin{warning}
+The Cauchy condition says that the terms of a sequence are close to one another, and it is tempting to conclude that they approach a point, since the differences shrink. Nothing in the definition produces the point. In $\Q$ the decimal truncations of the square root of two are Cauchy and have no rational limit (Theorem~\ref{thm:06-Q-not-complete}). A space in which every Cauchy sequence converges is complete, and completeness is a hypothesis on the space, not a consequence of the definition. A normed space can fail it: the space of finitely supported sequences in $\ell^2$, with the norm inherited from $\ell^2$, is a normed space that is not complete.
+\end{warning}
+
+\begin{takeaway}
+A sequence converges when its terms eventually stay within every prescribed distance of a point, and a limit is unique. A sequence is Cauchy when its terms eventually stay close to one another; every convergent sequence is Cauchy, and the converse is the definition of completeness. The rationals are not complete, the reals are, and so are $\C^n$, $\ell^2$ and $L^2$; the finitely supported sequences are not. In a Banach space an absolutely convergent series converges. A subspace that is not closed has no closest-point theorem, which is the next chapter's reason for requiring closedness.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:06.1} From the definition of a Cauchy sequence, show that $(1/n)$ and $(1/\sqrt n)$ are Cauchy in $\R$.
+\item\label{ex:06.2} Show that the partial sums of $\sum_{n\ge1}1/n^2$ form a Cauchy sequence, by comparing $1/n^2$ with $1/(n(n-1))$.
+\item\label{ex:06.3} Let $a_n=\sum_{k=0}^{n}1/k!$. Show that $(a_n)$ is Cauchy in $\Q$ and that its limit is not rational.
+\item\label{ex:06.4} Show that $\ell^2$ is closed under addition, using $\abs{\psi_n+\phi_n}^2\le2\abs{\psi_n}^2+2\abs{\phi_n}^2$.
+\item\label{ex:06.5} Show that the sequence $(1/\sqrt n)$ is not in $\ell^2$, and that $(1/n)$ is in $\ell^2$.
+\item\label{ex:06.6} Sum the geometric series $\sum_{n\ge0}(2/3)^n$ from the formula for its partial sums.
+\end{exercises}

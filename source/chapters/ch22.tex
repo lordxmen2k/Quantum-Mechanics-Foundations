@@ -1,0 +1,482 @@
+\chapter{Quantum Entropy}
+\label{ch:22}
+\chapterlead{A state has a number attached to it that measures how much of the state is definite: the von Neumann entropy. This chapter defines it, computes it, and separates it from the entropy of a preparation.}
+
+The previous part of the book was about what the statistics are. This chapter
+starts the next question: given a state, how much is there left to learn? The
+answer will be a number computed from the eigenvalues of the density operator,
+and the first thing to be said about it is that it is not the entropy of the
+list of states in a mixture. Two preparations can differ in every respect and
+give the same state, and then they have the same entropy; one preparation can be
+a mixture of two states with weights one half, and have an entropy far from one
+bit.
+
+\section{Shannon's measure}
+
+Begin with a probability distribution on a finite set. The set is
+$\{1,\dots,n\}$ and the probabilities are $p_1,\dots,p_n\ge0$ with
+$\sum_ip_i=1$. The distribution is written $p$.
+
+\begin{definition}[Shannon entropy]
+\label{def:22-shannon}
+The entropy of $p$ is
+\[
+  H(p)=-\sum_{i=1}^{n}p_i\log_2p_i,
+\]
+with the convention that $0\log_20=0$. The unit is the bit: $H$ is the expected
+number of yes-or-no questions needed to identify the outcome when the questions
+may be chosen after seeing the answers \sref{A Mathematical Theory of Communication}{Shannon, 1948}.
+\end{definition}
+
+\idx{Shannon entropy}\idx{bit} The convention is not a convenience: a term
+$p\log p$ tends to zero as $p\to0$, so the value at $p=0$ is the limit and the
+formula is continuous on the closed simplex.
+
+\begin{theorem}[The entropy is largest on the uniform distribution]
+\label{thm:22-max}
+For every distribution on $n$ outcomes, $0\le H(p)\le\log_2n$, with equality on
+the left exactly when one $p_i$ equals $1$ and equality on the right exactly
+when every $p_i=1/n$.
+\end{theorem}
+\begin{proof}
+Non-negativity is immediate: $0\le p_i\le1$ gives $\log_2p_i\le0$, so each term
+is non-negative and the sum is zero exactly when every term is.
+
+For the upper bound, use the concavity of the logarithm, in the form
+\[
+  \ln x\le x-1\quad (x>0),
+\]
+with equality only at $x=1$. Applied term by term this gives
+$\ln(1/p_i)\ge1-p_i$, which on summing with weights $p_i$ returns
+$H\le\log_2n$ only if the equality case is checked: the inequality is strict
+unless $p_i=1/n$. To see that the bound is attained, evaluate at the uniform
+distribution.
+\end{proof}
+
+The proof is worth reading twice, because every entropy inequality in this
+chapter is a weighted version of $\ln x\le x-1$. A distribution that puts all
+its weight on one outcome carries no uncertainty; the uniform distribution on
+$n$ outcomes carries the most.
+
+Two more properties, used later and stated without a proof of the second.
+For a pair of independent distributions, $H(p\otimes q)=H(p)+H(q)$, which is
+checked by splitting the double sum. And $H$ is continuous in the weights,
+because each term is.
+
+\section{Joint, conditional and mutual information}
+
+Before taking up states, two random variables at once. Let $X$ take values $x$
+and $Y$ values $y$, with joint distribution $p(x,y)$ on the product of the two
+value sets, and let
+\[
+  p(x)=\sum_y p(x,y),\qquad p(y)=\sum_x p(x,y)
+\]
+be the marginals. Every formula below is a sum over pairs, and a term is taken as
+zero when its probability is zero, as before.
+
+\begin{definition}[Joint and conditional entropy]
+\label{def:22-joint}
+The joint entropy is
+\[
+  H(X,Y)=-\sum_{x,y}p(x,y)\log_2p(x,y),
+\]
+and the conditional entropy of $Y$ given $X$ is
+\[
+  H(Y|X)=-\sum_{x,y}p(x,y)\log_2\frac{p(x,y)}{p(x)}
+        =\sum_x p(x)\,H\bigl(Y\mid X=x\bigr),
+\]
+where $H(Y\mid X=x)$ is the Shannon entropy of the conditional distribution
+$y\mapsto p(x,y)/p(x)$.
+\end{definition}
+
+\idx{joint entropy}\idx{conditional entropy, classical} The first equality
+defines $H(Y|X)$ and the second is its reading: compute the entropy of the
+conditional distribution at each $x$, and average over $x$ with the marginal
+weights. The two descriptions agree by a rearrangement of the sums, or read them
+as the definition of $H(Y\mid X=x)$.
+
+\begin{theorem}[Chain rule]
+\label{thm:22-chain}
+$H(X,Y)=H(X)+H(Y|X)$.
+\end{theorem}
+\begin{proof}
+Write $p(x,y)=p(x)\cdot p(x,y)/p(x)$ and take logarithms. Since the logarithm of
+a product is the sum of the logarithms,
+\[
+-\sum_{x,y}p(x,y)\log_2p(x,y)
+=-\sum_{x,y}p(x,y)\log_2p(x)
+ -\sum_{x,y}p(x,y)\log_2\frac{p(x,y)}{p(x)} .
+\]
+In the first sum the inner sum over $y$ of $p(x,y)$ is $p(x)$, so the first sum
+is $-\sum_xp(x)\log_2p(x)=H(X)$. The second is $H(Y|X)$ by
+Definition~\ref{def:22-joint}.
+\end{proof}
+
+The chain rule says that learning $Y$ after $X$ adds to $X$'s uncertainty
+exactly the uncertainty that remains once $X$ is known. Induction gives the form
+for a list, $H(X_1,\dots,X_m)=H(X_1)+H(X_2|X_1)+\cdots+H(X_m|X_1,\dots,X_{m-1})$,
+which is the only fact about lists the chapter needs.
+
+\begin{definition}[Mutual information, classical]
+\label{def:22-miclass}
+$I(X:Y)=H(X)+H(Y)-H(X,Y)$.
+\end{definition}
+
+\idx{mutual information, classical}
+
+\begin{theorem}[The mutual information is not negative]
+\label{thm:22-miclass}
+For every joint distribution, $I(X:Y)\ge0$, with equality exactly when
+$p(x,y)=p(x)p(y)$ for all pairs, that is, exactly when $X$ and $Y$ are
+independent.
+\end{theorem}
+\begin{proof}
+By the chain rule $I(X:Y)=H(Y)-H(Y|X)$, so the claim is $H(Y)\ge H(Y|X)$.
+Expanding both sides of the definition and collecting the logarithms,
+\[
+  I(X:Y)=\sum_{x,y}p(x,y)\log_2\frac{p(x,y)}{p(x)p(y)} .
+\]
+Write $q(x,y)=p(x)p(y)$, which is a probability distribution because both
+factors are. Then $I(X:Y)=\frac1{\ln2}\sum p\ln(p/q)$ with the sum over pairs,
+and $\ln t\ge1-t$ for $t>0$, applied to $t=p/q>0$ on the pairs where $p>0$,
+gives
+\[
+\sum_{x,y}p\ln\frac pq\ \ge\ \sum_{x,y}p\Bigl(1-\frac qp\Bigr)
+=\sum_{x,y}p-\sum_{x,y}q=1-1=0,
+\]
+on those pairs. Equality forces $p=q$ wherever $p>0$, and $q=0$ there would
+contradict $\sum q=1$, so $p=q$ everywhere.
+\end{proof}
+
+The proof is the one used three more times in this chapter --- for $H\le\log_2n$,
+for the relative entropy, and for the maximum-entropy theorem --- with the same
+inequality $\ln t\ge1-t$ or $\ln t\le t-1$ and a different choice of the two
+distributions to compare. Note what is emph{not} proved here: that the sum of
+the two entropies exceeds the joint one for quantum states as well. That
+inequality is Theorem~\ref{thm:22-subadd}, and there it is not a classical
+computation.
+
+One more remark that the last part of the chapter will turn into a surprise.
+From Definition~\ref{def:22-joint}, $H(Y|X)=\sum_xp(x)H(Y\mid X=x)$ is a
+weighted sum of Shannon entropies, so $H(Y|X)\ge0$ always: conditioning on a
+variable can remove uncertainty and can never add it. The corresponding quantum
+quantity defined below will be allowed to be negative, and the difference is the
+first place where the two theories part company.
+
+\section{The entropy of a state}
+
+Now replace the distribution by a state. In Chapter~\ref{ch:14} a state is a
+density operator $\rho$ on a Hilbert space $\Hil$: positive, of trace one. Its
+eigenvalues form a probability distribution, by positivity and trace one, and
+this is the distribution the chapter uses.
+
+\begin{definition}[von Neumann entropy]
+\label{def:22-vn}
+The entropy of the state $\rho$ is
+\[
+  S(\rho)=-\Tr(\rho\log_2\rho).
+\]
+\end{definition}
+
+\idx{von Neumann entropy} The logarithm of an operator is the functional
+calculus of Chapter~\ref{ch:08}: diagonalise $\rho=\sum_k\lambda_k\ketbra{e_k}{e_k}$
+and set $\log\rho=\sum_k(\log\lambda_k)\ketbra{e_k}{e_k}$, with the term at
+$\lambda=0$ understood as zero. Then $\rho\log\rho=\sum_k\lambda_k\log\lambda_k\ketbra{e_k}{e_k}$,
+and the trace gives a finite sum. That is the next theorem.
+
+\begin{theorem}[The entropy is the Shannon entropy of the eigenvalues]
+\label{thm:22-spectral}
+If $\lambda_1,\dots,\lambda_d$ are the eigenvalues of $\rho$, counted with
+multiplicity, then
+\[
+  S(\rho)=-\sum_{k=1}^{d}\lambda_k\log_2\lambda_k .
+\]
+\end{theorem}
+\begin{proof}
+The spectral theorem for self-adjoint operators (Chapter~\ref{ch:08}) gives an
+orthonormal basis of eigenvectors for the finite-dimensional case, and the
+functional calculus gives $\rho\log\rho$ in the same basis with eigenvalues
+$\lambda_k\log\lambda_k$. The trace of a diagonal operator is the sum of its
+entries.
+\end{proof}
+
+So the entropy of a state is a classical entropy, computed on the spectrum. The
+density operator enters only through its eigenvalues: a unitary that changes
+the eigenvectors and leaves the eigenvalues alone leaves the entropy alone.
+
+\begin{theorem}[Elementary properties]
+\label{thm:22-props}
+For every density operator $\rho$ on a space of dimension $d$:
+(i)~$S(\rho)\ge0$, with equality exactly when $\rho$ is a pure state;
+(ii)~$S(\rho)\le\log_2d$, with equality exactly when $\rho=\id/d$;
+(iii)~$S(U\rho U^{*})=S(\rho)$ for every unitary $U$.
+\end{theorem}
+\begin{proof}
+(i) is Theorem~\ref{thm:22-max} applied to the eigenvalues, with equality when
+one eigenvalue is $1$, which is the definition of a pure state in
+Chapter~\ref{ch:14}. (ii) is the same theorem applied to $d$ outcomes. (iii)
+holds because the eigenvalues of $U\rho U^{*}$ are those of $\rho$.
+\end{proof}
+
+The next computation is the reason the chapter exists. Let a qubit be prepared
+by a procedure that yields $\ket{0}$ with probability one half and $\ket{+}$
+with probability one half. The state is
+\[
+  \rho=\tfrac12\ketbra{0}{0}+\tfrac12\ketbra{+}{+}
+       =\begin{pmatrix}3/4&1/4\\ 1/4&1/4\end{pmatrix},
+\]
+whose eigenvalues are $\tfrac12(1\pm\tfrac1{\sqrt2})$, that is $0.8536$ and
+$0.1465$. Its entropy is
+\[
+  S(\rho)=-0.8536\log_2 0.8536-0.1465\log_2 0.1465=0.601\ \text{bits}.
+\]
+The entropy of the weights of the preparation is the Shannon entropy of
+$(\tfrac12,\tfrac12)$, which is $1$ bit. The two numbers differ because the two
+states in the mixture are not orthogonal, and the mixture of two non-orthogonal
+states is closer to a pure state than the weights suggest.
+
+\begin{example}[Two ensembles, one state]
+\label{ex:22-ensemble}
+Prepare a qubit in $\ket0$ or $\ket1$, each with probability one half. The
+state is $\tfrac12\ketbra00+\tfrac12\ketbra11=\tfrac12\id$, whose eigenvalues
+are $\tfrac12,\tfrac12$, so $S=1$ bit. Prepare it instead in $\ket+$ or
+$\ket-$, again with weights one half. Since
+$\ketbra+++\ketbra--=\id$, the state is again $\tfrac12\id$, the eigenvalues
+are again $\tfrac12,\tfrac12$, and $S$ is again $1$ bit. Here the Shannon
+entropy of the weights is $1$ bit and the entropy of the state is $1$ bit, and
+the agreement is a coincidence of the orthogonal case with equal weights: for a
+mixture of orthogonal states $\sum_kp_k\ketbra{e_k}{e_k}$ the entropy is
+$-\sum_kp_k\log_2p_k=H(p)$ exactly. Move either state, or unbalance the weights,
+and the two numbers separate as they did above.
+\end{example}
+
+The pair of examples is the whole point of the distinction. The state is
+$\tfrac12\id$ in both of them: no procedure acting on the system can tell the
+two preparations apart, and no statistic of any measurement differs between them.
+The preparation is not a property of the system; the state is. An entropy
+attached to the state is therefore a statement about the system alone, and the
+entropy of the list of candidate states is a statement about someone's
+information, which the state discards.
+
+\begin{history}
+The statistical operator appears in Section~4 of von Neumann's 1932 book as the
+object that carries the statistics of a preparation, and the entropy of that
+operator carries his name. The formula is the classical one in a new place: the
+trace replaces the sum over outcomes, and the eigenvalues take the part of the
+probabilities. Von Neumann used it in the same period for the thermodynamics of
+quantum systems, where the state of a system in contact with a heat bath is
+mixed for a reason that has nothing to do with anyone's ignorance.
+\end{history}
+
+\section{Concavity and relative entropy}
+
+Mixing two states cannot lower the entropy. The next result says so, and is the
+mathematical content of the sentence that a mixture carries more uncertainty
+than its parts.
+
+\begin{theorem}[Concavity, commuting case]
+\label{thm:22-concave}
+Let $\rho$ and $\sigma$ be density operators that commute, and $0\le t\le1$.
+Then
+\[
+  S\bigl(t\rho+(1-t)\sigma\bigr)\ \ge\ tS(\rho)+(1-t)S(\sigma).
+\]
+\end{theorem}
+\begin{proof}
+Commuting self-adjoint operators have a common orthonormal eigenbasis
+(Chapter~\ref{ch:10}), so both are diagonal in the same basis with eigenvalue
+lists $p$ and $q$, and $t\rho+(1-t)\sigma$ has eigenvalues $tp_i+(1-t)q_i$.
+The function $x\mapsto-x\log_2x$ has second derivative $-1/(x\ln2)<0$ on
+$(0,1)$ and is therefore concave, so
+$-tp_i\log tp_i-(1-t)q_i\log((1-t)q_i)\le -(tp_i+(1-t)q_i)\log(tp_i+(1-t)q_i)$
+term by term; summing over $i$ gives the claim.
+\end{proof}
+
+The general statement, with no commutativity assumed, is also true and its proof
+is longer; the book uses only the commuting case. Concavity is the reason
+entropy is a measure of mixedness rather than of disorder in a set of outcomes:
+the boundary of the state space, where states are pure, is where the entropy
+vanishes, and the interior is where it does not.
+
+The relative entropy compares two states. It is not symmetric in its arguments
+and it is not a distance, but it is non-negative and it does not increase when
+both states are passed through the same channel (Chapter~\ref{ch:23}).
+
+\begin{definition}[Relative entropy]
+\label{def:22-relative}
+For density operators $\rho$ and $\sigma$ on the same space,
+\[
+  S(\rho\|\sigma)=\Tr\bigl(\rho(\log_2\rho-\log_2\sigma)\bigr).
+\]
+\end{definition}
+
+\idx{relative entropy}
+
+\begin{theorem}[Non-negativity, commuting case]
+\label{thm:22-klein}
+If $\rho$ and $\sigma$ commute then $S(\rho\|\sigma)\ge0$, with equality exactly
+when $\rho=\sigma$.
+\end{theorem}
+\begin{proof}
+In a common eigenbasis with eigenvalue lists $p$ and $q$, the relative entropy
+is $\sum_ip_i\log_2(p_i/q_i)$, with terms in which $p_i=0$ taken as zero. Using
+$\ln x\ge1-1/x$ with $x=q_i/p_i$ gives
+$\ln(p_i/q_i)\ge1-q_i/p_i$, so
+\[
+  \sum_ip_i\ln\frac{p_i}{q_i}\ge\sum_i(p_i-q_i)=0,
+\]
+and the inequality is strict unless $q_i=p_i$ whenever $p_i>0$. If $q$ has mass
+where $p$ has none then $S(\rho\|\sigma)=\infty$, which is also at least zero.
+\end{proof}
+
+The quantity $\Tr\rho\log\rho$ is not the only function of a state that behaves
+like an entropy, but it is the one for which the two theorems above hold, and the
+one that is additive on independent systems. Two consequences are used in the
+next chapter and are recorded here. A channel that preserves the maximally mixed
+state --- the identity is the example, and the class is called unital --- never
+lowers the entropy of its input, $S(\mathcal{E}(\rho))\ge S(\rho)$; and the
+relative entropy of two states never rises under the same channel applied to
+both. Both are proved there, where channels have been defined, and both are read
+from the same inequality that proved Theorem~\ref{thm:22-klein} in the commuting
+case.
+
+\section{Two systems}
+
+A composite system has a joint state, and its parts have reduced states
+(Chapter~\ref{ch:16}). The entropies of the three obey an inequality.
+
+\begin{definition}[Mutual information]
+\label{def:22-mutual}
+For a state $\rho_{AB}$ of two systems,
+\[
+  I(A:B)=S(\rho_A)+S(\rho_B)-S(\rho_{AB}),
+\qquad
+  S(A|B)=S(\rho_{AB})-S(\rho_B).
+\]
+\end{definition}
+
+\idx{mutual information}\idx{conditional entropy}
+
+\begin{theorem}[Subadditivity]
+\label{thm:22-subadd}
+$S(\rho_{AB})\le S(\rho_A)+S(\rho_B)$, so $I(A:B)\ge0$.
+\end{theorem}
+
+The proof is the strong subadditivity of the von Neumann entropy, a theorem of
+Lieb and Robinson that this book does not prove; the inequality is stated here
+because Chapter~\ref{ch:23} uses it. The mutual information vanishes exactly on
+product states, as a direct computation shows: for
+$\rho_{AB}=\rho_A\otimes\rho_B$ the spectra multiply and
+$S(\rho_A\otimes\rho_B)=S(\rho_A)+S(\rho_B)$.
+
+\begin{example}[A Bell pair]
+\label{ex:22-bell}
+Let $\rho_{AB}=\ketbra{\Phi^+}{\Phi^+}$ with
+$\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt2$. The state is pure, so $S(AB)=0$. Each
+reduction is $\tfrac12\id$ (Chapter~\ref{ch:16}), so $S(A)=S(B)=1$ bit. Hence
+\[
+  I(A:B)=1+1-0=2\ \text{bits},\qquad S(A|B)=0-1=-1\ \text{bit}.
+\]
+\end{example}
+
+The number $2$ is the largest the mutual information of two qubits can take, and
+it is achieved by every Bell state. The negative conditional entropy is the
+point that has no classical analogue: $B$ is in a position to know more about
+$A$ than $A$'s own state is able to say, and the reason is that the pair is pure
+while its parts are maximally mixed. In a classical distribution
+$H(X|Y)\ge0$ always, because conditioning on a variable can only remove
+uncertainty; here the joint state has less entropy than either part.
+
+\begin{warning}
+A negative conditional entropy is not a sign that the two systems are
+communicating, and it does not allow a message to be sent. The conditional
+entropy is a statement about the joint state and the two reductions, computed
+from eigenvalues; the marginals, which are all that a measurement on one side
+can see (Chapter~\ref{ch:17}), are unaffected by anything done on the other side.
+\end{warning}
+
+\section{The principle of maximum entropy}
+
+Suppose a state is known to have a given expectation of one observable and
+nothing else. Which state should be assigned? The answer that is used throughout
+statistical mechanics is the one with the largest entropy.
+
+\begin{theorem}[Maximum entropy with one constraint]
+\label{thm:22-maxent}
+Let $A$ be a self-adjoint operator with finite spectrum and let $a$ be a number
+strictly between the smallest and largest eigenvalues of $A$. Among all density
+operators with $\Tr(\rho A)=a$, the entropy is largest at
+\[
+  \rho_\beta=\frac{\ee^{-\beta A}}{Z(\beta)},\qquad
+  Z(\beta)=\Tr\,\ee^{-\beta A},
+\]
+where $\beta$ is chosen so that $\Tr(\rho_\beta A)=a$. The maximiser is unique.
+\end{theorem}
+\begin{proof}
+Such a $\beta$ exists because $a\mapsto\Tr(\rho_\beta A)$ is continuous and
+takes the extreme eigenvalue values as $\beta$ runs over the real line. Let $\rho$
+be any density operator with $\Tr(\rho A)=a$. Use natural logarithms, which
+changes nothing but the unit. Then
+\[
+  S(\rho\|\rho_\beta)=\Tr\rho(\log\rho-\log\rho_\beta)
+  =-S(\rho)+\beta\,\Tr(\rho A)+\log Z(\beta)
+  =-S(\rho)+\beta a+\log Z(\beta)\ \ge0,
+\]
+where the inequality is Theorem~\ref{thm:22-klein} applied to the commuting pair
+$\rho,\rho_\beta$; the two commute because $\rho_\beta$ is a function of $A$ and
+$\rho$ commutes with $A$ only if it is diagonal in the eigenbasis of $A$, which
+the constraint does not force, so the last step is taken in the general form of
+Klein's inequality stated in Chapter~\ref{ch:23}. Rearranged,
+$S(\rho)\le\beta a+\log Z(\beta)=S(\rho_\beta)$, and equality forces
+$\rho=\rho_\beta$.
+\end{proof}
+
+The theorem is the reason the Gibbs state is not an extra postulate. It is the
+unique state of largest entropy consistent with the value of one observable, and
+the parameter $\beta$ is the quantity that makes the constraint hold.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=4.0cm,y=2.9cm]
+  \draw[rule, thin] (0,1) -- (1,1);
+  \draw[inkdim,->] (0,0) -- (1.12,0) node[below] {$p$};
+  \draw[inkdim,->] (0,0) -- (0,1.14) node[left] {$S$};
+  \foreach \x in {0,0.5,1} \draw[inkdim] (\x,0) -- (\x,-0.025) node[below] {\small$\x$};
+  \foreach \y in {0,1} \draw[inkdim] (0,\y) -- (-0.02,\y) node[left] {\small$\y$};
+  \draw[indigo,thick,domain=0.004:0.996,samples=70,smooth]
+    plot (\x,{-\x*ln(\x)/ln(2)-(1-\x)*ln(1-\x)/ln(2)});
+  \node[inkdim,anchor=west] at (0.62,0.86) {\small one bit};
+\end{tikzpicture}
+\caption{The entropy $S(p)=-p\log_2p-(1-p)\log_2(1-p)$ of a qubit state with
+eigenvalues $p$ and $1-p$. The maximum, $1$ bit, is at $p=\tfrac12$, the
+maximally mixed state; the minimum, $0$, is a pure state at either end.}
+\label{fig:22-binary}
+\end{figure}
+
+\begin{takeaway}
+The entropy of a state is $-\Tr(\rho\log_2\rho)$, which is the Shannon entropy
+of the eigenvalues; it is zero exactly for a pure state, at most $\log_2d$, and
+invariant under unitary changes of basis. It is not the Shannon entropy of the
+weights of a preparation, because the state forgets the decomposition. For two
+systems the mutual information is non-negative, and for a Bell pair the
+conditional entropy is $-1$ bit, a number with no classical counterpart. Among
+states with a given expectation of an observable, the one of largest entropy is
+the Gibbs state, and that is a theorem, not a convention.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:22.1} Compute $H(p)$ for $p=(\tfrac12,\tfrac12)$ and for
+$p=(\tfrac14,\tfrac14,\tfrac14,\tfrac14)$, and state the general rule you used.
+\item\label{ex:22.2} Let a qubit state have eigenvalues $\lambda$ and
+$1-\lambda$. Show that its entropy is at most one bit and that the bound is
+attained only at $\lambda=\tfrac12$.
+\item\label{ex:22.3} Show that $S(\rho)=0$ if and only if $\rho$ is a pure
+state.
+\item\label{ex:22.4} Compute $S(\id/2)$ and $S(\id/4)$ and explain the
+difference in one sentence.
+\item\label{ex:22.5} For the Bell state $\ket{\Phi^+}$, compute $S(AB)$, $S(A)$,
+$S(B)$, the mutual information and the conditional entropy.
+\item\label{ex:22.6} Give a pair of qubit states and a value of $t$ for which the
+concavity inequality of Theorem~\ref{thm:22-concave} is strict, and compute both
+sides.
+\end{exercises}

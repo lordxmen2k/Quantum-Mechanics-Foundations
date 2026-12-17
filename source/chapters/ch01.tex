@@ -1,0 +1,252 @@
+\chapter{What a Set Is}
+\label{ch:01}
+\chapterlead{A theory whose states are vectors must first say what a vector is a member of. This chapter fixes the vocabulary of sets, relations, functions and counting on which the mathematics of Part I is built.}
+
+\section{Why the book starts with a set}
+
+The postulates of quantum mechanics, in the form this book takes them over, speak of unit vectors in a Hilbert space. Each word in that sentence has a date: membership is fixed in this chapter, vector spaces in Chapter~\ref{ch:04}, inner products in Chapter~\ref{ch:05}, completeness in Chapter~\ref{ch:06}, and the space itself in Chapter~\ref{ch:07}. The order is not arbitrary. A vector is a member of a set before it is anything else, and a theorem about vectors is proved by taking members, forming subsets and choosing elements.
+
+The programme is von Neumann's. The third section of his 1932 book opens with an abstract set of points and puts the geometry on top of it afterwards \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}. Before the points form a Hilbert space they are a set, and the operations the theory will perform on them, passing to subsets, taking the closed span of a family, forming the orthogonal complement, are operations on a set.
+
+This chapter is not a foundation of mathematics. It does not ask what a set is, and it does not derive the rules of set theory from axioms in the style of a treatise on logic. Membership is taken as primitive: there are objects called sets, and for an object $x$ and a set $A$ the assertion $x\in A$ is either true or false. The chapter states the rules that are used and proves the elementary facts that are used often enough to be worth checking once.
+
+\idx{set}
+
+\section{Membership and specification}
+
+Two sets are the same when they have the same members. This is the axiom of extensionality, and it is the only way the book proves that two sets are equal.
+
+\begin{axiom}[Extensionality]\label{ax:01-ext}
+Sets $A$ and $B$ are equal if and only if every member of $A$ is a member of $B$ and every member of $B$ is a member of $A$.
+\end{axiom}
+
+The second rule says which sets may be named. Given a set $A$ and a property that each object either has or lacks, there is a set whose members are exactly the members of $A$ that have the property.
+
+\begin{axiom}[Specification]\label{ax:01-spec}
+Let $A$ be a set and let $P$ be a property. There is a set, written $\{x\in A : P(x)\}$, whose members are exactly those objects $x$ that belong to $A$ and have $P$.
+\end{axiom}
+
+The condition $x\in A$ is not decoration: every set named in this chapter is cut from a set already given. A set with no members exists, since specification applied to any set and the property $x\neq x$ produces one; extensionality makes it unique, and it is written $\emptyset$. A set with one member $a$ is written $\{a\}$.
+
+\begin{remark}[The antinomy]
+The collection of all sets that are not members of themselves leads to a contradiction: it is a member of itself if and only if it is not. Specification avoids the contradiction by refusing to form that collection: every set it names is cut from a set already given. Nothing more is said about it here.
+\end{remark}
+
+\section{Subsets and the operations on sets}
+
+\begin{definition}[Subset]\label{def:01-subset}
+Let $A$ and $B$ be sets. $A$ is a subset of $B$, written $A\subseteq B$, when every member of $A$ is a member of $B$. $A$ is a proper subset of $B$ when $A\subseteq B$ and $A\neq B$, written $A\subsetneq B$.
+\end{definition}
+
+Extensionality can now be read as a statement about subsets: $A=B$ exactly when $A\subseteq B$ and $B\subseteq A$. Two consequences are used without comment later. Every set is a subset of itself, and $\emptyset\subseteq A$ for every set $A$, because every member of $\emptyset$ is a member of $A$ and there are no members to check.
+
+\begin{definition}[Power set]\label{def:01-powerset}
+For a set $A$ the power set $\mathcal P(A)$ is the set whose members are exactly the subsets of $A$:
+\[
+  \mathcal P(A)=\{B : B\subseteq A\}.
+\]
+\end{definition}
+
+The axioms taken here provide the power set for every set $A$; the derivation from more primitive axioms is not given in this book. What the notation needs is the collection of all subsets, and that is what $\mathcal P(A)$ names.
+
+Fix a set $X$ for the rest of the section and call it the ambient set; all sets below are subsets of $X$. The union $A\cup B$ is the set of members of $A$ together with the members of $B$; the intersection $A\cap B$ is the set of objects that are members of both; the difference $A\setminus B$ is the set of members of $A$ that are not members of $B$; and the complement $A^{c}$ is $X\setminus A$, the set of members of $X$ that are not members of $A$. Each is obtained by specification from $X$, so each exists.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{The operations on subsets of a fixed set $X$, with the identities used later.}
+\label{tab:01-operations}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Operation & Member condition, and identities \\
+\midrule
+$A\cup B$ & $x\in A$ or $x\in B$; $A\cup\emptyset=A$, $A\cup X=X$, $A\cup A=A$ \\
+$A\cap B$ & $x\in A$ and $x\in B$; $A\cap\emptyset=\emptyset$, $A\cap X=A$ \\
+$A\setminus B$ & $x\in A$ and $x\notin B$; $A\setminus B=A\cap B^{c}$ \\
+$A^{c}$ & $x\in X$ and $x\notin A$; $(A^{c})^{c}=A$, $A\cup A^{c}=X$, $A\cap A^{c}=\emptyset$ \\
+Distributive & $A\cap(B\cup C)=(A\cap B)\cup(A\cap C)$, and the same with $\cup$ and $\cap$ exchanged \\
+De Morgan & $(A\cup B)^{c}=A^{c}\cap B^{c}$ and $(A\cap B)^{c}=A^{c}\cup B^{c}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{theorem}[De Morgan]\label{thm:01-demorgan}
+Let $A$ and $B$ be subsets of a set $X$. Then $(A\cup B)^{c}=A^{c}\cap B^{c}$ and $(A\cap B)^{c}=A^{c}\cup B^{c}$.
+\end{theorem}
+
+\begin{proof}
+An object belongs to $(A\cup B)^{c}$ exactly when it belongs to $X$ and not to $A\cup B$. To be outside $A\cup B$ is the same as being in neither $A$ nor $B$, which is the same as belonging to $A^{c}$ and to $B^{c}$, that is, to $A^{c}\cap B^{c}$. The two sides of the first identity therefore have the same members, so they are equal by extensionality. For the second identity the same reasoning runs with union and intersection exchanged: an object fails to be in $A\cap B$ exactly when it fails to be in $A$ or fails to be in $B$, which is membership of $A^{c}\cup B^{c}$. Alternatively, put $A^{c}$ and $B^{c}$ for $A$ and $B$ in the first identity, obtain $(A^{c}\cup B^{c})^{c}=A\cap B$, and take complements of both sides.
+\end{proof}
+
+\idx{De Morgan law}
+\idx{subset}
+
+\section{Ordered pairs, products and relations}
+
+The set $\{a,b\}$ does not remember which member came first. Order has to be coded into a set in a way that extensionality can read back.
+
+\begin{definition}[Ordered pair]\label{def:01-pair}
+For objects $a$ and $b$ the ordered pair is the set $(a,b)=\{\{a\},\{a,b\}\}$.
+\end{definition}
+
+\begin{theorem}\label{thm:01-pair}
+$(a,b)=(c,d)$ if and only if $a=c$ and $b=d$.
+\end{theorem}
+
+\begin{proof}
+If $a=c$ and $b=d$ the two sets are equal. Suppose $(a,b)=(c,d)$ as sets. If $a=b$, the left side has the single member $\{a\}$; the right side then has the single member $\{c\}$, so $\{c\}=\{c,d\}=\{a\}$, hence $a=c=d=b$. If $a\neq b$, the left side has two distinct members $\{a\}$ and $\{a,b\}$; the right side must then also have two distinct members, so $c\neq d$. Since $\{a\}$ is a member of the right side, either $\{a\}=\{c\}$, which gives $a=c$, or $\{a\}=\{c,d\}$, which forces $c=d=a$ and contradicts $c\neq d$. Thus $a=c$. Now $\{a,b\}$ is a member of the right side and cannot equal $\{c\}=\{a\}$, so $\{a,b\}=\{c,d\}=\{a,d\}$, and $b=d$.
+\end{proof}
+
+For sets $A$ and $B$ the Cartesian product is
+\[
+  A\times B=\{(a,b) : a\in A,\ b\in B\}.
+\]
+A relation from $A$ to $B$ is a subset of $A\times B$. Its domain is the set of $a\in A$ for which some $b\in B$ has $(a,b)$ in the relation; its range is the set of $b\in B$ for which some $a\in A$ has $(a,b)$ in the relation. Nothing more is meant by a relation here: equality, order on the numbers, and the function of the next section are all subsets of a product.
+
+\idx{ordered pair}
+\idx{Cartesian product}
+
+\section{Equivalence relations and partitions}
+
+\begin{definition}[Equivalence relation]\label{def:01-equivalence}
+A relation $R$ on a set $A$ is reflexive when $(a,a)\in R$ for every $a\in A$; symmetric when $(a,b)\in R$ implies $(b,a)\in R$; transitive when $(a,b)\in R$ and $(b,c)\in R$ imply $(a,c)\in R$. It is an equivalence relation when it has all three properties. It is convenient to write $a\sim b$ for $(a,b)\in R$, and to call $[a]=\{x\in A : x\sim a\}$ the class of $a$.
+\end{definition}
+
+\begin{definition}[Partition]\label{def:01-partition}
+A partition of a set $A$ is a set $\Pi$ of subsets of $A$ such that every member of $\Pi$ is non-empty, any two distinct members of $\Pi$ have empty intersection, and every element of $A$ belongs to some member of $\Pi$.
+\end{definition}
+
+\begin{theorem}\label{thm:01-partition}
+An equivalence relation on a set $A$ determines a partition of $A$ whose blocks are the classes, and every partition of $A$ arises in this way from exactly one equivalence relation.
+\end{theorem}
+
+\begin{proof}
+Let $\sim$ be an equivalence relation and let $\Pi=\{[a]:a\in A\}$. Each class is non-empty, since $a\sim a$ puts $a$ in $[a]$, and every $a$ lies in $[a]$, so the union of $\Pi$ is $A$. Suppose $[a]$ and $[b]$ have a common element $z$. Then $a\sim z$ and $b\sim z$; symmetry gives $z\sim b$, and transitivity gives $a\sim b$. For any $x\in[a]$ we then have $x\sim a\sim b$, so $x\in[b]$; the same argument with $a$ and $b$ exchanged gives $[b]\subseteq[a]$. Hence $[a]=[b]$, and distinct classes are disjoint. So $\Pi$ is a partition.
+
+Conversely, let $\Pi$ be a partition of $A$ and define $R$ to consist of the pairs $(a,b)$ whose elements lie in the same member of $\Pi$. Each $a$ lies in some block, and only one, so $(a,a)\in R$ and $R$ is reflexive; symmetry and transitivity are immediate. The class of $a$ is the block of $\Pi$ that contains $a$: the elements equivalent to $a$ are exactly the elements of that block, since blocks are disjoint and cover $A$. If $\sim'$ is another equivalence relation with the same classes, then $a\sim' b$ holds exactly when $[a]'=[b]'$, which is the condition that $a$ and $b$ lie in the same block; so $\sim'$ is $R$. A partition therefore determines one equivalence relation.
+\end{proof}
+
+The set of classes is written $A/{\sim}$, a subset of $\mathcal P(A)$. Assigning each element to its class is a surjective function $A\to A/{\sim}$: the rational numbers are built by such a quotient in Chapter~\ref{ch:02}.
+
+\idx{equivalence relation}
+\idx{partition}
+
+\section{Functions}
+
+\begin{definition}[Function]\label{def:01-function}
+A function from $A$ to $B$ is a relation $f\subseteq A\times B$ such that every $a\in A$ appears in exactly one ordered pair in $f$: there is some $b\in B$ with $(a,b)\in f$, and this $b$ is unique. One writes $f\colon A\to B$ and $f(a)=b$. The set $A$ is the domain and $B$ the codomain. For $E\subseteq A$ the image is $f(E)=\{f(x):x\in E\}$; for $F\subseteq B$ the preimage is $f^{-1}(F)=\{x\in A:f(x)\in F\}$; the range of $f$ is $f(A)$.
+\end{definition}
+
+The symbol $f^{-1}(F)$ denotes a subset of the domain and is defined whether or not $f$ has an inverse; the inverse function, when it exists, is written with the same symbol and is distinguished by its argument being an element of the codomain.
+
+\begin{definition}[Injective, surjective, bijective]\label{def:01-injective}
+A function $f\colon A\to B$ is injective when $f(a)=f(a')$ implies $a=a'$; surjective when for every $b\in B$ there is $a\in A$ with $f(a)=b$; bijective when it is both. For $f\colon A\to B$ and $g\colon B\to C$ the composition is $g\circ f\colon A\to C$ with $(g\circ f)(a)=g(f(a))$.
+\end{definition}
+
+For infinite sets injection and surjection differ: $n\mapsto n+1$ is an injective map from $\N$ to $\N$ that misses $1$. This is why counting for infinite sets is done by explicit bijections.
+
+\begin{theorem}\label{thm:01-inverse}
+A function $f\colon A\to B$ is bijective if and only if there is a function $g\colon B\to A$ with $g\circ f=\id_A$ and $f\circ g=\id_B$.
+\end{theorem}
+
+\begin{proof}
+Suppose $f$ is bijective. Given $b\in B$, surjectivity provides an $a\in A$ with $f(a)=b$, and injectivity makes this $a$ unique. Let $g(b)$ be that element. Then $f(g(b))=b$, so $f\circ g$ is the identity on $B$; and $g(f(a))=a$ because $f(a)$ is the unique preimage of $f(a)$, so $g\circ f$ is the identity on $A$. Thus $g$ exists.
+
+Conversely, suppose such a $g$ exists. If $f(a)=f(a')$, applying $g$ gives $a=g(f(a))=g(f(a'))=a'$, so $f$ is injective. If $b\in B$, then $b=f(g(b))$ lies in the image of $f$, so $f$ is surjective. Hence $f$ is bijective. The map $g$ is unique: if $g'$ also satisfies the two identities, then $g'=g\circ\id_B=g\circ f\circ g'=\id_A\circ g'=g$.
+\end{proof}
+
+\idx{function}
+\idx{bijection}
+
+\section{Counting}
+
+$\N$ is the set $\{1,2,3,\dots\}$ of positive integers; its properties are the subject of Chapter~\ref{ch:02} and nothing here depends on more than the fact that one can count through it. A set $A$ has $n$ elements, for $n\in\N$, when there is a bijection from $A$ to $\{1,\dots,n\}$. A set is finite when this happens for some $n$, and infinite otherwise. The number $n$ is not allowed to depend on the bijection: this is the content of the pigeonhole principle.
+
+\begin{theorem}[Pigeonhole]\label{thm:01-pigeonhole}
+Let $m$ and $n$ be positive integers with $m>n$. There is no injective map from $\{1,\dots,m\}$ to $\{1,\dots,n\}$.
+\end{theorem}
+
+\begin{proof}
+Induction on $n$. For $n=1$ and $m>1$, the only map sends every element to $1$, so two elements have the same image. Suppose the statement holds for $n-1$ and let $f\colon\{1,\dots,m\}\to\{1,\dots,n\}$ with $m>n$ be injective. Put $k=f(m)$. Injectivity gives $f(i)\neq k$ for $i<m$, so $g(i)=f(i)$ if $f(i)<k$ and $g(i)=f(i)-1$ if $f(i)>k$ defines an injective map from $\{1,\dots,m-1\}$ to $\{1,\dots,n-1\}$: equal values of $g$ come from values of $f$ on the same side of $k$. The induction hypothesis gives $m-1\le n-1$, so $m\le n$, a contradiction.
+\end{proof}
+
+A set with $n$ elements and also $m$ elements has $n=m$: composing the two bijections gives a bijection between $\{1,\dots,n\}$ and $\{1,\dots,m\}$, which the pigeonhole principle forbids if the numbers differ. So $|A|$ is well defined on finite sets; it is the cardinality of $A$. Infinite sets are compared by bijections instead.
+
+\begin{definition}[Countable]\label{def:01-countable}
+A set $A$ is countably infinite when there is a bijection from $\N$ to $A$. It is countable when it is finite or countably infinite, and uncountable when it is not.
+\end{definition}
+
+The first countable sets beyond $\N$ itself are the products and the rationals. In the enumeration of $\N\times\N$ the pairs are listed along diagonals: first $(1,1)$, then the two pairs with $m+n=3$, then the three pairs with $m+n=4$, and so on. Every diagonal is finite, and a pair belongs to exactly one diagonal.
+
+\begin{theorem}\label{thm:01-nxn}
+$\N\times\N$ is countably infinite.
+\end{theorem}
+
+\begin{proof}
+For $k\ge1$ let $T_k=k(k+1)/2$. Define $\varphi(m,n)=T_{m+n-2}+m$. The pairs with $m+n=k+1$ are mapped by $\varphi$ to $T_{k-1}+1,\dots,T_{k-1}+k$, which are exactly the integers from $T_{k-1}+1$ to $T_k$: on one diagonal the map is $m\mapsto T_{k-1}+m$ and so is injective, and the intervals for different $k$ are disjoint and exhaust $\N$ because $T_0=0$ and $T_k=T_{k-1}+k$. Hence $\varphi$ is a bijection from $\N\times\N$ to $\N$, and its inverse is an enumeration of $\N\times\N$.
+\end{proof}
+
+Two facts about countable sets are used repeatedly. A subset $A$ of a countable set $X$ is countable: if $X$ is enumerated and $A$ is infinite, list the elements of $A$ in the order in which the enumeration meets them. The image of a countable set under a surjection $g\colon X\to Y$ is countable: sending $y$ to the least $n$ with $g(x_n)=y$ injects $Y$ into $\N$.
+
+\begin{theorem}\label{thm:01-z}
+$\Z$ and $\Z\times\N$ are countably infinite.
+\end{theorem}
+
+\begin{proof}
+List the integers as $0,1,-1,2,-2,\dots$: the map $f\colon\N\to\Z$ with $f(1)=0$, $f(2k)=k$ and $f(2k+1)=-k$ for $k\ge1$ is a bijection. Composing a bijection $\Z\to\N$ with a bijection $\N\to\N\times\N$ gives a bijection $\Z\times\N\to\N$, so $\Z\times\N$ is countable and infinite.
+\end{proof}
+
+\begin{theorem}\label{thm:01-q}
+$\Q$ is countably infinite.
+\end{theorem}
+
+\begin{proof}
+Every rational number has the form $a/b$ with $a\in\Z$ and $b\in\N$, so $h(a,b)=a/b$ is a surjection from $\Z\times\N$ onto $\Q$. By Theorem~\ref{thm:01-z} the domain is countable, hence so is its image. And $\Q$ is not finite: $n\mapsto n$ embeds $\N$ into it, and a finite list of naturals has a largest member.
+\end{proof}
+
+\idx{countable}
+
+The reals are not countable. The proof is Cantor's diagonal argument, and it is done first for infinite sequences of $0$s and $1$s, where the arithmetic is least likely to hide an error.
+
+\begin{theorem}[Cantor]\label{thm:01-cantor}
+Let $2^{\N}$ be the set of all infinite sequences $(s_1,s_2,\dots)$ with each $s_n\in\{0,1\}$. Then $2^{\N}$ is uncountable.
+\end{theorem}
+
+\begin{proof}
+Suppose, for contradiction, that $2^{\N}$ is countable. It is infinite, since the sequences that are $0$ except in one position are all distinct, so there is a bijection $\N\to2^{\N}$, that is, a list $s^{(1)},s^{(2)},\dots$ containing every sequence. Define $t$ by $t_n=1-s^{(n)}_n$: the $n$-th entry of $t$ is the opposite of the $n$-th entry of the $n$-th sequence in the list. Then $t$ is a sequence of $0$s and $1$s, so it appears in the list, say $t=s^{(k)}$. At the $k$-th position, $t_k=1-s^{(k)}_k=1-t_k$, which is impossible for a number that is $0$ or $1$. So no list contains every sequence and $2^{\N}$ is not countable.
+\end{proof}
+
+\begin{corollary}\label{cor:01-uncountable}
+Every interval of the form $(0,1)$ is uncountable, and so is $\R$.
+\end{corollary}
+
+\begin{proof}
+Define $\psi\colon2^{\N}\to(0,1)$ by $\psi(s)=\sum_{n\ge1}(1+s_n)10^{-n}$, a decimal with digits $1$ or $2$, hence a number between $1/9$ and $2/9$. If $s\neq s'$ first differ at index $k$, then $|\psi(s)-\psi(s')|\ge10^{-k}-10^{-k}/9>0$, since the tail beyond the $k$-th digit is at most $10^{-k}/9$. So $\psi$ is injective. If $(0,1)$ were countable, its subset $\psi(2^{\N})$ would be countable and then $2^{\N}$ would be, contradicting Theorem~\ref{thm:01-cantor}. Hence $(0,1)$ is uncountable, and so is $\R$.
+\end{proof}
+
+\idx{Cantor diagonal argument}
+
+\section{What Part I adds to a set}
+
+A set has members and nothing else. It has no addition, no distance between its points, no way of taking a limit. Everything that turns a set into the state space of a theory is structure added on top. Chapter~\ref{ch:04} adds an addition and a scaling by real or complex numbers, and the set becomes a vector space. Chapter~\ref{ch:05} adds an inner product, and the set acquires lengths, angles and orthogonality. Chapter~\ref{ch:06} requires that sequences which should converge do converge, and makes limits exist. Chapter~\ref{ch:07} puts the three together and names the result a Hilbert space. In each step the underlying object stays a set, and the theorems of each chapter are statements about its members. That is why the book begins here.
+
+\begin{history}
+Section~3 of the 1932 text is called Abstract Hilbert Space and runs from page 18 to page 101. Its first move is to take an abstract set of points and to declare that what follows will be built on it: an inner product, a norm, a distance, and a completeness requirement, in that order. The geometry is placed on top of the set rather than derived from any picture of arrows or waves. The word abstract is doing work in the title. The points are not given in advance as sequences or functions; they are elements of a set, and everything the theory says about them is said through the structure that Section~3 attaches to that set.
+\end{history}
+
+\begin{warning}
+Membership and inclusion are distinct relations, and writing one for the other is a common slip. The statement $A\subseteq B$ says that the members of $A$ are members of $B$; the statement $A\in B$ says that the set $A$ is itself one of the members of $B$. The two can have different truth values. For $A=\{1\}$ and $B=\{1,2\}$ we have $A\subseteq B$ but not $A\in B$. For $A=\{1\}$ and $B=\{\{1\},\{2\}\}$ we have $A\in B$ but not $A\subseteq B$, since $1$ is not a member of $B$. Inclusion is a comparison of two sets; membership relates an element to the set that contains it.
+\end{warning}
+
+\begin{takeaway}
+A set is fixed by its members, and every set named here is cut from one already given by a property. Order is coded by the ordered pair $\{\{a\},\{a,b\}\}$, so a relation is a set of ordered pairs and a function is a relation with one pair for each element of its domain. An equivalence relation splits a set into classes, and such a splitting is the same thing as a partition. A map is bijective exactly when it has an inverse. Counting extends by bijection: $\N\times\N$ and $\Q$ have the same size as $\N$, while $(0,1)$ does not, by the diagonal argument. A bare set has no addition, distance or limits.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:01.1} For sets $A$ and $B$, prove that $A\subseteq B$ if and only if $A\cup B=B$, and if and only if $A\cap B=A$.
+\item\label{ex:01.2} Let $A$ be a finite set with $n$ elements. Prove by induction on $n$ that $\mathcal P(A)$ has $2^{n}$ elements.
+\item\label{ex:01.3} Prove that the set of all finite subsets of $\N$ is countable. You may use that $\N\times\N$ is countable.
+\item\label{ex:01.4} Write down an explicit bijection from $\N$ to $\Z$, and check that it is a bijection.
+\item\label{ex:01.5} On the set $\{1,2,3,4,5,6\}$ define a relation by $a\sim b$ exactly when $a-b$ is divisible by $3$. Verify that it is an equivalence relation and list the partition it determines.
+\item\label{ex:01.6} Let $A$, $B$ and $C$ be sets. Prove that $A\times(B\cup C)=(A\times B)\cup(A\times C)$ and that $A\times(B\cap C)=(A\times B)\cap(A\times C)$.
+\end{exercises}

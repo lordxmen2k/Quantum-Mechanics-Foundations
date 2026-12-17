@@ -1,0 +1,280 @@
+\chapter{Entanglement}
+\label{ch:17}
+\chapterlead{A pure state of two systems need not be a product, and the statistics that separate the two cases are correlations of the pair. This chapter gives the criterion, computes the correlations of two qubits, reconstructs the argument of 1935 about completeness, and says what the correlations cannot be used for.}
+
+\section{Product states and entangled states}
+
+Chapter~\ref{ch:16} built the space $\Hil\otimes\mathcal{K}$ of two systems and the partial trace that reduces a state of the pair to a state of one part. The reduction answers every question that concerns one system alone. It does not answer every question about the pair: two states with the same reductions can make different predictions about a measurement that reads both systems and compares the outcomes.
+
+\begin{definition}[Product state, entangled state]
+\label{def:17-product}
+Let $\Hil$ and $\mathcal{K}$ be the Hilbert spaces of two systems. A unit vector $\Psi\in\Hil\otimes\mathcal{K}$ is a \emph{product state}\idx{product state} if $\Psi=\psi\otimes\phi$ for unit vectors $\psi\in\Hil$ and $\phi\in\mathcal{K}$, and \emph{entangled}\idx{entanglement} otherwise. A density operator $\rho$ on $\Hil\otimes\mathcal{K}$ is a product if $\rho=\rho_1\otimes\rho_2$ for density operators $\rho_1$ and $\rho_2$ of the two systems, and entangled otherwise.
+\end{definition}
+
+For a product every expectation of a product operator factors:
+\[
+  \langle A\otimes B\rangle
+  =\langle\psi\otimes\phi|A\otimes B\,|\psi\otimes\phi\rangle
+  =\langle\psi|A\psi\rangle\,\langle\phi|B\phi\rangle,
+\]
+and the same identity holds with $\rho_1\otimes\rho_2$ in place of the two pure states, by the trace form of the expectation. Entanglement is the failure of this factorisation for some pair $A\otimes B$.
+
+The distinction drawn in Definition~\ref{def:17-product} is a statement about the rank of a matrix and not a measure of how far one state lies from another. For $\varepsilon>0$ the vector
+\[
+  \Psi_\varepsilon=\frac{\ket{00}+\varepsilon\ket{11}}{\sqrt{1+\varepsilon^2}}
+\]
+is entangled: its coefficient matrix is diagonal with entries $(1,\varepsilon)/\sqrt{1+\varepsilon^2}$ and has rank two. As $\varepsilon\to0$ the vector $\Psi_\varepsilon$ tends to $\ket{00}$ in norm. No positive distance separates the entangled states from the product states, and the criterion is the discrete one of Corollary~\ref{cor:17-rank} rather than a size.
+
+\section{The Schmidt decomposition}
+
+Chapter~\ref{ch:16} expanded a vector of $\Hil\otimes\mathcal{K}$ in a product basis built from two fixed bases. The next theorem chooses the two bases so that the expansion has as few terms as possible.
+
+\begin{theorem}[Schmidt decomposition]
+\label{thm:17-schmidt}
+Let $\Hil$ and $\mathcal{K}$ be finite-dimensional and let $\Psi\in\Hil\otimes\mathcal{K}$ be a unit vector. Then there are an integer $r\ge1$, orthonormal families $\ket{a_1},\dots,\ket{a_r}$ in $\Hil$ and $\ket{b_1},\dots,\ket{b_r}$ in $\mathcal{K}$, and numbers $p_k>0$ with $\sum_kp_k=1$, such that
+\[
+  \Psi=\sum_{k=1}^r\sqrt{p_k}\,\ket{a_k}\ket{b_k}.
+\]
+The number $r$ is the rank of the coefficient matrix of $\Psi$, and $p_1,\dots,p_r$ are the non-zero eigenvalues of the reduced state $\rho_1=\Tr_2\ketbra{\Psi}{\Psi}$.
+\end{theorem}
+\begin{proof}
+Choose orthonormal bases $\ket{e_i}$ of $\Hil$ and $\ket{f_j}$ of $\mathcal{K}$, with $m$ and $n$ elements, and write
+\[
+  \Psi=\sum_{i,j}C_{ij}\,\ket{e_i}\ket{f_j}
+  =\sum_j\ket{\chi_j}\ket{f_j},\qquad \ket{\chi_j}=\sum_i C_{ij}\ket{e_i}.
+\]
+Let $T\colon\mathcal{K}\to\Hil$ be the linear map $T\ket{f_j}=\ket{\chi_j}$; its matrix in the two bases is $C$, so $\operatorname{rank}T=\operatorname{rank}C$, and $\Psi=\sum_jT\ket{f_j}\ket{f_j}$. The operator $T^{*}T$ on $\mathcal{K}$ is positive, so by the spectral theorem it has an orthonormal eigenbasis $\ket{b_1},\dots,\ket{b_n}$ with eigenvalues $s_k^2\ge0$. Expanding each $\ket{f_j}$ in that basis and using the linearity of $T$,
+\[
+  \Psi=\sum_j T\ket{f_j}\ket{f_j}
+  =\sum_k T\ket{b_k}\ket{b_k},
+\]
+and $\braket{Tb_k}{Tb_l}=\braket{b_k}{T^{*}Tb_l}=s_l^2\delta_{kl}$, so the vectors $T\ket{b_k}$ are mutually orthogonal with norms $s_k$. Discard the indices with $s_k=0$; let $r$ be the number that remain, and put $\ket{a_k}=T\ket{b_k}/s_k$ and $p_k=s_k^2$. Then
+\[
+  \Psi=\sum_{k=1}^r s_k\,\ket{a_k}\ket{b_k},\qquad \sum_{k=1}^rs_k^2=\norm{\Psi}^2=1.
+\]
+The number of non-zero $s_k^2$ is $\operatorname{rank}(T^{*}T)=\operatorname{rank}T=\operatorname{rank}C$, which gives the claim about $r$. For the last claim, the partial trace of $\ketbra{a_k}{a_l}\otimes\ketbra{b_k}{b_l}$ over the second system is $\ketbra{a_k}{a_l}\braket{b_l}{b_k}=\delta_{kl}\ketbra{a_k}{a_k}$, so $\rho_1=\sum_kp_k\ketbra{a_k}{a_k}$, whose non-zero eigenvalues are the $p_k$.
+\end{proof}
+
+\begin{corollary}[Entangled exactly when the rank exceeds one]
+\label{cor:17-rank}
+A unit vector $\Psi\in\Hil\otimes\mathcal{K}$ is a product state if and only if the rank of its coefficient matrix is one. If the rank is one, both reductions are pure; if the rank exceeds one, both reductions are mixed.
+\end{corollary}
+\begin{proof}
+If $r=1$ then $\Psi=\ket{a_1}\ket{b_1}$ is a product. Conversely, if $\Psi=\psi\otimes\phi$, choose orthonormal bases with $\ket{e_1}=\psi$ and $\ket{f_1}=\phi$; then $C_{11}=1$ and all other entries of $C$ vanish, so the rank is one. For the reductions, if $r=1$ then $\rho_1=\ketbra{a_1}{a_1}$ and $\rho_2=\ketbra{b_1}{b_1}$ are pure. If $r\ge2$ then $\rho_1=\sum_kp_k\ketbra{a_k}{a_k}$ has at least two non-zero eigenvalues, so $\rho_1^2\ne\rho_1$ and $\rho_1$ is mixed by Theorem~\ref{thm:14-pure}; the same argument applies to $\rho_2$.
+\end{proof}
+
+\section{The Bell states}
+
+Two qubits give the smallest case in which the rank can be two, and the following four states are the extreme case.
+
+\begin{definition}[Bell states]
+\label{def:17-bell}
+The four \idx{Bell states} of two qubits are
+\[
+  \ket{\Phi^{\pm}}=\frac{\ket{00}\pm\ket{11}}{\sqrt2},\qquad
+  \ket{\Psi^{\pm}}=\frac{\ket{01}\pm\ket{10}}{\sqrt2}.
+\]
+\end{definition}
+
+\begin{theorem}[Same reductions, different correlations]
+\label{thm:17-bell}
+Each of the four Bell states has $\rho_1=\rho_2=\tfrac12\id$. Their correlations of $\sigma_z$ and $\sigma_x$ are those of Table~\ref{tab:17-bell}, and all correlations of the form $\langle\sigma_z\otimes\sigma_x\rangle$ vanish.
+\end{theorem}
+\begin{proof}
+Each of the four vectors has the form $2^{-1/2}(\ket{a_1}\ket{b_1}\pm\ket{a_2}\ket{b_2})$ for orthonormal pairs $\ket{a_1},\ket{a_2}$ and $\ket{b_1},\ket{b_2}$ of $\C^2$, so its Schmidt decomposition has two terms with $p_1=p_2=\tfrac12$. The computation in the proof of Theorem~\ref{thm:17-schmidt} then gives $\rho_1=\tfrac12(\ketbra{a_1}{a_1}+\ketbra{a_2}{a_2})=\tfrac12\id$, and likewise $\rho_2=\tfrac12\id$.
+
+For the correlations, the three operators act on the four basis vectors as follows:
+\[
+  \begin{aligned}
+  \sigma_z\otimes\sigma_z\colon & \ket{00}\mapsto\ket{00},\quad \ket{11}\mapsto\ket{11},\quad \ket{01}\mapsto-\ket{01},\quad \ket{10}\mapsto-\ket{10}, \\
+  \sigma_x\otimes\sigma_x\colon & \ket{00}\leftrightarrow\ket{11},\quad \ket{01}\leftrightarrow\ket{10}, \\
+  \sigma_z\otimes\sigma_x\colon & \ket{00}\mapsto\ket{01},\quad \ket{01}\mapsto\ket{00},\quad \ket{10}\mapsto-\ket{11},\quad \ket{11}\mapsto-\ket{10}.
+  \end{aligned}
+\]
+One row of the table in full: $\sigma_x\otimes\sigma_x(\ket{00}-\ket{11})=\ket{11}-\ket{00}=-(\ket{00}-\ket{11})$, so the expectation is $-1$ in $\ket{\Phi^-}$ and $+1$ in $\ket{\Phi^+}$. Reading the remaining entries from the three rules gives the table. The operator $\sigma_z\otimes\sigma_x$ carries each of the four states to a different one of the four, so its expectation vanishes in all four.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{The four Bell states. All four have the same reductions, so no statistic of either qubit alone distinguishes them. The relative sign of the two terms of the superposition is invisible in every single-qubit statistic and visible in the sign of $\langle\sigma_x\otimes\sigma_x\rangle$, which separates $\ket{\Phi^+}$ from $\ket{\Phi^-}$ and $\ket{\Psi^+}$ from $\ket{\Psi^-}$.}
+\label{tab:17-bell}
+\begin{tabular}{lccc}
+\toprule
+state & $\rho_1=\rho_2$ & $\langle\sigma_z\otimes\sigma_z\rangle$ & $\langle\sigma_x\otimes\sigma_x\rangle$ \\
+\midrule
+$\ket{\Phi^+}$ & $\tfrac12\id$ & $+1$ & $+1$ \\
+$\ket{\Phi^-}$ & $\tfrac12\id$ & $+1$ & $-1$ \\
+$\ket{\Psi^+}$ & $\tfrac12\id$ & $-1$ & $+1$ \\
+$\ket{\Psi^-}$ & $\tfrac12\id$ & $-1$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two of the four states behave differently under a rotation of the two qubits together.
+
+\begin{proposition}[Which Bell states survive a rotation]
+\label{prop:17-rot}
+Let $U=\exp(-\ii\theta\, n\cdot\sigma/2)$ with $n$ a unit vector of $\R^3$. Then $(U\otimes U)\ket{\Psi^-}=\ket{\Psi^-}$, while $(\sigma_z\otimes\id)\ket{\Phi^+}=\ket{\Phi^-}$, which is not a multiple of $\ket{\Phi^+}$.
+\end{proposition}
+\begin{proof}
+For $A=n\cdot\sigma$ one has $(A\otimes\id)\ket{\Psi^-}=-(\id\otimes A)\ket{\Psi^-}$. It suffices to check this for the three Pauli operators. For $\sigma_z$: $(\sigma_z\otimes\id)(\ket{01}-\ket{10})=\ket{01}+\ket{10}$ and $(\id\otimes\sigma_z)(\ket{01}-\ket{10})=-(\ket{01}+\ket{10})$. For $\sigma_x$ the two results are $\ket{11}-\ket{00}$ and $\ket{00}-\ket{11}$; for $\sigma_y$ they are $\ii(\ket{00}+\ket{11})$ and $-\ii(\ket{00}+\ket{11})$. By linearity the identity holds for $A=n\cdot\sigma$, so $G=A\otimes\id+\id\otimes A$ annihilates $\ket{\Psi^-}$. The two summands of $G$ commute, hence
+\[
+  (U\otimes U)\ket{\Psi^-}=\exp\bigl(-\ii\theta G/2\bigr)\ket{\Psi^-}=\ket{\Psi^-}.
+\]
+For the second claim, $(\sigma_z\otimes\id)(\ket{00}+\ket{11})=\ket{00}-\ket{11}$.
+\end{proof}
+
+\begin{theorem}[Correlations of the singlet]
+\label{thm:17-correlations}
+Let $\ket{\Psi^-}$ be the singlet, let $a,b\in\R^3$ be unit vectors, and write $\sigma\cdot a=a_1\sigma_x+a_2\sigma_y+a_3\sigma_z$. Then
+\[
+  E(a,b):=\langle\Psi^-|(\sigma\cdot a)\otimes(\sigma\cdot b)|\Psi^-\rangle=-a\cdot b.
+\]
+In particular $\langle\sigma_j\otimes\id\rangle=\langle\id\otimes\sigma_k\rangle=0$ and $\langle\sigma_j\otimes\sigma_k\rangle=-\delta_{jk}$.
+\end{theorem}
+\begin{proof}
+For a unit vector $n$ put $A=n\cdot\sigma$. From the identity of Proposition~\ref{prop:17-rot} and $A^2=\id$,
+\[
+  \langle\Psi^-|(A\otimes\id)(\id\otimes A)|\Psi^-\rangle
+  =-\langle\Psi^-|\id\otimes A^2|\Psi^-\rangle=-1 .
+\]
+By linearity, $\sum_{j,k}n_jn_kM_{jk}=-1$ for every unit $n$, where $M_{jk}=\langle\sigma_j\otimes\sigma_k\rangle$. Taking $n$ to be each coordinate vector gives $M_{11}=M_{22}=M_{33}=-1$; taking $n=(e_j\pm e_k)/\sqrt2$ gives $M_{jk}+M_{kj}=0$. The singlet is antisymmetric under interchange of the two systems, $S\ket{\Psi^-}=-\ket{\Psi^-}$ for $S\ket{x}\ket{y}=\ket{y}\ket{x}$, and $S(\sigma_j\otimes\sigma_k)S=\sigma_k\otimes\sigma_j$, so $M_{jk}=M_{kj}$; hence $M_{jk}=0$ for $j\ne k$. Therefore $E(a,b)=\sum_{j,k}a_jb_kM_{jk}=-\sum_ja_jb_j=-a\cdot b$, and the single-system expectations vanish because $\rho_1=\rho_2=\tfrac12\id$ and $\Tr\sigma_j=0$.
+\end{proof}
+
+With $a=(0,0,1)$ and $b=(\sin\theta,0,\cos\theta)$ the theorem gives $E=-\cos\theta$: the value is $-1$ at $\theta=0$, $-\tfrac12$ at $\theta=\pi/3$ and $0$ at $\theta=\pi/2$, and it returns to $+1$ at $\theta=\pi$, where the second axis is reversed and the two measurements are of the same component with opposite conventions.
+
+\begin{corollary}[Opposite outcomes on a common axis]
+\label{cor:17-anticor}
+If the same component $n\cdot\sigma$ is measured on both qubits of the singlet, the two outcomes are opposite in every run.
+\end{corollary}
+\begin{proof}
+The operator $B=(n\cdot\sigma)\otimes(n\cdot\sigma)$ satisfies $B^2=\id$, so its spectrum lies in $\{+1,-1\}$: a measurement of $B$ returns $+1$ with probability $p$ and $-1$ with probability $1-p$ for some $p$. Theorem~\ref{thm:17-correlations} gives $\langle B\rangle=p-(1-p)=-1$, hence $p=0$, and the outcomes never agree.
+\end{proof}
+
+\section{The argument of Einstein, Podolsky and Rosen}
+
+The paper of 1935 \sref{Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?}{Einstein, Podolsky \& Rosen, 1935} asks whether the description of a system by a state is complete, and answers with an argument from correlations. Its own example is the position and momentum of a pair of particles; the version below uses two qubits and the components of spin, which is the same argument in a two-dimensional model. A description is complete, in the paper's sense, when every element of reality has a counterpart in it. The argument uses three hypotheses.
+
+\begin{enumerate}[label=(H\arabic*)]
+\item Perfect correlation. For the singlet, a measurement of $n\cdot\sigma$ on the first qubit and of the same component on the second give opposite outcomes in every run (Corollary~\ref{cor:17-anticor}).
+\item Locality. A measurement on the first qubit does not disturb the second: the values the second qubit has, and the outcome a measurement of it would give, are the same whether or not a measurement is made on the first qubit, and do not depend on which observable is chosen there.
+\item Reality. If the value of a physical quantity can be predicted with certainty without disturbing the system, then that quantity has an element of reality.
+\end{enumerate}
+
+Take the pair in the singlet. An observer on the first side measures $\sigma_z$ and obtains $+1$. By (H1) a measurement of $\sigma_z$ on the second qubit would give $-1$ with certainty, and by (H2) the second qubit was not disturbed by what was done on the first. By (H3) the second qubit therefore has an element of reality answering to $\sigma_z$, with the value $-1$. The same observer may instead measure $\sigma_x$, and the same three steps give an element of reality answering to $\sigma_x$; and the argument applies to $\sigma_y$ as well. The choice of observable on the first side is free, and by (H2) it does not alter the second side. So the second qubit has definite values for $\sigma_x$, $\sigma_y$ and $\sigma_z$ at once.
+
+That is incompatible with the formalism of Chapter~\ref{ch:10}. A qubit in a state that gives probability one to an eigenvalue of $\sigma_x$ lies in the eigenspace of that eigenvalue (Theorem~\ref{thm:11-certainty}); a qubit in a state that gives probability one to a value of $\sigma_z$ lies in an eigenspace of $\sigma_z$; and $\sigma_x$ and $\sigma_z$ have no common eigenvector (Proposition~\ref{prop:10-no-common}). No state of a qubit carries simultaneous definite values for the two, and the actual state of the second qubit is the reduction $\tfrac12\id$, which gives probability $\tfrac12$ to every value of every component (Theorem~\ref{thm:17-bell}). The paper's conclusion is that the description by a state is incomplete: the values that the argument requires do not appear in it.
+
+The conclusion is conditional, and the logic of it should be kept exact. Of (H1) there is a proof, namely Theorem~\ref{thm:17-correlations}. Of (H2) and (H3) there is no proof; each is a hypothesis, the first about what a measurement on one system does to another, the second about what a predictable value implies. An account that keeps (H1) and (H3) and drops (H2) holds that the second qubit's values depend on what is chosen on the first side. An account that keeps (H1) and (H2) and drops (H3) holds that a value predictable with certainty need not be an element of reality. The argument shows that (H1), (H2), (H3) and completeness cannot all hold; it does not choose which to give up. Chapter~\ref{ch:26} takes up (H2) and asks what (H1), (H2) and (H3) together would require of correlations at angles other than the common axis used above.
+
+\section{Schrödinger's paper of 1935}
+
+The paper of Schrödinger \sref{Die gegenwärtige Situation in der Quantenmechanik}{Schrödinger, 1935} appeared in three parts later in the same year and gave the situation a name; the word it uses is Verschränkung\idx{entanglement!Verschränkung}. Two of its observations are used throughout this book.
+
+The first is the one this chapter has made precise: a state of a composite system need not be a product of states of its parts (Definition~\ref{def:17-product}). The second concerns a superposition of two composite states. Take the vector $\ket{\Phi^+}$, written as the sum $2^{-1/2}(\ket{00}+\ket{11})$ of two product states, each of which is a state the pair could have been prepared in. The correlations of the sum are not an average of the correlations of the two terms. The mixture
+\[
+  \rho_{\mathrm{mix}}=\tfrac12\ketbra{00}{00}+\tfrac12\ketbra{11}{11}
+\]
+has the same reductions as $\ketbra{\Phi^+}{\Phi^+}$ and gives $0$ for $\langle\sigma_x\otimes\sigma_x\rangle$, because each of its two terms does; the superposition gives $+1$ (Table~\ref{tab:17-bell}). A sum of two states, each of which correlates the pair, produces a correlation that neither term has, and no reading of the two terms and forgetting of the relative phase recovers it.
+
+The third part of the paper makes the same point with an animal. A cat is placed in a device that couples its state to a microscopic system in a superposition, leaving the composite in $2^{-1/2}(\ket{L}+\ket{D})$, where $\ket{L}$ and $\ket{D}$ are states in which the animal is alive and dead. The formalism gives that vector; the question the paper raises is why no such state is observed. The animal is a rhetorical device. The argument is that the superposition principle applied to a system with many degrees of freedom produces a vector of this kind, that no principle of the theory forbids it, and that the absence of such states in experience is therefore something to be explained by an addition to the formalism and not a consequence of it. It is a statement about the theory and not an experiment: no laboratory prepares such a state, and the interference that would reveal the superposition is absent from every observation of a macroscopic animal. Chapter~\ref{ch:20} sets out the additions that have been proposed.
+
+\section{What a measurement on one side does}
+
+Two facts hold together, and their combination is the subject of this section. The correlations along a common axis are perfect (Theorem~\ref{thm:17-correlations}), and nothing done to one qubit produces an observable change in the other. The second fact is a theorem about every state and every measurement.
+
+\begin{theorem}[The marginal is unchanged by a measurement]
+\label{thm:17-nosignal}
+Let $\Psi\in\Hil\otimes\mathcal{K}$ be a unit vector with $\mathcal{K}$ finite-dimensional, and let $\ket{m_1},\dots,\ket{m_d}$ be an orthonormal basis of $\mathcal{K}$. Put $P_k=\ketbra{m_k}{m_k}$ and $p_k=\langle\Psi|(\id\otimes P_k)\Psi\rangle$. Then $\sum_kp_k=1$; if an outcome $k$ with $p_k>0$ is obtained, the state of the pair is
+\[
+  \Psi_k=\frac{(\id\otimes P_k)\Psi}{\sqrt{p_k}},
+\]
+and the state of the first system is $\rho_1^{(k)}=\Tr_2\ketbra{\Psi_k}{\Psi_k}$. The average over the outcomes returns the marginal,
+\[
+  \rho_1=\sum_kp_k\,\rho_1^{(k)} .
+\]
+Consequently every probability for a measurement on the first system alone is the same whether the measurement on the second system is made or not.
+\end{theorem}
+\begin{proof}
+Write the Schmidt decomposition $\Psi=\sum_i\sqrt{p_i}\ket{a_i}\ket{b_i}$ (Theorem~\ref{thm:17-schmidt}). Then
+\[
+  p_k=\sum_i p_i\abs{\braket{m_k}{b_i}}^2,
+\]
+since only the diagonal terms of the double sum survive the inner products $\langle a_i|a_j\rangle$. Summing over $k$ and using the completeness of the basis, $\sum_kp_k=\sum_ip_i\sum_k|\braket{m_k}{b_i}|^2=\sum_ip_i=1$. Next,
+\[
+  (\id\otimes P_k)\Psi=\sum_i\sqrt{p_i}\,\braket{m_k}{b_i}\,\ket{a_i}\ket{m_k},
+\]
+whose reduction on the first system is $\sum_ip_i|\braket{m_k}{b_i}|^2\ketbra{a_i}{a_i}$; dividing by $p_k$ gives $\rho_1^{(k)}$. Finally
+\[
+  \sum_kp_k\rho_1^{(k)}
+  =\sum_ip_i\ketbra{a_i}{a_i}\sum_k\abs{\braket{m_k}{b_i}}^2
+  =\sum_ip_i\ketbra{a_i}{a_i}=\rho_1,
+\]
+again by completeness. Every statistic of the first system is a trace against $\rho_1$ (Chapter~\ref{ch:16}), and $\rho_1$ is unchanged.
+\end{proof}
+
+For the singlet the conditional states have a simple form.
+
+\begin{proposition}[Conditional states of the singlet]
+\label{prop:17-cond}
+Let the pair be in $\ket{\Psi^-}$ and let $n\cdot\sigma$ be measured on the second qubit. Each outcome has probability $\tfrac12$; if the outcome is $+1$ the first qubit is left in the eigenstate of $n\cdot\sigma$ with eigenvalue $-1$, and if the outcome is $-1$ it is left in the eigenstate with eigenvalue $+1$.
+\end{proposition}
+\begin{proof}
+Let $\ket{n\pm}$ be the eigenstates of $n\cdot\sigma$ for the eigenvalues $\pm1$. The antisymmetric subspace of $\C^2\otimes\C^2$ is one-dimensional, so written in the basis $\ket{n+},\ket{n-}$ the singlet is
+\[
+  \ket{\Psi^-}=\frac{\ket{n+}\ket{n-}-\ket{n-}\ket{n+}}{\sqrt2}.
+\]
+Hence $(\id\otimes\ketbra{n+}{n+})\ket{\Psi^-}=-2^{-1/2}\ket{n-}\ket{n+}$: the outcome $+1$ has probability $\tfrac12$ and leaves the pair in $\ket{n-}\ket{n+}$, whose first factor is the eigenstate for $-1$. The other outcome is the same computation with the signs reversed.
+\end{proof}
+
+The two results fit together. The measurement on the second qubit does not alter the statistics of the first; it converts the correlation into a statement about the state of the first conditioned on an outcome of the second. That statement can be used only by someone who knows the outcome, and learning the outcome requires a communication from one side to the other.
+
+\begin{warning}
+The sentence that measuring one particle instantly changes the other, and the sentence that entanglement is a means of instantaneous communication, describe something the formalism does not contain. What a local measurement changes is the state of the pair conditional on its outcome (Proposition~\ref{prop:17-cond}), and the list of conditional states, one for each outcome, is not a state of the first qubit. The marginal of the first qubit is unchanged (Theorem~\ref{thm:17-nosignal}): no measurement on the second side, and no choice of basis there, alters a single probability on the first. The change becomes visible only when the two lists of outcomes are brought together, and bringing them together is a classical communication.
+\end{warning}
+
+\section{Monogamy}
+
+The singlet correlates two qubits perfectly. The question is whether a third qubit can be added and correlated just as perfectly with one of the two. The answer is no; the form of the no is an inequality due to Coffman, Kundu and Wootters \sref{Distributed entanglement}{Coffman, Kundu \& Wootters, 2000}.
+
+\begin{definition}[Concurrence]
+\label{def:17-concurrence}
+Let $\Psi$ be a pure state of two qubits with Schmidt coefficients $\sqrt{p_1},\sqrt{p_2}$ (Theorem~\ref{thm:17-schmidt}). Its concurrence\idx{concurrence} is $C(\Psi)=2\sqrt{p_1p_2}$.
+\end{definition}
+
+For $\Psi=a\ket{00}+b\ket{01}+c\ket{10}+d\ket{11}$ the coefficient matrix is $\begin{pmatrix}a&b\\c&d\end{pmatrix}$, the reduced state is $\rho_1=CC^{*}$, so $\det\rho_1=|\det C|^2=|ad-bc|^2$, and $\det\rho_1=p_1p_2$ by Theorem~\ref{thm:17-schmidt}; hence $C(\Psi)=2\abs{ad-bc}$. The concurrence is $0$ exactly for the product states (one Schmidt coefficient), it is $1$ for the states with $p_1=p_2=\tfrac12$, which include the four Bell states and are called maximally entangled, and it lies strictly between $0$ and $1$ for the remaining entangled states.
+
+\begin{theorem}[Monogamy of concurrence]
+\label{thm:17-ckw}
+Let $A$, $B$ and $C$ be three qubits. Then
+\[
+  C_{AB}^2+C_{AC}^2\le C_{A(BC)}^2,
+\]
+where $C_{A(BC)}=2\sqrt{\lambda_1\lambda_2}$ for the two eigenvalues $\lambda_1,\lambda_2$ of $\rho_A$, and $C_{AB}$, $C_{AC}$ are the concurrences of the pairs $AB$ and $AC$. For a pure state of the three qubits this reads
+\[
+  C_{AB}^2+C_{AC}^2\le 2\bigl(1-\Tr\rho_A^2\bigr)\le 1 .
+\]
+\end{theorem}
+
+The inequality is not proved in this book. It is a theorem of 2000, its proof is in the paper cited, and it is recorded here for its consequence; no other statement of this chapter uses it. The pair $AB$ may be mixed even when the three qubits are in a pure state; the concurrence of a mixed two-qubit state is the least, over the decompositions of the state into ensembles of pure states, of the average of $2\sqrt{p_1p_2}$, and Definition~\ref{def:17-concurrence} is the case of a single term. The identity in the second display follows from the first: for a pure state of $ABC$ the eigenvalues of $\rho_A$ are the squares of the two Schmidt coefficients of the partition of $A$ from $BC$, so $C_{A(BC)}^2=4\lambda_1\lambda_2=2(1-\Tr\rho_A^2)$ because $\lambda_1+\lambda_2=1$. For a density operator of a qubit $\Tr\rho_A^2=\tfrac12(1+|r|^2)\ge\tfrac12$ (Chapter~\ref{ch:14}), so that quantity is at most one.
+
+The consequence is that a Bell pair cannot be shared. Let $A$ and $B$ be in a Bell state and let a third qubit $C$ be added in any state; then $C_{AB}=1$, and the inequality forces $C_{AC}=0$, so $A$ has no entanglement with $C$ at all. With $C_{AB}=0.8$ the bound gives $C_{AC}^2\le1-0.64=0.36$, that is $C_{AC}\le0.6$: what one partner takes of the correlations with $A$ is not available to another. The three-qubit form sharpens this when the marginal of $A$ is not maximally mixed: the total available is $2(1-\Tr\rho_A^2)$, and the two pairs together cannot exceed it.
+
+\begin{history}
+Section 7, The Measuring Process (pages 222--237), treats the object and the apparatus as two systems and composes them into one. The composition is by tensor product; the state of the composite is a single vector, or a single density operator, on that product, and the two reductions need not determine it. The joint state carries the correlations. The discussion of the measuring process depends on this: the interaction of object and apparatus is a unitary on the composite, and the conclusions are drawn from the joint state and not from the two parts separately. The same composition, applied to two systems neither of which is an apparatus, produces the states of this chapter, and the argument of 1935 turns that structure into a question about whether the description of the parts is complete.
+\end{history}
+
+\begin{takeaway}
+A pure state of two systems is a product exactly when the rank of its coefficient matrix is one; the Schmidt decomposition writes every state as $\sum_k\sqrt{p_k}\ket{a_k}\ket{b_k}$ with $r$ equal to that rank, and the $p_k$ are the eigenvalues of the reduction. Entanglement is the case $r\ge2$, and then both reductions are mixed. The four Bell states all reduce to $\tfrac12\id$ and are distinguished only by correlations; the singlet gives $E(a,b)=-a\cdot b$. Nothing done on one side changes the marginal on the other, so the correlations carry no message; and no two pairs can both be maximally entangled with one qubit.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:17.1} Find the Schmidt decomposition of $\Psi=(2\ket{00}+\ket{01}+\ket{10}+2\ket{11})/\sqrt{10}$, and give its concurrence and the purity of $\rho_1$.
+\item\label{ex:17.2} Show that $\Psi=(\ket{00}+\ket{01}+\ket{11})/\sqrt3$ is entangled by computing the rank of its coefficient matrix, and compute its concurrence.
+\item\label{ex:17.3} For the singlet compute $E(a,b)$ with $a=(0,0,1)$ and $b=(\sin\theta,0,\cos\theta)$ at $\theta=0$, $\pi/3$ and $\pi/2$, and compare with $-\cos\theta$.
+\item\label{ex:17.4} For $\ket{\Phi^+}$, verify that $\rho_1=\tfrac12\id$ and show that a measurement of $\sigma_x$ on the second qubit leaves the marginal of the first at $\tfrac12\id$.
+\item\label{ex:17.5} For the singlet, compute the conditional state of the first qubit after a measurement of $\sigma_n$ on the second, giving the state for each outcome.
+\item\label{ex:17.6} Show that $(U\otimes U)\ket{\Phi^+}$ is not a multiple of $\ket{\Phi^+}$ for $U=\exp(-\ii\theta\sigma_z/2)$ with $\theta$ not a multiple of $\pi$, while $\ket{\Psi^-}$ is unchanged.
+\end{exercises}

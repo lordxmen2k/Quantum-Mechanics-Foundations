@@ -1,0 +1,83 @@
+\begin{solution}{ex:28.1}
+The four events. $\braket{11}{\psi}=0$ because $\ket{\psi}=3^{-1/2}(\ket{00}+\ket{01}+\ket{10})$ has no $\ket{11}$ term, so the probability of event 1 is zero. For event 2, $\bra{0-}=2^{-1/2}(\bra{00}-\bra{01})$ and
+\[
+  \braket{0-}{\psi}=2^{-1/2}\cdot3^{-1/2}\bigl(\braket{00}{00}-\braket{01}{01}\bigr)=6^{-1/2}(1-1)=0 .
+\]
+For event 3, $\bra{-0}=2^{-1/2}(\bra{00}-\bra{10})$ gives $6^{-1/2}(1-1)=0$ in the same way. For event 4, $\bra{--}=\tfrac12(\bra{00}-\bra{01}-\bra{10}+\bra{11})$ gives
+\[
+  \braket{--}{\psi}=\tfrac12\cdot3^{-1/2}(1-1-1+0)=-\tfrac{1}{2\sqrt3},
+  \qquad
+  \abs{\braket{--}{\psi}}^2=\tfrac{1}{12}.
+\]
+So the four probabilities are $0,0,0,1/12$, which is Table~\ref{tab:28-hardy}.
+
+Row $(1,2)$ of the table of probabilities, that is the first side in the computational basis and the second in the diagonal basis:
+\[
+  \abs{\braket{0+}{\psi}}^2=\tfrac12\cdot\tfrac13(1+1)^2=\tfrac{4}{6}=\tfrac23 ,
+  \qquad
+  \abs{\braket{1+}{\psi}}^2=\tfrac12\cdot\tfrac13\cdot1^2=\tfrac16 ,
+\]
+and the two entries with outcome $-$ on the second side are $\abs{\braket{0-}{\psi}}^2=0$ and $\abs{\braket{1-}{\psi}}^2=\tfrac12\tfrac13=\tfrac16$. The row is $(\tfrac23,0,\tfrac16,\tfrac16)$ and its sum is $\tfrac23+\tfrac16+\tfrac16=1$.
+\end{solution}
+
+\begin{solution}{ex:28.2}
+With $s=\tfrac12$ we have $s^2=\tfrac14$. The error bound of Lemma~\ref{lem:28-four} is $2s^{2n}$:
+\[
+  n=1:\ 2\cdot\tfrac14=\tfrac12,\qquad
+  n=10:\ 2\cdot 4^{-10}=2^{-19}\approx 1.9\times10^{-6},\qquad
+  n=100:\ 2\cdot4^{-100}=2^{-199}\approx 1.2\times10^{-60}.
+\]
+The bound $ab\le(8/3)^{1/n}s^2$ of the text is
+\[
+  n=1:\ \tfrac83\cdot\tfrac14=\tfrac23,\qquad
+  n=10:\ (8/3)^{1/10}\cdot\tfrac14\approx 1.1031\cdot0.25=0.276,\qquad
+  n=100:\ (8/3)^{1/100}\cdot\tfrac14\approx 1.0099\cdot0.25=0.2525.
+\]
+The factor $(8/3)^{1/n}$ tends to one, so the bound tends to $s^2=\tfrac14$: at any fixed $\lambda$ the product of the two densities cannot exceed the squared overlap of the two states.
+\end{solution}
+
+\begin{solution}{ex:28.3}
+This is the model of Kochen and Specker for a qubit. Write $\hat\psi$ and $\hat\phi$ for the Bloch vectors of $\psi$ and $\phi$, and $n$ for that of the ray $\lambda$.
+
+First the Born rule for the density. For a qubit, $\abs{\braket{\lambda}{\psi}}^2=\tfrac12(1+n\cdot\hat\psi)$, so the density $2\abs{\braket{\lambda}{\psi}}^2$ is $1+n\cdot\hat\psi$, and with the uniform measure $\dd\Omega/4\pi$ it integrates to $1+0=1$. The outcome $1$ for the projection onto $\phi$ is the event $n\cdot\hat\phi\ge0$, a hemisphere, so
+\[
+  \int_{n\cdot\hat\phi\ge0}\bigl(1+n\cdot\hat\psi\bigr)\frac{\dd\Omega}{4\pi}
+  =\tfrac12+\frac{\hat\psi}{4\pi}\cdot\int_{n\cdot\hat\phi\ge0}n\,\dd\Omega
+  =\tfrac12+\tfrac12\hat\psi\cdot\hat\phi,
+\]
+using $\int_{n\cdot\hat\phi\ge0}\dd\Omega/4\pi=\tfrac12$ and $\int_{n\cdot\hat\phi\ge0}n\,\dd\Omega/4\pi=\tfrac12\hat\phi$. The result is $\tfrac12(1+\hat\psi\cdot\hat\phi)=\abs{\braket{\psi}{\phi}}^2$, which is the rule of Chapter~\ref{ch:11}.
+
+Second, the model is epistemic: the density $1+n\cdot\hat\psi$ is positive everywhere except at the single point $n=-\hat\psi$, so any two distributions overlap on a set of full measure.
+
+Third, the hypothesis of Proposition~\ref{prop:28-overlap} that it fails is the product law for independent copies. It has to fail: at $n=\hat\psi$ the two densities have product $1\cdot(1+\hat\psi\cdot\hat\phi)$, and $1+\hat\psi\cdot\hat\phi=2\abs{\braket{\psi}{\phi}}^2=2s^2$, so the product is $4s^2$, which exceeds the bound $s^2$ of Corollary~\ref{cor:28-overlap}. The model therefore cannot be extended to $n$ copies with product distributions while keeping the single-copy statistics it was built to reproduce, and that is exactly the hypothesis on which the theorem of Section~4 rests.
+\end{solution}
+
+\begin{solution}{ex:28.4}
+Bell's theorem, Chapter~\ref{ch:26}: the assumption given up is locality, or equivalently measurement independence. A theory that keeps locality must give up the values that are assigned in advance, which is to say it has no hidden variable; the formalism itself is the example, since it is local in the no-signalling sense of Chapter~\ref{ch:17} and assigns no value to an outcome that was not obtained.
+
+Kochen and Specker, Chapter~\ref{ch:27}: the assumption given up is noncontextuality. A theory that keeps it must let the value of an observable depend on which observables are measured with it; that is what a contextual hidden-variable account does.
+
+Hardy's argument: the same class and the same assumption as the first row, locality. It differs in the proof and not in the class.
+
+The theorem of Pusey, Barrett and Rudolph: the assumption given up is preparation independence, that the distribution of $n$ independently prepared copies is the $n$-fold product. A model that keeps single-copy epistemic distributions must give that up, as the model of Exercise~\ref{ex:28.3} does.
+
+Colbeck and Renner: the assumption given up is either the freedom of the settings or the completeness of the state's predictions. A theory that keeps both must accept the ontic conclusion.
+
+Frauchiger and Renner: one of (Q), (C) and (S). To keep (Q) and (S) one denies that a certainty of one agent is available to another, which is the denial of (C); to keep (Q) and (C) one lets a record be one term of a superposition, which denies (S); to keep (C) and (S) one denies that the theory applies to an agent's laboratory, which denies (Q).
+\end{solution}
+
+\begin{solution}{ex:28.5}
+From outside the pair is in $\ket{\Psi}=2^{-1/2}(\ket{00}+\ket{11})$, with the first factor the system and the second the record. Measuring the record in the diagonal basis means using the effects $\id\otimes\ketbra{\pm}{\pm}$, so
+\[
+  \bigl(\id\otimes\ketbra{+}{+}\bigr)\ket{\Psi}
+  =2^{-1/2}\Bigl(\ket0\tfrac{1}{\sqrt2}+\ket1\tfrac{1}{\sqrt2}\Bigr)\ket+
+  =\tfrac12\bigl(\ket0+\ket1\bigr)\ket+=\tfrac{1}{\sqrt2}\ket+\ket+,
+\]
+which has norm squared $\tfrac12$. So the outcome $+$ has probability $\tfrac12$ and leaves $\ket+\ket+$; the outcome $-$ has probability $\tfrac12$ and leaves $\ket-\ket-$. Neither conditional state is a product in which the record has the value $0$ or $1$, which is the point: the outside agent's question is a different question from the inside agent's, and its answer is a different pair of states.
+\end{solution}
+
+\begin{solution}{ex:28.6}
+With the record $0$ the pair is in the product state $\ket0\ket0_M$ by Proposition~\ref{prop:28-twoagent}. A repeat measurement of $S$ in the computational basis returns $0$ with probability $\abs{\braket{0}{0}}^2=1$: that is the certainty.
+
+A measurement of $M$ in the diagonal basis returns $+$ with probability $\abs{\braket{+}{0}}^2=\tfrac12$, and since the state is a product the outcome leaves $S$ in $\ket0$ and the record in $\ket+$, that is $\ket0\ket+$. So the second number is $\tfrac12$ and not a certainty. The certainty in the chain is the first: the agent who holds a definite record is certain of the state of the system in the computational basis, and the outside agent's certainty of a different state uses the entangled $\ket{\Psi}$ of the proposition, before any conditioning on the record.
+\end{solution}

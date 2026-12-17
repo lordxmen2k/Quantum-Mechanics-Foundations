@@ -1,0 +1,46 @@
+\begin{solution}{ex:21.1}
+The joint state is $(\ket0\ket e+\ket1\sigma_x\ket e)/\sqrt2$, with $\sigma_x\ket
+e=(1/2)\ket0+(\sqrt3/2)\ket1$. By Theorem~\ref{thm:21-one} the diagonal entries are $1/2$ and the off-diagonal
+entry is $\tfrac12\braket e{\sigma_x e}=\tfrac12\bigl(\sqrt3/4+\sqrt3/4\bigr)=\sqrt3/4$. So
+$\rho'=\begin{pmatrix}1/2&\sqrt3/4\\ \sqrt3/4&1/2\end{pmatrix}$. Its purity is
+$\Tr\rho'^2=1/4+1/4+2(3/16)=7/8$.
+\end{solution}
+
+\begin{solution}{ex:21.2}
+Here $c=\braket{e_0}{e_1}=\sqrt3/2$, so $c^{N}$ with $N=10$ is $(3/4)^5=243/1024\approx0.237$. The
+off-diagonal entry is
+$\rho_{01}(10)=c^{10}\rho_{01}(0)=\tfrac12\cdot\tfrac{243}{1024}=\tfrac{243}{2048}\approx0.119$. After one
+collision it was $\sqrt3/4\approx0.433$, and the ratio of the two is the factor $c^{9}$: ten collisions reduce
+the coherence to about a quarter of its initial value.
+\end{solution}
+
+\begin{solution}{ex:21.3}
+The system operator of the interaction is $S$ itself, which commutes with $S$, so $S$ is a pointer observable
+and the pointer basis is its eigenbasis. Since $S^2=(\sigma_z^2+\sigma_x^2+\{\sigma_z,\sigma_x\})/2=\id$, the
+eigenvalues are $\pm1$. Solving $(a+b)/\sqrt2=a$ gives $b=(\sqrt2-1)a$, so the eigenvector with eigenvalue
+$+1$ is $\cos(\pi/8)\ket0+\sin(\pi/8)\ket1$, and the other is its orthogonal vector. The distribution of $S$
+is unchanged; coherence between the two eigenstates decays.
+\end{solution}
+
+\begin{solution}{ex:21.4}
+For $H=(\omega/2)\sigma_z$ the commutator satisfies
+$[H,\rho]_{01}=(\omega/2)(\rho_{01}+\rho_{01})=\omega\rho_{01}$, because $\sigma_z$ has entries $+1$ and $-1$
+on the diagonal. The dissipative term contributes $-\gamma\rho_{01}$ as in Theorem~\ref{thm:21-dephasing}. So
+$\dot\rho_{01}=-(\gamma+\ii\omega)\rho_{01}$ and $\rho_{01}(t)=\rho_{01}(0)\ee^{-\gamma t}\ee^{-\ii\omega t}$.
+The modulus decays at the rate $\gamma$ and the phase turns at the frequency $\omega$; the diagonal is
+constant.
+\end{solution}
+
+\begin{solution}{ex:21.5}
+From $c^{N}=10^{-3}$ one gets $N=3\ln10/|\log c|$. For $c=0.99$: $|\log c|=0.01005$ and
+$N=6.9078/0.01005=687.3$, so $688$ collisions. For $c=0.9$: $|\log c|=0.10536$ and $N=6.9078/0.10536=65.6$, so
+$66$ collisions. The second number is about one tenth of the first, as $1/(1-c)$ requires: a collision that
+costs ten times as much coherence needs one tenth of the collisions.
+\end{solution}
+
+\begin{solution}{ex:21.6}
+With $U=\sum_n\ketbra nn\otimes U_n$ the state after one collision is $\sum_{i,j}\rho_{ij}\ketbra ij\otimes
+U_i\ketbra e e U_j^{*}$. The element $(n,n)$ of the reduced state is $\rho_{nn}$ times $\Tr(U_n\ketbra e e
+U_n^{*})=\braket{e}{U_n^{*}U_n e}=\braket ee=1$, since $U_n$ is unitary. So $\rho'_{nn}=\rho_{nn}$ for
+$n=0,1$. Only the off-diagonal entries are multiplied, by $\braket{e}{U_1^{*}U_0 e}$ and its conjugate.
+\end{solution}

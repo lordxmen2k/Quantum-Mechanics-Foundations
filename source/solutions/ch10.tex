@@ -1,0 +1,55 @@
+\begin{solution}{ex:10.1}
+The characteristic polynomial is $\det(A-\lambda\id) = (2-\lambda)^2 - 1 = \lambda^2-4\lambda+3 = (\lambda-3)(\lambda-1)$, so the eigenvalues are $3$ and $1$. The eigenvector for $3$ is $(1,1)/\sqrt2$ and that for $1$ is $(1,-1)/\sqrt2$; they are orthogonal since the eigenvalues differ. The projections are
+\[
+  P_3 = \tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}, \qquad P_1 = \tfrac12\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\]
+Both are self-adjoint and idempotent, $P_3P_1 = 0$, $P_3+P_1 = \id$, and $3P_3+P_1 = \tfrac12\begin{pmatrix}4&2\\2&4\end{pmatrix} = A$.
+\end{solution}
+
+\begin{solution}{ex:10.2}
+The spectral projection of $\sigma_x$ for $+1$ is the rank-one projection $\ketbra{+}{+}$, with matrix $\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$. Then
+\[
+  \braket{0}{E_{\sigma_x}(\{+1\})0} = \braket{0}{+}\braket{+}{0} = \abs{\braket{+}{0}}^2 = \tfrac12 .
+\]
+This is the number $p_{\sigma_x}(\{+1\})$ of the chapter evaluated at $\psi = \ket0$, and the entry of the last table's first row in the column of $\ket+$; Chapter~\ref{ch:11} reads it as the probability of the outcome $+1$ for $\sigma_x$ in the state $\ket0$.
+\end{solution}
+
+\begin{solution}{ex:10.3}
+Take $e_1 = (1,0,0)$ and $(e_1+e_2)/\sqrt2$. Both are unit vectors. The projection $E_A(\{2\})$ is $\operatorname{diag}(1,1,0)$, because the eigenspace for $2$ is $\operatorname{span}\{e_1,e_2\}$. Hence for each vector
+\[
+  \braket{\psi}{E_A(\{2\})\psi} = \norm{E_A(\{2\})\psi}^2 = 1.
+\]
+The two vectors are not proportional: their inner product is $1/\sqrt2\neq1$ in modulus, so they are different rays. The outcome $2$ fixes the value and leaves the vector free in the two-dimensional eigenspace, so it does not determine the state.
+\end{solution}
+
+\begin{solution}{ex:10.4}
+Multiply the matrices:
+\[
+  \sigma_x\sigma_y = \begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}
+  = \begin{pmatrix}\ii&0\\0&-\ii\end{pmatrix}
+  = \ii\begin{pmatrix}1&0\\0&-1\end{pmatrix} = \ii\sigma_z .
+\]
+And
+\[
+  \sigma_z\sigma_x = \begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}
+  = \begin{pmatrix}0&1\\-1&0\end{pmatrix},
+\]
+while $\ii\sigma_y = \ii\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix} = \begin{pmatrix}0&1\\-1&0\end{pmatrix}$. So $\sigma_z\sigma_x = \ii\sigma_y$. Reversing the order changes each sign, since $\sigma_y\sigma_x = -\ii\sigma_z$ and $\sigma_x\sigma_z = -\ii\sigma_y$.
+\end{solution}
+
+\begin{solution}{ex:10.5}
+For bounded operators the adjoint of a product reverses the order, $(AB)^{*} = B^{*}A^{*}$, as proved in Chapter~\ref{ch:08}. Since $A$ and $B$ are self-adjoint, $A^{*} = A$ and $B^{*} = B$, so
+\[
+  (AB)^{*} = B^{*}A^{*} = BA = AB,
+\]
+the last step by the commutativity assumption. Hence $AB$ is self-adjoint. The same computation shows that $AB$ need not be self-adjoint when the two do not commute: for $\sigma_z$ and $\sigma_x$ the product $\sigma_z\sigma_x = \ii\sigma_y$ has adjoint $-\ii\sigma_y$.
+\end{solution}
+
+\begin{solution}{ex:10.6}
+The projection $E_A(\{2\})$ is $\operatorname{diag}(1,1,0)$, and $\psi = (1,1,1)/\sqrt3$ is a unit vector. Then
+\[
+  \braket{\psi}{E_A(\{2\})\psi}
+  = \tfrac13(1+1+0) = \tfrac23 .
+\]
+Equivalently $E_A(\{2\})\psi = (1,1,0)/\sqrt3$, whose squared norm is $\tfrac13+\tfrac13 = \tfrac23$. The number counts the share of $\psi$ that lies in the eigenspace $\operatorname{span}\{e_1,e_2\}$; Chapter~\ref{ch:11} reads it as the probability of the outcome $2$ in the state $\psi$.
+\end{solution}

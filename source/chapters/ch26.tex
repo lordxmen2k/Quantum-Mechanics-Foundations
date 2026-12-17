@@ -1,0 +1,247 @@
+\chapter{Bell's Theorem}
+\label{ch:26}
+\chapterlead{Two systems are separated, a setting is chosen on each side, and an outcome is recorded on each side. A class of models in which each outcome is fixed by a hidden variable and by the setting on its own side predicts a bound on the correlations. This chapter derives the bound, computes the quantum prediction, and states what the experiments establish.}
+
+\section{The class of theories at issue}
+
+Chapter~\ref{ch:17} computed the correlations of the singlet and Chapter~\ref{ch:16} proved that no operation on one system alters a marginal on the other. Neither statement is a theorem about what can be measured in a laboratory, and neither is a statement about all theories. A question remains about a class of models: could the correlations of a pair of systems be produced by a description in which each system carries a definite value, or a hidden variable, which the measurement settings merely read out?
+
+The models to be considered have a common form, fixed once and for all. Two settings are written $a\in\{0,1\}$ and $b\in\{0,1\}$; the setting $a$ names an observable on the first system and $b$ an observable on the second; each outcome is a sign $+1$ or $-1$. The observables are dichotomic, which is the case that will be used; the inequality proved below is one of a family for other outcomes.
+
+\begin{definition}[Local hidden-variable model]
+\label{def:26-lhv}
+A \emph{local hidden-variable model} for a pair of systems with two settings on each side is a probability space $(\Lambda,\mu)$ and two families of measurable functions
+\[
+  A_0,A_1\colon\Lambda\to\{+1,-1\},\qquad
+  B_0,B_1\colon\Lambda\to\{+1,-1\},
+\]
+such that for every setting pair $(a,b)$ and outcomes $x,y\in\{+1,-1\}$
+\[
+  p(x,y\mid a,b)
+  = \mu\bigl\{\lambda\in\Lambda : A_a(\lambda)=x,\ B_b(\lambda)=y\bigr\}.
+\]
+The model reproduces a given family of probabilities when the right-hand side equals it for all $a,b,x,y$.
+\end{definition}
+
+Three assumptions are in the definition, and it is worth naming them separately, since each one will be attacked in turn\idx{Bell's theorem!assumptions}.
+
+The first is that the variables $\lambda$ exist: a set $\Lambda$ of complete descriptions, with a probability measure $\mu$ on it, finer than the quantum state. This is the hypothesis of hidden variables, and it is the hypothesis the theorem is about. The second is locality: the function $A_a$ depends on the setting $a$ on its own side and on $\lambda$, and not on the setting $b$ on the other side; likewise $B_b$ does not depend on $a$. The outcome on one side, given the hidden variable and its own setting, is fixed without reference to the distant choice. The third is measurement independence, also called freedom: the measure $\mu$ is the same for all four setting pairs, so the settings are not correlated with $\lambda$. A model in which the experimenter's choice of setting were a function of $\lambda$, or shared a common cause with $\lambda$, is outside the class.
+
+Nothing is assumed about the distance between the systems or about the time of the measurements. Definition~\ref{def:26-lhv} is a statement about a joint probability distribution with four entries and a hidden variable; the word local refers to the second assumption, not to a speed.
+
+Deterministic functions lose no generality. If a model gives the outcome with probability $p(x\mid a,\lambda)$ at a setting, adjoin to $\lambda$ a uniformly distributed variable and declare the outcome to be $+1$ when the variable falls below $p(+1\mid a,\lambda)$; the augmented hidden variable is in $\Lambda\times[0,1]$ and the augmented response is deterministic. Averaging over the new variable reproduces every probability of the original model. So a model with stochastic responses is an average of models of the form given, and a bound proved for the form is proved for both.
+
+\section{The CHSH inequality}
+
+Begin with a statement about four signs and no probability.
+
+\begin{lemma}[Pointwise bound]
+\label{lem:26-pointwise}
+For all $A_0,A_1,B_0,B_1\in\{+1,-1\}$,
+\[
+  \abs{A_0(B_0-B_1)+A_1(B_0+B_1)}\le 2 .
+\]
+\end{lemma}
+\begin{proof}
+Both $B_0$ and $B_1$ are signs, so either $B_0=B_1$ or $B_0=-B_1$. In the first case $B_0-B_1=0$ and $B_0+B_1=\pm2$; in the second $B_0+B_1=0$ and $B_0-B_1=\pm2$. In either case one bracket vanishes and the other is $\pm2$, so the expression is $A_0$ or $A_1$ multiplied by $\pm2$, and its modulus is $2$.
+\end{proof}
+
+For a model of Definition~\ref{def:26-lhv} the correlation of the outcomes at settings $a,b$ is
+\[
+  E(a,b) = \sum_{x,y\in\{\pm1\}}xy\,p(x,y\mid a,b)
+  = \int_\Lambda A_a(\lambda)B_b(\lambda)\,\dd\mu(\lambda),
+\]
+where the second equality substitutes the definition and collects the values of the product of signs. The mixture of the four pointwise expressions is the quantity that the inequality bounds.
+
+\begin{theorem}[CHSH inequality]
+\label{thm:26-chsh}
+Let a local hidden-variable model reproduce a family of joint probabilities, and put
+\[
+  S = E(0,0)-E(0,1)+E(1,0)+E(1,1).
+\]
+Then $\abs{S}\le 2$.
+\end{theorem}
+\begin{proof}
+Write $S(\lambda)=A_0(\lambda)\bigl(B_0(\lambda)-B_1(\lambda)\bigr)+A_1(\lambda)\bigl(B_0(\lambda)+B_1(\lambda)\bigr)$. Multiplying out the four correlations and integrating over $\lambda$ gives $S=\int_\Lambda S(\lambda)\,\dd\mu(\lambda)$, because the four integrands are $A_0B_0$, $-A_0B_1$, $A_1B_0$, $A_1B_1$. By Lemma~\ref{lem:26-pointwise}, $\abs{S(\lambda)}=2$ at every $\lambda$, and therefore
+\[
+  \abs{S} = \Bigl\vert\int_\Lambda S(\lambda)\,\dd\mu(\lambda)\Bigr\vert
+  \le \int_\Lambda\abs{S(\lambda)}\,\dd\mu(\lambda)
+  = 2\,\mu(\Lambda) = 2,
+\]
+since $\mu$ is a probability measure. Nothing in the argument used the Hilbert space, the state or quantum theory; the only inputs were the shape of the model and the arithmetic of signs.
+\end{proof}
+
+Two comments on the proof. The four expectations on the right-hand side of the definition of $S$ are measured in four separate runs of an experiment, and the single integral above is taken over one measure $\mu$: that is where measurement independence is used, since a model in which the distribution of the hidden variable depended on the settings would have four separate integrals and no inequality. And the bound $2$ cannot be improved: the local model with $A_0=A_1=B_0=B_1=+1$ for every $\lambda$, in which both sides answer $+1$ whatever the setting, gives $E(a,b)=1$ for all four pairs and $S=1-1+1+1=2$.
+
+The theorem is a statement about the class of models of Definition~\ref{def:26-lhv}: for every one of them and any four settings, the combination $S$ lies in $[-2,2]$. The sign convention in $S$ is a convention; exchanging the two settings on one side or reversing one axis sends $S$ to $-S$, so the inequality is a bound on the modulus\idx{CHSH inequality}.
+
+Bell proved the first inequality of this kind in 1964, in a form that used perfect correlations between certain setting pairs \sref{On the Einstein Podolsky Rosen paradox}{Bell, 1964}. The four-setting expression $S$ above, which needs no perfect correlations and which can be measured with imperfect detectors, is due to Clauser, Horne, Shimony and Holt, who also proposed its experimental test \sref{Proposed Experiment to Test Local Hidden-Variable Theories}{Clauser, Horne, Shimony \& Holt, 1969}. The assumptions of the class were set out as conditions on a family of objective local theories by Clauser and Horne \sref{Experimental consequences of objective local theories}{Clauser \& Horne, 1974}.
+
+\section{The correlation of the singlet}
+
+For a unit vector $a\in\R^3$ let $\sigma\cdot a=a_1\sigma_x+a_2\sigma_y+a_3\sigma_z$ act on $\C^2$. It is self-adjoint, and $(\sigma\cdot a)^2=\abs a^2\id=\id$ by the anticommutation relations of the Pauli matrices of Chapter~\ref{ch:10}; its eigenvalues are $+1$ and $-1$, so it is a dichotomic observable of the kind the definition has in view.
+
+\begin{proposition}[Correlation of the singlet]
+\label{prop:26-singlet}
+Let $\ket{\Psi^-}=\tfrac{1}{\sqrt2}(\ket{01}-\ket{10})$ and let $a,b\in\R^3$ be unit vectors. Then
+\[
+  \EE\bigl[(\sigma\cdot a)\otimes(\sigma\cdot b)\bigr]
+  = -\,a\cdot b ,
+  \qquad\text{that is,}\qquad
+  \EE = -\cos\theta ,
+\]
+where $\theta$ is the angle between $a$ and $b$.
+\end{proposition}
+\begin{proof}
+Expand the product: $(\sigma\cdot a)\otimes(\sigma\cdot b)=\sum_{j,k}a_jb_k\,\sigma_j\otimes\sigma_k$, with the sums over $j,k\in\{1,2,3\}$ for the components $x,y,z$. The expectation of a linear combination is the combination of the expectations, so it suffices to compute $m_{jk}=\braket{\Psi^-}{\sigma_j\otimes\sigma_k\Psi^-}$.
+
+On the diagonal, the three operators have $\ket{\Psi^-}$ as eigenvector with eigenvalue $-1$. For $\sigma_z\otimes\sigma_z$ the two basis terms are multiplied by $-1$ each and the vector is fixed with sign $-1$. For $\sigma_x\otimes\sigma_x$ the interchange of the two terms of $\ket{\Psi^-}$ gives $\tfrac{1}{\sqrt2}(\ket{10}-\ket{01})=-\ket{\Psi^-}$. For $\sigma_y\otimes\sigma_y$, using $\sigma_y\ket{0}=\ii\ket{1}$ and $\sigma_y\ket{1}=-\ii\ket{0}$, one has $\sigma_y\otimes\sigma_y\ket{01}=\ket{10}$ and $\sigma_y\otimes\sigma_y\ket{10}=\ket{01}$, again giving $-\ket{\Psi^-}$. So $m_{jj}=-1$.
+
+Off the diagonal, the product of two different Pauli matrices carries $\ket{\Psi^-}$ to a vector orthogonal to it. For example $\sigma_x\otimes\sigma_y\ket{01}=-\ii\ket{10}$ and $\sigma_x\otimes\sigma_y\ket{10}=\ii\ket{01}$, so $\sigma_x\otimes\sigma_y\ket{\Psi^-}=-\ii\ket{\Psi^+}$; and $\sigma_x\otimes\sigma_z\ket{01}=-\ket{11}$, $\sigma_x\otimes\sigma_z\ket{10}=\ket{00}$, so $\sigma_x\otimes\sigma_z\ket{\Psi^-}=-\ket{\Phi^+}$. Both $\ket{\Psi^+}$ and $\ket{\Phi^+}$ are orthogonal to $\ket{\Psi^-}$. The four remaining mixed products follow from these two by the exchange of the qubits or by multiplying by $\sigma_z\otimes\sigma_z$, which is $-1$ on $\ket{\Psi^-}$ and permutes the Bell vectors. So $m_{jk}=-\delta_{jk}$ and
+\[
+  \EE\bigl[(\sigma\cdot a)\otimes(\sigma\cdot b)\bigr]
+  = -\sum_{j}a_jb_j = -a\cdot b .
+\]
+For unit vectors $a\cdot b=\cos\theta$, which is the second form.
+\end{proof}
+
+Both marginals of the singlet are $\tfrac12\id$ (Chapter~\ref{ch:16}), so at either side alone each setting has outcome $\pm1$ with probability one half and mean zero; only the joint statistics carry the angle. The correlation depends on the settings only through the angle between them, because the singlet is invariant under a rotation applied to both qubits at once. The violation is therefore not an artefact of a choice of axes: the four settings can be turned together in their plane, or the plane chosen otherwise, and the modulus of $S$ stays $2\sqrt2$.
+
+Choose now four settings in one plane, measured by their angle from a reference direction:
+\[
+  a_0:\ 0,\qquad b_0:\ \tfrac{\pi}{4},\qquad a_1:\ \tfrac{\pi}{2},\qquad b_1:\ \tfrac{3\pi}{4}.
+\]
+The angle between settings is the difference of their angles, and the correlation is the negative cosine of it. The four values are
+\[
+\begin{aligned}
+  E(a_0,b_0) &= -\cos\tfrac{\pi}{4} = -\tfrac{\sqrt2}{2}, &
+  E(a_0,b_1) &= -\cos\tfrac{3\pi}{4} = +\tfrac{\sqrt2}{2},\\
+  E(a_1,b_0) &= -\cos\tfrac{\pi}{4} = -\tfrac{\sqrt2}{2}, &
+  E(a_1,b_1) &= -\cos\tfrac{\pi}{4} = -\tfrac{\sqrt2}{2}.
+\end{aligned}
+\]
+With the signs of Theorem~\ref{thm:26-chsh},
+\[
+  S = E(a_0,b_0)-E(a_0,b_1)+E(a_1,b_0)+E(a_1,b_1)
+  = -\tfrac{\sqrt2}{2}-\tfrac{\sqrt2}{2}-\tfrac{\sqrt2}{2}-\tfrac{\sqrt2}{2}
+  = -2\sqrt2 .
+\]
+So $\abs S=2\sqrt2$, which is greater than $2$. The value was computed from the state; no experiment is involved in the arithmetic\idx{singlet correlation}.
+
+The choice of the sign of $S$ depends on the labelling of settings, and the four settings themselves could be rotated in the plane without changing the modulus. What the computation establishes is that the class of Definition~\ref{def:26-lhv} cannot reproduce these four correlations, since its members obey $\abs S\le2$.
+
+\section{Tsirelson's bound}
+
+The violation of the preceding section is not the largest that quantum theory allows. The exact limit is a theorem about operators.
+
+\begin{lemma}[Norm of a commutator of dichotomic observables]
+\label{lem:26-commutator}
+Let $A_0,A_1$ be self-adjoint operators with $A_0^2=A_1^2=\id$. Then $\norm{[A_0,A_1]}\le 2$.
+\end{lemma}
+\begin{proof}
+Since $A_0^2=\id$ and $A_0$ is self-adjoint, $A_0$ is unitary and preserves norms: $\norm{A_0\psi}=\norm\psi$. The product $A_0A_1$ is unitary as well, since $(A_0A_1)^{*}(A_0A_1)=A_1A_0^2A_1=\id$, and the same holds for $A_1A_0$. The operator norm obeys the triangle inequality and $\norm{A_0A_1}=\norm{A_1A_0}=1$, so
+\[
+  \norm{[A_0,A_1]} = \norm{A_0A_1-A_1A_0}
+  \le \norm{A_0A_1}+\norm{A_1A_0}=2 .
+\]
+\end{proof}
+
+\begin{theorem}[Tsirelson's bound]
+\label{thm:26-tsirelson}
+Let $A_0,A_1,B_0,B_1$ be self-adjoint operators on $\Hil$ with $A_i^2=B_j^2=\id$ and $A_iB_j=B_jA_i$ for all $i,j$. Put
+\[
+  S = A_0(B_0-B_1)+A_1(B_0+B_1).
+\]
+Then $\norm{S}\le 2\sqrt2$, and $\abs{\Tr(\rho S)}\le 2\sqrt2$ for every density operator $\rho$.
+\end{theorem}
+\begin{proof}
+Write $C=B_0+B_1$ and $D=B_0-B_1$. Using $B_j^2=\id$,
+\[
+  C^2 = 2\id+\{B_0,B_1\},\qquad D^2 = 2\id-\{B_0,B_1\},\qquad C^2+D^2=4\id .
+\]
+For the product,
+\[
+  CD = (B_0+B_1)(B_0-B_1) = B_0^2-B_0B_1+B_1B_0-B_1^2 = -[B_0,B_1],
+\]
+and $DC=[B_0,B_1]$, since $B_0^2=B_1^2=\id$. The $A$'s commute with the $B$'s, so they commute with $C$ and $D$. Hence
+\[
+\begin{aligned}
+  S^2 &= A_0^2C^2+A_1^2D^2+A_0A_1CD+A_1A_0DC \\
+      &= C^2+D^2-\bigl(A_0A_1-A_1A_0\bigr)[B_0,B_1]
+       = 4\id-[A_0,A_1][B_0,B_1].
+\end{aligned}
+\]
+By Lemma~\ref{lem:26-commutator} applied to both sides, $\norm{[A_0,A_1]}\le2$ and $\norm{[B_0,B_1]}\le2$, and the operator norm is submultiplicative, so
+\[
+  \norm{S^2}\le 4+\norm{[A_0,A_1]}\,\norm{[B_0,B_1]}\le 4+4=8 .
+\]
+The operator $S$ is self-adjoint, so $\norm{S^2}=\norm{S}^2$ and $\norm S\le2\sqrt2$.
+
+For a density operator $\rho=\sum_ip_i\ketbra{\psi_i}{\psi_i}$ and a self-adjoint $S$, the triangle inequality and $\abs{\braket{\psi_i}{S\psi_i}}\le\norm S$ give $\abs{\Tr(\rho S)}\le\sum_ip_i\norm S=\norm S$, which is the second assertion.
+\end{proof}
+
+Setting $A_i=\sigma\cdot a_i\otimes\id$ and $B_j=\id\otimes\sigma\cdot b_j$ for two qubits, the hypotheses of the theorem hold, the quantity $S$ is the operator whose expectation is the combination of the four correlations, and the singlet with the settings of the preceding section attains the modulus $2\sqrt2$. The quantum maximum is therefore exactly $2\sqrt2$. The bound holds for every state, in every dimension, for every pair of dichotomic observables represented by self-adjoint operators with square $\id$; it is a statement about the formalism and not about nature, and it was proved in this form by Cirel'son \sref{Quantum generalizations of Bell's inequality}{Cirel'son, 1980}.
+
+\section{The experiments}
+
+The inequality of Theorem~\ref{thm:26-chsh} is an assertion about the class of local hidden-variable models with the assumptions of Definition~\ref{def:26-lhv}. To test it, one measures the four correlations on pairs of systems whose states have been prepared, and compares the value of $S$ with what quantum theory predicts for the state. An experiment cannot test a theorem that holds for all settings without a preparation, and it cannot conclude more than its own conditions allow: each experiment assembles a number of pairs, fixes settings, detects the outcomes and reports what it found together with the assumptions that its arrangement satisfies.
+
+The first experiment was Freedman and Clauser's, on photon pairs, which reported a violation of the inequality under the assumption that the detected pairs were a fair sample of all the pairs produced; the efficiency of the detectors in that arrangement left the detection loophole open \sref{Experimental Test of Local Hidden-Variable Theories}{Freedman \& Clauser, 1972}. Aspect, Grangier and Roger then varied the analyser settings while the photons of a pair were in flight, which addresses the locality assumption in part; the switching was periodic rather than independent and the efficiency was still low \sref{Experimental Realization of Einstein-Podolsky-Rosen-Bohm Gedankenexperiment: A New Violation of Bell's Inequalities}{Aspect, Grangier \& Roger, 1982}.
+
+In 2015 three experiments reported violations that closed the two loopholes within a single run. Hensen and colleagues used electron spins in diamond separated by 1.3 km, whose spin-dependent fluorescence is read out with high efficiency and whose separation allows the settings to be fixed before a signal could pass between them \sref{Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres}{Hensen et al., 2015}. Giustina and colleagues and Shalm and colleagues used photon pairs with detectors of high efficiency, and fast independent setting choices \sref{Significant-Loophole-Free Test of Bell's Theorem with Entangled Photons}{Giustina et al., 2015} \sref{Strong Loophole-Free Test of Local Realism}{Shalm et al., 2015}. Rosenfeld and colleagues reported a test with atoms, in a scheme in which the pair is heralded by an earlier event, so that the settings can be chosen with certainty that the pair exists \sref{Event-Ready Bell Test Using Entangled Atoms Simultaneously Closing Detection and Locality Loopholes}{Rosenfeld et al., 2017}.
+
+A test with detectors that do not see every pair measures the correlations of the pairs it sees, and the comparison with Theorem~\ref{thm:26-chsh} then presupposes that the unseen pairs would have given the same distribution; this is the assumption that the sample is fair, and it is the content of the detection column for the early experiments.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Experiments that tested a Bell inequality, in order, with what each established. No numerical value of a correlation or of $S$ is reproduced: each paper states its own value, its own setting choices and its own estimate of error, and a number quoted outside them would be a number about a different experiment. The last column names what was left out of the test, not what the paper failed to do.}
+\label{tab:26-experiments}
+\begin{tabularx}{\textwidth}{@{}l p{3.0cm} X@{}}
+\toprule
+year & experiment & what it established \\
+\midrule
+1972 & Freedman \& Clauser & first reported violation of the CHSH inequality, with photon pairs; detection efficiency low, so the detection loophole open \\
+1982 & Aspect, Grangier \& Roger & violation with the analyser settings varied during flight; the locality loophole addressed in part, the setting choices periodic and detection efficiency low \\
+2015 & Hensen et al. & electron spins separated by 1.3 km; first violation closing the detection and locality loopholes together in one run \\
+2015 & Giustina et al. & photon pairs with high-efficiency detectors; both loopholes closed, settings chosen quickly and independently \\
+2015 & Shalm et al. & a second photon experiment; both loopholes closed, with independent setting choices \\
+2017 & Rosenfeld et al. & atoms in an event-ready scheme, the pair heralded; both loopholes closed \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each of these experiments reported a violation of the CHSH inequality under its stated conditions. What none of them removes is measurement independence and the reliability of the apparatus: the settings are chosen by devices whose choices are assumed independent of the hidden variable, and the record of an outcome is assumed to be a fact about the apparatus. Those assumptions are not testable by the same experiment that uses them, and the next section says what that costs.
+
+\section{What the theorem says, and the loopholes}
+
+The result of the chapter is a statement about a class of theories. Every model of Definition~\ref{def:26-lhv} satisfies $\abs S\le2$ for each set of four settings, by Theorem~\ref{thm:26-chsh}; quantum theory, for the singlet and the four settings of the preceding computation, gives $\abs S=2\sqrt2$, by Proposition~\ref{prop:26-singlet}; the two numbers cannot agree. Therefore no model of the class reproduces the correlations of the singlet at those settings. If an experiment reports the quantum value for its settings, under conditions in which the assumptions of the class hold for the pairs it uses, then no model of the class reproduces the reported statistics either.
+
+Three things the theorem does not say\idx{Bell's theorem!what it does not say}.
+
+It does not exhibit a mechanism. The computation of Proposition~\ref{prop:26-singlet} is an evaluation of a trace; it says what the correlations are, not how a pair produces them. A hidden-variable account that reproduces them must fail at least one of the assumptions of Definition~\ref{def:26-lhv}, and the theorem says nothing about which one or how the account is built.
+
+It does not assert a nonlocality in the sense of signalling. The marginals of the singlet are unchanged by anything done on the other side, as Chapter~\ref{ch:17} proved: a setting on one side moves the conditional state on the other and leaves every statistic of the other untouched. The correlations that violate the inequality are correlations, not messages, and no arrangement of them conveys a signal. The word nonlocal, when the theorem is summarised, usually means only what the theorem proved: the class of local hidden-variable models fails.
+
+It does not rule out all hidden-variable theories. Bell's second paper of 1966 showed that a hidden-variable account which assigns a definite value to each observable, including observables that do not commute, faces a contradiction of its own, with one system and no pairs; that theorem is the subject of Chapter~\ref{ch:27}, and Mermin's review sets the two arguments side by side \sref{On the Problem of Hidden Variables in Quantum Mechanics}{Bell, 1966} \sref{Hidden variables and the two theorems of John Bell}{Mermin, 1993}. What the present theorem excludes is the local and measurement-independent version of the class.
+
+The route by which an experiment could still escape the conclusion is a list of assumptions\idx{loopholes}. One can deny that the measured pairs are a fair sample of all pairs, which is the detection loophole: if the pairs that are detected were selected in a way correlated with the hidden variable, the measured statistics could belong to a local model fitted to the selected subset. It is evaded by detectors whose efficiency is high enough that the sample cannot be the explanation, as in the 2015 and 2017 experiments. One can deny the locality assumption: if the setting on one side could influence the response on the other, or if the devices were close enough for a common cause to reach both, the derivation of Theorem~\ref{thm:26-chsh} would not apply. It is evaded by choosing settings after the pair is produced, with the two stations far apart and the choices independent. One can deny measurement independence: if the settings were correlated with $\lambda$, the measure $\mu$ would differ between the four setting pairs and the averaging in the proof of the theorem would fail. The exotic form of this denial is superdeterminism, in which everything, settings included, is fixed by a common past; nothing in a Bell experiment can rule it out, and it gives up the premise that settings are chosen freely. One can deny that the settings and outcomes are the events the statistics describe, that a detector click is a fact about the world independent of the rest: under that denial the words of the theorem do not apply. The last two are not experimental assumptions that a better apparatus removes.
+
+Each experiment closes some of the first two and in every case keeps measurement independence and the reliability of the apparatus. That is the honest summary of the experimental situation: the class of models is excluded for pairs prepared and measured as the experiments do, and the assumptions that remain are the ones stated.
+
+\begin{warning}
+The mistake is to take the theorem as proving that quantum mechanics is nonlocal. What Theorem~\ref{thm:26-chsh} excludes is the class of local hidden-variable models: no distribution over hidden variables with local responses and measurement-independent settings reproduces the singlet correlations at the four settings. Nonlocality in the sense of a signal travelling faster than light is a different claim, and Chapter~\ref{ch:17} proved that the marginals are unchanged by operations at a distance, so no signal is available. The theorem gives up locality together with hidden variables; which of those two the reader gives up is not decided by the mathematics.
+\end{warning}
+
+\begin{takeaway}
+Every local hidden-variable model with two settings on each side satisfies $\abs S\le2$ for the four correlations of the CHSH combination, by an argument about signs that uses neither Hilbert spaces nor probability. The singlet with settings at $0,\pi/4,\pi/2,3\pi/4$ gives $S=-2\sqrt2$, and Tsirelson's bound proves that no quantum model can exceed $2\sqrt2$. Experiments from 1972 to 2017 reported violations, the later ones closing the detection and locality loopholes; measurement independence and the reliability of the apparatus remain assumptions. The theorem constrains a class of theories and exhibits no mechanism.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:26.1} With the settings $a_0$ at $0$, $b_0$ at $\pi/4$, $a_1$ at $\pi/2$, $b_1$ at $3\pi/4$ in one plane, compute the four correlations from $E=-\cos\theta$ and verify that the CHSH combination has modulus $2\sqrt2$.
+\item\label{ex:26.2} Prove $\abs{S(\lambda)}\le2$ for a fixed hidden variable by checking the four possibilities for $(B_0,B_1)$ and noting that the sixteen deterministic assignments of all four signs are covered.
+\item\label{ex:26.3} Verify the two steps of Tsirelson's bound: the identity $S^2=4\id-[A_0,A_1][B_0,B_1]$ for $S=A_0(B_0-B_1)+A_1(B_0+B_1)$, and the inequality $\norm{[A_0,A_1]}\le2$.
+\item\label{ex:26.4} Compute $E(a,b)=\EE[(\sigma\cdot a)\otimes(\sigma\cdot b)]$ at angle $\theta=\pi/3$ for the singlet and for the product state $\ket{00}$, with $a$ and $b$ in the plane spanned by the $x$ and $z$ axes. Compare.
+\item\label{ex:26.5} Show that the correlation of a single pair of settings can always be reproduced by a local hidden-variable model of Definition~\ref{def:26-lhv} with four settings, and that no bound of the CHSH kind then applies.
+\item\label{ex:26.6} Show that for a product state $\rho_A\otimes\rho_B$ the CHSH combination satisfies $\abs S\le2$.
+\end{exercises}

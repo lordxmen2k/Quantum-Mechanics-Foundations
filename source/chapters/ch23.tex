@@ -1,0 +1,276 @@
+\chapter{Channels}
+\label{ch:23}
+\chapterlead{A communication link carries a state from one place to another and cannot help losing something on the way. This chapter makes the loss precise: which maps describe a link, which distinctions they can only blur, how much classical information their outputs can carry, and how much quantum information.}
+
+
+\section{From operations to communication}
+
+Chapter~\ref{ch:19} introduced the instrument: one map for each outcome of a measurement, taking the state before the measurement to the state after it conditional on that outcome. A map with one outcome and no recorded result is the special case used in this chapter, and it is what the book calls a channel. The operational reading is that of Davies and Lewis \sref{An operational approach to quantum probability}{Davies \& Lewis, 1970}, who pair a probability with a state change for each outcome; a channel is that pair with the probability forgotten and the state change kept.
+
+\begin{definition}[Channel]
+\label{def:23-channel}
+Let $\Hil_A$ and $\Hil_B$ be finite-dimensional Hilbert spaces. A \emph{channel}\idx{channel} from $A$ to $B$ is a linear map $\Phi$ from the operators on $\Hil_A$ to the operators on $\Hil_B$ which is trace-preserving, $\Tr\Phi(T)=\Tr T$, and completely positive: $\Phi\otimes\id_k$ carries positive operators to positive operators for every $k$.
+\end{definition}
+
+Positivity and trace preservation make $\Phi$ carry a density operator to a density operator: $\Phi(\rho)\ge0$ and $\Tr\Phi(\rho)=\Tr\rho=1$. The identity, a unitary channel $\rho\mapsto U\rho U^{*}$, the appending of a fresh system prepared in a fixed state, and the discarding of a system are channels; the last maps every state to the number $1$ in a one-dimensional output space. Channels compose, and the composition is the channel of two links in series.
+
+The connection with measurement is the dual map. For a bounded operator $E$ on $\Hil_B$ there is one operator $\Phi^{*}(E)$ on $\Hil_A$ such that
+\[
+  \Tr\bigl(\Phi(\rho)E\bigr)=\Tr\bigl(\rho,\Phi^{*}(E)\bigr)
+\]
+for every $\rho$, because both sides are linear in $E$ and the finite-dimensional space of operators is spanned by rank-one elements. The map $\Phi^{*}$ is the dual channel\idx{dual channel}. It is positive, because $\Tr(\rho\Phi^{*}(E))\ge0$ whenever $\rho\ge0$ and $E\ge0$; and it is unital, $\Phi^{*}(\id)=\id$, because $\Tr(\rho\Phi^{*}(\id))=\Tr\Phi(\rho)=\Tr\rho$ for every $\rho$. If a receiver measures the effect $E$ on the output, the numbers are those of the effect $\Phi^{*}(E)$ on the input. For the statistics of one measurement, a channel replaces one question by another; it adds no information.
+
+\section{Three channels and the Bloch ball}
+
+Chapter~\ref{ch:14} wrote the density operator of a qubit as
+\[
+  \rho=\tfrac12(\id+r\cdot\sigma),\qquad r\cdot\sigma=r_1\sigma_1+r_2\sigma_2+r_3\sigma_3,
+\]
+with $r\in\R^3$ and $\abs r\le1$; the unit sphere is the set of pure states. A channel from a qubit to a qubit is an affine map of the ball into itself, and the contraction of the ball shows at a glance what the channel does. Chapter~\ref{ch:19} wrote the Kraus operators of the dephasing and amplitude-damping channels; Table~\ref{tab:23-channels} collects those two with the depolarising channel, with their action on $r$ and the picture of the ball.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Channel & Kraus operators & Image of the Bloch ball\\[3pt]
+\midrule
+Dephasing & $K_0=\sqrt{1-\lambda/2}\,\id$, $K_1=\sqrt{\lambda/2}\,\sigma_3$ & $(r_1,r_2,r_3)\mapsto\bigl((1-\lambda)r_1,(1-\lambda)r_2,r_3\bigr)$: the ball is flattened about the third axis\\[3pt]
+Depolarising & $K_0=\sqrt{1-3p/4}\,\id$, $K_j=\sqrt{p/4}\,\sigma_j$ for $j=1,2,3$ & $(r_1,r_2,r_3)\mapsto(1-p)(r_1,r_2,r_3)$: the ball shrinks towards its centre\\[3pt]
+Amplitude damping & $K_0=\ketbra{0}{0}+\sqrt{1-\gamma}\,\ketbra{1}{1}$, $K_1=\sqrt{\gamma}\,\ketbra{0}{1}$ & $(\sqrt{1-\gamma}\,r_1,\sqrt{1-\gamma}\,r_2,(1-\gamma)r_3+\gamma)$: the ball moves to the north pole\\
+\bottomrule
+\end{tabularx}
+\caption{Three channels of a qubit, with Kraus operators and the action on the Bloch vector $r$. Each Kraus list satisfies $\sum_jK_j^{*}K_j=\id$, so each row is a channel. The dephasing channel keeps the third coordinate and shrinks the other two; the depolarising channel scales the whole ball about its centre; the amplitude-damping channel fixes the north pole and pulls every other point towards it}
+\label{tab:23-channels}
+\end{table}
+
+In every row the Kraus operators satisfy $\sum_jK_j^{*}K_j=\id$: for dephasing the sum is $(1-\lambda/2)+\lambda/2$ in multiples of $\id$; for depolarising it is $(1-3p/4)+3(p/4)$; for amplitude damping the matrices add to $\mathrm{diag}(1,1-\gamma)+\mathrm{diag}(\gamma,0)=\id$. Each row is therefore a channel by the Kraus representation of Chapter~\ref{ch:19}. The parameters lie in $0\le\lambda,\gamma\le1$ and $0\le p\le1$; the depolarising list is positive up to $p=\tfrac43$, and at $p=1$ the map sends every state to $\tfrac12\id$.
+
+\begin{theorem}[Bloch action of dephasing and depolarising]
+\label{thm:23-bloch}
+Let $\rho=\tfrac12(\id+r\cdot\sigma)$. The dephasing channel of Table~\ref{tab:23-channels} maps $r$ to $(1-\lambda)r_1,(1-\lambda)r_2,r_3$, and the depolarising channel maps $r$ to $(1-p)r$.
+\end{theorem}
+\begin{proof}
+Recall that $\sigma_j^2=\id$, that $\sigma_j\sigma_k=-\sigma_k\sigma_j$ for $j\ne k$, and that
+\[
+  \sum_j\sigma_j\rho\sigma_j=\tfrac12(3\id-r\cdot\sigma)
+\]
+for $\rho$ in the Bloch form. To check the last identity, the identity part contributes $\sigma_j\id\sigma_j=\id$ three times, and the traceless part contributes one $+\sigma_k$ from $j=k$ and two $-\sigma_k$ from $j\ne k$, using $\sigma_j\sigma_k\sigma_j=-\sigma_k$.
+
+Dephasing. Here $\Phi(\rho)=(1-\lambda/2)\rho+(\lambda/2)\sigma_3\rho\sigma_3$. Conjugation by $\sigma_3$ fixes $\sigma_3$ and negates $\sigma_1,\sigma_2$, so
+\[
+  \Phi(\rho)=\tfrac12\Bigl(\bigl(1-\tfrac{\lambda}{2}\bigr)(\id+r\cdot\sigma)+\tfrac{\lambda}{2}\bigl(\id-r_1\sigma_1-r_2\sigma_2+r_3\sigma_3\bigr)\Bigr)
+  =\tfrac12\bigl(\id+(1-\lambda)(r_1\sigma_1+r_2\sigma_2)+r_3\sigma_3\bigr),
+\]
+which is the first assertion.
+
+Depolarising. Here $\Phi(\rho)=(1-3p/4)\rho+(p/4)\sum_j\sigma_j\rho\sigma_j$, and the identity above gives
+\[
+  \Phi(\rho)=\tfrac12\Bigl(\bigl(1-\tfrac{3p}{4}\bigr)(\id+r\cdot\sigma)+\tfrac{p}{4}(3\id-r\cdot\sigma)\Bigr)
+  =\tfrac12\bigl(\id+(1-p)r\cdot\sigma\bigr),
+\]
+which is the second.
+\end{proof}
+
+The third row is computed in the same way but with the matrix entries. In the basis $\ket0,\ket1$ the Kraus operators of amplitude damping give
+\[
+  \Phi\begin{pmatrix}\rho_{00}&\rho_{01}\\rho_{10}&\rho_{11}\end{pmatrix}
+  =\begin{pmatrix}\rho_{00}+\gamma\rho_{11}&\sqrt{1-\gamma}\,\rho_{01}\\sqrt{1-\gamma}\,\rho_{10}&(1-\gamma)\rho_{11}\end{pmatrix}.
+\]
+Reading off $r_3=\rho_{00}-\rho_{11}$, $r_1=2\operatorname{Re}\rho_{01}$ and $r_2=-2\operatorname{Im}\rho_{01}$ gives $r_3\mapsto(1-\gamma)r_3+\gamma$ and $r_{1,2}\mapsto\sqrt{1-\gamma}\,r_{1,2}$, as in the table. The state $\ket1$ is sent to $(1-\gamma)\ketbra{1}{1}+\gamma\ketbra{0}{0}$ and the state $\ket0$ is fixed. The name refers to a system that relaxes from its higher level to its lower one, with probability $\gamma$ of the decay during the time of the map. For $0<\gamma<1$ the ball is carried into the interior except at the north pole, so the channel is not reversible.
+
+\section{What a channel cannot make sharper}
+
+Chapter~\ref{ch:22} defined the relative entropy of two density operators,
+\[
+  S(\rho\|\sigma)=\Tr\rho(\log_2\rho-\log_2\sigma),
+\]
+with the value $+\infty$ when the range of $\rho$ is not contained in the range of $\sigma$. It is non-negative and vanishes only for $\rho=\sigma$. The relative entropy is the expected surprise of a run governed by $\rho$ when the description used is $\sigma$. The next theorem says that a channel leaves two descriptions no easier to tell apart than they were at the input.
+
+\begin{theorem}[Data processing]
+\label{thm:23-dpi}
+Let $\Phi$ be a channel and let $\rho,\sigma$ be density operators on its input with $S(\rho\|\sigma)$ finite. Then
+\[
+  S(\Phi(\rho)\|\Phi(\sigma))\le S(\rho\|\sigma).
+\]
+\end{theorem}
+\begin{proof}
+Sketch. By Stinespring's theorem (Chapter~\ref{ch:19}) there is an isometry $V$ from the input space into the output space tensor an ancillary space $\mathcal{K}$ such that $\Phi(\rho)=\Tr_{\mathcal{K}}(V\rho V^{*})$ for every operator $\rho$ of the input. An isometry leaves the relative entropy of two states unchanged: $V\rho V^{*}$ and $V\sigma V^{*}$ have the same non-zero eigenvalues, with the same multiplicities, as $\rho$ and $\sigma$, and the same holds for their logarithms. What remains is the inequality
+\[
+  S(\rho_{AB}\|\sigma_{AB})\ge S(\rho_A\|\sigma_A)
+\]
+for two states of a bipartite system, where $\rho_A=\Tr_B\rho_{AB}$ and $\sigma_A=\Tr_B\sigma_{AB}$. That inequality is equivalent to strong subadditivity of the von Neumann entropy, $S(XY)+S(YZ)\ge S(Y)+S(XYZ)$, which is the theorem of Lieb and Robinson stated in Chapter~\ref{ch:22}. The proof of strong subadditivity is beyond this book, and the reduction of the present inequality to it is not reproduced either. The chapter uses only the consequence.
+\end{proof}
+
+The inequality has a companion for a system that is correlated with a reference. Let $\rho_{RA}$ be a state of a reference system $R$ and the input $A$, and let $\rho_{RB}=(\id_R\otimes\Phi)(\rho_{RA})$. The mutual information of Chapter~\ref{ch:22} is the relative entropy of the joint state to the product of its marginals,
+\[
+  I(R:A)=S(\rho_{RA}\|\rho_R\otimes\rho_A)=S(R)+S(A)-S(RA),
+\]
+and the channel $\id_R\otimes\Phi$ carries $\rho_{RA}$ to $\rho_{RB}$ and $\rho_R\otimes\rho_A$ to $\rho_R\otimes\rho_B$. The data processing inequality therefore gives
+\[
+  I(R:B)\le I(R:A).
+\]
+A channel between two parties cannot increase the correlation of the sender's system with a reference that the sender keeps. Whatever the receiver learns about the reference from the output was already contained in the input.
+
+The second measure of distinguishability is the trace distance. It replaces the logarithm by a trace, and it is the quantity that gives the best possible guess at two states.
+
+\begin{definition}[Trace distance]
+\label{def:23-trace}
+For density operators $\rho,\sigma$ the \emph{trace distance}\idx{trace distance} is
+\[
+  D(\rho,\sigma)=\tfrac12\Tr\abs{\rho-\sigma},
+\]
+where $\abs{A}=\sqrt{A^{*}A}$ is the positive square root of $A^{*}A$.
+\end{definition}
+
+Two properties are used below. The eigenvalues of the self-adjoint operator $\rho-\sigma$ sum to zero, because both states have trace one, so their absolute values sum to twice the sum of the positive ones; that sum is at most two, hence $0\le D(\rho,\sigma)\le1$, with $D=0$ exactly when $\rho=\sigma$. For a pair of qubits the operator is $\tfrac12(r-s)\cdot\sigma$, whose eigenvalues are $\pm\tfrac12\abs{r-s}$; therefore
+\[
+  D(\rho,\sigma)=\tfrac12\abs{r-s},
+\]
+half the Euclidean distance between the Bloch vectors.
+
+\section{Guessing between two states}
+
+\begin{theorem}[Best guess between two states]
+\label{thm:23-guess}
+Let $\rho,\sigma$ be density operators and suppose that one of the two is handed over with probability one half each. The largest probability of naming the state correctly is $\tfrac12(1+D(\rho,\sigma))$, and it is attained by measuring the projection onto the range of the positive part of $\rho-\sigma$.
+\end{theorem}
+\begin{proof}
+A strategy is a two-outcome measurement: an effect $E$ for the answer $\rho$ and $\id-E$ for the answer $\sigma$. Its success probability is
+\[
+  p(E)=\tfrac12\Tr(\rho E)+\tfrac12\Tr\bigl(\sigma(\id-E)\bigr)=\tfrac12\Bigl(1+\Tr\bigl((\rho-\sigma)E\bigr)\Bigr).
+\]
+Put $A=\rho-\sigma=A_+-A_-$, where $A_\pm\ge0$, $A_+A_-=0$ and $\Tr A=\Tr A_+-\Tr A_-=0$. For any effect $E$,
+\[
+  \Tr(A_+E)\le\Tr A_+,
+\]
+because $A_+-A_+^{1/2}EA_+^{1/2}=A_+^{1/2}(\id-E)A_+^{1/2}\ge0$; and $\Tr(A_-E)\ge0$. Hence $\Tr(AE)=\Tr(A_+E)-\Tr(A_-E)\le\Tr A_+$. Since the positive and negative parts have equal traces, $\Tr A_+=\tfrac12\Tr\abs A=D(\rho,\sigma)$. Equality holds when $E$ is the projection onto the range of $A_+$: the operator $A_-$ vanishes there, and $E$ acts as the identity on the support of $A_+$.
+\end{proof}
+
+\begin{corollary}[Two pure states]
+\label{cor:23-pure}
+Let $\rho=\ketbra{\psi}{\psi}$ and $\sigma=\ketbra{\phi}{\phi}$ with $s=\abs{\braket{\phi}{\psi}}$. Then $D(\rho,\sigma)=\sqrt{1-s^2}$, and the largest probability of naming the state correctly is $\tfrac12\bigl(1+\sqrt{1-s^2}\bigr)$.
+\end{corollary}
+\begin{proof}
+Multiplying $\phi$ by a phase leaves $\sigma$ unchanged and makes $\braket{\phi}{\psi}$ a non-negative real number; with that choice $\braket{\phi}{\psi}=s$. Let $t=\sqrt{1-s^2}$ and choose an orthonormal basis with $\psi=\ket0$ and $\phi=s\ket0+t\ket1$. Then
+\[
+  \rho-\sigma=\begin{pmatrix}1-s^2&-st\\-st&-t^2\end{pmatrix}=\begin{pmatrix}t^2&-st\\-st&-t^2\end{pmatrix}.
+\]
+The trace is zero and the determinant is $-t^4-s^2t^2=-t^2$, so the eigenvalues are $\pm t$. Hence $\Tr\abs{\rho-\sigma}=2t$ and $D(\rho,\sigma)=t=\sqrt{1-s^2}$. Theorem~\ref{thm:23-guess} then gives the claimed probability.
+\end{proof}
+
+\begin{theorem}[Contraction of the trace distance]
+\label{thm:23-contraction}
+For a channel $\Phi$ and density operators $\rho,\sigma$, $D(\Phi(\rho),\Phi(\sigma))\le D(\rho,\sigma)$.
+\end{theorem}
+\begin{proof}
+The proof of Theorem~\ref{thm:23-guess} showed that for a self-adjoint $A$ with $\Tr A=0$ the largest value of $\Tr(AE)$ over effects $E$ is $\tfrac12\Tr\abs A$. Apply this to $A=\Phi(\rho)-\Phi(\sigma)$ and use the dual channel of the first section:
+\[
+  D(\Phi(\rho),\Phi(\sigma))=\max_{0\le E\le\id}\Tr\bigl((\rho-\sigma)\,\Phi^{*}(E)\bigr).
+\]
+For an effect $E$ the operator $\Phi^{*}(E)$ is an effect again, because $\Phi^{*}$ is positive and $\Phi^{*}(\id)=\id$, so $0\le\Phi^{*}(E)\le\id$. The maximum on the right is therefore at most the maximum over all effects of $\Tr((\rho-\sigma)F)$, which is $D(\rho,\sigma)$.
+\end{proof}
+
+A channel cannot turn a pair of states that are hard to tell apart into a pair that are easy to tell apart. The best guess a receiver can make on the output is no better than the best guess on the input. The two measures of distinguishability agree on this point: relative entropy and trace distance both decrease under every channel, and no cleverer measurement recovers what is lost.
+
+\section{No broadcasting}
+
+A channel with two outputs would duplicate a state if both outputs carried it. No channel does this for more than a classical family.
+
+\begin{theorem}[No broadcasting, pure states]
+\label{thm:23-broadcast}
+Let $\dim\Hil\ge2$. There is no channel $\Lambda$ from $\Hil$ to $\Hil\otimes\Hil$ whose two marginal states both equal the input state for every density operator.
+\end{theorem}
+\begin{proof}
+Suppose that such a $\Lambda$ exists. Restrict it to a pure input $\ket\psi$; the output $\omega=\Lambda(\ketbra{\psi}{\psi})$ has both marginals equal to $\ketbra{\psi}{\psi}$. A state of two systems with a pure marginal is a product. To see this, write
+\[
+  \omega=\sum_k p_k\ketbra{e_k}{e_k}\otimes\ketbra{f_k}{f_k}
+\]
+with $\{e_k\}$ and $\{f_k\}$ orthonormal and $p_k\ge0$ summing to one, the Schmidt decomposition of Chapter~\ref{ch:17}. The first marginal is $\sum_k p_k\ketbra{e_k}{e_k}$, which has rank one exactly when one coefficient equals one and the others vanish. Then $\omega=\ketbra{e_1}{e_1}\otimes\ketbra{f_1}{f_1}$ with both factors equal to $\ketbra{\psi}{\psi}$. So $\Lambda$ sends every pure state to two copies of itself, which is the cloning map forbidden by Theorem~\ref{thm:24-cloning} of Chapter~\ref{ch:24}.
+\end{proof}
+
+The form for mixed states is stated and not proved: a channel can broadcast a family of density operators only when the operators of the family are all diagonal in a common orthonormal basis. For such a family the copy is made on the diagonal probabilities, which are classical, and the channel that copies them does the job. The content of the statement is that nothing non-commuting can be broadcast.
+
+
+\section{The Holevo quantity}
+
+\begin{definition}[Holevo quantity]
+\label{def:23-holevo}
+Let $p_i$ be a probability distribution and let $\rho_i$ be density operators on $\Hil$. The \emph{Holevo quantity}\idx{Holevo quantity} of the ensemble $\{p_i,\rho_i\}$ is
+\[
+  \chi=S\Bigl(\sum_ip_i\rho_i\Bigr)-\sum_ip_iS(\rho_i).
+\]
+\end{definition}
+
+The first term is the entropy of the average state and the second is the average entropy of the members. By the concavity of the von Neumann entropy (Chapter~\ref{ch:22}), $\chi\ge0$: the average state is at least as mixed as the average of the members.
+
+An ensemble is a sender's procedure. An index $i$ is chosen with probability $p_i$, the state $\rho_i$ is prepared, and the system goes through the channel. The receiver holds $\Phi(\rho_i)$ and measures. The index is a classical random variable with Shannon entropy $H(p)$, and the question is how much of it the output can reveal. The quantity $\chi$ is computed twice.
+
+Orthogonal states. Take $\rho_1=\ketbra{0}{0}$, $\rho_2=\ketbra{1}{1}$ and $p_1=p_2=\tfrac12$. Then
+\[
+  \sum_ip_i\rho_i=\tfrac12\id,\qquad S(\tfrac12\id)=1,\qquad S(\rho_i)=0,
+\]
+and $\chi=1$ bit. A measurement in the basis $\{\ket0,\ket1\}$ recovers the index, and the mutual information between index and outcome is one bit.
+
+Overlapping states. Take $\rho_1=\ketbra{\psi}{\psi}$ and $\rho_2=\ketbra{\phi}{\phi}$ pure with $\abs{\braket{\phi}{\psi}}=s$, and again $p_i=\tfrac12$. With $\psi=\ket0$ and $\phi=s\ket0+t\ket1$, $t=\sqrt{1-s^2}$,
+\[
+  \tfrac12(\rho_1+\rho_2)=\tfrac12\begin{pmatrix}1+s^2&st\\st&t^2\end{pmatrix}.
+\]
+The trace is one and the determinant is $\tfrac14[(1+s^2)t^2-s^2t^2]=\tfrac14t^2=\tfrac14(1-s^2)$, so the eigenvalues are $\tfrac12(1\pm s)$. With the binary entropy $h(x)=-x\log_2x-(1-x)\log_2(1-x)$ this gives
+\[
+  \chi=h\Bigl(\tfrac{1+s}{2}\Bigr).
+\]
+At $s=1/\sqrt2$ one has $(1+s)/2\approx0.8536$ and $\chi\approx0.60$ bits. Two overlapping states are worth less than one bit of classical information.
+
+\begin{theorem}[Holevo bound]
+\label{thm:23-holevo-bound}
+Let the ensemble $\{p_i,\rho_i\}$ of Definition~\ref{def:23-holevo} be sent through a channel $\Phi$, and let a POVM be measured on the output. The mutual information between the index and the outcome is at most $\chi$ evaluated on the ensemble $\{p_i,\Phi(\rho_i)\}$.
+\end{theorem}
+
+The theorem is stated without proof. It says that no single measurement of the output extracts more information about the index than the Holevo quantity of the states the receiver holds. For orthogonal outputs the value is one bit and a measurement attains it; for overlapping outputs the computed $\chi$ is the ceiling. It is this quantity, and not the entropy of the average state alone, that limits what a channel can carry.
+
+\section{Capacity and one operational principle}
+
+The Holevo bound is a bound on one measurement of one use. The capacity of a channel for classical messages is the largest rate at which bits can be sent with error tending to zero as the number of uses grows, and the theorem of Holevo, Schumacher and Westmoreland identifies it with the regularised quantity
+\[
+  C(\Phi)=\lim_{n\to\infty}\frac1n\max_{\{p_i,\rho_i\}}\chi\bigl(\{p_i,\Phi^{\otimes n}(\rho_i)\}\bigr),
+\]
+the maximum over ensembles of $n$ uses, divided by $n$. The theorem is stated without proof. The regularisation is not a formality: channels are known for which several uses carry more than the same number of separate uses, so $\chi$ itself is not the capacity in general.
+
+For the transmission of quantum states the same structure holds with the coherent information in place of $\chi$. Let $\Phi$ be a channel with Stinespring isometry $V$ into $\Hil_B\otimes\mathcal{K}$. The complementary channel
+\[
+  \Phi^{c}(\rho)=\Tr_B\bigl(V\rho V^{*}\bigr)
+\]
+is the state that the environment receives. The coherent information is $I_c(\rho,\Phi)=S(\Phi(\rho))-S(\Phi^{c}(\rho))$, and the quantum capacity theorem of Lloyd, Shor and Devetak states that the capacity for quantum states is the regularised coherent information,
+\[
+  Q(\Phi)=\lim_{n\to\infty}\frac1n\max_{\rho}I_c(\rho,\Phi^{\otimes n}).
+\]
+This is stated without proof. One case can be read from the table: for the amplitude-damping channel the complementary channel is amplitude damping with parameter $1-\gamma$, and for $\gamma\ge\tfrac12$ the receiver's state is obtained from the environment's state by amplitude damping with parameter $(2\gamma-1)/\gamma$. The channel is then antidegradable, its coherent information is non-positive, and its quantum capacity is zero. The reason is the one running through this part of the book: a receiver who could recover the state would give the environment a copy of it, and that is the broadcasting which Theorem~\ref{thm:23-broadcast} forbids.
+
+Operational principles take a different form. Instead of a bound on the output of one channel they state a property that any consistent set of correlations must have, and ask whether quantum theory is the only theory that has it. The principle of information causality of Pawłowski, Paterek, Kaszlikowski, Laskowski, Winter and Żukowski is stated here because it turns on the classical communication of a channel \sref{Information causality as a physical principle}{Pawłowski et al., 2009}. Alice receives $n$ independent random bits $a_1,\dots,a_n$. Bob receives $n-1$ random bits $b_1,\dots,b_{n-1}$ unrelated to Alice's, and then $m$ classical bits from Alice. An index $k$ is chosen at random. Bob, knowing $k$, his own bits and the message, outputs a guess $\beta_k$ for $a_k$. The principle is
+\[
+  \sum_{k=1}^{n}I(a_k:\beta_k)\le m.
+\]
+The total information that Bob gains about the $n$ bits is at most the number of classical bits sent. The paper proves that quantum theory satisfies the principle, and that a model whose correlations exceed Tsirelson's bound violates it: with $n=2$ and $m=1$ bit such a model lets Bob gain two bits about $a_1,a_2$, and the sum on the left is $2$. Information causality is one of several operational principles proposed to derive the formalism from information-theoretic axioms. None of them has done so completely, and this chapter does not enter that programme.
+
+\begin{warning}
+A qubit carries one bit. It carries at most one bit about a pair of states whose basis is agreed: for two orthogonal states with weights one half the quantity $\chi$ is exactly one bit, and a measurement in that basis attains it. For two states of overlap $1/\sqrt2$ the computation of this chapter gives $0.60$ bits, and no measurement does better. The capacity of a channel for classical messages is a limit on many uses and is the value of $\chi$ regularised over $n$ uses, not the value at one use.
+\end{warning}
+
+\begin{takeaway}
+A channel is a trace-preserving completely positive map read as a link: it takes states to states and can only blur distinctions. Relative entropy, trace distance and the mutual information with a reference never increase under a channel; the best guess between two states is $\tfrac12(1+D)$, with $D$ the trace distance. The three channels of the table contract the Bloch ball in the computed ways. The Holevo quantity bounds the classical information in the output of one use, its regularisation is the classical capacity, and the regularised coherent information is the quantum capacity. An unknown state cannot be broadcast; the proof of that sharpest form is the next chapter.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:23.1} The depolarising channel of Table~\ref{tab:23-channels} is applied with $p=\tfrac14$ to the pure state with Bloch vector $r=(0,0,1)$. Find the Bloch vector of the output and its matrix.
+
+\item\label{ex:23.2} Compute the trace distance between $\rho=\tfrac12\id$ and $\sigma=\ketbra{0}{0}$, and the largest probability of guessing correctly between them when each is given with probability one half.
+
+\item\label{ex:23.3} Compute the Holevo quantity for the ensemble of $\ket0$ and $\ket1$ with weights $\tfrac12$ each, and again for the ensemble of $\ket0$ and $\ket+$ with weights $\tfrac12$ each.
+
+\item\label{ex:23.4} Let $\Lambda$ be a channel from a qubit to two qubits with the property that both marginals of $\Lambda(\ketbra{\psi}{\psi})$ equal $\ketbra{\psi}{\psi}$ for every pure state $\psi$. Show that $\Lambda(\ketbra{\psi}{\psi})=\ketbra{\psi}{\psi}\otimes\ketbra{\psi}{\psi}$, and conclude from Theorem~\ref{thm:24-cloning} of Chapter~\ref{ch:24} that no such $\Lambda$ exists.
+
+\item\label{ex:23.5} The states $\ket0$ and $\ket+$ are given with probability one half each. Find the largest probability of guessing which was given, and the measurement that attains it.
+
+\item\label{ex:23.6} Check the action of amplitude damping on $\ket1$: compute $\Phi(\ketbra{1}{1})$ from the Kraus operators of Table~\ref{tab:23-channels}, and verify that the Bloch vector of the output agrees with the map $(1-\gamma)r_3+\gamma$ at $r_3=-1$.
+\end{exercises}

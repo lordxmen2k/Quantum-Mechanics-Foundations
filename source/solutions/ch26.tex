@@ -1,0 +1,35 @@
+\begin{solution}{ex:26.1}
+The angles between the pairs are $\pi/4$, $3\pi/4$, $\pi/4$, $\pi/4$, so the correlations are $-\sqrt2/2$, $+\sqrt2/2$, $-\sqrt2/2$, $-\sqrt2/2$. With $S=E(0,0)-E(0,1)+E(1,0)+E(1,1)$,
+\[
+S=-\tfrac{\sqrt2}{2}-\tfrac{\sqrt2}{2}-\tfrac{\sqrt2}{2}-\tfrac{\sqrt2}{2}=-2\sqrt2,
+\]
+whose modulus is $2\sqrt2\approx2.828$, greater than the local bound $2$. The negative sign is a convention of labelling: $S$ is defined with a particular choice of which term carries the minus.
+\end{solution}
+
+\begin{solution}{ex:26.2}
+The pointwise expression is $A_0(B_0-B_1)+A_1(B_0+B_1)$. If $(B_0,B_1)=(+,+)$ then $B_0-B_1=0$ and $B_0+B_1=2$, so the expression is $2A_1=\pm2$. If $(B_0,B_1)=(+,-)$ then it is $2A_0=\pm2$. If $(B_0,B_1)=(-,+)$ then $B_0-B_1=-2$ and the expression is $-2A_0=\pm2$. If $(B_0,B_1)=(-,-)$ then it is $-2A_1=\pm2$. The two choices of each of $A_0,A_1$ give four cases per row, sixteen in all, and every one gives $\pm2$.
+\end{solution}
+
+\begin{solution}{ex:26.3}
+With $C=B_0+B_1$ and $D=B_0-B_1$ one has $C^2+D^2=2\id+\{B_0,B_1\}+2\id-\{B_0,B_1\}=4\id$, and $CD=(B_0+B_1)(B_0-B_1)=-B_0B_1+B_1B_0=-[B_0,B_1]$, while $DC=[B_0,B_1]$. Since the $A$'s commute with the $B$'s,
+\[
+S^2=A_0^2C^2+A_1^2D^2+A_0A_1CD+A_1A_0DC=4\id-[A_0,A_1][B_0,B_1].
+\]
+For the norm, $A_0A_1$ is unitary because $(A_0A_1)^{*}A_0A_1=A_1A_0^2A_1=\id$, so $\norm{A_0A_1}=\norm{A_1A_0}=1$ and $\norm{[A_0,A_1]}\le2$. Hence $\norm{S^2}\le8$ and $\norm S\le2\sqrt2$.
+\end{solution}
+
+\begin{solution}{ex:26.4}
+For the singlet, Proposition~26.1 gives $E=-\cos\theta=-\cos(\pi/3)=-\tfrac12$. For $\ket{00}$, the expectation is $\braket{0}{\sigma\cdot a\,0}\braket{0}{\sigma\cdot b\,0}$, a product of two single-qubit expectations. Writing $a=(\sin\alpha,0,\cos\alpha)$ and $b=(\sin\beta,0,\cos\beta)$ for their angles from the $z$ axis, $\braket{0}{\sigma\cdot a\,0}=\cos\alpha$ and the correlation is $\cos\alpha\cos\beta$; for both vectors at angle $\theta$ from the $z$ axis it is $\cos^2\theta=\tfrac14$ at $\theta=\pi/3$. The product state gives $+\tfrac14$, the singlet gives $-\tfrac12$.
+\end{solution}
+
+\begin{solution}{ex:26.5}
+For one setting pair $(a,b)$ with correlation $E\in[-1,1]$, take $\Lambda=\{+,-\}$ with $\mu(+)=p=(1+E)/2$ and $\mu(-)=1-p$. Put $A_a(\lambda)=B_b(\lambda)=\pm1$ according to $\lambda$, and complete the functions for the remaining settings arbitrarily. Then $p(+,+\mid a,b)=p$, $p(-,-\mid a,b)=1-p$ and the mixed probabilities are zero, so the correlation is $p-(1-p)=E$. One parameter is fitted to one number, so any single correlation is reproduced; the CHSH combination uses four and cannot be fitted by the same two-point model, which is what the inequality expresses.
+\end{solution}
+
+\begin{solution}{ex:26.6}
+For $\rho=\rho_A\otimes\rho_B$ the expectation of $A_a\otimes B_b$ factorises: $E(a,b)=\Tr(\rho_A A_a)\Tr(\rho_B B_b)=\alpha_a\beta_b$ with $\abs{\alpha_a},\abs{\beta_b}\le1$, since $A_a^2=\id$ gives $\abs{\alpha_a}\le1$. Then
+\[
+S=\alpha_0(\beta_0-\beta_1)+\alpha_1(\beta_0+\beta_1),
+\]
+so $\abs S\le\abs{\beta_0-\beta_1}+\abs{\beta_0+\beta_1}=2\max(\abs{\beta_0},\abs{\beta_1})\le2$, using the identity $\abs{x-y}+\abs{x+y}=2\max(\abs x,\abs y)$ for real numbers.
+\end{solution}

@@ -1,0 +1,44 @@
+\begin{solution}{ex:16.1}
+With $\ket{\Psi^+}=(\ket{01}+\ket{10})/\sqrt2$, the rank-one operator $\ketbra{\Psi^+}{\Psi^+}$ has $\tfrac12$ in the four positions $(01,01)$, $(01,10)$, $(10,01)$, $(10,10)$; multiply by $\tfrac12$ and add $\tfrac12$ in position $(00,00)$:
+\[
+  \rho=\begin{pmatrix}\tfrac12&0&0&0\\0&\tfrac14&\tfrac14&0\\0&\tfrac14&\tfrac14&0\\0&0&0&0\end{pmatrix}.
+\]
+Then $(\Tr_{\mathcal{K}}\rho)_{00}=\rho_{00,00}+\rho_{01,01}=\tfrac34$ and $(\Tr_{\mathcal{K}}\rho)_{11}=\rho_{10,10}+\rho_{11,11}=\tfrac14$, the off-diagonal entries vanishing; the same sum over the first index gives $\Tr_{\Hil}\rho$. So both reductions are $\operatorname{diag}(\tfrac34,\tfrac14)$.
+\end{solution}
+
+\begin{solution}{ex:16.2}
+Dimensions multiply under the tensor product, so $\dim(\C^2\otimes\C^2\otimes\C^2)=2\cdot2\cdot2=8$ and $\dim(\C^3\otimes\C^4)=12$. An operator on a space of dimension $d$ is a $d\times d$ matrix, so the space of operators on three qubits has dimension $8^2=64$; correspondingly a basis of that space is the set of $64$ products $\sigma_{a}\otimes\sigma_{b}\otimes\sigma_{c}$ with each factor from $\{\id,\sigma_x,\sigma_y,\sigma_z\}$.
+\end{solution}
+
+\begin{solution}{ex:16.3}
+By the matrix entry formula of Proposition~\ref{prop:16-product-ops}, $\braket{e_i\otimes f_j}{(A\otimes B)(e_{i'}\otimes f_{j'})}=A_{ii'}B_{jj'}$. So the $4\times4$ matrix, with rows and columns ordered $(00,01,10,11)$, is
+\[
+  \begin{pmatrix}0&1&2&0\\1&0&0&2\\0&3&0&4\\3&0&4&0\end{pmatrix}
+  =\begin{pmatrix}1\cdot B&2\cdot B\\3\cdot B&4\cdot B\end{pmatrix}.
+\]
+The $(i,i')$ block is $A_{ii'}B$, as claimed.
+\end{solution}
+
+\begin{solution}{ex:16.4}
+From Exercise~16.1, $\rho_A=\operatorname{diag}(\tfrac34,\tfrac14)$, so $\Tr(\rho_A\sigma_z)=\tfrac34-\tfrac14=\tfrac12$. On the other side, $\sigma_z\otimes\id=\operatorname{diag}(1,1,-1,-1)$, so
+\[
+  \Tr\bigl(\rho(\sigma_z\otimes\id)\bigr)=\rho_{00,00}+\rho_{01,01}-\rho_{10,10}-\rho_{11,11}=\tfrac12+\tfrac14-\tfrac14-0=\tfrac12 .
+\]
+The two numbers agree, as Theorem~\ref{thm:16-partial} requires. The same check with $A=\sigma_x$ gives $0$ on both sides, because $\rho_A$ is diagonal while $\Tr(\rho(\sigma_x\otimes\id))$ collects the four entries $\rho_{01,11},\rho_{00,10},\rho_{11,01},\rho_{10,00}$, all of which vanish in the matrix of Exercise~16.1.
+\end{solution}
+
+\begin{solution}{ex:16.5}
+Apply Lemma~\ref{lem:16-partial-product} to the product operator $\rho_A\otimes\rho_B$ with the operator $\rho_B$ in the second slot:
+\[
+  \Tr_{\mathcal{K}}(\rho_A\otimes\rho_B)=\rho_A\,\Tr\rho_B=\rho_A,
+\]
+because $\rho_B$ is a density operator and $\Tr\rho_B=1$. Exchanging the roles, $\Tr_{\Hil}(\rho_A\otimes\rho_B)=(\Tr\rho_A)\rho_B=\rho_B$. No property of $\rho_A$ is used beyond its being an operator on $\Hil$; the density-operator hypothesis is needed only for the trace of the other factor.
+\end{solution}
+
+\begin{solution}{ex:16.6}
+The two vectors $\ket{+},\ket{-}$ are orthonormal and the eigenvalues are $\tfrac34,\tfrac14$. Take an auxiliary qubit with basis $\ket{0},\ket{1}$ and put
+\[
+  \Psi=\tfrac{\sqrt3}{2}\ket{+}\ket{0}+\tfrac12\ket{-}\ket{1}.
+\]
+The terms are orthogonal, so $\norm{\Psi}^2=\tfrac34+\tfrac14=1$. Its reduction is $\sum_ip_i\ketbra{\psi_i}{\psi_i}$ by the computation of Theorem~\ref{thm:16-purification}, that is $\tfrac34\ketbra{+}{+}+\tfrac14\ketbra{-}{-}=\rho$.
+\end{solution}

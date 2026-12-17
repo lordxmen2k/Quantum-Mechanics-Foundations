@@ -1,0 +1,40 @@
+{
+ "seed_material": "Mathematical Foundations of Quantum Mechanics|For Non Physicists|Tico Internet LLC|2026 First Edition|10.5281/zenodo.25312556",
+ "seed_hex": "62b46e690678",
+ "seed_integer": 108527086012024,
+ "pool_size": 14,
+ "pool": [
+  "watercolour",
+  "Swiss",
+  "blueprint",
+  "holographic",
+  "vaporwave",
+  "minimalist geometric",
+  "retro sci-fi pulp",
+  "woodcut",
+  "isometric 3D",
+  "paper-cut layers",
+  "vintage NASA poster",
+  "cyberpunk neon",
+  "art deco",
+  "ink and line art"
+ ],
+ "draw_order": [
+  "vintage NASA poster",
+  "paper-cut layers",
+  "minimalist geometric",
+  "art deco",
+  "watercolour",
+  "holographic",
+  "Swiss",
+  "ink and line art",
+  "retro sci-fi pulp",
+  "blueprint",
+  "woodcut",
+  "isometric 3D",
+  "vaporwave",
+  "cyberpunk neon"
+ ],
+ "drawn_style": "vintage NASA poster",
+ "plate": "procedural, drawn in TikZ inside source/cover_front.tex; no raster art, no generated image"
+}

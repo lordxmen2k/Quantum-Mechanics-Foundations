@@ -1,0 +1,23 @@
+\begin{solution}{ex:29.1}
+The second postulate of Chapter~\ref{ch:10}, that an observable is a self-adjoint operator and its possible values its spectrum, is stated in Section 5, with the statistical operator that carries the statistics introduced in Section 4. The rule of Chapter~\ref{ch:11} is Section 4's trace formula read with the rank-one statistical operator: the probability of a value set is $\braket{\psi}{E_A(\Delta)\psi}$. The unitary change of state of Chapter~\ref{ch:13} is the change the text treats as the unitary solution of the equation of motion. The text states these and derives the spreads and the uncertainty relation from them; the projection onto the eigenspace of the value found stays an assumption.
+\end{solution}
+
+\begin{solution}{ex:29.2}
+With $P_a=\ketbra{0}{0}+\ketbra{1}{1}$ and $\rho=\ketbra{\psi}{\psi}$, the trace rule gives $\Tr(\rho P_a)=\braket{\psi}{P_a\psi}$. Now $P_a\psi=(\ket0+\ket1)/\sqrt3$, so $\braket{\psi}{P_a\psi}=\tfrac13+\tfrac13=\tfrac23$. Computing the trace in the basis $\{\ket0,\ket1,\ket2\}$ gives the same: the diagonal entries of $\rho P_a$ are $\tfrac13,\tfrac13,0$, whose sum is $\tfrac23$. In the rotated basis of $M$ formed by $\ket{\pm}$ the entries are $\tfrac23$ and $0$, and the sum is again $\tfrac23$.
+\end{solution}
+
+\begin{solution}{ex:29.3}
+Section 3, Abstract Hilbert Space, is the longest: eighty-three pages, from 18 to 101, and it is the only section whose length approaches the whole rest of the book. The reason is what it has to build. The axioms of the abstract space, the geometry of closed subspaces, the projection theorem, the existence of orthonormal bases and the unitary equivalence of separable spaces are all set out from the beginning. The space is the tool the rest of the book uses, and the 1932 text writes it out rather than citing it.
+\end{solution}
+
+\begin{solution}{ex:29.4}
+The theorem is the composite-superposition statement of Chapter~\ref{ch:20}. With $\ket{\Psi}=\sum_n c_n\ket n\ket{M_n}$ and at least two nonzero coefficients, $\ketbra{\Psi}{\Psi}$ is not the mixture $\sum_n\abs{c_n}^2\ketbra n n\otimes\ketbra{M_n}{M_n}$, because the composite has the off-diagonal element $c_n\overline{c_m}$ in the basis $\{\ket n\ket{M_n}\}$ and the mixture has none. The assumptions left standing are that one outcome is realised and that the state afterwards is the projection onto its eigenspace.
+\end{solution}
+
+\begin{solution}{ex:29.5}
+Multiplication by $x$ on $L^2([0,1])$ has spectrum $[0,1]$ and no eigenvalue: $(x-\lambda)f=0$ almost everywhere forces $f=0$, as Theorem~\ref{thm:08-multx} proves. The position operator therefore has no orthonormal family of eigenvectors to expand in, and an expansion in eigenvectors cannot describe its statistics. The spectral theorem replaces the sum $\sum_n\lambda_n\ketbra{e_n}{e_n}$ by the integral $\int\lambda\,\dd E_Q(\lambda)$, and the rule of Chapter~\ref{ch:11} reads probabilities from the measure $E_Q(\Delta)$.
+\end{solution}
+
+\begin{solution}{ex:29.6}
+Any three are defensible; here is a ranking by what the foundations gained. Gleason's theorem ranks first, because it turns the trace rule from an assumption into a consequence of additivity on the projections in dimension three and above. POVMs and completely positive maps rank next, because an instrument is a family of effects and a channel is a completely positive map, which is what a description of a real measuring device needs. Decoherence ranks third, because it explains why the interference terms of the composite state are not seen. Bell's theorem and entanglement belong at the same level; the ranking is a judgement about the foundations and not a theorem.
+\end{solution}

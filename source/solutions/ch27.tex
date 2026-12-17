@@ -1,0 +1,33 @@
+\begin{solution}{ex:27.1}
+Two tensor products multiply as $(A\otimes B)(C\otimes D)=AC\otimes BD$. In rows one and two, and in columns one and two, the entries either agree on each factor or carry $\id$ there, so the factors commute and the operators commute. In row three, $(X\otimes Y)(Y\otimes X)=(\ii Z)\otimes(-\ii Z)=Z\otimes Z$ and $(Y\otimes X)(X\otimes Y)=(-\ii Z)\otimes(\ii Z)=Z\otimes Z$; the same computation gives $Y\otimes X$ for $X\otimes Y$ with $Z\otimes Z$ and $X\otimes Y$ for $Y\otimes X$ with $Z\otimes Z$, in either order. Column three is the same with the two factors exchanged. The matrices of Exercise~27.4 confirm every case.
+\end{solution}
+
+\begin{solution}{ex:27.2}
+Row one: $(X\otimes\id)(\id\otimes X)(X\otimes X)=X^2\otimes X^2=\id$. Row two gives $\id$ by the same line. Row three: $(X\otimes Y)(Y\otimes X)=Z\otimes Z$ and $(Z\otimes Z)^2=\id$. Column one: $(X\otimes\id)(\id\otimes Y)=X\otimes Y$, whose square is $\id$. Column two: $(\id\otimes X)(Y\otimes\id)=Y\otimes X$, whose square is $\id$. Column three: $(X\otimes X)(Y\otimes Y)=(XY)\otimes(XY)=(\ii Z)\otimes(\ii Z)=-Z\otimes Z$, and $(-Z\otimes Z)(Z\otimes Z)=-\id$.
+\end{solution}
+
+\begin{solution}{ex:27.3}
+Let $O_1,\dots,O_9$ be the nine entries and let the six contexts be $c$. The hypothesis says that the product of the three values in $c$ equals the value of the product of the three observables, which is $v(+\id)=1$ for five contexts and $v(-\id)=-1$ for the third column. Multiplying the six identities,
+\[
+  \prod_c\ \prod_{O\in c}v(O)=\prod_{i=1}^9 v(O_i)^2=+1,
+\]
+since $v(O_i)=\pm1$, while the right side is $(+1)^5(-1)=-1$. The hypothesis used is that one value serves both the row and the column through each entry.
+\end{solution}
+
+\begin{solution}{ex:27.4}
+In the basis $\ket{00},\ket{01},\ket{10},\ket{11}$,
+\[
+  X\otimes Y=\begin{pmatrix}0&0&0&-\ii\\0&0&\ii&0\\0&-\ii&0&0\\\ii&0&0&0\end{pmatrix},\quad
+  Y\otimes X=\begin{pmatrix}0&0&0&-\ii\\0&0&-\ii&0\\0&\ii&0&0\\\ii&0&0&0\end{pmatrix},\quad
+  Z\otimes Z=\begin{pmatrix}1&0&0&0\\0&-1&0&0\\0&0&-1&0\\0&0&0&1\end{pmatrix}.
+\]
+Multiplying, $(X\otimes Y)(Y\otimes X)=Z\otimes Z$, so the row three product is $(Z\otimes Z)^2=\id$. Also $(X\otimes X)(Y\otimes Y)=-Z\otimes Z$, so the column three product is $-\id$.
+\end{solution}
+
+\begin{solution}{ex:27.5}
+Take $P=\ketbra{0}{0}$, $Q=\ketbra{+}{+}$ and $R=\ketbra{1}{1}$ in $\C^2$. The lines $\ket{+}$ and $\ket{1}$ are distinct, so their span is $\C^2$ and $Q\vee R=\id$; hence $P\wedge(Q\vee R)=P\wedge\id=P$. The line of $P$ differs from the lines of $Q$ and $R$, so $P\wedge Q=0$ and $P\wedge R=0$, and the join of two zeros is $0$. Since $P\neq0$, the two sides differ and the lattice is not distributive.
+\end{solution}
+
+\begin{solution}{ex:27.6}
+Index the rays of $\C^2$ by their Bloch vectors $n\in S^2$ (Chapter~\ref{ch:14}); the ray orthogonal to $P_n$ is $P_{-n}$. Select one member of each pair by the rule: take $n$ if $n_3>0$, and if $n_3=0$ take $n$ if $n_1>0$, and if $n_3=n_1=0$ take $n$ if $n_2>0$. Set $v(P_n)=1$ on the selected rays and $v(P_n)=0$ on the others, with $v(0)=0$ and $v(\id)=1$. The orthogonal pairs of non-zero projections are exactly the pairs $P_n,P_{-n}$, and exactly one member of each is selected, so $v(P_n)+v(P_{-n})=1=v(\id)$. Hence $v$ is a valuation.
+\end{solution}

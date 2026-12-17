@@ -1,0 +1,292 @@
+\chapter{Composite Systems}
+\label{ch:16}
+\chapterlead{Two systems described separately have to be described together. This chapter builds the Hilbert space of the pair, defines the state of each part inside it, and proves that nothing done to one part changes any statistic of the other.}
+
+\section{Two systems, one space}
+
+If $\Hil$ is the Hilbert space of one system and $\mathcal{K}$ that of another, the pair is itself a system, and the book needs a Hilbert space for it. The first candidate is the Cartesian product $\Hil\times\mathcal{K}$, the set of ordered pairs $(\psi,\phi)$. It carries the componentwise vector operations, so it is a Hilbert space; but its dimension is the sum $\dim\Hil+\dim\mathcal{K}$. That is the wrong arithmetic. Two two-level systems have four joint alternatives, obtained by choosing one of two answers on each side; a space of dimension three has at most three mutually orthogonal rays and cannot hold them. The space of the pair must have dimension the product, and the construction whose dimension is a product is the tensor product.
+
+A comparison with a classical description fixes what is at stake. For two classical systems the joint state is a probability distribution on the product of the two outcome sets; a marginal is obtained by summing over the other index, and the joint distribution is a product exactly when the two sides are independent. The reductions of this chapter are the analogue of the marginals, the partial trace is the analogue of summing over the other index, and Lemma~\ref{lem:16-product} below is the analogue of independence. What has no classical analogue is that a pure joint state can have mixed marginals, which is the content of Theorem~\ref{thm:16-pure-reduction}.
+
+\section{The tensor product}
+
+\begin{definition}[Tensor product of vector spaces]
+\label{def:16-tensor}
+Let $\Hil$ and $\mathcal{K}$ be finite-dimensional complex vector spaces. Let $F$ be the vector space whose basis is the set of symbols $\psi\otimes\phi$ with $\psi\in\Hil$ and $\phi\in\mathcal{K}$, and let $R\subseteq F$ be the subspace spanned by the vectors
+\[
+  (a\psi+b\psi')\otimes\phi-a(\psi\otimes\phi)-b(\psi'\otimes\phi),\qquad
+  \psi\otimes(a\phi+b\phi')-a(\psi\otimes\phi)-b(\psi\otimes\phi')
+\]
+for all $\psi,\psi'\in\Hil$, all $\phi,\phi'\in\mathcal{K}$ and all complex $a,b$. The \emph{tensor product} is the quotient $\Hil\otimes\mathcal{K}=F/R$; the class of $\psi\otimes\phi$ is written $\psi\otimes\phi$. A vector of the form $\psi\otimes\phi$ is a \emph{product vector}.
+\end{definition}
+
+The construction is the one the 1932 text uses when it composes an object and an apparatus into a single system \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}. The two families of relations say that the symbol is linear in each slot separately; they are the only relations imposed, so a linear map on $\Hil\otimes\mathcal{K}$ is determined by its values on the product vectors, provided its assignment on products is linear in each slot separately. In the bra-ket notation of the rest of the book a product vector is written $\ket{\psi}\ket{\phi}$.
+
+\begin{theorem}[Dimension of the tensor product]
+\label{thm:16-dim}
+Let $e_1,\dots,e_m$ be a basis of $\Hil$ and $f_1,\dots,f_n$ a basis of $\mathcal{K}$. Then the $mn$ product vectors $e_i\otimes f_j$ form a basis of $\Hil\otimes\mathcal{K}$. In particular $\dim(\Hil\otimes\mathcal{K})=mn$\idx{tensor product!dimension of}.
+\end{theorem}
+\begin{proof}
+Spanning. Write $\psi=\sum_i\alpha_i e_i$ and $\phi=\sum_j\beta_j f_j$. Repeated use of the two relations gives $\psi\otimes\phi=\sum_{i,j}\alpha_i\beta_j\,e_i\otimes f_j$. Every element of $F/R$ is by construction a finite sum of classes of products, so the $mn$ vectors $e_i\otimes f_j$ span.
+
+Independence. Suppose $\sum_{ij}c_{ij}\,e_i\otimes f_j=0$ in $F/R$, and fix indices $i',j'$. Let $\alpha_{i'}$ and $\beta_{j'}$ be the coordinate functionals on $\Hil$ and $\mathcal{K}$, so that $\psi\mapsto\alpha_{i'}$ and $\phi\mapsto\beta_{j'}$ are linear. The assignment $\psi\otimes\phi\mapsto\alpha_{i'}(\psi)\beta_{j'}(\phi)$ is linear in each slot separately, so it vanishes on every generator of $R$ and descends to a linear functional $L$ on $F/R$. Applying $L$ to the relation gives $c_{i'j'}=0$. Since $i'$ and $j'$ were arbitrary, the $mn$ vectors are independent.
+\end{proof}
+
+The inner product on the tensor product is fixed by its values on products: set
+\[
+  \braket{\psi\otimes\phi}{\psi'\otimes\phi'}=\braket{\psi}{\psi'}\braket{\phi}{\phi'},
+\]
+the right side being conjugate-linear in the first slot and linear in the second. It is also conjugate-linear in $\psi$ and in $\phi$ separately, which is what makes the assignment compatible with the relations, so it descends to a sesquilinear form on $\Hil\otimes\mathcal{K}$.
+
+\begin{proposition}[The product basis is orthonormal]
+\label{prop:16-product-basis}
+With $\braket{\psi\otimes\phi}{\psi'\otimes\phi'}=\braket{\psi}{\psi'}\braket{\phi}{\phi'}$ the tensor product is an inner product space, and for orthonormal bases $(e_i)$ of $\Hil$ and $(f_j)$ of $\mathcal{K}$ the products $e_i\otimes f_j$ are an orthonormal basis of $\Hil\otimes\mathcal{K}$.
+\end{proposition}
+\begin{proof}
+Hermitian symmetry holds slot by slot: $\braket{\psi'\otimes\phi'}{\psi\otimes\phi}$ is the conjugate of $\braket{\psi\otimes\phi}{\psi'\otimes\phi'}$. For a finite sum $x=\sum_{ij}c_{ij}\,e_i\otimes f_j$, obtained by expanding in the basis of Theorem~\ref{thm:16-dim}, the defining formula and linearity give $\braket{x}{x}=\sum_{ij}\abs{c_{ij}}^2$, which vanishes only for $x=0$. The same expansion gives $\braket{e_i\otimes f_j}{e_{i'}\otimes f_{j'}}=\delta_{ii'}\delta_{jj'}$, so the products are orthonormal and, being $mn$ in number in a space of dimension $mn$, form a basis.
+\end{proof}
+
+\section{Operators on a tensor product}
+
+For operators $A$ on $\Hil$ and $B$ on $\mathcal{K}$ there is an operator $A\otimes B$ on the product, defined on product vectors by $(A\otimes B)(\psi\otimes\phi)=A\psi\otimes B\phi$ and extended by linearity. The assignment is linear in each slot separately because $A$ and $B$ are linear, so it respects the relations of Definition~\ref{def:16-tensor} and the extension is well defined.
+
+\begin{proposition}[Arithmetic of product operators]
+\label{prop:16-product-ops}
+Let $A,C$ be operators on $\Hil$ and $B,D$ operators on $\mathcal{K}$. Then
+\[
+  (A\otimes B)(C\otimes D)=(AC)\otimes(BD),\qquad (A\otimes B)^*=A^*\otimes B^*,\qquad \id\otimes\id=\id,
+\]
+and in a product basis $\braket{e_i\otimes f_j}{(A\otimes B)(e_{i'}\otimes f_{j'})}=\braket{e_i}{Ae_{i'}}\braket{f_j}{Bf_{j'}}$.
+\end{proposition}
+\begin{proof}
+The assertions are checked on product vectors and extended by linearity, since product vectors span. On products, $(A\otimes B)(C\otimes D)(\psi\otimes\phi)=(A\otimes B)(C\psi\otimes D\phi)=AC\psi\otimes BD\phi$, and the right side is $(AC\otimes BD)(\psi\otimes\phi)$. For the adjoint,
+\[
+  \braket{\psi\otimes\phi}{(A\otimes B)(\psi'\otimes\phi')}
+  =\braket{\psi}{A\psi'}\braket{\phi}{B\phi'}
+  =\braket{A^*\psi}{\psi'}\braket{B^*\phi}{\phi'},
+\]
+which is $\braket{(A^*\otimes B^*)(\psi\otimes\phi)}{\psi'\otimes\phi'}$; as this holds for all products, the two operators agree. The identity is immediate, and the matrix entry is the defining formula of the product.
+\end{proof}
+
+The last formula says that a product operator acts on the two slots independently, and that in a product basis $(e_1\otimes f_1,e_1\otimes f_2,e_2\otimes f_1,e_2\otimes f_2)$ its matrix is the block matrix whose $(i,i')$ block is the number $A_{ii'}$ times the matrix of $B$.
+
+\section{The partial trace}
+
+Let $\rho$ be an operator on $\Hil\otimes\mathcal{K}$, with $\dim\Hil=m$ and $\dim\mathcal{K}=n$, and let $(e_i)$ and $(f_j)$ be orthonormal bases. The \emph{partial trace}\idx{partial trace} of $\rho$ over $\mathcal{K}$ is the operator $\Tr_{\mathcal{K}}\rho$ on $\Hil$ with matrix
+\[
+  (\Tr_{\mathcal{K}}\rho)_{ii'}=\sum_{j=1}^n\braket{e_i\otimes f_j}{\rho(e_{i'}\otimes f_j)},\qquad 1\le i,i'\le m .
+\]
+The partial trace over $\Hil$, written $\Tr_{\Hil}$, is defined the same way with the two sides exchanged. The formula uses product bases; that the result is independent of them is a corollary of Theorem~\ref{thm:16-partial} below.
+
+\begin{lemma}[Partial trace of a product operator]
+\label{lem:16-partial-product}
+For $A$ on $\Hil$ and $B$ on $\mathcal{K}$, $\Tr_{\mathcal{K}}(A\otimes B)=A\Tr B$, and $\Tr_{\Hil}(A\otimes B)=(\Tr A)B$. The map $\rho\mapsto\Tr_{\mathcal{K}}\rho$ is linear.
+\end{lemma}
+\begin{proof}
+In the product basis, using the matrix entry of Proposition~\ref{prop:16-product-ops},
+\[
+  (\Tr_{\mathcal{K}}(A\otimes B))_{ii'}=\sum_j\braket{e_i}{Ae_{i'}}\braket{f_j}{Bf_j}
+  =\braket{e_i}{Ae_{i'}}\,\Tr B ,
+\]
+which is the matrix of $A\Tr B$. Exchanging the roles gives the second claim, and linearity in $\rho$ is linearity of each sum.
+\end{proof}
+
+\begin{theorem}[Defining property of the partial trace]
+\label{thm:16-partial}
+Let $\rho$ be an operator on $\Hil\otimes\mathcal{K}$. Then for every operator $A$ on $\Hil$,
+\[
+  \Tr\bigl(\rho\,(A\otimes\id)\bigr)=\Tr\bigl((\Tr_{\mathcal{K}}\rho)\,A\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Expand the left side in the product basis and use $(A\otimes\id)(e_i\otimes f_j)=Ae_i\otimes f_j=\sum_{i'}\braket{e_{i'}}{Ae_i}e_{i'}\otimes f_j$:
+\[
+  \Tr\bigl(\rho(A\otimes\id)\bigr)=\sum_{i,i',j}\braket{e_i\otimes f_j}{\rho(e_{i'}\otimes f_j)}\braket{e_{i'}}{Ae_i}
+  =\sum_{i,i'}(\Tr_{\mathcal{K}}\rho)_{ii'}\braket{e_{i'}}{Ae_i}.
+\]
+The right side is $\sum_i\braket{e_i}{(\Tr_{\mathcal{K}}\rho)Ae_i}=\Tr((\Tr_{\mathcal{K}}\rho)A)$, expanding that trace in the basis $(e_i)$.
+\end{proof}
+
+If $C$ and $C'$ are operators on $\Hil$ with $\Tr(CA)=\Tr(C'A)$ for every $A$, then $C=C'$, by the polarization argument of Lemma~\ref{lem:15-unique}: taking $A=\ketbra{\psi}{\psi}$ gives $\braket{\psi}{(C-C')\psi}=0$ for every unit $\psi$. So the right side of Theorem~\ref{thm:16-partial} determines $\Tr_{\mathcal{K}}\rho$ uniquely, and the matrix formula above, which was written in one product basis, computes the same operator in every product basis.
+
+An example with all the indices visible. Let $\dim\Hil=\dim\mathcal{K}=2$ and let $\Psi=\sqrt{2/3}\ket{00}+\sqrt{1/3}\ket{11}$, $\rho=\ketbra{\Psi}{\Psi}$. In the order $\ket{00},\ket{01},\ket{10},\ket{11}$,
+\[
+  \rho=\begin{pmatrix}
+    \tfrac23&0&0&\tfrac{\sqrt2}{3}\\[2pt]
+    0&0&0&0\\
+    0&0&0&0\\[2pt]
+    \tfrac{\sqrt2}{3}&0&0&\tfrac13
+  \end{pmatrix},
+\]
+and the defining sum gives $(\Tr_{\mathcal{K}}\rho)_{00}=\rho_{00,00}+\rho_{01,01}=\tfrac23$, $(\Tr_{\mathcal{K}}\rho)_{11}=\rho_{10,10}+\rho_{11,11}=\tfrac13$, and $(\Tr_{\mathcal{K}}\rho)_{01}=\rho_{00,10}+\rho_{01,11}=0$. So
+\[
+  \Tr_{\mathcal{K}}\rho=\begin{pmatrix}\tfrac23&0\\0&\tfrac13\end{pmatrix}=\Tr_{\Hil}\rho .
+\]
+
+\section{The state of one part}
+
+\begin{definition}[Reduced state]
+\label{def:16-reduced}
+For a density operator $\rho$ on $\Hil\otimes\mathcal{K}$, the \emph{reduced state}\idx{reduced state} of the first system is $\rho_A=\Tr_{\mathcal{K}}\rho$ and the reduced state of the second is $\rho_B=\Tr_{\Hil}\rho$.
+\end{definition}
+
+\begin{theorem}[The reduced state is a density operator]
+\label{thm:16-reduced}
+Let $\rho$ be a density operator on $\Hil\otimes\mathcal{K}$. Then $\rho_A$ is a density operator on $\Hil$, and $\Tr(\rho_A A)=\Tr(\rho(A\otimes\id))$ for every operator $A$ on $\Hil$.
+\end{theorem}
+\begin{proof}
+The displayed identity is Theorem~\ref{thm:16-partial}. Positivity: for any $a\in\Hil$, expanding $a=\sum_i a_i e_i$ and using the matrix formula,
+\[
+  \braket{a}{\rho_A a}=\sum_j\Bigl\langle a\otimes f_j,\ \rho\,(a\otimes f_j)\Bigr\rangle\ge0,
+\]
+each term being non-negative because $\rho\ge0$. Trace: taking $A=\id$ in the displayed identity, $\Tr\rho_A=\Tr\rho=1$. Self-adjointness: if $A$ is self-adjoint then so is $A\otimes\id$, and the trace of a product of two self-adjoint operators is real, since $\overline{\Tr(XY)}=\Tr((XY)^*)=\Tr(YX)=\Tr(XY)$. So $\Tr(\rho_A A)$ is real for every self-adjoint $A$. Writing $C=\rho_A$ as $C_1+\ii C_2$ with $C_1,C_2$ self-adjoint, the imaginary part of $\Tr(CA)$ is $\Tr(C_2A)$; it vanishes for all self-adjoint $A$, and $A=\ketbra{\psi}{\psi}$ gives $\braket{\psi}{C_2\psi}=0$ for every unit $\psi$, so $C_2=0$ by polarization and $C=C_1$.
+\end{proof}
+
+The reduced state is the state of the first system alone, in the only sense that can be tested: an observable that concerns the first system alone is $A\otimes\id$, and Theorem~\ref{thm:16-reduced} says its statistics are those of $\rho_A$. It is a requirement, not a convention, since an operator $C$ on $\Hil$ with $\Tr(CA)=\Tr(\rho(A\otimes\id))$ for all $A$ must be $\rho_A$. The partial trace is not a measurement and discards nothing: it answers the question which statistics the first system shows when nothing is done to the second and the second is not looked at.
+
+\section{Product states and reductions}
+
+\begin{definition}[Product state]
+\label{def:16-product-state}
+A density operator $\rho$ on $\Hil\otimes\mathcal{K}$ is a \emph{product state}\idx{product state} when $\rho=\rho_A\otimes\rho_B$ with $\rho_A$ and $\rho_B$ density operators on the two spaces.
+\end{definition}
+
+\begin{lemma}[Product states have independent statistics]
+\label{lem:16-product}
+Let $\rho_A,\rho_B$ be density operators. Then $\Tr(\rho_A\otimes\rho_B)=1$, the operator is positive, $\Tr_{\mathcal{K}}(\rho_A\otimes\rho_B)=\rho_A$, $\Tr_{\Hil}(\rho_A\otimes\rho_B)=\rho_B$, and for observables $A$ and $B$ of the two systems,
+\[
+  \Tr\bigl((\rho_A\otimes\rho_B)(A\otimes B)\bigr)=\Tr(\rho_A A)\,\Tr(\rho_B B).
+\]
+\end{lemma}
+\begin{proof}
+Write $\rho_A=\sum_s p_s\ketbra{a_s}{a_s}$ and $\rho_B=\sum_t q_t\ketbra{b_t}{b_t}$ as finite sums of rank-one operators, which is the spectral decomposition of Chapter~\ref{ch:08} in finite dimension. Then $\rho_A\otimes\rho_B=\sum_{s,t}p_sq_t\ketbra{a_s\otimes b_t}{a_s\otimes b_t}$, a positive combination of rank-one projections, so it is positive and its trace is $\sum_{s,t}p_sq_t=1$. Lemma~\ref{lem:16-partial-product} applied term by term and extended by linearity gives the two reductions. For the last display, the product formula of Proposition~\ref{prop:16-product-ops} gives $\braket{a_s\otimes b_t}{(A\otimes B)(a_s\otimes b_t)}=\braket{a_s}{Aa_s}\braket{b_t}{Bb_t}$ and summing with weights $p_sq_t$ gives the product of the two traces.
+\end{proof}
+
+A pure state of the pair is an operator $\ketbra{\Psi}{\Psi}$ with $\Psi$ a unit vector. Its reductions are mixed unless the vector is a product.
+
+\begin{theorem}[A reduction of a pure state is pure only for a product]
+\label{thm:16-pure-reduction}
+Let $\Psi\in\Hil\otimes\mathcal{K}$ be a unit vector and $\rho=\ketbra{\Psi}{\Psi}$. Then $\rho_A$ is a rank-one projection if and only if $\Psi=\psi\otimes\phi$ for unit vectors $\psi\in\Hil$, $\phi\in\mathcal{K}$; in that case $\rho_A=\ketbra{\psi}{\psi}$ and $\rho_B=\ketbra{\phi}{\phi}$, and otherwise $\rho_A$ has rank at least two.
+\end{theorem}
+\begin{proof}
+Write $\Psi=\sum_i e_i\otimes\chi_i$ with $\chi_i\in\mathcal{K}$; such a form exists because the products $e_i\otimes f_j$ span and the components in the basis $(f_j)$ can be collected into vectors of $\mathcal{K}$. From the matrix formula,
+\[
+  (\rho_A)_{ij}=\sum_k\braket{e_i\otimes f_k}{\Psi}\braket{\Psi}{e_j\otimes f_k}
+  =\sum_k\braket{f_k}{\chi_i}\braket{\chi_j}{f_k}=\braket{\chi_j}{\chi_i},
+\]
+so $\rho_A$ is the matrix $G_{ij}=\braket{\chi_j}{\chi_i}$. Let $g_1,\dots,g_r$ be an orthonormal basis of the span of $\chi_1,\dots,\chi_m$ and write $\chi_i=\sum_a b_{ia}g_a$; then $G_{ij}=\sum_a b_{ia}\overline{b_{ja}}$, that is $G=BB^*$ for the $m\times r$ matrix $B=(b_{ia})$. Hence $\operatorname{rank}\rho_A=\operatorname{rank}G=\operatorname{rank}B$, which is the dimension of the span of the vectors $\chi_1,\dots,\chi_m$.
+
+That span has dimension one exactly when $\chi_i=\lambda_i\phi$ for some unit $\phi$ and scalars $\lambda_i$; then $\Psi=\bigl(\sum_i\lambda_i e_i\bigr)\otimes\phi$, a product vector, and the same display gives $\rho_A=\ketbra{\psi}{\psi}$ with $\psi$ the normalized vector $\sum_i\lambda_i e_i$. Conversely, if $\Psi=\psi\otimes\phi$ with $\psi,\phi$ unit, then in an orthonormal basis whose first member is $\psi$ the vectors $\chi_i$ are $\phi$ for $i=1$ and $0$ otherwise, so the span has dimension one. If the span has dimension at least two, the rank is at least two and $\rho_A$ is not a projection.
+\end{proof}
+
+For the pair of qubits in the state $\Psi=(\ket{00}+\ket{11})/\sqrt2$, the components are $\chi_1=f_1/\sqrt2$ and $\chi_2=f_2/\sqrt2$, whose Gram matrix is $\tfrac12\id$; the reductions are both $\tfrac12\id$.
+
+\begin{table}[htbp]
+\centering
+\caption{The four Bell states of two qubits. All four have the same reduced state, $\tfrac12\id$ on each side, and the expectation values of the three product observables in the last columns distinguish them.}
+\label{tab:16-bell}
+\begin{tabular}{@{}lc ccc@{}}
+\toprule
+state & $\rho_A=\rho_B$ & $\sigma_z\otimes\sigma_z$ & $\sigma_x\otimes\sigma_x$ & $\sigma_y\otimes\sigma_y$ \\
+\midrule
+$\ket{\Phi^+}=\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$ & $\tfrac12\id$ & $+1$ & $+1$ & $-1$ \\
+$\ket{\Phi^-}=\tfrac{1}{\sqrt2}(\ket{00}-\ket{11})$ & $\tfrac12\id$ & $+1$ & $-1$ & $+1$ \\
+$\ket{\Psi^+}=\tfrac{1}{\sqrt2}(\ket{01}+\ket{10})$ & $\tfrac12\id$ & $-1$ & $+1$ & $+1$ \\
+$\ket{\Psi^-}=\tfrac{1}{\sqrt2}(\ket{01}-\ket{10})$ & $\tfrac12\id$ & $-1$ & $-1$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table is computed by applying $\sigma_j\otimes\sigma_j$ to the two terms of the superposition: $\sigma_z$ fixes $\ket{0}$ and changes the sign of $\ket{1}$, while $\sigma_x$ interchanges them, and $\sigma_y$ interchanges them with the signs $\sigma_y\ket{0}=\ii\ket{1}$, $\sigma_y\ket{1}=-\ii\ket{0}$. In every row the two reductions are the same operator $\tfrac12\id$, and the four rows differ only in the correlations.
+
+\section{No-signalling}
+
+No-signalling\idx{no-signalling} is the statement that the marginal of one side survives every operation on the other. It is proved here rather than assumed, in the two cases the book will use.
+
+\begin{theorem}[A local unitary changes no marginal]
+\label{thm:16-local-unitary}
+Let $\rho$ be a density operator on $\Hil\otimes\mathcal{K}$ and $U$ a unitary operator on $\mathcal{K}$. Then the density operator $\rho'=(\id\otimes U)\rho(\id\otimes U^*)$ has the same reduced state of the first system as $\rho$.
+\end{theorem}
+\begin{proof}
+For any operator $A$ on $\Hil$, using $(\id\otimes U^*)(A\otimes\id)(\id\otimes U)=A\otimes U^*U=A\otimes\id$ and the invariance of the trace under cyclic permutation,
+\[
+  \Tr\bigl(\rho'(A\otimes\id)\bigr)=\Tr\bigl(\rho(\id\otimes U^*)(A\otimes\id)(\id\otimes U)\bigr)=\Tr\bigl(\rho(A\otimes\id)\bigr).
+\]
+By Theorem~\ref{thm:16-reduced} the number on the left is $\Tr(\rho'_A A)$ and the number on the right is $\Tr(\rho_A A)$ for every $A$; the two operators agree by the uniqueness argument after Theorem~\ref{thm:16-partial}. That $\rho'$ is again a density operator follows at once: $\rho'$ is positive, and $\Tr\rho'=\Tr(\rho(\id\otimes U^*U))=\Tr\rho=1$.
+\end{proof}
+
+\begin{proposition}[A local measurement changes no marginal]
+\label{prop:16-local-measurement}
+Let $P_1,\dots,P_k$ be orthogonal projections on $\mathcal{K}$ with $\sum_kP_k=\id$, and let
+\[
+  \rho'=\sum_k(\id\otimes P_k)\,\rho\,(\id\otimes P_k).
+\]
+Then $\rho'$ is a density operator and its reduced state of the first system equals $\rho_A$.
+\end{proposition}
+\begin{proof}
+Each term is positive and has trace $\Tr(\rho(\id\otimes P_k))\ge0$, and the sum of the traces is $\Tr(\rho(\id\otimes\sum_kP_k))=\Tr\rho=1$; so $\rho'$ is a density operator. For a product of an operator and a projection, $(\id\otimes P_k)(A\otimes\id)(\id\otimes P_k)=A\otimes P_k^2=A\otimes P_k$, so
+\[
+  \Tr\bigl(\rho'(A\otimes\id)\bigr)=\sum_k\Tr\bigl(\rho(A\otimes P_k)\bigr)=\Tr\bigl(\rho(A\otimes\textstyle\sum_kP_k)\bigr)=\Tr\bigl(\rho(A\otimes\id)\bigr).
+\]
+As before, $\Tr(\rho'_A A)=\Tr(\rho_A A)$ for every $A$, so $\rho'_A=\rho_A$.
+\end{proof}
+
+Theorem~\ref{thm:16-local-unitary} and Proposition~\ref{prop:16-local-measurement} are the no-signalling statement in operator form: no operation on the second system, unitary or a measurement with any number of outcomes, alters a statistic of the first system. Nothing in either proof refers to distance or to time; both are identities about matrices of finite size. The joint state does change, and with it the conditional state of the second system given an outcome on the first, which is the subject of Chapter~\ref{ch:17}. The marginal, which is the whole of what the first system can show by itself, does not.
+
+\section{Purification}
+
+Every density operator of Chapter~\ref{ch:14} is the reduction of a pure state of a larger system, and the construction that shows it is called a purification\idx{purification}.
+
+\begin{theorem}[Purification]
+\label{thm:16-purification}
+Let $\rho$ be a density operator on $\Hil$ of rank $r\ge1$. Then there are a Hilbert space $\mathcal{K}$ of dimension $r$ and a unit vector $\Psi\in\Hil\otimes\mathcal{K}$ with $\Tr_{\mathcal{K}}\ketbra{\Psi}{\Psi}=\rho$.
+\end{theorem}
+\begin{proof}
+By the spectral theorem (Appendix~\ref{app:a}), $\rho=\sum_{i=1}^rp_i\ketbra{\psi_i}{\psi_i}$ with $p_i>0$, $\sum_ip_i=1$ and $\psi_1,\dots,\psi_r$ orthonormal. Let $\mathcal{K}=\C^r$ with orthonormal basis $f_1,\dots,f_r$, and put
+\[
+  \Psi=\sum_{i=1}^r\sqrt{p_i}\,\psi_i\otimes f_i .
+\]
+Then $\norm{\Psi}^2=\sum_ip_i=1$. For any operator $A$ on $\Hil$,
+\[
+\begin{aligned}
+  \Tr\bigl(\rho_A A\bigr)&=\Bigl\langle\Psi,\,(A\otimes\id)\Psi\Bigr\rangle
+  =\sum_{i,j}\sqrt{p_ip_j}\,\braket{\psi_i}{A\psi_j}\braket{f_i}{f_j}\\
+  &=\sum_{i=1}^rp_i\braket{\psi_i}{A\psi_i}=\Tr(\rho A).
+\end{aligned}
+\]
+The first equality is Theorem~\ref{thm:16-reduced} with $\rho_A=\Tr_{\mathcal{K}}\ketbra{\Psi}{\Psi}$; the last is the spectral form of $\rho$. So $\rho_A=\rho$ for every $A$.
+\end{proof}
+
+An example in the smallest dimension. The density operator $\rho=\operatorname{diag}(\tfrac34,\tfrac14)$ on $\C^2$ is purified in $\C^2\otimes\C^2$ by $\Psi=\tfrac{\sqrt3}{2}\ket{00}+\tfrac12\ket{11}$: the two terms are orthogonal, the norm squared is $\tfrac34+\tfrac14=1$, and the same computation as in the proof gives reduction $\tfrac34\ketbra{0}{0}+\tfrac14\ketbra{1}{1}=\rho$.
+
+The construction has a smallest possible auxiliary space: since $\rho_A$ is computed as the Gram matrix of vectors $\chi_i$ in $\mathcal{K}$, its rank cannot exceed $\dim\mathcal{K}$, so $\dim\mathcal{K}\ge r$. The choice of $\mathcal{K}$ and of $\Psi$ is not unique; the theorem asserts existence. What it says about Chapter~\ref{ch:14} is that a mixed state is never more than the shadow of a pure state of a larger system, and the larger system can be taken finite and of dimension equal to the rank. Whether that pure state is a description of the preparation or a formal device is not decided here; the mathematics of the chapter says only that the purification exists.
+
+\section{What the reductions do not determine}
+
+Two states of the pair can have the same two reductions and differ. Let $\Psi=(\ket{00}+\ket{11})/\sqrt2$ with $\rho=\ketbra{\Psi}{\Psi}$, and let $\sigma=\tfrac12\id\otimes\tfrac12\id=\tfrac14\id$ on $\C^2\otimes\C^2$. Both have reduced state $\tfrac12\id$ on each side. They are different operators: one is a rank-one projection, the other has rank four. The difference is visible in a single correlation,
+\[
+  \Tr\bigl(\rho(\sigma_x\otimes\sigma_x)\bigr)=1,\qquad
+  \Tr\bigl(\sigma(\sigma_x\otimes\sigma_x)\bigr)=\tfrac14\Tr\sigma_x\cdot\Tr\sigma_x=0,
+\]
+since $\sigma_x\otimes\sigma_x$ leaves $\ket{00}+\ket{11}$ fixed and has trace zero against the maximally mixed state. So the two reductions are not enough to determine the joint state, and the correlations carry what they leave out. A state whose reductions are both maximally mixed while the pair is pure is the extreme case; the general theory of such states, and the criterion for deciding when a state of the pair is a product, is the subject of Chapter~\ref{ch:17}.
+
+\begin{warning}
+The error is to suppose that the state of a pair is determined by the states of its parts, so that specifying $\rho_A$ and $\rho_B$ specifies the pair. The two states $\ketbra{\Phi^+}{\Phi^+}$ and $\tfrac14\id$ refute it: both have reductions $\tfrac12\id$ on each side, yet one is pure, one is maximally mixed, and $\sigma_x\otimes\sigma_x$ has expectation $1$ in the first and $0$ in the second. The reductions fix every statistic of a single part and leave the correlations free.
+\end{warning}
+
+\begin{history}
+Section~5, Deductive Development of the Theory (pages 157--184), carries the formalism from the statistical operator to the dynamics and to the composite of two systems; Section~7, The Measuring Process (pages 222--237), takes the object and the apparatus together as one system whose Hilbert space is built from the two, and writes the measurement as an interaction inside that composite. The composition rule of the theory is the tensor product of this chapter: dimensions multiply, a product operator acts on the two slots separately, and the reduced states of the two parts need not determine the state of the pair. Von Neumann's measuring process needs exactly that last point, because the correlations between object and apparatus are what the interaction creates.
+\end{history}
+
+\begin{takeaway}
+The Hilbert space of two systems is the tensor product, of dimension the product of the two dimensions; product states have independent statistics and reductions equal to their factors. The partial trace gives the state of one part, and the defining property $\Tr(\rho(A\otimes\id))=\Tr(\rho_A A)$ is what makes it the state that the first system's own observables see. Nothing done to one part changes the marginal of the other, and every mixed state is the reduction of a pure state of a larger system.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:16.1} Let $\rho=\tfrac12\ketbra{\Psi^+}{\Psi^+}+\tfrac12\ketbra{00}{00}$ on $\C^2\otimes\C^2$, with $\ket{\Psi^+}=(\ket{01}+\ket{10})/\sqrt2$. Write $\rho$ as a $4\times4$ matrix in the basis $\ket{00},\ket{01},\ket{10},\ket{11}$, and compute $\Tr_{\mathcal{K}}\rho$ and $\Tr_{\Hil}\rho$ from the matrix.
+\item\label{ex:16.2} Compute $\dim(\C^2\otimes\C^2\otimes\C^2)$, $\dim(\C^3\otimes\C^4)$, and the dimension of the space of operators on a three-qubit space.
+\item\label{ex:16.3} Let $A=\begin{pmatrix}1&2\\3&4\end{pmatrix}$ and $B=\begin{pmatrix}0&1\\1&0\end{pmatrix}$. Show that in the product basis the matrix of $A\otimes B$ has the block form with blocks $A_{ii'}B$, and write the $4\times4$ matrix out.
+\item\label{ex:16.4} For the $\rho$ of Exercise~16.1, verify Theorem~\ref{thm:16-partial} with $A=\sigma_z=\operatorname{diag}(1,-1)$: compute $\Tr(\rho_A A)$ and $\Tr(\rho(A\otimes\id))$ separately and compare.
+\item\label{ex:16.5} Let $\rho_A$ and $\rho_B$ be density operators on $\Hil$ and $\mathcal{K}$. Show that $\Tr_{\mathcal{K}}(\rho_A\otimes\rho_B)=\rho_A$ and $\Tr_{\Hil}(\rho_A\otimes\rho_B)=\rho_B$.
+\item\label{ex:16.6} Construct a purification of the density operator $\rho=\tfrac34\ketbra{+}{+}+\tfrac14\ketbra{-}{-}$ on $\C^2$, and verify from the definition that its reduction to the first system is $\rho$.
+\end{exercises}

@@ -1,0 +1,375 @@
+\chapter{Operators and the Spectral Theorem}
+\label{ch:08}
+\chapterlead{A linear map that stretches no vector by more than a fixed factor is a bounded operator; for such a map the adjoint and the spectrum are defined, and the spectral theorem describes a self-adjoint operator as multiplication by a real function in some representation.}
+
+\section{Linear operators and boundedness}
+
+A state is a vector, and an observable will be something that acts on vectors. The objects of this chapter are linear maps from a Hilbert space to itself. The finite-dimensional theory of Chapter~\ref{ch:04} is the model, and the new difficulty is that a linear map may fail to be continuous.
+
+\begin{definition}[Linear operator]
+\label{def:08-operator}
+A linear operator on $\Hil$ is a map $A:\Hil\to\Hil$ with $A(\alpha\phi+\beta\psi)=\alpha A\phi+\beta A\psi$ for all $\phi,\psi\in\Hil$ and $\alpha,\beta\in\C$. It is bounded operator\idx{bounded operator} if there is a constant $C$ with $\norm{A\psi}\le C\norm{\psi}$ for every $\psi$. The operator norm\idx{operator norm} is the least such constant:
+\[
+  \norm{A}=\sup_{\norm{\psi}=1}\norm{A\psi}.
+\]
+The set of bounded linear operators on $\Hil$ is written $\Lop(\Hil)$.
+\end{definition}
+
+The supremum is finite exactly when $A$ is bounded, and the same number is obtained as the supremum of $\norm{A\psi}/\norm{\psi}$ over non-zero $\psi$. The number $\norm{A}$ is the largest stretching factor of $A$.
+
+\begin{theorem}
+\label{thm:08-norm}
+For $A,B\in\Lop(\Hil)$ and $\alpha\in\C$: $\norm{A}\ge0$ with equality only for $A=0$; $\norm{\alpha A}=\abs{\alpha}\norm{A}$; $\norm{A+B}\le\norm{A}+\norm{B}$; $\norm{AB}\le\norm{A}\norm{B}$; and $\norm{\id}=1$.
+\end{theorem}
+\begin{proof}
+The first three statements follow from the corresponding facts about lengths of vectors: $\norm{A\psi}\ge0$, $\norm{\alpha A\psi}=\abs{\alpha}\norm{A\psi}$, and $\norm{(A+B)\psi}\le\norm{A\psi}+\norm{B\psi}\le(\norm{A}+\norm{B})\norm{\psi}$. For the fourth,
+\[
+  \norm{AB\psi}=\norm{A(B\psi)}\le\norm{A}\,\norm{B\psi}\le\norm{A}\norm{B}\norm{\psi},
+\]
+so $\norm{AB}\le\norm{A}\norm{B}$. For the last, $\norm{\id\psi}=\norm{\psi}$, so $\norm{\id}=1$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:08-bounded}
+A linear operator on $\Hil$ is bounded if and only if it is continuous.
+\end{theorem}
+\begin{proof}
+If $A$ is bounded, then $\norm{A\psi-A\phi}=\norm{A(\psi-\phi)}\le\norm{A}\norm{\psi-\phi}$, so $\psi\to\phi$ implies $A\psi\to A\phi$.
+
+Conversely suppose $A$ is continuous, in particular at $0$. There is $\delta>0$ with $\norm{A\psi}\le1$ whenever $\norm{\psi}\le\delta$. For $\psi\ne0$ the vector $\delta\psi/\norm{\psi}$ has norm $\delta$, so $\norm{A(\delta\psi/\norm{\psi})}\le1$; by linearity
+\[
+  \norm{A\psi}\le\frac{1}{\delta}\norm{\psi}.
+\]
+Hence $A$ is bounded.
+\end{proof}
+
+Two families of examples are used repeatedly. On $\ell^2(\N)$ a diagonal operator is given by $De_n=a_ne_n$ for a bounded sequence $(a_n)$; then $\norm{D}=\sup_n\abs{a_n}$, because $\norm{D\psi}^2=\sum_n\abs{a_n}^2\abs{\psi_n}^2\le(\sup_n\abs{a_n})^2\norm{\psi}^2$ with equality at a basis vector $e_k$ for which $\abs{a_k}$ attains the supremum. On $L^2([0,1])$ multiplication by a bounded measurable function $g$ is a bounded operator $M_g$ with $\norm{M_g}$ equal to the essential supremum of $\abs{g}$. The right shift\idx{right shift} $S$ on $\ell^2(\N)$, $(S\psi)_1=0$ and $(S\psi)_{n+1}=\psi_n$, satisfies $\norm{S\psi}=\norm{\psi}$, so $\norm{S}=1$; it is not onto, its range being the sequences with first coordinate $0$.
+
+\section{The adjoint}
+
+In $\C^n$ the adjoint of a matrix is its conjugate transpose, and Chapter~\ref{ch:05} used the identity $\braket{\phi}{A\psi}=\braket{A^{*}\phi}{\psi}$. In a Hilbert space the identity has to be taken as the definition, and the Riesz representation theorem of Chapter~\ref{ch:07} is what makes the definition possible.
+
+\begin{theorem}[Existence of the adjoint]
+\label{thm:08-adjoint}
+Let $A\in\Lop(\Hil)$. There is exactly one $A^{*}\in\Lop(\Hil)$ with
+\[
+  \braket{A^{*}\phi}{\psi}=\braket{\phi}{A\psi}\qquad\text{for all }\phi,\psi\in\Hil.
+\]
+It is bounded with $\norm{A^{*}}=\norm{A}$.
+\end{theorem}
+\begin{proof}
+Fix $\phi\in\Hil$ and consider $L(\psi)=\braket{\phi}{A\psi}$. This is linear in $\psi$ and $\abs{L(\psi)}\le\norm{\phi}\norm{A}\norm{\psi}$, so it is a bounded linear functional. Theorem~\ref{thm:07-riesz} gives a unique vector $\chi$ with $\braket{\chi}{\psi}=\braket{\phi}{A\psi}$ for all $\psi$; set $A^{*}\phi=\chi$. The vector $A^{*}\phi$ is unique, and for $\alpha,\beta\in\C$,
+\[
+  \braket{A^{*}(\alpha\phi+\beta\chi)}{\psi}
+  =\braket{\alpha\phi+\beta\chi}{A\psi}
+  =\braket{\alpha A^{*}\phi+\beta A^{*}\chi}{\psi},
+\]
+using conjugate-linearity in the first argument, so $A^{*}$ is linear. Its bound: for unit $\psi$,
+\[
+  \norm{A^{*}\phi}=\sup_{\norm{\psi}=1}\abs{\braket{A^{*}\phi}{\psi}}
+  =\sup_{\norm{\psi}=1}\abs{\braket{\phi}{A\psi}}\le\norm{\phi}\norm{A},
+\]
+by Cauchy--Schwarz; so $\norm{A^{*}}\le\norm{A}$. The same argument applied to $A^{*}$ would give $\norm{A^{**}}\le\norm{A^{*}}$; and $A^{**}=A$, as follows from
+\[
+  \braket{A^{**}\phi}{\psi}=\braket{\phi}{A^{*}\psi}
+  =\overline{\braket{A^{*}\psi}{\phi}}
+  =\overline{\braket{\psi}{A\phi}}
+  =\braket{A\phi}{\psi}.
+\]
+Hence $\norm{A}\le\norm{A^{*}}$ and the two norms agree.
+\end{proof}
+
+\begin{theorem}
+\label{thm:08-adjproperties}
+For $A,B\in\Lop(\Hil)$ and $\alpha\in\C$: $(A+B)^{*}=A^{*}+B^{*}$, $(\alpha A)^{*}=\bar\alpha A^{*}$, $(AB)^{*}=B^{*}A^{*}$, and $A^{**}=A$.
+\end{theorem}
+\begin{proof}
+Each identity is checked by taking the inner product with an arbitrary $\psi$ and moving the operator to the other side of the bracket. For the product,
+\[
+  \braket{(AB)^{*}\phi}{\psi}=\braket{\phi}{AB\psi}
+  =\braket{A^{*}\phi}{B\psi}=\braket{B^{*}A^{*}\phi}{\psi}.
+\]
+For the scalar,
+\[
+  \braket{(\alpha A)^{*}\phi}{\psi}=\braket{\phi}{\alpha A\psi}
+  =\alpha\braket{\phi}{A\psi}=\alpha\braket{A^{*}\phi}{\psi}
+  =\braket{\bar\alpha A^{*}\phi}{\psi}.
+\]
+The first and last identities were checked in the proof of Theorem~\ref{thm:08-adjoint}, or follow the same way. Uniqueness of the adjoint, which is the uniqueness statement of Theorem~\ref{thm:08-adjoint}, then gives the operator identities.
+\end{proof}
+
+\begin{definition}[Classes of operator]
+\label{def:08-classes}
+A bounded operator $A$ is self-adjoint\idx{self-adjoint} if $A^{*}=A$; unitary\idx{unitary} if $U^{*}U=UU^{*}=\id$; a projection\idx{projection} if $P^2=P=P^{*}$; positive\idx{positive} if $\braket{\psi}{A\psi}\ge0$ for every $\psi\in\Hil$; and an isometry\idx{isometry} if $A^{*}A=\id$.
+\end{definition}
+
+Table~\ref{tab:08-types} lists the five conditions with one example of each. The conditions are algebraic, and each of them will be given a meaning in the theory of Part~II: a self-adjoint operator is an observable, a unitary operator is a change of representation or an evolution, a projection is a yes-or-no question, a positive operator is a non-negative weighted average of projections, and an isometry is a map that preserves all inner products without necessarily being onto.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+Type & Condition & Example \\
+\midrule
+Self-adjoint & $A^{*}=A$ & Multiplication by $x$ on $L^2([0,1])$; $\begin{pmatrix}2&0\\0&-1\end{pmatrix}$ on $\C^2$ \\
+Unitary & $U^{*}U=UU^{*}=\id$ & $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ on $\C^2$; multiplication by $\ee^{\ii\theta}$ \\
+Projection & $P^2=P=P^{*}$ & $P_M$ of Chapter~\ref{ch:07}; $\ketbra{e_1}{e_1}$ on $\ell^2$ \\
+Positive & $\braket{\psi}{A\psi}\ge0$ for all $\psi$ & $A^{*}A$; $\begin{pmatrix}1&0\\0&2\end{pmatrix}$ on $\C^2$ \\
+Isometry & $A^{*}A=\id$ & Right shift on $\ell^2(\N)$ \\
+\bottomrule
+\end{tabularx}
+\caption{Five classes of bounded operator on a Hilbert space: the algebraic condition and one example of each. The last row is an isometry that is not unitary, since the right shift is not onto.}
+\label{tab:08-types}
+\end{table}
+
+Three small consequences are worth recording. If $A$ is self-adjoint then $\braket{\psi}{A\psi}$ is real, because
+\[
+  \braket{\psi}{A\psi}=\braket{A\psi}{\psi}=\overline{\braket{\psi}{A\psi}} .
+\]
+If $A$ is positive then $A^{*}=A$: the values $\braket{\psi}{A\psi}$ are real, and $\braket{\psi}{A\psi}=\braket{A^{*}\psi}{\psi}$ forces $\braket{\psi}{(A-A^{*})\psi}=0$ for all $\psi$, which by polarisation gives $A=A^{*}$. If $U$ is unitary then $\norm{U\psi}=\norm{\psi}$ and $\braket{U\phi}{U\psi}=\braket{U^{*}U\phi}{\psi}=\braket{\phi}{\psi}$.
+
+\section{Spectrum and resolvent}
+
+For a finite matrix the eigenvalues are the numbers that matter. In infinite dimension the set of numbers for which an operator has a bounded inverse is larger, and it is the right generalisation.
+
+\begin{definition}[Resolvent set and spectrum]
+\label{def:08-spectrum}
+Let $A\in\Lop(\Hil)$. The resolvent set\idx{resolvent set} of $A$ is the set of $\lambda\in\C$ for which $A-\lambda\id$ has a bounded two-sided inverse; that inverse is the resolvent. The spectrum\idx{spectrum} $\sigma(A)$ is the complement of the resolvent set in $\C$, that is, the set of $\lambda$ for which $A-\lambda\id$ fails to have a bounded inverse.
+\end{definition}
+
+\begin{theorem}
+\label{thm:08-spectrumcompact}
+For $A\in\Lop(\Hil)$ the spectrum $\sigma(A)$ is a closed subset of the closed disc $\{\lambda:\abs{\lambda}\le\norm{A}\}$, and it is not empty. Hence $\sigma(A)$ is compact.
+\end{theorem}
+\begin{proof}[Proof, with the last step a sketch]
+First, $\Lop(\Hil)$ is complete in the operator norm: if $(A_n)$ is Cauchy, then for each $\psi$ the vectors $A_n\psi$ are Cauchy, so $A\psi=\lim_nA_n\psi$ exists; the limit is linear and bounded, and $\norm{A-A_n}\le\lim_m\norm{A_m-A_n}\to0$. Now let $\abs{\lambda}>\norm{A}$. Then $\norm{A/\lambda}<1$, so the series $\sum_{n\ge0}(A/\lambda)^n$ converges in operator norm by completeness of $\Lop(\Hil)$; its sum is a two-sided inverse of $\id-A/\lambda$ and hence $A-\lambda\id$ is invertible. So $\abs{\lambda}\le\norm{A}$ on the spectrum.
+
+The resolvent set is open. If $\lambda$ is in it and $\mu$ is close to $\lambda$, then $A-\mu\id=(A-\lambda\id)(\id-(\mu-\lambda)(A-\lambda\id)^{-1})$ and the second factor is invertible by the same Neumann series once $\abs{\mu-\lambda}\norm{(A-\lambda\id)^{-1}}<1$. So $\sigma(A)$ is closed.
+
+That the spectrum is not empty is the standard fact that a non-zero bounded operator has one. The proof, which is a sketch here, uses complex analysis: the function $\lambda\mapsto(A-\lambda\id)^{-1}$ is defined on the resolvent set, is analytic there, and has norm tending to $0$ as $\abs{\lambda}\to\infty$. If the spectrum were empty this function would be analytic on the whole plane and bounded, hence constant by Liouville's theorem, hence zero, which no resolvent is.
+\end{proof}
+
+For a self-adjoint operator the spectrum is confined to the real line.
+
+\begin{theorem}[Spectrum of a self-adjoint operator is real]
+\label{thm:08-realspectrum}
+Let $A$ be bounded and self-adjoint. Then $\sigma(A)\subseteq\R$.
+\end{theorem}
+\begin{proof}
+Let $\lambda=a+\ii b$ with $a,b\in\R$ and $b\ne0$. For every $\psi$, since $A-a\id$ is self-adjoint, $\braket{(A-a\id)\psi}{\psi}$ is real, and hence $\braket{(A-a\id)\psi}{\ii b\psi}=\ii b\braket{(A-a\id)\psi}{\psi}$ is purely imaginary. Expanding the square,
+\[
+  \norm{(A-\lambda\id)\psi}^2
+  =\norm{(A-a\id)\psi-\ii b\psi}^2
+  =\norm{(A-a\id)\psi}^2+b^2\norm{\psi}^2,
+\]
+because the cross term has zero real part. So
+\[
+  \norm{(A-\lambda\id)\psi}\ge\abs{b}\,\norm{\psi}.
+\]
+Consequently $A-\lambda\id$ is injective, and its range is closed: if $(A-\lambda\id)\psi_n$ converges, then the $\psi_n$ are Cauchy and have a limit $\psi$, with $\lim(A-\lambda\id)\psi_n=(A-\lambda\id)\psi$. The range is dense as well, because its orthogonal complement is the kernel of the adjoint $(A-\lambda\id)^{*}=A-\bar\lambda\id$, and the displayed estimate applied to $\bar\lambda$ shows that kernel to be $\{0\}$. A closed dense subspace is $\Hil$, so $A-\lambda\id$ is onto; it is bijective with inverse of norm at most $1/\abs{b}$. Hence $\lambda$ is in the resolvent set.
+\end{proof}
+
+\begin{theorem}
+\label{thm:08-spectralradius}
+Let $A$ be bounded and self-adjoint. Then $\norm{A}=\sup_{\lambda\in\sigma(A)}\abs{\lambda}$.
+\end{theorem}
+\begin{proof}
+The inequality $\sup_{\lambda\in\sigma(A)}\abs{\lambda}\le\norm{A}$ is Theorem~\ref{thm:08-spectrumcompact}. For the reverse inequality, put
+\[
+  S=\sup_{\norm{\psi}=1}\braket{\psi}{A\psi},\qquad
+  I=\inf_{\norm{\psi}=1}\braket{\psi}{A\psi},
+\]
+real numbers because $A$ is self-adjoint. First, $\norm{A}=\max(\abs{S},\abs{I})$. Indeed $\abs{\braket{\psi}{A\psi}}\le\norm{A}$ gives $\max(\abs{S},\abs{I})\le\norm{A}$. For the converse, put $B(\psi,\chi)=\operatorname{Re}\braket{\psi}{A\chi}$; this is symmetric in $\psi$ and $\chi$ and satisfies $B(\psi+\chi,\psi+\chi)-B(\psi-\chi,\psi-\chi)=4B(\psi,\chi)$. Since $\abs{B(u,u)}=\abs{\braket{u}{Au}}\le\norm{A}\norm{u}^2$ and $\norm{\psi+\chi}^2+\norm{\psi-\chi}^2=2\norm{\psi}^2+2\norm{\chi}^2$,
+\[
+  B(\psi,\chi)\le\tfrac14\norm{A}\bigl(\norm{\psi+\chi}^2+\norm{\psi-\chi}^2\bigr)\le\norm{A}
+\]
+for unit $\psi,\chi$. Taking $\chi=A\psi/\norm{A\psi}$ gives $\norm{A\psi}=B(\chi,\psi)\le\norm{A}$, so $\norm{A}=\max(\abs{S},\abs{I})$.
+
+Second, $S\in\sigma(A)$ whenever $S\ge0$. Then $S\id-A$ is positive, and there are unit vectors $\psi_n$ with $\braket{\psi_n}{A\psi_n}\to S$, so that $\varepsilon_n=\braket{\psi_n}{(S\id-A)\psi_n}\to0$. The following estimate applies to $B=S\id-A$: if $B$ is self-adjoint with $\braket{\psi}{B\psi}\ge0$ for all $\psi$, if $\psi$ is a unit vector and $\varepsilon=\braket{\psi}{B\psi}$, then $\norm{B\psi}^2\le2\varepsilon\norm{B}$. To see it, write $B\psi=\varepsilon\psi+w$ with $w\perp\psi$; then $\norm{B\psi}^2=\varepsilon^2+\norm{w}^2$, and for real $t$,
+\[
+  0\le\braket{\psi+tw}{B(\psi+tw)}=\varepsilon+2t\norm{w}^2+t^2\braket{w}{Bw},
+\]
+so the discriminant of the quadratic in $t$ is non-positive, $\norm{w}^4\le\varepsilon\braket{w}{Bw}\le\varepsilon\norm{B}\norm{w}^2$, and the inequality follows. Hence $\norm{(S\id-A)\psi_n}\to0$. If $S\id-A$ had a bounded inverse $C$, then $\psi_n=C(S\id-A)\psi_n$ would tend to $0$, against $\norm{\psi_n}=1$. So $S\in\sigma(A)$. Applying this to $-A$ handles the case $S<0$ at the point $I$, and the symmetric arguments give $\max(\abs{S},\abs{I})\le\sup_{\lambda\in\sigma(A)}\abs{\lambda}$. Together with the equality above this is the theorem.
+\end{proof}
+
+\section{Eigenvalues are not the spectrum}
+
+\begin{definition}[Eigenvalue]
+\label{def:08-eigen}
+A non-zero vector $\psi$ is an eigenvector of $A$ with eigenvalue $\lambda$ if $A\psi=\lambda\psi$; such a $\lambda$ is an eigenvalue, an element of the discrete spectrum\idx{discrete spectrum} of $A$.
+\end{definition}
+
+An eigenvalue is always in the spectrum, since $A-\lambda\id$ kills $\psi$ and so is not injective. The converse fails, and the failure is the reason the theory of this chapter exists.
+
+\begin{theorem}
+\label{thm:08-multx}
+Let $M_x$ be the operator of multiplication by $x$ on $L^2([0,1])$: $(M_xf)(x)=x f(x)$. Then $M_x$ is bounded and self-adjoint, $\norm{M_x}=1$, its spectrum is $[0,1]$, and it has no eigenvalues at all.
+\end{theorem}
+\begin{proof}
+$\abs{x}\le1$ on $[0,1]$, so $\norm{M_xf}^2=\int_0^1x^2\abs{f}^2\le\norm{f}^2$ and $\norm{M_x}=1$ (the value is approached by functions concentrated near $x=1$). Since $x$ is real, $\braket{M_xf}{g}=\int_0^1x\bar f g=\braket{f}{M_xg}$, so $M_x^{*}=M_x$.
+
+An eigenvalue $\lambda$ would require $(x-\lambda)f=0$ almost everywhere for a non-zero $f\in L^2$, which forces $f=0$ almost everywhere because the set where $x=\lambda$ has measure zero. So there are no eigenvalues.
+
+For $\lambda\in[0,1]$ and small $\varepsilon>0$, let $f_\varepsilon$ be the normalised indicator of $(\lambda-\varepsilon,\lambda+\varepsilon)\cap[0,1]$, of norm $1$. On that interval $\abs{x-\lambda}\le\varepsilon$, so $\norm{(M_x-\lambda\id)f_\varepsilon}\le\varepsilon$, which tends to $0$; the operator is not bounded below and has no bounded inverse. So $[0,1]\subseteq\sigma(M_x)$. If $\lambda\notin[0,1]$, multiplication by $1/(x-\lambda)$ is bounded, with norm at most $1/\operatorname{dist}(\lambda,[0,1])$, and is the inverse of $M_x-\lambda\id$. So $\sigma(M_x)=[0,1]$, in agreement with Theorem~\ref{thm:08-spectralradius}.
+\end{proof}
+
+The operator $M_x$ has a spectrum as large as it could be, a continuum, and not a single eigenvector. The formal eigenvector $\delta(x-a)$ is the one that physicists write for it, and the warning of Chapter~\ref{ch:07} explains why it is not a vector of $L^2$. An expansion in eigenvectors, which is the whole content of the spectral theorem in finite dimension, therefore cannot cover this operator, and a general spectral theorem is needed.
+
+\section{The spectral theorem for compact self-adjoint operators}
+
+The first case of the spectral theorem is the one in which eigenvectors suffice, and its proof is a direct maximisation.
+
+\begin{definition}[Compact operator]
+\label{def:08-compact}
+An operator $A$ on $\Hil$ is \idx{compact} if every bounded sequence $(\psi_n)$ has a subsequence along which $A\psi_n$ converges.
+\end{definition}
+
+A compact operator is bounded, since otherwise a sequence of unit vectors with $\norm{A\psi_n}\to\infty$ would have no convergent image subsequence. Every operator of finite rank is compact. The multiplication operator of the previous section is not, as the theorem below implies, since it has no eigenvectors.
+
+\begin{lemma}
+\label{lem:08-compacteigen}
+Let $A$ be compact, self-adjoint and not zero. There is a unit vector $\psi$ and a real $\lambda$ with $\abs{\lambda}=\norm{A}$ and $A\psi=\lambda\psi$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:08-spectralradius} and the first step of its proof, $\norm{A}=\sup_{\norm{\psi}=1}\abs{\braket{\psi}{A\psi}}$. Choose unit vectors $\psi_n$ with $\abs{\braket{\psi_n}{A\psi_n}}\to\norm{A}$; passing to a subsequence, the real numbers $\braket{\psi_n}{A\psi_n}$ converge to $\lambda$ with $\abs{\lambda}=\norm{A}$. By compactness, pass to a further subsequence with $A\psi_n\to\chi$. Then
+\[
+  \norm{A\psi_n-\lambda\psi_n}^2
+  =\norm{A\psi_n}^2-2\lambda\braket{\psi_n}{A\psi_n}+\lambda^2\norm{\psi_n}^2,
+\]
+which tends to $\lambda^2-2\lambda^2+\lambda^2=0$, since $\norm{A\psi_n}\le\norm{A}=\abs{\lambda}$. So $\lambda\psi_n\to\chi$; as $\lambda\ne0$, the vectors $\psi_n$ converge to $\psi=\chi/\lambda$, which is a unit vector with $A\psi=\lim A\psi_n=\chi=\lambda\psi$.
+\end{proof}
+
+\begin{theorem}[Spectral theorem, compact self-adjoint case]
+\label{thm:08-compact}
+Let $A$ be compact and self-adjoint on $\Hil$. There is an orthonormal basis $\{e_n\}$ of $\Hil$ consisting of eigenvectors of $A$, the eigenvectors have real eigenvalues $\lambda_n$, the eigenvalues form a set whose only possible limit point is $0$, and
+\[
+  A\psi=\sum_n\lambda_n\braket{e_n}{\psi}e_n,\qquad
+  A=\sum_n\lambda_n\ketbra{e_n}{e_n},
+\]
+both series converging in norm, the second in operator norm.
+\end{theorem}
+\begin{proof}
+If $A=0$, any orthonormal basis of $\Hil$ serves, with all $\lambda_n=0$. Let $A\ne0$ and apply Lemma~\ref{lem:08-compacteigen}: pick a unit eigenvector $\psi_1$ with eigenvalue $\lambda_1$ and $\abs{\lambda_1}=\norm{A}$. Let $M_1=\{\psi_1\}^{\perp}$. The subspace $M_1$ is invariant under $A$: if $\psi\in M_1$ and $\varphi\in\operatorname{span}\psi_1$, then $\braket{A\psi}{\varphi}=\braket{\psi}{A\varphi}=0$. The restriction of $A$ to $M_1$ is compact and self-adjoint and has norm at most $\abs{\lambda_1}$. If it is not zero, apply Lemma~\ref{lem:08-compacteigen} again to get $\psi_2$ and $\lambda_2$ with $\abs{\lambda_2}=\norm{A|_{M_1}}\le\abs{\lambda_1}$, and continue with $M_2=\{\psi_1,\psi_2\}^{\perp}$. This produces an orthonormal sequence $\psi_1,\psi_2,\ldots$ of eigenvectors, finite or infinite, with $\abs{\lambda_1}\ge\abs{\lambda_2}\ge\cdots>0$.
+
+Eigenvectors for a non-zero eigenvalue span a finite-dimensional space: if $e_n$ were orthonormal eigenvectors with the same $\lambda\ne0$, then $\norm{A(e_n-e_m)}^2=2\abs{\lambda}^2$ for $n\ne m$, so the bounded sequence $e_n$ would have no convergent image subsequence, against compactness. So the construction never stalls inside one eigenspace.
+
+Suppose infinitely many vectors are produced. Then $\abs{\lambda_n}\to0$: if $\abs{\lambda_n}\ge\varepsilon>0$ for all $n$, the same computation gives $\norm{A(\psi_n-\psi_m)}^2=\abs{\lambda_n}^2+\abs{\lambda_m}^2\ge2\varepsilon^2$, which contradicts compactness. Let $M$ be the orthogonal complement of the closed linear span of the $\psi_n$. It is invariant, and $A$ restricted to it is compact, self-adjoint and of norm at most $\lim\abs{\lambda_n}=0$; hence $A=0$ on $M$. So $M$ is contained in the kernel of $A$ and the closed span of the eigenvectors together with any orthonormal basis of $M$ is an orthonormal basis of $\Hil$ consisting of eigenvectors. If the construction stops after $N$ steps, $A=0$ on $M_N$ by the same argument, and one completes the basis inside $M_N$.
+
+For the expansion, write $c_n=\braket{\psi_n}{\psi}$; Parseval's identity of Chapter~\ref{ch:07} gives $\psi=\sum_nc_n\psi_n$ in norm and $\sum_n\abs{c_n}^2=\norm{\psi}^2$. Continuity of $A$ gives
+\[
+  A\psi=\lim_{N}\sum_{n=1}^{N}\lambda_nc_n\psi_n,
+\]
+the limit existing because $\abs{\lambda_n}\le\norm{A}$ and the partial sums are Cauchy. That is the first series. For the second, the tail operator $\sum_{n>N}\lambda_n\ketbra{\psi_n}{\psi_n}$ has norm at most $\sup_{n>N}\abs{\lambda_n}$, which tends to $0$, so the series converges in operator norm.
+\end{proof}
+
+\section{The general spectral theorem}
+
+The compact theorem covers operators with an orthonormal basis of eigenvectors. Multiplication by $x$ on $L^2([0,1])$ shows that a bounded self-adjoint operator need have no eigenvectors, so a different statement is required. The replacement for a single eigenvalue is a projection attached to each set of real numbers.
+
+\begin{definition}[Projection-valued measure]
+\label{def:08-pvm}
+A projection-valued measure on $\R$ is a map $E$ from the Borel subsets of $\R$ to bounded operators on $\Hil$ such that: $E(\Delta)$ is a projection for every Borel $\Delta$; $E(\emptyset)=0$ and $E(\R)=\id$; $E(\Delta_1\cap\Delta_2)=E(\Delta_1)E(\Delta_2)$; and for pairwise disjoint Borel sets $\Delta_1,\Delta_2,\ldots$,
+\[
+  E(\Delta_1\cup\Delta_2\cup\cdots)\psi=\sum_nE(\Delta_n)\psi
+  \qquad\text{for every }\psi\in\Hil,
+\]
+the series converging in norm.
+\end{definition}
+
+For a bounded Borel function $f$ the integral $\int f\,\dd E$ is defined as follows. Choose a partition of $\R$ into finitely many disjoint Borel sets $\Delta_1,\ldots,\Delta_m$ and a point $\lambda_i\in\Delta_i$ in each, form $\sum_if(\lambda_i)E(\Delta_i)$, and refine the partitions without bound; the sums converge in operator norm to an operator written $\int f(\lambda)\,\dd E(\lambda)$. The integrand is a number and the measure is a projection; the integral is a limit of sums of projections multiplied by numbers. It is not a function valued in the real numbers, and the notation $\dd E$ does not mean that $E$ has a density.
+
+\begin{theorem}[Spectral theorem, bounded self-adjoint case]
+\label{thm:08-spectral}
+Let $A$ be bounded and self-adjoint on $\Hil$. There is a unique projection-valued measure $E_A$ on the Borel sets of $\R$, with $E_A(\R)=\id$, such that
+\[
+  A=\int_{\R}\lambda\,\dd E_A(\lambda).
+\]
+With this measure: for every bounded Borel function $f$ one has the functional calculus $f(A)=\int f(\lambda)\,\dd E_A(\lambda)$; for every unit vector $\psi$ the map $\Delta\mapsto\braket{\psi}{E_A(\Delta)\psi}$ is a probability measure on $\R$; and there is a finite measure space $(X,\mu)$, a bounded real measurable function $g$ on $X$ and a unitary $U:\Hil\to L^2(X,\mu)$ with $U A U^{-1}$ equal to multiplication by $g$.
+\end{theorem}
+
+This theorem is quoted and not proved. Its proof constructs the measure from the operator, either through the resolvent or through the linear functional $f\mapsto\braket{\psi}{f(A)\psi}$ and the representation theorem for measures; either route is long, and this is the main technical achievement of the sixth section of the 1932 text \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}. The cost lies in the passage from polynomials to measurable functions, where the norm of $f(A)$ is controlled by the supremum of $\abs{f}$ on the spectrum. The compact case is the special case $E_A(\Delta)=\sum_{\lambda_n\in\Delta}\ketbra{e_n}{e_n}$.
+
+The measure form is the one Part~II uses. For a unit vector $\psi$ and a Borel set $\Delta$ the number $\braket{\psi}{E_A(\Delta)\psi}$ lies between $0$ and $1$ and is additive in $\Delta$; it is the probability, when the state is $\psi$, that a measurement of the observable $A$ gives a value in $\Delta$. The expectation is the number $\braket{\psi}{A\psi}=\int_{\R}\lambda\,\dd\braket{\psi}{E_A(\lambda)\psi}$. The multiplication form says that there is no other kind of self-adjoint operator: in a suitable representation every one of them is the operator of multiplying a function by a bounded real function. The spectrum is the essential range of that function.
+
+\section{The trace}
+
+The spectrum of an operator is a set; the trace is a number, and it is defined only for a subset of the bounded operators. It is the quantity through which mixed states will be written in Chapter~\ref{ch:14}.
+
+In finite dimension, for an orthonormal basis $\{e_1,\ldots,e_n\}$ of $\C^n$, the trace of a matrix $A$ is $\Tr A=\sum_{i=1}^n\braket{e_i}{Ae_i}$. It does not depend on the basis, because
+\[
+  \Tr(AB)=\sum_{i=1}^n\braket{e_i}{ABe_i}
+  =\sum_{i,j=1}^n\braket{e_i}{Ae_j}\braket{e_j}{Be_i}
+  =\sum_{j=1}^n\braket{e_j}{BAe_j}=\Tr(BA),
+\]
+where the second step inserts the expansion of $Ae_i$ in the orthonormal basis, and the definition applied to a change of basis $S^{-1}AS$ then gives $\Tr(S^{-1}AS)=\Tr(ASS^{-1})=\Tr A$.
+
+In infinite dimension the sum $\sum_n\braket{e_n}{Ae_n}$ may diverge or depend on the basis, and the operators for which it behaves are singled out by the absolute value $\abs{A}=(A^{*}A)^{1/2}$ supplied by the functional calculus of Theorem~\ref{thm:08-spectral}. An operator $A$ is trace-class\idx{trace-class} if $\sum_n\braket{e_n}{\abs{A}e_n}<\infty$ for one, hence for every, orthonormal basis; then $\Tr A=\sum_n\braket{e_n}{Ae_n}$ converges absolutely and is independent of the basis, and the cyclic property $\Tr(AB)=\Tr(BA)$ holds whenever one of $A,B$ is trace class and the other bounded.
+
+\begin{theorem}
+\label{thm:08-trace1}
+Let $\psi$ be a unit vector in $\Hil$ and let $\ketbra{\psi}{\psi}$ be the rank-one operator $\phi\mapsto\braket{\psi}{\phi}\psi$. Then $\ketbra{\psi}{\psi}$ is a positive projection of trace $1$.
+\end{theorem}
+\begin{proof}
+Linearity is immediate. For $\phi,\chi\in\Hil$,
+\[
+  \braket{\phi}{\ketbra{\psi}{\psi}\chi}=\braket{\phi}{\psi}\braket{\psi}{\chi},
+\]
+and the conjugate symmetry of the inner product shows this expression symmetric in $\phi$ and $\chi$, so the operator is self-adjoint. Applying it twice gives $\ketbra{\psi}{\psi}^2=\braket{\psi}{\psi}\ketbra{\psi}{\psi}=\ketbra{\psi}{\psi}$, and $\braket{\phi}{\ketbra{\psi}{\psi}\phi}=\abs{\braket{\psi}{\phi}}^2\ge0$, so it is positive. For any orthonormal basis $\{e_n\}$, Parseval's identity gives
+\[
+  \Tr\ketbra{\psi}{\psi}
+  =\sum_n\braket{e_n}{\psi}\braket{\psi}{e_n}
+  =\sum_n\abs{\braket{e_n}{\psi}}^2
+  =\norm{\psi}^2=1 .
+\]
+\end{proof}
+
+A density operator\idx{density operator} is a positive trace-class operator $\rho$ with $\Tr\rho=1$. The theorem shows that every unit vector gives one, $\rho=\ketbra{\psi}{\psi}$, and a general density operator is a countable convex combination $\rho=\sum_np_n\ketbra{\psi_n}{\psi_n}$ with $p_n\ge0$ and $\sum_np_n=1$. The distinction between a state as a single vector and a state as a density operator will be drawn in Part~III.
+
+An operator $A$ is Hilbert--Schmidt\idx{Hilbert--Schmidt} if $\Tr(A^{*}A)=\sum_n\norm{Ae_n}^2<\infty$. These form an inner-product space with $\braket{A}{B}=\Tr(A^{*}B)$. Every Hilbert--Schmidt operator is compact, and every trace-class operator is Hilbert--Schmidt, but not conversely: the diagonal operator $e_n\mapsto n^{-1}e_n$ has $\Tr(A^{*}A)=\sum_nn^{-2}<\infty$ and $\Tr\abs{A}=\sum_nn^{-1}=\infty$. The number $\Tr(A^{*}A)$ is the squared norm in which the Hilbert--Schmidt operators are complete, and it is the quantity Chapter~\ref{ch:14} uses for the operators of a density matrix.
+
+\section{Unbounded operators}
+
+The position and momentum operators of Part~II are not bounded. The position operator on $L^2(\R)$ is multiplication by $x$, and a function $\psi$ has $x\psi\in L^2$ only if $\int x^2\abs{\psi(x)}^2\,\dd x<\infty$. Such an operator is defined on a subspace called its domain, and the domain has to be kept.
+
+\begin{definition}[Symmetric operator]
+\label{def:08-symmetric}
+An operator $A$ on $\Hil$ is a linear map from a linear subspace $D(A)\subseteq\Hil$, the domain, into $\Hil$. It is symmetric\idx{symmetric} if $\braket{\phi}{A\psi}=\braket{A\phi}{\psi}$ for all $\phi,\psi\in D(A)$. It is self-adjoint if in addition $D(A)$ equals the domain of the adjoint $A^{*}$, the set of $\chi$ for which $\psi\mapsto\braket{\chi}{A\psi}$ is bounded on $D(A)$, and the two operators agree there.
+\end{definition}
+
+The position operator $Q$ has $D(Q)=\{\psi\in L^2(\R):\int x^2\abs{\psi}^2<\infty\}$ and $Q\psi$ equal to $x\psi(x)$; the momentum operator is $P=-\ii\,\dd/\dd x$, with domain the absolutely continuous functions whose derivative lies in $L^2(\R)$. Both extend the corresponding operators on a dense subspace of functions of compact support, where integration by parts shows symmetry.
+
+For an unbounded operator the distinction between symmetric and self-adjoint is not a technicality. The next paragraphs show a symmetric operator that is not self-adjoint, and its failure is a statement about a boundary condition.
+
+Let $P=-\ii\,\dd/\dd x$ act on $L^2([0,1])$, with domain the absolutely continuous functions $\psi$ on $[0,1]$ with $\psi'\in L^2$. Integration by parts gives
+\[
+  \braket{\phi}{P\psi}-\braket{P\phi}{\psi}=-\ii\bigl(\bar\phi(1)\psi(1)-\bar\phi(0)\psi(0)\bigr).
+\]
+The boundary form on the right vanishes for all $\phi,\psi$ in a domain exactly when the domain carries the boundary condition $\psi(1)=\ee^{\ii\theta}\psi(0)$ for some fixed real $\theta$; then $P$ is self-adjoint, and its eigenvalues are $\theta+2\pi k$ with eigenfunctions $\ee^{\ii(\theta+2\pi k)x}$, giving the familiar momentum values on a circle. The condition $\theta=0$ is periodicity and $\theta=\pi$ is antiperiodicity.
+
+\begin{warning}
+On $L^2([0,1])$ define $P=-\ii\,\dd/\dd x$ on the absolutely continuous functions with derivative in $L^2$ that vanish at the endpoints. Integration by parts gives $\braket{\phi}{P\psi}=\braket{P\phi}{\psi}$, so $P$ is symmetric, and the conclusion is drawn that $P$ is self-adjoint. It is not: the adjoint is defined on the larger space of such functions with no boundary condition, and the two domains differ. A symmetric operator whose domain is a proper part of the domain of its adjoint has no spectral measure on the real line and no spectral theorem. The word self-adjoint rests on the equality of the two domains, not on the symmetry of the bracket.
+\end{warning}
+
+The general theory of self-adjoint extensions of symmetric operators, of which this is the smallest case, is not developed here; the book uses the criterion through the adjoint stated in Definition~\ref{def:08-symmetric}.
+
+Two facts about unbounded operators are stated and used later. The evolution of a closed quantum system is a one-parameter group of unitary operators $U(t)$; Stone's theorem\idx{Stone's theorem} says that every strongly continuous one-parameter unitary group has the form $U(t)=\ee^{-\ii tH}$ for a self-adjoint $H$ on a dense domain \sref{On One-Parameter Unitary Groups in Hilbert Space}{Stone, 1932}, the generator $H$ being the Hamiltonian. Second, the spectral theorem extends to unbounded self-adjoint operators as a projection-valued measure on $\R$ with $E_A(\R)=\id$, the representation $A=\int\lambda\,\dd E_A(\lambda)$ becoming a statement about domains: $\psi\in D(A)$ exactly when $\int\lambda^2\,\dd\braket{\psi}{E_A(\lambda)\psi}<\infty$.
+
+\begin{history}
+Section 6 of the 1932 text, General Considerations, runs from page 184 to page 222. It develops the theory of the spectrum of a general bounded operator, the resolution of the identity by a family of projections indexed by the real line, and the functional calculus that assigns an operator to a function of the observable. The section exists because the compact case is not enough: the position and momentum operators have no eigenvectors in the Hilbert space, so a spectral theorem written in terms of eigenvalues could not describe them. The resolution of the identity replaces the eigenvalue expansion, and it is the form the theory keeps.
+\end{history}
+
+The chapter can now be said to have reached the object the book needs. An observable is a self-adjoint operator because an observable assigns a probability to every set of real numbers, and a projection-valued measure is exactly an assignment of a projection to each set: the projection $E_A(\Delta)$ is the yes-or-no question whether the measured value lies in $\Delta$, and $\braket{\psi}{E_A(\Delta)\psi}$ is the probability of yes in the state $\psi$.
+
+\begin{takeaway}
+A bounded operator is a continuous linear map, with an operator norm, and the adjoint exists by the Riesz representation theorem. The spectrum is the set where $A-\lambda\id$ has no bounded inverse; it is compact, non-empty, and real when $A$ is self-adjoint, with $\norm{A}$ its largest modulus. Multiplication by $x$ on $L^2([0,1])$ has spectrum $[0,1]$ and no eigenvectors, so the spectral theorem cannot be about eigenvalues. For a compact self-adjoint operator it is, with an orthonormal basis of eigenvectors. In general it is about a projection-valued measure $E_A$ with $A=\int\lambda\,\dd E_A(\lambda)$, and $\braket{\psi}{E_A(\Delta)\psi}$ is the probability of reading a value in $\Delta$.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:08.1} Let $A=\begin{pmatrix}1&2\ii\\0&1-\ii\end{pmatrix}$ acting on $\C^2$. Compute $A^{*}$, and decide whether $A$ is self-adjoint or unitary.
+\item\label{ex:08.2} Let $D$ be the diagonal operator on $\ell^2(\N)$ defined by $De_n=a_ne_n$, where $(a_n)$ is a bounded complex sequence. Show that $D$ is bounded and that $\norm{D}=\sup_n\abs{a_n}$.
+\item\label{ex:08.3} Let $A$ on $\ell^2(\N)$ be given by $Ae_n=n^{-1}e_n$. Compute $A^2$ and $(\id+A)^{-1}$ as diagonal operators, and find the projection $E_A(\Delta)$ for $\Delta=[0,\tfrac12]$.
+\item\label{ex:08.4} Let $A\in\Lop(\Hil)$. Show that $A^{*}A$ is positive and self-adjoint, and that $\norm{A^{*}A}=\norm{A}^2$.
+\item\label{ex:08.5} Show that multiplication by $x$ on $L^2([0,1])$ has spectrum $[0,1]$ and no eigenvectors, and find the spectrum of multiplication by $x^2$.
+\item\label{ex:08.6} On $L^2([0,1])$ define $T$ on the absolutely continuous $\psi$ with $\psi'\in L^2$ and $\psi(0)=\psi(1)=0$ by $T\psi=-\ii\psi'$. Show that $T$ is symmetric but not self-adjoint.
+\end{exercises}

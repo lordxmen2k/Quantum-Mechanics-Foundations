@@ -1,0 +1,31 @@
+\begin{solution}{ex:15.1}
+The rays of $\C^2$ are indexed by their Bloch vectors $n\in S^2$, and the orthogonal pair of the ray with axis $n$ is the ray with axis $-n$. Select from each pair the member with $n_3>0$, or, if $n_3=0$, with $n_1>0$, or, if $n_3=n_1=0$, with $n_2>0$; exactly one of $n$ and $-n$ obeys the rule, since $(-n)_3=-n_3$. Put $f(P_n)=1$ on the selected rays, $f(P_n)=0$ on the others, and $f(0)=0$. Then $f\ge0$; $\id=P_n+P_{-n}$, so the two values on a pair add to $f(\id)=1$, which is also the additivity condition on the only orthogonal pairs there are; and $f(0)=0$.
+\end{solution}
+
+\begin{solution}{ex:15.2}
+$\norm{u}^2=\norm{w}^2=1$ and $\norm{v}^2=\tfrac14+\tfrac34=1$, and $u+v+w=(1-\tfrac12-\tfrac12)e_1+(\tfrac{\sqrt3}{2}-\tfrac{\sqrt3}{2})e_2=0$. In the basis $(e_1,e_2)$,
+\[
+  \ketbra{u}{u}=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad
+  \ketbra{v}{v}=\begin{pmatrix}\tfrac14&-\tfrac{\sqrt3}{4}\\-\tfrac{\sqrt3}{4}&\tfrac34\end{pmatrix},\quad
+  \ketbra{w}{w}=\begin{pmatrix}\tfrac14&\tfrac{\sqrt3}{4}\\\tfrac{\sqrt3}{4}&\tfrac34\end{pmatrix}.
+\]
+Adding, the diagonal entries are $1+\tfrac14+\tfrac14=\tfrac32$ and $\tfrac34+\tfrac34=\tfrac32$, and the off-diagonal entries $\pm\tfrac{\sqrt3}{4}$ cancel. The sum is $\tfrac32\id$.
+\end{solution}
+
+\begin{solution}{ex:15.3}
+Linearity of the trace gives $\Tr(\rho(P+Q))=\Tr(\rho P)+\Tr(\rho Q)$, and $P+Q$ is a projection because $PQ=0$; this is the additivity. For the bounds, $\rho^{1/2}P\rho^{1/2}$ is positive and $f(P)=\Tr(\rho^{1/2}P\rho^{1/2})\ge0$; and $\id=P+(\id-P)$ with $P(\id-P)=0$ gives $f(P)+f(\id-P)=f(\id)=\Tr\rho=1$ with both terms non-negative, so $f(P)\le1$.
+\end{solution}
+
+\begin{solution}{ex:15.4}
+Multiplying out and using that $\id$ commutes with everything,
+\[
+  \Tr(\rho P_n)=\tfrac14\Tr\bigl((\id+r\cdot\sigma)(\id+n\cdot\sigma)\bigr)
+  =\tfrac14\Bigl(2+\sum_{j,k}r_jn_k\Tr(\sigma_j\sigma_k)\Bigr)
+  =\tfrac14\bigl(2+2r\cdot n\bigr).
+\]
+The linear terms vanish by $\Tr\sigma_k=0$, and the quadratic term is $2r\cdot n$ by $\Tr(\sigma_j\sigma_k)=2\delta_{jk}$. Divide by four: $\Tr(\rho P_n)=\tfrac12(1+r\cdot n)$.
+\end{solution}
+
+\begin{solution}{ex:15.5}
+In $\C^2$ the only orthogonal sums of non-zero projections are $P+P_\perp=\id$, so the axioms reduce to $f(P)+f(P_\perp)=1$ together with $f(0)=0$. The rays fall into orthogonal pairs, so a measure is fixed by its value on one ray of each pair, the value on the other being one minus it; and any choice of a number in $[0,1]$ for each pair is a measure, because no relation joins two different pairs. The trace rules are the choices $f(P_n)=\tfrac12(1+r\cdot n)$ with $\abs{r}\le1$, a three-parameter family; the rule of Exercise~15.1 is not among them.
+\end{solution}

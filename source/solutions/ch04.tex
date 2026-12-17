@@ -1,0 +1,23 @@
+\begin{solution}{ex:04.1}
+Suppose $a(1,1,0)+b(0,1,1)+c(1,0,1)=(0,0,0)$. Comparing the three coordinates gives $a+c=0$, $a+b=0$ and $b+c=0$. The first two give $c=-a$ and $b=-a$; substituting in the third gives $-2a=0$, so $a=0$ and then $b=c=0$. The three vectors are linearly independent, and $\R^3$ has dimension $3$ with a spanning set of three vectors, so they form a basis.
+\end{solution}
+
+\begin{solution}{ex:04.2}
+$Tv=0$ means $x_1=x_2=x_3=x_4$, so the kernel is $\{(t,t,t,t):t\in\R\}$, spanned by $(1,1,1,1)$, of dimension $1$. For the image, given $(y_1,y_2,y_3)$ take $x_4=0$, $x_3=y_3$, $x_2=y_2+y_3$ and $x_1=y_1+y_2+y_3$; then $Tx=(y_1,y_2,y_3)$, so the image is all of $\R^3$, of dimension $3$. The sum is $1+3=4=\dim\R^4$, as the theorem requires.
+\end{solution}
+
+\begin{solution}{ex:04.3}
+Every polynomial of degree at most two is $a+bx+cx^2$ by definition, so the set spans. If $a+bx+cx^2$ is the zero polynomial, evaluating at $0$, $1$ and $-1$ gives $a=0$, $b+c=0$ and $-b+c=0$; adding the last two gives $c=0$ and then $b=0$. So the set is independent and is a basis. Comparing $2+3x-x^2$ with $a+bx+cx^2$ gives coordinates $(2,3,-1)$.
+\end{solution}
+
+\begin{solution}{ex:04.4}
+Linearity: $T(\alpha f+\beta g)=x(\alpha f+\beta g)=\alpha xf+\beta xg$. If $f\ne0$ has degree $d\le2$, then $xf$ has degree $d+1\ge1$, so $xf$ is not the zero polynomial; hence $\ker T=\{0\}$ and $T$ is injective. It is not surjective: the constant polynomial $1$ is not $xf$ for any $f$, since $xf$ vanishes at $0$ for every $f$. The image is the polynomials of degree at most three with zero constant term, of dimension $3$, against $\dim P_3=4$.
+\end{solution}
+
+\begin{solution}{ex:04.5}
+With the convention that the pairing is conjugate-linear in the first slot, $\braket{c}{\psi}=\bar c_1z_1+\bar c_2z_2$. This must equal $3z_1-\ii z_2$ for all $z_1,z_2$, so $\bar c_1=3$ and $\bar c_2=-\ii$; that is $c_1=3$ and $c_2=\ii$. Hence $c=(3,\ii)$. Check: $\braket{(3,\ii)}{(z_1,z_2)}=3z_1+\bar\ii\,z_2=3z_1-\ii z_2$.
+\end{solution}
+
+\begin{solution}{ex:04.6}
+The vector $(2,4,6)$ is $2(1,2,3)$, so removing it does not change the span; two vectors already span. To test whether $(1,2,3)$ and $(1,0,1)$ are independent, solve $a(1,2,3)+b(1,0,1)=(0,0,0)$, that is $a+b=0$, $2a=0$, $3a+b=0$. The middle equation gives $a=0$, and then $b=0$. So the two are independent and the span has dimension $2$.
+\end{solution}

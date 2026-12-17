@@ -1,0 +1,18 @@
+# build products
+*.aux
+*.idx
+*.ilg
+*.ind
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+source/_test_chapter.*
+source/.wordcount
+preview/*.png
+
+# the built book is committed: output/Quantum-Mechanics-Foundations.pdf

@@ -1,0 +1,131 @@
+% =====================================================================
+%  Front matter: half-title, title, copyright, contents, preface, notation
+% =====================================================================
+
+% ---- half title ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{2.6in}
+{\displayfont\fontsize{17}{21}\selectfont\color{ink}\bookTitle\par}
+\vspace{10pt}
+{\itshape\fontsize{12}{15}\selectfont\color{indigo}\bookSubtitle\par}
+\clearpage
+
+% ---- title page ------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{0.42in}
+{\sffamily\bfseries\fontsize{7.6}{9}\selectfont\addfontfeature{LetterSpace=12}\textcolor{rust}{MATHEMATICS FROM ZERO TO THE QUANTUM FRONTIER}\par}
+\vspace{0.34in}
+{\displayfont\fontsize{29}{32}\selectfont\color{ink}Mathematical\\[2pt]Foundations\par}
+\vspace{0.10in}
+{\displayfont\fontsize{29}{32}\selectfont\color{ink}of Quantum\\[2pt]Mechanics\par}
+\vspace{0.20in}
+{\itshape\fontsize{15}{19}\selectfont\color{indigo}For Non Physicists\par}
+\vfill
+{\color{rust}\rule{1.9in}{2pt}}\par
+\vspace{10pt}
+{\sffamily\bfseries\fontsize{10.4}{13}\selectfont\addfontfeature{LetterSpace=5}GERALD ENRIQUE NELSON MC KENZIE\par}
+\vspace{10pt}
+{\sffamily\fontsize{8.6}{11}\selectfont Tico Internet LLC\par \bookYear\par}
+\vspace{8pt}
+{\ttfamily\fontsize{7.8}{10}\selectfont\color{inkdim}DOI \bookDOI\par}
+\clearpage
+
+% ---- copyright -------------------------------------------------------
+\thispagestyle{empty}
+\vspace*{\fill}
+{\small\color{ink}
+\textbf{\bookTitle: \bookSubtitle}\par
+\vspace{9pt}
+First edition, \bookYear. Published by \bookPublisher.\par
+\vspace{5pt}
+\copyright\ \bookYear\ \bookPublisher. Licensed under the Apache License,
+Version 2.0.\par
+\vspace{5pt}
+DOI: \bookDOI\par
+\vspace{5pt}
+The complete source of the book, its equations and the programs that check
+its numbers are published at \url{https://\bookRepo}.\par
+\vspace{5pt}
+Typeset in Libertinus Serif, Libertinus Sans and Libertinus Math with
+XeLaTeX. British spelling is used throughout. Facts are current as of
+\bookFacts.\par
+\vspace{5pt}
+Every source cited in this book was checked against its primary record
+before it was printed; the source ledger in the repository records the
+address and the check for each one. Theorems are proved in the text or in
+Appendix~A; the numerical claims are recomputed by the programs printed in
+Appendix~C.\par
+\vspace{5pt}
+This book is a mathematical introduction. It is not advice, and it makes no
+claim about which interpretation of quantum mechanics is true.\par
+}
+\clearpage
+
+% ---- contents --------------------------------------------------------
+\tableofcontents
+\clearpage
+
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+
+% ---- preface ---------------------------------------------------------
+\chapter*{To the reader who is starting from zero}
+\addcontentsline{toc}{chapter}{To the reader who is starting from zero}
+\markboth{To the reader who is starting from zero}{}
+
+Quantum mechanics is usually taught twice. The first time it is a set of strange facts: a particle is a wave, a measurement changes the answer, two particles can be entangled. The second time, for the reader who stays, it is a piece of mathematics with a state space, operators, spectra and probabilities. This book takes the two passes and turns them into one road. It begins at zero --- no matrix, no complex number since school, no proof written in symbols --- and it ends where the mathematical foundations of quantum mechanics actually are: at the measurement problem, at the theorems that bound what the theory can do, and at the questions nobody has settled.
+
+The landmark is John von Neumann's \emph{Mathematische Grundlagen der Quantenmechanik}, published in German in 1932 and in Robert Beyer's English translation in 1955. Von Neumann did something that had not been done: he put the new theory on a rigorous footing with Hilbert spaces and linear operators, stated the statistical content as a rule about traces, and treated the measuring process as a problem about two quantum systems rather than a mystery to be narrated. This book is an updated version of that enterprise for a reader who is not a physicist. The mathematics is his; the additions are what the subject learned in the ninety years after him.
+
+What you need to bring is time and patience. Part~I starts with sets, functions and the idea of a proof, then builds the real numbers, the complex plane, vector spaces, inner products and Hilbert spaces, and ends with the spectral theorem for self-adjoint operators. Nothing in Part~I assumes a university course. If you have taken one, you can read the part in a week and use it as a reference; the later parts cite it by chapter.
+
+\begin{history}
+Von Neumann's book is short by modern standards and astonishingly dense. It is arranged in seven sections: an introduction, some introductory considerations about measurement and probability, a very long section on abstract Hilbert space that runs for more than eighty pages, the quantum statistics, the deductive development of the theory, some general considerations, and finally, in twenty-five pages, the measuring process. The translation is Robert Beyer's of 1955, reissued in 2018 with a new introduction; the text itself is the 1932 argument.
+\end{history}
+
+What the book is not. It is not a physics textbook that teaches you to calculate a hydrogen spectrum; it will not replace a course in quantum mechanics. It is not a history of the subject, though it names who proved what, and when. It is not a statement about which interpretation of quantum theory is correct: where the mathematics stops, the book says that it stops, and it sets out the competing positions as mathematical claims rather than as moods. And it does not ask you to believe anything: every theorem is proved in the text or in Appendix~A, and every factual claim carries a source.
+
+\paragraph{How each chapter is built.} A chapter opens with a lead paragraph that says what problem it is for. The sections then build the material: a definition, a theorem and its proof, an example worked to the end. Most chapters contain one box headed \textsc{From the 1932 text}, which points to the passage in von Neumann's book that the chapter is rewriting, and several contain a box headed \textsc{Where it goes wrong}, which states the mistake that the chapter exists to prevent. The chapter ends with exercises; solutions to every one are in Appendix~B. The exercises are not decoration: a reader who can do them has the chapter, and a reader who cannot has been told exactly where to go back to.
+
+\paragraph{The order to read in.} If you are starting from zero, read in order. If you already know linear algebra, read Chapter~\ref{ch:07} and Chapter~\ref{ch:08} quickly and begin at Part~II. If you know quantum mechanics and want the foundations, begin at Part~IV and use Parts~I to III as the notation. If you want the modern limits of the theory first, Part~V and Part~VI can be read with Parts~I to III open beside them.
+
+\paragraph{Conventions.} The book uses British spelling. Vectors are written $\ket{\psi}$, linear functionals $\bra{\psi}$ and inner products $\braket{\phi}{\psi}$, following Dirac's notation, which is the notation physicists use and the one von Neumann's successors adopted; the mathematics is his, the shorthand is Dirac's. The identity operator on a space $\Hil$ is $\id_{\Hil}$. The inner product is linear in the second argument and conjugate-linear in the first. A \emph{state} is a unit vector, unless the chapter is about mixed states, where it is a density operator; the two are distinguished by context and, where it matters, by name. The trace is written $\Tr$. The imaginary unit is $\ii$. The set of bounded linear operators on $\Hil$ is $\Lop(\Hil)$, and self-adjoint operators are marked with a star only when the distinction matters. Probability is a function on measurable sets; when we write a probability, it is a real number between $0$ and $1$ and it is a statement about a preparation and a measurement, not about a hidden property.
+
+\paragraph{Sources.} A citation in the text names the work and its author and year, for example \sref{Mathematische Grundlagen der Quantenmechanik (1932)}{von Neumann, 1932}; the full record is in the Sources at the back, each one checked against the publisher or the archive rather than against somebody's quotation of it. Statements that are theorems need no source: the proof is the source. Statements about experiments, history or the size of a field carry one.
+
+% ---- notation --------------------------------------------------------
+\chapter*{Notation}
+\addcontentsline{toc}{chapter}{Notation}
+\markboth{Notation}{}
+
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.95in}>{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$\N,\Z,\Q,\R,\C$ & the natural, integer, rational, real and complex numbers \\
+$\Hil,\mathcal{K}$ & Hilbert spaces \\
+$\Lop(\Hil)$ & bounded linear operators on $\Hil$ \\
+$\id$ & the identity operator \\
+$\ket{\psi},\ \bra{\psi}$ & a vector, and the linear functional it defines \\
+$\braket{\phi}{\psi}$ & inner product, conjugate-linear in $\phi$ \\
+$\ketbra{\psi}{\phi}$ & the rank-one operator $\chi\mapsto\braket{\phi}{\chi}\ket{\psi}$ \\
+$\Tr$ & trace \\
+$\mathcal{D}(\Hil)$ & density operators on $\Hil$ \\
+$A^{*}$ & the adjoint of $A$ \\
+$\sigma(A)$ & the spectrum of $A$ \\
+$E_A$ & the spectral measure (resolution of the identity) of $A$ \\
+$P_M$ & orthogonal projection onto a closed subspace $M$ \\
+$U,V$ & unitary operators \\
+$\dd\mu$ & a measure; $\dd x$ the Lebesgue measure on $\R$ \\
+$\ell^2(\N)$ & square-summable sequences \\
+$L^2(\R)$ & square-integrable functions modulo equality almost everywhere \\
+$\Omega$ & a sample space; $\F$ a $\sigma$-algebra \\
+$\EE[X]$ & the expectation of a random variable $X$ \\
+$S(\rho)$ & the von Neumann entropy of a state $\rho$ \\
+$|\Omega|$ & the cardinality of a set $\Omega$; a determinant when the argument is a matrix \\
+\bottomrule
+\end{tabularx}
+
+\clearpage

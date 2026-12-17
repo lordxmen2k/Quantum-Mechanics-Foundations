@@ -1,0 +1,39 @@
+\begin{solution}{ex:06.1}
+For $n\le m$ one has $0<1/n-1/m<1/n$. Given $\varepsilon>0$, take $N$ with $1/N<\varepsilon$; then $\abs{1/n-1/m}<\varepsilon$ for $n,m\ge N$, so $(1/n)$ is Cauchy. For the second sequence, $n\le m$ gives
+\[
+0<\frac{1}{\sqrt n}-\frac{1}{\sqrt m}=\frac{\sqrt m-\sqrt n}{\sqrt{nm}}<\frac{\sqrt m}{\sqrt{nm}}=\frac{1}{\sqrt n},
+\]
+so any $N$ with $1/\sqrt N<\varepsilon$ works. Both estimates are direct checks of the definition. That both sequences converge to $0$ gives the same conclusion through Theorem~\ref{thm:06-convergent-cauchy}.
+\end{solution}
+
+\begin{solution}{ex:06.2}
+For $n\ge2$ one has $1/n^2\le1/(n(n-1))=1/(n-1)-1/n$. Writing $t_N=\sum_{n\le N}1/n^2$, for $M>N\ge2$ the terms telescope:
+\[
+t_M-t_N=\sum_{n=N+1}^{M}\frac{1}{n^2}\le\sum_{n=N+1}^{M}\Big(\frac{1}{n-1}-\frac{1}{n}\Big)=\frac{1}{N}-\frac{1}{M}<\frac{1}{N}.
+\]
+Given $\varepsilon>0$, choose $N>1/\varepsilon$. Then $\abs{t_M-t_N}<\varepsilon$ for $M,N$ at least that large, so $(t_N)$ is Cauchy. The same bound gives $t_N<1+1=2$, so the partial sums are bounded, and their limit exists in $\R$.
+\end{solution}
+
+\begin{solution}{ex:06.3}
+For $n>m$, $0\le a_n-a_m=\sum_{k=m+1}^{n}1/k!\le\frac{1}{(m+1)!}\big(1+\frac{1}{m+2}+\cdots\big)<\frac{2}{(m+1)!}$, which tends to $0$ as $m$ grows, so $(a_n)$ is Cauchy. Suppose its limit were $L=p/q$. For $k\le q$ the number $q!/k!$ is an integer, so $q!a_q$ is an integer, and $q!L=(q-1)!p$ is an integer too. But
+\[
+0<q!(L-a_q)=q!\sum_{k>q}\frac{1}{k!}<\frac{2q!}{(q+1)!}=\frac{2}{q+1}\le1,
+\]
+a positive integer smaller than $1$, which is impossible. So the limit is irrational.
+\end{solution}
+
+\begin{solution}{ex:06.4}
+For each $n$, $\abs{\psi_n+\phi_n}^2\le(\abs{\psi_n}+\abs{\phi_n})^2\le2\abs{\psi_n}^2+2\abs{\phi_n}^2$, the second step because $2\abs{\psi_n}\abs{\phi_n}\le\abs{\psi_n}^2+\abs{\phi_n}^2$. Summing over $n\le N$ and using the definition of the norm,
+\[
+\sum_{n\le N}\abs{\psi_n+\phi_n}^2\le2\sum_{n\le N}\abs{\psi_n}^2+2\sum_{n\le N}\abs{\phi_n}^2\le2\norm{\psi}^2+2\norm{\phi}^2.
+\]
+The left side increases with $N$ and is bounded above, so its limit is finite and $\psi+\phi$ belongs to $\ell^2$. Scaling is immediate, since $\sum\abs{\alpha\psi_n}^2=\abs{\alpha}^2\sum\abs{\psi_n}^2$.
+\end{solution}
+
+\begin{solution}{ex:06.5}
+Group the terms of $\sum_{n\ge1}1/n$: for $j\ge1$ those with $2^{j-1}<n\le2^j$ are $2^{j-1}$ in number and each is at least $1/2^j$, so their sum is at least $1/2$. The partial sum up to $2^J$ is therefore at least $J/2$, which grows without bound, so $\sum_{n\ge1}(1/\sqrt n)^2=\sum_{n\ge1}1/n$ diverges and $(1/\sqrt n)$ is not in $\ell^2$. On the other hand $1/n^2\le1/(n(n-1))$ for $n\ge2$ and $\sum_{n\ge2}1/(n(n-1))=1$, so $\sum_{n\ge1}1/n^2\le2<\infty$ and $(1/n)$ lies in $\ell^2$.
+\end{solution}
+
+\begin{solution}{ex:06.6}
+With $r=2/3$, multiplying by $1-r$ telescopes: $(1-r)s_N=1-r^{N+1}$, so $s_N=(1-r^{N+1})/(1-r)=3\big(1-(2/3)^{N+1}\big)$. Since $2/3=1/(1+1/2)$, the inequality $(1+a)^m\ge1+ma$ gives $(2/3)^m\le1/(1+m/2)$, which tends to $0$ as $m$ grows. Hence $s_N\to3$ and $\sum_{n\ge0}(2/3)^n=3$. The same two lines give $\sum_{n\ge0}r^n=1/(1-r)$ for every complex $r$ with $\abs{r}<1$.
+\end{solution}

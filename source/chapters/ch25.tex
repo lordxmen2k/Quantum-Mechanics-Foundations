@@ -1,0 +1,215 @@
+\chapter{Errors, Codes and the Repair of Information}
+\label{ch:25}
+\chapterlead{Noise is a channel, and a channel cannot be undone on a state whose distinctness it has erased. Part of what it erases can be put back: a subspace of a larger Hilbert space can carry a state through the noise and hand the state back.}
+
+\section{Noise as a channel}
+
+Chapter~\ref{ch:21} wrote the evolution of an open system, in the approximation in which the environment keeps no memory of its coupling, as the equation
+\[
+  \dot\rho = -\ii[H,\rho] + \sum_k\gamma_k\Bigl(L_k\rho L_k^{*} - \tfrac12\{L_k^{*}L_k,\rho\}\Bigr).
+\]
+The form is not a guess. It is the general generator of a semigroup of channels on a finite-dimensional Hilbert space, and the classification is due to two papers of 1976, one for the general case and one for a system of finitely many levels \sref{On the generators of quantum dynamical semigroups}{Lindblad, 1976}\sref{Completely positive dynamical semigroups of N-level systems}{Gorini, Kossakowski \& Sudarshan, 1976}. The operators $L_k$ are arbitrary, the numbers $\gamma_k\ge0$ are rates, and $H$ is self-adjoint. No measurement and no preferred basis occur in the expression\idx{Lindblad equation}.
+
+An interval of this evolution is a channel of the kind studied in Chapter~\ref{ch:19}. Put
+\[
+  K_0 = \id - \ii H\,\dd t - \tfrac12\sum_k\gamma_k L_k^{*}L_k\,\dd t,
+  \qquad
+  K_k = \sqrt{\gamma_k\,\dd t}\,L_k \quad (k\ge1).
+\]
+Expanding and keeping the terms of first order in $\dd t$ gives
+\[
+  \sum_\mu K_\mu\rho K_\mu^{*}
+  = \rho + \dd t\Bigl(-\ii[H,\rho] + \sum_k\gamma_k\bigl(L_k\rho L_k^{*} - \tfrac12\{L_k^{*}L_k,\rho\}\bigr)\Bigr),
+\]
+and $\sum_\mu K_\mu^{*}K_\mu=\id+O\bigl((\dd t)^2\bigr)$, the terms of order $\dd t$ canceling between $K_0^{*}K_0$ and the squares of the $K_k$. So noise is a channel $\rho\mapsto\sum_\mu K_\mu\rho K_\mu^{*}$: trace-preserving, completely positive, and nothing besides\idx{noise channel}.
+
+The thesis of the chapter follows from that sentence. Noise is a channel, and Chapter~\ref{ch:23} established what a channel can do to a pair of states: it cannot make them more distinguishable, and it can make them equal. Dephasing sends $\ket{+}$ and $\ket{-}$ to the same density operator, and no later operation recovers which of the two was sent. What a channel has erased is gone. A channel on a space of many dimensions, however, need not act in the same way on every part of the space. Where its action leaves one part of the space alone and records, in another part, what it did to the first, the record can be read and the action reversed on the part it disturbed. The rest of the chapter makes this precise for a qubit, and exhibits the subspaces on which it holds.
+
+\section{Four errors on a qubit}
+
+The Pauli matrices of Chapter~\ref{ch:10} are
+\[
+  \sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+  \sigma_y=\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix},\qquad
+  \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\]
+and $\sigma_0=\id$ denotes the identity.
+
+\begin{theorem}[The Pauli operators span the operators on a qubit]
+\label{thm:25-pauli}
+Every $M\in\Lop(\C^2)$ has a unique expression $M=\sum_{\mu=0}^{3}m_\mu\sigma_\mu$ with $m_\mu\in\C$, and the coefficients are $m_\mu=\tfrac12\Tr(\sigma_\mu M)$.
+\end{theorem}
+\begin{proof}
+Each Pauli matrix is self-adjoint with square $\id$, the products satisfy $\sigma_x\sigma_y=\ii\sigma_z$ and its cyclic permutations, and $\Tr\id=2$ while $\Tr\sigma_x=\Tr\sigma_y=\Tr\sigma_z=0$. Hence $\Tr(\sigma_\mu\sigma_\nu)=2\delta_{\mu\nu}$ for $\mu,\nu\in\{0,x,y,z\}$: when $\mu=\nu$ the product is $\id$ with trace $2$; when $\mu\ne\nu$ the product is $\pm\ii$ times a Pauli matrix with trace $0$. Equip $\Lop(\C^2)$, a complex vector space of dimension four, with the inner product $\langle M,N\rangle=\Tr(M^{*}N)$. The four operators are pairwise orthogonal and non-zero, hence linearly independent, hence a basis. If $M=\sum_\mu m_\mu\sigma_\mu$ then $\Tr(\sigma_\nu M)=\sum_\mu m_\mu\Tr(\sigma_\nu\sigma_\mu)=2m_\nu$; the coefficients are forced, which proves uniqueness together with the formula.
+\end{proof}
+
+A noise channel on one qubit has Kraus operators $K_\mu\in\Lop(\C^2)$, and each of them is a combination of the four Pauli operators. The condition for a recovery, stated and proved in Section~\ref{sec:25-kl}, is an identity linear in the two error operators that occur in it; if it holds for a set of pairs it holds, by expanding the product, for every set of combinations. This is the fact that lets quantum codes exist\idx{error basis}. An error is a linear map. A classical bit has two possible errors and a qubit has a continuum of them, but the continuum spans a space of dimension four: correcting $\id$ and the three Pauli operators on a qubit corrects every operator that can act on it.
+
+\section{Repetition is not available}
+
+The classical method for protecting a bit is repetition: send it three times and take the majority. The method fails here for a reason proved in Chapter~\ref{ch:24}. Repetition would require three copies of an unknown state, and no channel produces a copy of an unknown state. What is available is different: the two basis states $\ket{0}$ and $\ket{1}$ may be copied, because copying a fixed orthonormal basis is a controlled unitary, but a superposition $\alpha\ket{0}+\beta\ket{1}$ may not. The code that follows is a copy of the basis states and not of the state: the encoded vector
+\[
+  \alpha\ket{000}+\beta\ket{111}
+\]
+does not contain three copies of $\alpha\ket{0}+\beta\ket{1}$, and no single qubit of it carries the coefficients. The redundancy sits in the correlations between the three qubits, which is where a copy cannot reach. The price is that only a two-dimensional subspace of the eight-dimensional space of three qubits is used\idx{repetition code}.
+
+\section{The three-qubit code}
+
+\begin{definition}[Code, and a correctable set of errors]
+\label{def:25-code}
+Let $\Hil$ be a Hilbert space and let $C\subset\Hil$ be a subspace of dimension at least two, with orthogonal projection $P$. The subspace $C$ is a \emph{code}, its unit vectors are the \emph{codewords}, and a linear isometry $V\colon\mathcal{K}\to\Hil$ with $VV^{*}=P$ is an \emph{encoding} of the logical space $\mathcal{K}$. A set $\mathcal{E}$ of operators on $\Hil$ is \emph{correctable on $C$} when there is a channel $\mathcal{R}$ with
+\[
+  \mathcal{R}\bigl(E\ketbra{\psi}{\psi}E^{*}\bigr)
+  = \braket{\psi}{E^{*}E\psi}\,\ketbra{\psi}{\psi}
+\]
+for every $E\in\mathcal{E}$ and every unit vector $\psi\in C$.
+\end{definition}
+
+The number $\braket{\psi}{E^{*}E\psi}=\norm{E\psi}^2$ is the probability that the error $E$ occurs on the state $\psi$, so the requirement is that the recovery returns $\psi$ whatever the error was; nothing is required of $\mathcal{R}$ outside the range of the errors.
+
+Take $C$ to be the span of $\ket{0_L}=\ket{000}$ and $\ket{1_L}=\ket{111}$ in $\C^2\otimes\C^2\otimes\C^2$, with the shorthand $\ket{abc}=\ket a\otimes\ket b\otimes\ket c$. The code space\idx{three-qubit code} is two-dimensional; its projection is $P=\ketbra{000}{000}+\ketbra{111}{111}$. Write $X_a$ for the bit flip $\sigma_x$ on qubit $a$, so that $X_1\ket{000}=\ket{100}$ and so on, and $Z_a$ for the phase flip $\sigma_z$ on qubit $a$.
+
+\begin{theorem}[The four error spaces are orthogonal]
+\label{thm:25-orth}
+Put $C_0=C$, $C_1=X_1C$, $C_2=X_2C$, $C_3=X_3C$, and let $P_a$ be the orthogonal projection onto $C_a$. Then $P_aP_b=\delta_{ab}P_a$ and $\sum_{a=0}^{3}P_a=\id$. In particular no error state is a codeword, and the four errors can be told apart by a measurement that asks which of the four spaces the state lies in.
+\end{theorem}
+\begin{proof}
+The images of the two codewords are the eight vectors of Table~\ref{tab:25-code}: $X_a\ket{000}$ and $X_a\ket{111}$ for $a=0,1,2,3$. They are the eight standard basis vectors of $\C^8$ in some order, hence orthonormal. Each $C_a$ is the span of two of them and has dimension two. Four two-dimensional subspaces spanned by disjoint pairs of members of an orthonormal basis are pairwise orthogonal and their dimensions sum to $8$, the dimension of the whole space. So $P_aP_b=0$ for $a\ne b$, $P_a^2=P_a$, and $\sum_aP_a$ is the identity.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{The three-qubit bit-flip code: the error on the left, the two codewords its images carry, and the two syndrome values. The rows exhaust the eight computational basis vectors, which proves Theorem~\ref{thm:25-orth}; the pair of signs labels the row, which is the content of Theorem~\ref{thm:25-syndrome}.}
+\label{tab:25-code}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+error & image of $\ket{0_L}$ & image of $\ket{1_L}$ & $Z_1Z_2$ & $Z_2Z_3$ \\
+\midrule
+$\id$ & $\ket{000}$ & $\ket{111}$ & $+1$ & $+1$ \\
+$X_1$ & $\ket{100}$ & $\ket{011}$ & $-1$ & $+1$ \\
+$X_2$ & $\ket{010}$ & $\ket{101}$ & $-1$ & $-1$ \\
+$X_3$ & $\ket{001}$ & $\ket{110}$ & $+1$ & $-1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The logical operators are the operators on the code space that act as $\sigma_x$ and $\sigma_z$ on the coefficients: $X_L=X_1X_2X_3$ maps $\ket{0_L}$ to $\ket{1_L}$ and $\ket{1_L}$ to $\ket{0_L}$, and $Z_L=Z_1$ maps $\ket{0_L}$ to $\ket{0_L}$ and $\ket{1_L}$ to $-\ket{1_L}$. Neither is a single-qubit operator.
+
+\begin{definition}[Syndrome]
+\label{def:25-syndrome}
+Let the code space $C$ and the error spaces $C_a$ be as above. A finite set of pairwise commuting self-adjoint observables $S_1,\dots,S_m$ with $S_i^2=\id$ is a \emph{syndrome} for the error spaces when each $S_i$ acts as a scalar on each $C_a$, the scalars being the same on both codewords of $C_a$. The tuple of these scalars, for given $a$, is the \emph{syndrome of the error} $a$.
+\end{definition}
+
+\begin{theorem}[The syndrome identifies the error and does not disturb the state]
+\label{thm:25-syndrome}
+Put $S_{12}=Z_1Z_2$ and $S_{23}=Z_2Z_3$. Both are self-adjoint with square $\id$, they commute with each other, and both act as $\id$ on $C$. The four joint eigenspaces of the pair $(S_{12},S_{23})$ are exactly the spaces $C_a$, with the signs listed in Table~\ref{tab:25-code}. Measurement of the pair on the state after any one of the four errors yields the syndrome of that error with certainty and leaves the state in the error space it was in. Applying $X_a$, where $a$ is the index of that error space, restores the state: the set $\{\id,X_1,X_2,X_3\}$ is correctable on $C$.
+\end{theorem}
+\begin{proof}
+Each $S$ is a product of two commuting factors with square $\id$, so it is self-adjoint with square $\id$. They commute because they share only the factor $Z_2$, and $Z_1Z_2Z_2Z_3=Z_1Z_3=Z_2Z_3Z_1Z_2$. On a computational basis vector $\ket{abc}$ the eigenvalue of $Z_1Z_2$ is $(-1)^{a+b}$ and that of $Z_2Z_3$ is $(-1)^{b+c}$, with $a,b,c\in\{0,1\}$. On $\ket{000}$ and $\ket{111}$ both exponents are even, so both operators act as $+1$ on $C$; that proves the third claim and, since the two operators commute, also that the measurement of either one on a codeword gives $+1$ with certainty and leaves the codeword fixed.
+
+For the joint eigenspaces, the four projections
+\[
+  \Pi_{\pm,\pm}=\tfrac14(\id\pm S_{12})(\id\pm S_{23})
+\]
+satisfy $\Pi_{\pm,\pm}^2=\Pi_{\pm,\pm}$, $\Pi_{\pm,\pm}\Pi_{\pm',\pm'}=0$ unless the signs agree, and sum to $\id$; they are the spectral projections of the pair. Evaluating the signs on the eight basis vectors gives the four rows of Table~\ref{tab:25-code}: the pair $(+1,+1)$ on $\ket{000},\ket{111}$; $(-1,+1)$ on $\ket{100},\ket{011}$; $(-1,-1)$ on $\ket{010},\ket{101}$; $(+1,-1)$ on $\ket{001},\ket{110}$. Each sign pair therefore occurs on exactly the two vectors spanning one $C_a$, so the joint eigenspace is $C_a$ and $\Pi$ equals the projection $P_a$ of Theorem~\ref{thm:25-orth}.
+
+Let $\psi=\alpha\ket{0_L}+\beta\ket{1_L}$ be a codeword with $\abs\alpha^2+\abs\beta^2=1$. After the error $X_a$ the state is $X_a\psi\in C_a$, a unit vector in the eigenspace of the sign pair belonging to row $a$. The measurement projects onto that eigenspace and therefore leaves the state as it was, reporting the syndrome of row $a$ with probability one; the outcome depends only on $a$ and not on $\alpha,\beta$, so nothing is learned about the codeword. Applying $X_a$ afterwards gives $X_aX_a\psi=\psi$ because $X_a^2=\id$. The recovery channel is the measurement of the commuting pair followed by the conditional unitary, which is a channel in the sense of Chapter~\ref{ch:19}; it satisfies the definition with $\braket{\psi}{X_a^{*}X_a\psi}=1$ for every $\psi\in C$.
+\end{proof}
+
+The syndrome measurement is a projective measurement of two commuting observables with four joint outcomes; since both act as the identity on $C$, no codeword is altered by asking the question, which is what makes the measurement part of a repair rather than a disturbance.
+
+\section{Phase flips, and the nine-qubit code}
+
+The bit-flip code protects against $\sigma_x$ and against nothing else. The same construction with the roles of $X$ and $Z$ exchanged protects against $\sigma_z$.
+
+\begin{proposition}[The phase-flip code]
+\label{prop:25-phase}
+Let $\ket{\pm}=(\ket{0}\pm\ket{1})/\sqrt2$, put $\ket{0_L}=\ket{+++}$ and $\ket{1_L}=\ket{---}$, and let $C$ be their span. Then $C$ corrects the set $\{\id,Z_1,Z_2,Z_3\}$, with the syndrome carried by the commuting pair $X_1X_2$ and $X_2X_3$.
+\end{proposition}
+\begin{proof}
+The Hadamard matrix $H=\tfrac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ is self-adjoint and unitary, with $H\sigma_xH=\sigma_z$ and $H\sigma_zH=\sigma_x$, and it maps $\ket0$ to $\ket+$ and $\ket1$ to $\ket-$. Hence $H\otimes H\otimes H$ carries the bit-flip code onto the code of the statement, carries the operators $\id,X_1,X_2,X_3$ to $\id,Z_1,Z_2,Z_3$, and carries the syndrome observables $Z_1Z_2$, $Z_2Z_3$ to $X_1X_2$, $X_2X_3$. Every identity of Theorem~\ref{thm:25-syndrome} holds in the new basis by conjugating both sides by the unitary.
+\end{proof}
+
+Shor's construction puts the two together \sref{Scheme for reducing decoherence in quantum computer memory}{Shor, 1995}. Three qubits carry the bit-flip code; the three blocks of three carry the phase-flip code in the logical basis of the inner codes\idx{Shor code}. The logical states are
+\[
+  \ket{0_L} = \frac{1}{2\sqrt2}\bigl(\ket{000}+\ket{111}\bigr)
+              \bigl(\ket{000}+\ket{111}\bigr)
+              \bigl(\ket{000}+\ket{111}\bigr),
+\]
+\[
+  \ket{1_L} = \frac{1}{2\sqrt2}\bigl(\ket{000}-\ket{111}\bigr)
+              \bigl(\ket{000}-\ket{111}\bigr)
+              \bigl(\ket{000}-\ket{111}\bigr),
+\]
+each factor having norm $\sqrt2$, so that the norm of each vector is one. Call the three groups of qubits the blocks $B_1=\{1,2,3\}$, $B_2=\{4,5,6\}$, $B_3=\{7,8,9\}$. The eight syndrome observables are the six pairs $Z_1Z_2,Z_2Z_3$ inside $B_1$, $Z_4Z_5,Z_5Z_6$ inside $B_2$, $Z_7Z_8,Z_8Z_9$ inside $B_3$, and the two products $S_1=X_1X_2X_3X_4X_5X_6$, $S_2=X_4X_5X_6X_7X_8X_9$ across blocks.
+
+\begin{theorem}[The nine-qubit code corrects any single-qubit error]
+\label{thm:25-shor}
+The eight observables above commute, are self-adjoint with square $\id$, and act as $\id$ on the code space. Their outcomes, measured on the state after an error on one of the nine qubits, determine which qubit erred and which of the four Pauli operators acted, and the appropriate Pauli operator applied to a single qubit restores the codeword. Hence every operator on one qubit that is a combination of $\id,X,Y,Z$, and every channel with Kraus operators of that form, is corrected.
+\end{theorem}
+\begin{proof}
+The eight observables are products of $X$'s and $Z$'s on single qubits, so two of them commute or anticommute according to whether they differ in an even or an odd number of sites. A pair $Z_iZ_j$ inside a block meets $S_1$ or $S_2$ on none or two qubits, and the two strings meet on the three qubits of $B_2$; so all eight commute. Each acts as $+1$ on the code space: $\ket{000}$ and $\ket{111}$ are eigenstates of $Z_iZ_j$ with eigenvalue $+1$, and $S_1$ acts on each block as the block logical $X$, which fixes $\ket{000}\pm\ket{111}$. So the eight can be measured jointly and leave every codeword fixed.
+
+For $X_j$ with $j\in B_m$, the inner pairs of block $m$ that contain $j$ take the value $-1$ and all others $+1$, the pattern of Theorem~\ref{thm:25-syndrome}, which identifies $j$ and $m$; the strings $S_1,S_2$ commute with $X_j$ and stay at $+1$. For $Z_j$, the inner pairs all stay at $+1$ and $Z_j$ anticommutes exactly with those of $S_1,S_2$ whose support contains $j$, which are $S_1$ alone for $j\in B_1$, both for $j\in B_2$, and $S_2$ alone for $j\in B_3$. The block is identified. A phase flip anywhere in a block acts as the logical $Z$ of that block, mapping $\ket{000}$ to itself and $\ket{111}$ to its negative, so applying $Z_k$ for a fixed $k$ of that block leaves $Z_kZ_j$ acting as $+1$ on the block and the codeword is restored. A $Y_j=\ii X_jZ_j$ shows both signatures, and the two corrections give $Z_kX_jY_j$, a scalar multiple of the identity on qubit $j$. Combinations are handled by linearity.
+\end{proof}
+
+The nine-qubit code is the first, not the smallest: codes on fewer qubits with the same capability exist, and the nine-qubit construction is the one that displays the two-level structure of the argument \sref{Theory of quantum error-correcting codes}{Knill \& Laflamme, 1997}. What matters for the foundations is the shape of the argument rather than the count of qubits.
+
+\section{The Knill--Laflamme conditions}
+\label{sec:25-kl}
+
+The two codes above were checked by hand. The general criterion is a single algebraic identity.
+
+\begin{theorem}[Knill--Laflamme conditions]
+\label{thm:25-kl}
+Let $C$ be a code with projection $P$ and let $\mathcal{E}=\{E_1,\dots,E_m\}$ be operators on $\Hil$. The set $\mathcal{E}$ is correctable on $C$ in the sense of Definition~\ref{def:25-code} if and only if there is a complex $m\times m$ matrix $c=(c_{ab})$, positive semidefinite, with
+\[
+  P E_a^{*}E_b P = c_{ab}\,P
+  \qquad \text{for all } a,b\in\{1,\dots,m\}.
+\]
+\end{theorem}
+\begin{proof}
+The proof is a sketch in the sense of the preface: the steps are given.
+
+\emph{Necessity.} Let $\mathcal{R}$ have Kraus operators $R_\mu$ (Chapter~\ref{ch:19}), so that $\sum_\mu R_\mu^{*}R_\mu=\id$. The recovery condition, applied to the state $E_a\ketbra{\psi}{\psi}E_a^{*}$, says $\sum_\mu R_\mu E_a\ketbra{\psi}{\psi}E_a^{*}R_\mu^{*}=\norm{E_a\psi}^2\ketbra{\psi}{\psi}$. Taking the matrix element between unit vectors $\phi$ orthogonal to $\psi$ in $C$ gives $\sum_\mu\abs{\braket{\phi}{R_\mu E_a\psi}}^2=0$, so $R_\mu E_a\psi$ is orthogonal to every $\phi\in C$ orthogonal to $\psi$ and has the form $\alpha_\mu^{a}(\psi)\psi+\xi$ with $\xi\perp C$. Taking $\phi=\psi$ gives $\sum_\mu\abs{\alpha_\mu^{a}(\psi)}^2=\norm{E_a\psi}^2$, and since $\sum_\mu\norm{R_\mu E_a\psi}^2=\norm{E_a\psi}^2$ by trace preservation, $\sum_\mu\norm{\xi_\mu}^2=0$ and $\xi_\mu=0$. So $R_\mu E_a\psi=\alpha_\mu^{a}(\psi)\psi$ for every unit $\psi\in C$. Applying this to $\psi+\phi$ and using linearity shows $\alpha_\mu^{a}(\psi)=\alpha_\mu^{a}(\phi)$ whenever $\psi,\phi$ are linearly independent; the unit sphere of $C$ is connected, so $\alpha_\mu^{a}$ is a constant $\lambda_{\mu a}$. For $\psi,\phi\in C$,
+\[
+  \braket{\psi}{E_a^{*}E_b\phi}
+  = \braket{E_a\psi}{E_b\phi}
+  = \sum_\mu\braket{E_a\psi}{R_\mu^{*}R_\mu E_b\phi}
+  = \braket{\psi}{\phi}\sum_\mu\bar\lambda_{\mu a}\lambda_{\mu b},
+\]
+and $c_{ab}=\sum_\mu\bar\lambda_{\mu a}\lambda_{\mu b}$. Reading this as a matrix element of $PE_a^{*}E_bP$ gives the identity, and $c=\bar L^{\,T}L$ with $L_{\mu a}=\lambda_{\mu a}$ is positive semidefinite.
+
+\emph{Sufficiency.} Suppose $PE_a^{*}E_bP=c_{ab}P$ with $c\ge0$. Let $\{\psi_i\}$ be an orthonormal basis of $C$ and define $W\colon\C^m\otimes C\to\Hil$ by $W(\ket a\otimes\psi_i)=E_a\psi_i$. The hypothesis is exactly the statement that $W^{*}W=c\otimes\id_C$: its matrix elements are $\braket{E_a\psi_i}{E_b\psi_j}=c_{ab}\braket{\psi_i}{\psi_j}$. Write $c=L^{*}L$ with $L$ an $m\times m$ matrix (the square root of $c$). Then $\norm{Wv}^2=\bra{v}(c\otimes\id_C)v=\norm{(L\otimes\id_C)v}^2$, so $W$ composed with the inverse of $L\otimes\id_C$ on its range is an isometry; extend it to an isometry $U$ on all of $\C^m\otimes C$ into $\Hil$. The channel
+\[
+  \mathcal{R}(X)=\Tr_{\C^m}\bigl(U^{*}XU\bigr)+\Tr\bigl(X(\id-UU^{*})\bigr)\,\omega
+\]
+with any fixed state $\omega$ of $C$ is trace-preserving and completely positive. For $X=E_a\ketbra{\psi}{\psi}E_a^{*}$ one has $U^{*}XU=L\ketbra{a}{a}L\otimes\ketbra{\psi}{\psi}$, and tracing out $\C^m$ leaves $\bra{a}L^{*}L\ket{a}\ketbra{\psi}{\psi}=c_{aa}\ketbra{\psi}{\psi}=\braket{\psi}{E_a^{*}E_a\psi}\ketbra{\psi}{\psi}$. The second term vanishes when $E_a\psi$ lies in the range of $U$, which it does by construction.
+\end{proof}
+
+The identity is the chapter's thesis in one line. Its left side refers to the code and to two errors only through the scalar $c_{ab}$, which is independent of the codeword; in the notation of the proof, $W^{*}W=c\otimes\id_C$, so the error label and the logical state sit on separate tensor factors. The error acts on the logical state as a scalar multiple of the identity: it does not depend on which codeword was there, and the recovery can read the label and undo the scalar. This is what the phrases about the code hiding the state mean.
+
+For the three-qubit code the condition is immediate. With $\mathcal{E}=\{\id,X_1,X_2,X_3\}$ each $E_a$ is self-adjoint with $E_a^{*}E_a=\id$, so $PE_a^{*}E_aP=P$; and for $a\ne b$ the operator $E_a^{*}E_b=X_aX_b$ maps $C$ into a third error space $C_d$, orthogonal to $C$ by Theorem~\ref{thm:25-orth}, so $PE_a^{*}E_bP=0$. Hence $c_{ab}=\delta_{ab}$, positive semidefinite, and the condition holds. The direct verification of Theorem~\ref{thm:25-syndrome} did the same work in less space, and the general condition shows that the same code meets the criterion for every error set that spans the same four operators.
+
+\section{The threshold, and what the repair does not show}
+
+A code for one error is not yet a theory of a machine: a computation applies many gates, the gates are themselves noisy, and an encoded gate must be carried out by operations that do not spread one correctable error into an uncorrectable one. That such fault-tolerant sequences exist is the content of the threshold theorem: for a noise model in which each elementary operation fails with probability below a fixed threshold, there is a fault-tolerant scheme whose logical error rate is arbitrarily small, at a cost that grows only polylogarithmically in the number of operations. The theorem is not proved here and the book does not develop the subject of its engineering\idx{threshold theorem}. What its statement carries is that the construction is a theory of error rates: the assumptions are a noise model and a rate, the conclusion is a rate.
+
+For the foundations the content is narrower and sharper. A quantum state can be protected, and quantum information therefore behaves like information: it can be encoded, transmitted through a noisy channel, corrected and decoded. The observation has no bearing on the measurement problem; nothing here selects an outcome or supplies a mechanism for one. It does answer the intuition that a quantum state is too fragile to be the object of a mathematical theory: fragile it is, to an amount that depends on the noise, and the same formalism contains the subspaces in which the fragility is controlled.
+
+\begin{warning}
+The mistake is to think that error correction works by copying the state. It cannot: Chapter~\ref{ch:24} forbids a copy of an unknown state, and the entangled codewords $\alpha\ket{000}+\beta\ket{111}$ contain no copy of $\alpha\ket0+\beta\ket1$. What the code does is different. It embeds the logical state in a two-dimensional subspace of a larger space whose geometry makes each of the four single-qubit errors act, after a commuting measurement, as an operation that depends on the error and not on the codeword. The error is identified from the side information the noise has left, and that identification is what is undone.
+\end{warning}
+
+\begin{takeaway}
+Noise, in the Markovian approximation, is a channel, and a channel can be inverted on a subspace when its action there factors into an error label and the logical state. On a qubit every error is a combination of four Pauli operators, so a code that corrects those four corrects all errors. The three-qubit code corrects one bit flip, the phase-flip code one phase flip, and Shor's nine-qubit code any single-qubit error; the Knill--Laflamme condition $PE_a^{*}E_bP=c_{ab}P$ is exactly the condition for a recovery to exist. None of this addresses the measurement problem.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:25.1} Show that $X_1$ carries $\ket{0_L}=\ket{000}$ to a vector orthogonal to the code space $\operatorname{span}\{\ket{000},\ket{111}\}$, and the same for an arbitrary codeword $\alpha\ket{000}+\beta\ket{111}$.
+\item\label{ex:25.2} A codeword $\alpha\ket{0_L}+\beta\ket{1_L}$ is subjected to $X_2$. Compute the two syndrome values $Z_1Z_2$ and $Z_2Z_3$ on the resulting state, identify the error space, and verify that applying $X_2$ returns the codeword.
+\item\label{ex:25.3} Verify the Knill--Laflamme condition $PE_a^{*}E_bP=c_{ab}P$ for the three-qubit code with $\mathcal{E}=\{\id,X_1,X_2,X_3\}$, and give the matrix $c$.
+\item\label{ex:25.4} Show that $Z_1Z_2$ commutes with the code-space projection $P$ and acts as the identity on the code space. Deduce that the measurement of $Z_1Z_2$ on a codeword yields $+1$ with certainty.
+\item\label{ex:25.5} Give the logical operators $X_L$ and $Z_L$ of the nine-qubit code and verify on the two logical states that they act as $\sigma_x$ and $\sigma_z$ on the coefficients. Check that $X_LZ_L=-Z_LX_L$.
+\item\label{ex:25.6} Show that a phase flip $Z_j$ on one qubit of the nine-qubit code is detected by the two interblock syndrome strings, that the outcome identifies the block, and that applying $Z_k$ for a fixed qubit $k$ of that block restores the logical state.
+\end{exercises}

@@ -1,0 +1,45 @@
+\begin{solution}{ex:09.1}
+By Theorem~\ref{thm:09-interference}, $\abs{a_1+a_2}^2 = \abs{a_1}^2+\abs{a_2}^2+2\operatorname{Re}(\bar a_1a_2)$. Here $\abs{a_1}^2 = \abs{a_2}^2 = \tfrac14$ and $\bar a_1a_2 = \tfrac14\ee^{\ii\pi/3}$, whose real part is $\tfrac14\cos(\pi/3) = \tfrac18$; the cross term is $\tfrac14$. The total is $\tfrac14+\tfrac14+\tfrac14 = \tfrac34$. Directly, $a_1+a_2 = \tfrac12(1+\ee^{\ii\pi/3}) = \tfrac12(\tfrac32+\tfrac{\ii\sqrt3}{2}) = \tfrac34+\tfrac{\ii\sqrt3}{4}$, and $\abs{a_1+a_2}^2 = \tfrac9{16}+\tfrac3{16} = \tfrac34$.
+\end{solution}
+
+\begin{solution}{ex:09.2}
+By linearity in the second argument $\braket{\phi}{\lambda\psi} = \lambda\braket{\phi}{\psi}$ and $\braket{\lambda\psi}{\lambda\psi} = \abs\lambda^2\braket{\psi}{\psi}$, so
+\[
+  \frac{\abs{\braket{\phi}{\lambda\psi}}^2}{\braket{\lambda\psi}{\lambda\psi}}
+  = \frac{\abs\lambda^2\abs{\braket{\phi}{\psi}}^2}{\abs\lambda^2\braket{\psi}{\psi}}
+  = \frac{\abs{\braket{\phi}{\psi}}^2}{\braket{\psi}{\psi}} .
+\]
+The number $\lambda\neq0$ does not appear. Normalisation is therefore a convention for choosing a representative of a ray: any nonzero vector determines the same state, and dividing by its norm fixes a representative of unit length so that the probabilities come out without an extra factor.
+\end{solution}
+
+\begin{solution}{ex:09.3}
+By conjugate-linearity in the first argument and linearity in the second,
+\[
+  \braket{\ee^{\ii\theta}\phi}{\ee^{\ii\eta}\psi} = \ee^{-\ii\theta}\ee^{\ii\eta}\braket{\phi}{\psi} = \ee^{\ii(\eta-\theta)}\braket{\phi}{\psi},
+\]
+and $\abs{\ee^{\ii(\eta-\theta)}} = 1$, so $\abs{\braket{\ee^{\ii\theta}\phi}{\ee^{\ii\eta}\psi}} = \abs{\braket{\phi}{\psi}}$. The two phases cancel in the modulus. This is the second statement of Theorem~\ref{thm:09-phase}, and it is what allows both a state and a functional to be represented by vectors chosen freely up to phase.
+\end{solution}
+
+\begin{solution}{ex:09.4}
+Write $\psi' = a'\ket0+b'\ket1$. The two hypotheses read $\abs{a'} = \tfrac12$ and $\abs{b'} = \tfrac{\sqrt3}{2}$, so $\psi' = \tfrac12\ee^{\ii\alpha}\ket0+\tfrac{\sqrt3}{2}\ee^{\ii\beta}\ket1$. Multiplying by $\ee^{-\ii\alpha}$ changes no ray, so the ray depends on one angle $\varphi = \beta-\alpha$; the ray of $\psi$ is $\varphi = 0$. For the test vector $\ket{+}$,
+\[
+  \abs{\braket{+}{\psi'}}^2 = \tfrac12\abs{\tfrac12+\tfrac{\sqrt3}{2}\ee^{\ii\varphi}}^2 = \tfrac12\Big(1+\tfrac{\sqrt3}{2}\cos\varphi\Big),
+\]
+which takes the value $(2+\sqrt3)/4$ at $\varphi = 0$ and $(2-\sqrt3)/4$ at $\varphi = \pi$. So $\ket{+}$ separates the rays.
+\end{solution}
+
+\begin{solution}{ex:09.5}
+Put $\psi = \tfrac1{\sqrt2}(\ket0+\ii\ket1)$ and $\chi = \tfrac1{\sqrt2}(\ii\ket0+\ket1)$. Then
+\[
+  \braket{\chi}{\psi} = \tfrac12(\bar\ii·1 + 1·\ii) = \tfrac12(-\ii+\ii) = 0 .
+\]
+So $\chi$ is a unit vector orthogonal to $\psi$. In $\C^2$ the set of vectors orthogonal to $\psi$ is the orthogonal complement of a one-dimensional subspace, a one-dimensional subspace itself. Every nonzero vector in it is a nonzero multiple of $\chi$, and after normalising they are all representatives of one ray, so exactly one such ray exists.
+\end{solution}
+
+\begin{solution}{ex:09.6}
+Expand with the identity $\norm{u+v}^2 = \norm u^2+\norm v^2+2\operatorname{Re}\braket{u}{v}$, taking $u = a_1\ket{\psi_1}\otimes\ket L$ and $v = a_2\ket{\psi_2}\otimes\ket R$. The two squared norms are $\abs{a_1}^2\norm{\psi_1}^2\norm L^2 = \abs{a_1}^2$ and $\abs{a_2}^2$. The cross term is
+\[
+  2\operatorname{Re}\big(\bar a_1a_2\braket{\psi_1}{\psi_2}\braket LR\big),
+\]
+which is zero because $\braket LR = 0$. Hence the squared norm is $\abs{a_1}^2+\abs{a_2}^2$, the sum of the two single-route values, with no fringes.
+\end{solution}

@@ -1,0 +1,169 @@
+\chapter{Reading the 1932 Text Today}
+\label{ch:29}
+\chapterlead{Von Neumann's book of 1932 is the source of most of the objects in this one, and it is not read in the same way twice. This chapter says what the book contains, section by section, which of its parts the earlier chapters rebuild, and which questions it leaves open.}
+
+\section{The book and its seven sections}
+
+The book appeared in Berlin in 1932 as \emph{Mathematische Grundlagen der Quantenmechanik}, in Springer's series of monographs \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}. Robert Beyer's English translation followed in 1955, and the translation was reissued by Princeton University Press in 2018 with a new introduction by N. A. Wheeler \sref{Mathematical Foundations of Quantum Mechanics}{Beyer's translation, von Neumann, 2018}. The page ranges quoted here are those of the 1932 printing, which the Springer reprint reproduces.
+
+The book has seven sections. The word is its own: it calls them sections and not chapters. One of the seven, the third, is long enough to stand as a small book by itself. Table~\ref{tab:29-sections} is the map for the rest of this chapter. Each row names a section, gives its pages, says in a line what the section does, and names the chapters of this book that answer to it.
+
+\begin{table}[htbp]
+\centering
+\caption{The seven sections of the 1932 text: their pages, what each does, and the chapters of this book that rebuild it.}
+\label{tab:29-sections}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.28in} >{\raggedright\arraybackslash}p{0.42in} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.62in}@{}}
+\toprule
+Section & Pages & What it does & Chapters here \\
+\midrule
+1 Introduction & 1--3 & States the statistical problem and announces the programme & 9, 11 \\
+2 Introductory Considerations & 4--18 & Measurement and probability; the instrument as a physical system & 18, 20 \\
+3 Abstract Hilbert Space & 18--101 & Axioms, closed subspaces, the projection theorem, bases & 5--7 \\
+4 The Quantum Statistics & 101--157 & Statistical operator, trace rule, uncertainty, limits of prediction & 11, 14 \\
+5 Deductive Development of the Theory & 157--184 & Postulates first, then consequences from the operator calculus & 10, 11, 13 \\
+6 General Considerations & 184--222 & Spectral theorem, resolution of the identity, functional calculus & 8, 10 \\
+7 The Measuring Process & 222--237 & Two-system model, superposition, mixture, the assumption & 18, 19, 20 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two features of the table organise what follows. The first is the order. The book states a problem in three pages, then builds a Hilbert space for eighty-three pages, then states the statistics, then collects the postulates and derives their consequences, then builds the general theory of operators, and only in the last section treats the measuring process. The mathematics is not an appendix to the interpretation; the interpretation is the last thing the book does, and it is the part that occupies the fewest pages. The second is the asymmetry between Section 3 and everything else. The abstract theory of Hilbert space is written out from the axioms at a moment when that theory was new, and the eighty-three pages are the price of not being able to cite it.
+
+\section{The three pages of Section 1}
+
+Section 1, Introduction (pp. 1--3), is three pages, and it states the problem of the book in its statistical form. An observable has no value until it is measured; a measurement returns one of the values in its spectrum, and repetitions of a preparation give a frequency for each value. A theory which denies that an observable has a value before a measurement must therefore predict frequencies and not the outcome of a single run, and the whole formalism is to be a calculus of those frequencies. The section then announces the mathematical programme: a space of states with an inner product, observables as operators on that space, and a rule that yields the probabilities.
+
+The three pages are the right place to start for a reason that does not depend on the contents of the book. A reader who meets the axioms of a Hilbert space before seeing what they are for has to take them on trust. The order of this book differs from the order of the 1932 text at that point: Part I builds the space before any postulate is stated, and the postulate of Chapter~\ref{ch:09} then assigns the space a physical use. Both orders work, and the shorter one is von Neumann's: state the problem, then build the tool.
+
+\section{Section 2: introductory considerations}
+
+Section 2, Introductory Considerations (pp. 4--18), is fifteen pages on measurement and probability before any Hilbert space appears. Two arguments in it bear on everything that follows. The first is a criticism of the hope that a statistical theory can be used without an interpretation. The hope is that one might compute with the frequencies, compare them with experiment, and leave the meaning of the numbers to whoever cares. Von Neumann's reply is that a statement about the frequency of an outcome is already a statement about something, and that a theory which declines to say what its probabilities are probabilities of has not avoided the question. The second argument is that a measuring instrument is itself a physical system, with its own states and its own interactions. Once the instrument is a physical system, the interaction of instrument with object is a process that the same theory must describe, and Section 7 takes that process up. Section 2 does not answer the question it raises. It puts the instrument inside the theory, so that the question becomes a question of the theory rather than a remark about it.
+
+\section{Section 3: abstract Hilbert space}
+
+Section 3, Abstract Hilbert Space (pp. 18--101), is the longest act of the book: eighty-three pages, against much shorter sections for the statistics and the measuring process. It sets up the abstract space by its axioms, develops the geometry of closed \idx{closed subspace} subspaces, proves that a closed subspace has an orthogonal complement and that the nearest point of a closed subspace is the orthogonal projection of the vector onto it, establishes the existence of \idx{orthonormal basis} orthonormal bases and the separability needed for a countable one, and shows that all infinite-dimensional separable spaces are unitarily equivalent. The projection theorem of this section is Theorem~\ref{thm:07-projection} of this book, and completeness of the space is what makes its proof work.
+
+The three chapters of Part I that rebuild this material are Chapters~\ref{ch:05}, \ref{ch:06} and~\ref{ch:07}. They do not replace the eighty-three pages. They are written for a reader who has not seen a proof, and the price of that instruction is that the argument is spread over an inner product, a notion of convergence, and a space. The comparison to keep is one of method rather than length. Von Neumann starts with the axioms of the space and derives the geometry; Chapters~\ref{ch:05} to~\ref{ch:07} start with the geometry of finite dimension and pass to the limit. Both arrive at the same theorem.
+
+\section{Section 4: the quantum statistics}
+
+Section 4, The Quantum Statistics (pp. 101--157), gives the statistical rule its final form. Its object is the statistical operator\idx{statistical operator}, the ancestor of the density operator of Chapter~\ref{ch:14}, and its rule is the trace\idx{trace}. For a system in the statistical operator $\rho$ and a self-adjoint observable $A$ with spectral measure $E_A$, the probability that a measurement of $A$ returns a value in a set $\Delta$ is
+\[
+  p(\Delta)=\Tr\bigl(\rho\,E_A(\Delta)\bigr).
+\]
+When $\rho$ is the rank-one operator of a unit vector, this number is $\braket{\psi}{E_A(\Delta)\psi}$, and for an observable with discrete spectrum it is the Born rule of Chapter~\ref{ch:11}. The section also contains the uncertainty relation for two observables and a discussion of the limits of statistical prediction: the theory fixes the distribution and has no term for the individual outcome.
+
+The form of the rule is the point to notice. A probability is attached to a projection, not to a list of eigenvectors, so the projection belonging to a repeated eigenvalue is the only object the rule needs. The definition below fixes the terminology used in the chapters that answer to Section 4.
+
+\begin{definition}[Statistical operator and the trace rule]
+\label{def:29-statistical}
+Let $\Hil$ be a Hilbert space. A statistical operator is a positive trace-class operator $\rho$ on $\Hil$ with $\Tr\rho=1$. The trace rule assigns to an outcome set $\Delta$ of a self-adjoint observable $A$ the probability $p(\Delta)=\Tr(\rho E_A(\Delta))$. When $\rho=\ketbra{\psi}{\psi}$ for a unit vector $\psi$, the trace rule reads $p(\Delta)=\braket{\psi}{E_A(\Delta)\psi}$.
+\end{definition}
+
+The degenerate case is where the trace rule and the Born rule could appear to differ, and the next theorem settles it. Write $A=\sum_a a P_a$ for the spectral expansion of an observable with discrete spectrum, where $P_a$ projects onto the eigenspace $M_a$ of the eigenvalue $a$.
+
+\begin{theorem}[Trace rule and spectral expansion]
+\label{thm:29-trace}
+Let $A$ have a discrete spectral expansion $A=\sum_a a P_a$ with finite-dimensional eigenspaces $M_a$, and let $\{\phi_{a,k}\}_{k=1}^{d_a}$ be an orthonormal basis of $M_a$. Then for every statistical operator $\rho$
+\[
+  \Tr(\rho P_a)=\sum_{k=1}^{d_a}\braket{\phi_{a,k}}{\rho\,\phi_{a,k}},
+\]
+and when $\rho=\ketbra{\psi}{\psi}$ this equals $\sum_{k=1}^{d_a}\abs{\braket{\phi_{a,k}}{\psi}}^2=\braket{\psi}{P_a\psi}$.
+\end{theorem}
+\begin{proof}
+Extend the union of the bases $\{\phi_{a,k}\}$ over the eigenspaces to an orthonormal basis $\{e_n\}$ of $\Hil$. The trace of a trace-class operator is the sum of its diagonal entries in any orthonormal basis, so $\Tr(\rho P_a)=\sum_n\braket{e_n}{\rho P_a e_n}$. Since $P_a$ vanishes on the orthogonal complement of $M_a$, a term with $e_n$ outside $M_a$ is zero, and the remaining terms are the basis vectors of $M_a$: the sum is $\sum_k\braket{\phi_{a,k}}{\rho\phi_{a,k}}$. That is the first identity. For a rank-one $\rho=\ketbra{\psi}{\psi}$ one has $\braket{\phi}{\rho\phi}=\braket{\phi}{\psi}\braket{\psi}{\phi}=\abs{\braket{\phi}{\psi}}^2$, and $\braket{\phi_{a,k}}{\psi}=\braket{\phi_{a,k}}{P_a\psi}$, so summing the squared moduli over an orthonormal basis of $M_a$ gives $\norm{P_a\psi}^2=\braket{\psi}{P_a\psi}$ by Parseval's identity, Theorem~\ref{thm:07-parseval}.
+\end{proof}
+
+The proof shows why the rule is stated with projections. The individual numbers $\abs{\braket{\phi_{a,k}}{\psi}}^2$ depend on the basis chosen inside $M_a$. Let $M$ be a two-dimensional eigenspace of $A$ spanned by $\ket0,\ket1$ in $\C^3$ and let $\psi=(\ket0+\ket1+\ket2)/\sqrt3$. The basis $\{\ket0,\ket1\}$ of $M$ gives $\tfrac13+\tfrac13$, while the rotated basis $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$ gives $\tfrac23+0$. The sum is $\tfrac23$ either way, and $\tfrac23$ is $\braket{\psi}{P_M\psi}$. The trace rule reads the projection, not a basis inside its range, which is why it needs no convention about degenerate eigenvectors.
+
+\begin{history}
+Section 4, The Quantum Statistics (pp. 101--157), introduces the statistical operator and writes the statistics of an observable as a trace with that operator over its spectral projections. It states the probability rule for a general self-adjoint operator, derives the uncertainty relation for two observables from the commutator, and closes with the limits of statistical prediction: the theory fixes the frequencies and not the individual outcome. The density operator is von Neumann's object and the trace is his rule; the chapters of this book that rebuild the two are Chapter~\ref{ch:11} for the rule and Chapter~\ref{ch:14} for the operator.
+\end{history}
+
+\section{Section 5: the deductive development}
+
+Section 5, Deductive Development of the Theory (pp. 157--184), turns the statistics into a deductive system. The assumptions are stated before their consequences and in the order the deductions need: a state of the system, given by a vector of the Hilbert space; a measurable quantity, given by a self-adjoint operator; the expectation of the quantity in the state, given by the trace with the statistical operator; and the change of state brought about by a measurement, given by the projection onto the appropriate eigenspace. What follows is derived. The spread of an observable, the uncertainty relation, the behaviour of compatible and incompatible observables, and the statistics of a system in a mixture are read off from the operator calculus.
+
+The order is the point. The statistics are not laid down beside the algebra as an independent hypothesis; they are what the algebra gives when a state and an observable are fed into it. The two assumptions about measurement, that one value is found and that the state afterwards is the projection of the earlier state onto the eigenspace, enter as assumptions, and the derivation does not pretend to get them from the operator calculus. Chapter~\ref{ch:11} states the probability rule and Chapter~\ref{ch:13} the evolution in the absence of a measurement; Section 5 is the place in the 1932 text where the two are put in one frame.
+
+\section{Section 6: general operators}
+
+Section 6, General Considerations (pp. 184--222), is the general theory of self-adjoint operators: the spectral theorem for an operator that need not be bounded, the resolution of the identity, and the functional calculus, in which a function of an observable is again an observable. The section is the technical achievement that Chapter~\ref{ch:08} names and does not prove. Theorem~\ref{thm:08-spectral} states the result without proof; this book agrees with the 1932 text on where the proof belongs.
+
+The general theory was needed because of the position operator. For a particle on a line the position is multiplication by $x$ on $L^2(\R)$, an operator with no eigenvector at all: $(x-\lambda)\psi=0$ almost everywhere forces $\psi=0$, while the spectrum is the whole line. Theorem~\ref{thm:08-multx} proves the same for multiplication by $x$ on $L^2([0,1])$. A theory that speaks of the possible outcomes of a position measurement, and of the probability of finding the particle in an interval, needs the spectral measure $E_Q$ and cannot do with an expansion in eigenvectors. The spectral theorem supplies the measure, and Definition~\ref{def:10-spectral-measure} is the object that reaches the statistical rule.
+
+\section{Section 7: the measuring process}
+
+Section 7, The Measuring Process (pp. 222--237), is where the book's interpretation sits. The model has two systems: the object, with its Hilbert space, and the instrument, treated as a second system with a Hilbert space of its own. The composite starts in a product state, the object in its prepared state and the instrument in a fixed state, and the two interact through a unitary operator on the composite. The unitary is chosen so that the instrument's state records the object's value: the composite after the interaction is a superposition in which each term pairs a value of the observable with a state of the instrument that displays it. From that composite state the object's own statistics are read off as a mixture, with weights equal to the squared moduli of the coefficients.
+
+What is proved in the section is the unitary half of this model: an interaction of the object with a second system produces the superposition and the correlation between the object's value and the position of a pointer, and the object's reduced statistics are the mixture with the Born weights. What is assumed is the rest: that a completed measurement yields one value, and that the state afterwards is the projection of the earlier state onto the eigenspace of that value. The assumption is marked as an assumption. Von Neumann does not claim to derive the individual outcome from the unitary interaction. He states the projection as a second kind of change of the state, beside the unitary one, and the section ends with the question rather than an answer to it. Chapter~\ref{ch:18} rebuilds the model, and Chapter~\ref{ch:20} states the problem that remains.
+
+\begin{history}
+Section 7, The Measuring Process (pp. 222--237), treats the instrument as a second physical system coupled to the object. The composite begins in a product of the object's state with the instrument's, the coupling is unitary, and the resulting state is a superposition indexed by the instrument's readings. Reading the object's statistics from that state gives a mixture with the Born weights. The reduction to one term is stated as an assumption added to the unitary dynamics; the section does not derive the individual outcome, and it leaves that gap open.
+\end{history}
+
+\section{What is still the standard}
+
+Six items of the 1932 text are the formalism of this book. They are worth setting down, because it is easy to forget how much of the subject was fixed in one place.
+
+\begin{itemize}
+\item A state is a ray in a Hilbert space (Chapter~\ref{ch:09}).
+\item An observable is a self-adjoint operator, and its possible values are its spectrum (Chapter~\ref{ch:10}).
+\item The probability of an outcome is a trace with the statistical operator (Chapters~\ref{ch:11} and~\ref{ch:14}).
+\item Between measurements the state evolves by a unitary group generated by a self-adjoint operator (Chapter~\ref{ch:13}).
+\item There are two processes, the unitary one and the change made by a measurement; the second is an addition to the first and is stated as an assumption (Chapter~\ref{ch:20}).
+\item A measurement is modelled as an interaction of the object with a second system (Chapter~\ref{ch:18}).
+\end{itemize}
+
+Each item survives the chapters that follow it. The projection postulate is the one that has attracted most disagreement, and the disagreement is not about whether von Neumann asserted it as an assumption: he did.
+
+\section{What did not exist}
+
+The list of what the book does not contain is not a list of failures. The following items were constructed after the 1932 text, and none of them contradicts a statement in it.
+
+\begin{itemize}
+\item Entanglement as a theory of composite states, with a reduced state for each subsystem (Chapter~\ref{ch:17}).
+\item Bell's inequality and its experimental tests (Chapter~\ref{ch:26}).
+\item Gleason's theorem, which derives the Born rule from additivity on the projections (Chapter~\ref{ch:15}).
+\item POVMs, effect-valued measures and unsharp measurements (Chapter~\ref{ch:12}).
+\item Completely positive maps and the Kraus and Stinespring representations (Chapter~\ref{ch:19}).
+\item Decoherence: the suppression of interference by an environment (Chapter~\ref{ch:21}).
+\item Entropy, information, channels and codes (Chapters~\ref{ch:22} to~\ref{ch:25}).
+\end{itemize}
+
+Two of the items need a word about their relation to the text. Gleason's theorem closes a question that the 1932 text leaves open. The trace form is put in there as part of the statistical postulate, and Gleason's theorem shows that in dimension three and above any rule that adds on orthogonal projections must have that form. Decoherence is derived from the formalism of Chapter~\ref{ch:18}: the environment is a third system, and tracing over it suppresses the off-diagonal terms in a preferred basis. It explains why interference is not seen for a macroscopic system. It does not supply the outcome, for the reason Chapter~\ref{ch:20} gives.
+
+\section{The sequel of 1936}
+
+Birkhoff and von Neumann's paper of 1936 takes up the \idx{lattice of projections} lattice of projections and reads it as a logic \sref{The Logic of Quantum Mechanics}{Birkhoff \& von Neumann, 1936}. The closed subspaces of a Hilbert space, ordered by inclusion, have a meet and a join, and the orthogonal complement acts as a negation: $M\wedge N=M\cap N$, $M\vee N$ is the closure of $M+N$, and $M\mapsto M^{\perp}$ is the complement. The paper observes that this lattice is not distributive. In a two-dimensional space let $M$ be a line and $N,K$ two other lines; then $N\vee K$ is the whole plane while $M\wedge N$ and $M\wedge K$ are the zero subspace, so $M\wedge(N\vee K)\ne(M\wedge N)\vee(M\wedge K)$. The paper asks whether the propositional calculus of quantum theory is this lattice rather than the Boolean algebra of classical logic.
+
+The paper is a sequel in the sense that it uses the geometry of Section 3 and the projections of Section 4, and it is the beginning of the programme called quantum logic\idx{quantum logic}. Its bearing on Chapter~\ref{ch:27} is direct. A valuation of the projections that is additive on orthogonal families and gives each projection the value zero or one is a valuation of this lattice, and the theorem of Chapter~\ref{ch:27} says that no such valuation exists in dimension three. Quantum logic and contextuality are two readings of the same failure.
+
+\section{How to read him}
+
+The Beyer translation is readable, and no German is needed. The notation is older than Dirac's, so keep a list of the symbols as they are introduced. The mathematics is in the text rather than in an appendix, and the interpretation is in Section 7.
+
+\begin{warning}
+The claim that von Neumann's collapse postulate is naive and has been refuted gets both halves wrong. He does not present the projection as a derived consequence of the formalism. He states it as an assumption beside the unitary evolution, and he supplies the unitary model of the measuring interaction that shows what an interaction of object and instrument does. What the model cannot do is select one term of the resulting superposition. That is the gap the text leaves open and that Chapter~\ref{ch:20} still describes. A postulate labelled as a postulate is not refuted by finding that the formalism does not imply it.
+\end{warning}
+
+\begin{takeaway}
+The 1932 text has seven sections, and each answers to chapters of this book. It states the statistical problem first, builds abstract Hilbert space at length, gives the trace rule, develops the theory deductively, supplies the general spectral theorem, and ends with the two-system model of measurement and one assumption. States as rays, observables as self-adjoint operators, the trace rule, unitary evolution, the two processes and the two-system model remain the standard. Entanglement, Bell's theorem, Gleason's theorem, POVMs, completely positive maps, decoherence and information theory came later, and none contradicts the text.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:29.1} Map the postulates of Chapter~\ref{ch:10} and the rule of Chapter~\ref{ch:11} onto the sections of the 1932 text where they appear. For each, say what the text states and what it derives.
+
+\item\label{ex:29.2} Verify the trace rule for a degenerate observable. Take $A$ on $\C^3$ with a two-dimensional eigenspace $M$ for the value $a$ and a simple eigenvalue $b$ on $M^{\perp}$, with $M$ spanned by $\ket0,\ket1$, and the state $\psi=(\ket0+\ket1+\ket2)/\sqrt3$. Compute $\Tr(\rho P_a)$ and $\braket{\psi}{P_a\psi}$ and check that they agree.
+
+\item\label{ex:29.3} Which section of the book is the longest, and why? Answer in two sentences, with the page range from the table.
+
+\item\label{ex:29.4} Section 7 states that a unitary interaction of object and instrument leaves the composite in a superposition while the statistics of the object are those of a mixture. Say which theorem of Chapter~\ref{ch:20} proves the assertion, and which assumption of Section 7 is left standing after the proof.
+
+\item\label{ex:29.5} Explain why the general spectral theorem is needed for the position operator, using Theorem~\ref{thm:08-multx} as the model case. Where does an expansion in eigenvectors fail?
+
+\item\label{ex:29.6} Name the three additions since 1932 that you would rank first, and justify the ranking in one sentence for each.
+\end{exercises}

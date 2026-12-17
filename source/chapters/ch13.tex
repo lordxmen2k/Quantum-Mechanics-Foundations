@@ -1,0 +1,260 @@
+\chapter{Time and Change}
+\label{ch:13}
+\chapterlead{The first two postulates fix the state and the observable and give the statistics of one measurement. This chapter adds the rule for what the state does between measurements, and sets out what that rule forces and what it does not.}
+
+\section{The third postulate}
+
+The statistical rule of Chapter~\ref{ch:11} answers one question: given a state and an observable, what is the distribution of the outcome? It relates one state to one measurement. It says nothing about how the state of a system at one time is connected with the state of the same system at a later time. The third postulate supplies that connection.
+
+\begin{definition}[One-parameter unitary group]
+\label{def:13-group}
+A \idx{one-parameter unitary group} on $\Hil$ is a family $\{U(t): t\in\R\}$ of unitary operators such that $U(0)=\id$, $U(s+t)=U(s)U(t)$ for all $s,t\in\R$, and the map $t\mapsto U(t)\psi$ is continuous from $\R$ to $\Hil$ for every $\psi\in\Hil$. The last condition is called strong continuity.
+\end{definition}
+
+\begin{axiom}[Third postulate]
+\label{ax:13-evolution}
+Between measurements the state of a system evolves as
+\[
+  \ket{\psi(t)}=U(t)\ket{\psi(0)},\qquad t\in\R,
+\]
+where $t\mapsto U(t)$ is a strongly continuous one-parameter group of unitary operators on the Hilbert space of the system.
+\end{axiom}
+
+The axiom is a statement about the state alone. The group law makes the rule independent of the instant at which it is applied: an interval of length $s$ acts through $U(s)$ whether it begins at $0$ or at $t$, because $U(t+s)=U(s)U(t)$ can be read in either order. Strong continuity excludes an evolution that jumps in time. It does not assume differentiability, which is a consequence of the theorem below.
+
+Unitarity is a strong restriction and needs a reason. The reason is that the statistics of Chapter~\ref{ch:11} are all there is to a state, and unitarity is the property that preserves them.
+
+\begin{theorem}[Unitary evolution preserves the statistics]
+\label{thm:13-preserves}
+Let $U$ be a unitary operator on $\Hil$. Then $\braket{U\phi}{U\psi}=\braket{\phi}{\psi}$ for all $\phi,\psi\in\Hil$. For every observable $A$ with spectral measure $E_A$ and every set $\Delta$ of real numbers,
+\[
+  \braket{U\psi}{E_A(\Delta)U\psi}=\braket{\psi}{E_{U^{*}AU}(\Delta)\psi},
+\]
+and for every unit vector $\phi$ the number $\abs{\braket{\phi}{U\psi}}^2$ equals $\abs{\braket{U^{*}\phi}{\psi}}^2$.
+\end{theorem}
+
+\begin{proof}
+By the defining property of the adjoint, $\braket{U\phi}{U\psi}=\braket{\phi}{U^{*}U\psi}=\braket{\phi}{\psi}$, since $U^{*}U=\id$. For the spectral measure, $U^{*}E_A(\Delta)U$ is a projection for every $\Delta$, is additive on orthogonal families, and takes the value $\id$ on $\R$; it is therefore the spectral measure of $U^{*}AU$ by the uniqueness in Chapter~\ref{ch:08}. Hence
+\[
+  \braket{U\psi}{E_A(\Delta)U\psi}=\braket{\psi}{U^{*}E_A(\Delta)U\psi}=\braket{\psi}{E_{U^{*}AU}(\Delta)\psi}.
+\]
+The last claim is the first applied to the pair $\phi,\psi$.
+\end{proof}
+
+The theorem has a reading that is easy to miss. Evolution by $U$ moves the state and moves the observables in opposite directions and leaves every number unchanged. No experiment can detect a simultaneous motion of the two. The postulate therefore adds no numerical rule; it asserts that the change of a state in time is of this reversible kind, and it forbids the kind of change that would make a probability depend on when it was computed. That the only such changes are unitary follows from a classification of the isometries of the unit sphere which is not proved here: a bijection of the unit sphere of $\Hil$ that preserves $\abs{\braket{\phi}{\psi}}$ for all pairs is, up to a phase and up to complex conjugation, given by a unitary operator. The second kind cannot occur in a continuous family through the identity, since conjugation reverses the orientation of the scalar circle and a continuous path keeps it. With preservation of the statistics and continuity assumed, unitarity is forced.
+
+The axiom is a statement about an isolated system, or about a system during an interval in which no measurement is made. It does not say that every change of a state is of this kind, and it does not give a path through the projective space for a system on which a measurement is performed. Within the interval the postulate is complete: the states at two times are related by one unitary operator, and the same operator serves every state of the system. No number in Chapter~\ref{ch:11} is altered by the passage from one time to another.
+
+\section{Stone's theorem and the Schrödinger equation}
+
+The group is a family of operators. An equation of motion for a single state requires one operator, and Stone's theorem supplies it.
+
+\begin{theorem}[Stone]
+\label{thm:13-stone}
+Let $t\mapsto U(t)$ be a strongly continuous one-parameter unitary group on a Hilbert space $\Hil$. There is a unique self-adjoint operator $H$ on $\Hil$ such that
+\[
+  U(t)=\ee^{-\ii tH/\hbar}\qquad\text{for every } t\in\R,
+\]
+the exponential being defined by the functional calculus of Chapter~\ref{ch:08}.
+\end{theorem}
+
+The theorem is quoted, and the reference for it is \sref{On One-Parameter Unitary Groups in Hilbert Space}{Stone, 1932}. Its proof constructs the generator by differentiating the group at the origin on a dense domain and then identifies the derivative as a self-adjoint operator with the aid of the general spectral theorem, which Chapter~\ref{ch:08} states without proof. The content is that the Hamiltonian\idx{Hamiltonian} is an observable in the sense of Chapter~\ref{ch:10}: the operator whose exponential is the motion is self-adjoint, its spectrum is real, and its spectral measure can be fed to the rule of Chapter~\ref{ch:11}. Self-adjointness is not a convenience here. The generator of a unitary group is self-adjoint and not merely symmetric; the symmetric operators on a bounded interval that Chapter~\ref{ch:08} warns about do not exponentiate to a group of unitaries.
+
+Writing $\ket{\psi(t)}=\ee^{-\ii tH/\hbar}\ket{\psi(0)}$ and differentiating at $t=0$, for a state in the domain of $H$, gives the Schrödinger equation\idx{Schrödinger equation}
+\[
+  \ii\hbar\,\frac{\dd}{\dd t}\ket{\psi(t)}=H\ket{\psi(t)}.
+\]
+The spectrum of $H$ is the set of possible energies, and an energy measurement is a measurement of the observable $H$. For a bounded $H$ the exponential is the norm limit of its power series and the equation holds on every state. For the unbounded $H$ of a particle the equation is imposed on the domain of $H$, and the statements of this chapter are the ones that survive there.
+
+With $\hbar$ kept, the exponent is dimensionless when $H$ is an energy and $t$ a time, since $\hbar$ has the dimensions of energy times time. If the units are chosen so that $\hbar=1$ the equation reads $\ii\,\dd\ket{\psi}/\dd t=H\ket{\psi}$, and an energy is then an inverse time: the frequency at which a superposition oscillates is its energy difference in those units. The statements that relate time to energy keep $\hbar$ explicit.
+
+The two roads into the theory meet at this equation. Schrödinger \sref{Quantisierung als Eigenwertproblem}{Schrödinger, 1926} wrote the equation as an eigenvalue problem and read its discrete spectrum as the possible energies of a bound system. Heisenberg \sref{Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen}{Heisenberg, 1925} had organised the same theory as tables of numbers obeying equations of motion, with no wave function in sight. In the language of this book the first is a differential realisation of the second: the $H$ of the one equation is the observable whose eigenvalues are the energies, and the $e^{-\ii tH/\hbar}$ of this chapter is the motion in either presentation.
+
+\section{Stationary states and interference in time}
+
+\begin{definition}[Stationary state]
+\label{def:13-stationary}
+A unit vector $\ket{E}$ is a stationary state\idx{stationary state} for $H$ if $H\ket{E}=E\ket{E}$ for some real number $E$. The number $E$ is the energy of the state.
+\end{definition}
+
+\begin{theorem}[Phase of a stationary state]
+\label{thm:13-stationary}
+If $H\ket{E}=E\ket{E}$ then $U(t)\ket{E}=\ee^{-\ii Et/\hbar}\ket{E}$ for every $t\in\R$, and the distribution of every observable in that state is the same at every time. If $\ket{E_n}$ are eigenvectors of $H$ with eigenvalues $E_n$ and $\ket{\psi(0)}=\sum_n c_n\ket{E_n}$, then
+\[
+  \ket{\psi(t)}=\sum_n c_n\,\ee^{-\ii E_n t/\hbar}\ket{E_n},
+\]
+and for any unit vector $\ket{\phi}$ the number $\abs{\braket{\phi}{\psi(t)}}^2$ has, for $n\ne m$, terms oscillating in $t$ at the frequencies $(E_n-E_m)/\hbar$.
+\end{theorem}
+
+\begin{proof}
+Let $P_n$ be the projection onto the eigenspace of $E_n$. Eigenvectors of a self-adjoint operator with distinct eigenvalues are orthogonal (Chapter~\ref{ch:08}), so $P_n\ket{E_m}=\delta_{nm}\ket{E_m}$, and the functional calculus gives $U(t)=\sum_n \ee^{-\ii E_nt/\hbar}P_n$ on the span of the eigenvectors. Hence $U(t)\ket{E_m}=\ee^{-\ii E_mt/\hbar}\ket{E_m}$. For the distribution,
+\[
+  \braket{\psi(t)}{E_A(\Delta)\psi(t)}=\braket{\psi(0)}{U(t)^{*}E_A(\Delta)U(t)\psi(0)}=\braket{\psi(0)}{E_A(\Delta)\psi(0)},
+\]
+because the two phases cancel in the inner product. For the superposition, $\braket{\phi}{\psi(t)}=\sum_n c_n\ee^{-\ii E_nt/\hbar}\braket{\phi}{E_n}$; expanding the modulus squared produces the cross terms $c_n\bar c_m\ee^{-\ii(E_n-E_m)t/\hbar}\braket{\phi}{E_n}\braket{E_m}{\phi}$ together with their conjugates, and those oscillate at the stated frequencies.
+\end{proof}
+
+The word stationary is a statement about the ray and not about the vector. The vector turns through a phase at a constant rate; the ray, which is the state of Chapter~\ref{ch:09}, does not move. What moves in a superposition is the relative phase between two energies, and the oscillating cross terms of the proof are the expression of it. The two-path interference of Chapter~\ref{ch:09} becomes interference in time when the path difference is replaced by an energy difference; the period of one oscillation is $2\pi\hbar/\Delta E$ with $\Delta E=E_n-E_m$.
+
+\section{The qubit in a field}
+
+Take $\Hil=\C^2$ and
+\[
+  H=\frac{\hbar\omega}{2}\sigma_z,\qquad \omega>0.
+\]
+The factor $\hbar$ is kept so that $\omega$ is an angular frequency; with $\hbar$ set to one the matrix is $\tfrac{\omega}{2}\sigma_z$. On the vectors $\ket0,\ket1$ the operator $\sigma_z$ has eigenvalues $+1,-1$ (Chapter~\ref{ch:10}), so $H$ has energies $\pm\hbar\omega/2$ and
+\[
+  U(t)=\ee^{-\ii\omega t\sigma_z/2}=\cos\frac{\omega t}{2}\,\id-\ii\sin\frac{\omega t}{2}\,\sigma_z,
+\]
+the second equality holding because $\sigma_z^2=\id$ and the exponential series splits into an even and an odd part.
+
+Take as initial state $\ket{+}=\tfrac{1}{\sqrt2}(\ket0+\ket1)$, the eigenvector of $\sigma_x$ with eigenvalue $+1$. The two components are eigenvectors of $H$, so
+\[
+  \ket{\psi(t)}=\frac{1}{\sqrt2}\left(\ee^{-\ii\omega t/2}\ket0+\ee^{\ii\omega t/2}\ket1\right).
+\]
+The probability of the outcome $+1$ for $\sigma_x$ is
+\[
+  \abs{\braket{+}{\psi(t)}}^2
+  =\frac14\abs{\ee^{-\ii\omega t/2}+\ee^{\ii\omega t/2}}^2
+  =\cos^2\frac{\omega t}{2}.
+\]
+It oscillates between $1$ at $t=0$ and $0$ at $t=\pi/\omega$. At $t=\pi/\omega$ the state is $\tfrac{1}{\sqrt2}(-\ii\ket0+\ii\ket1)=-\ii\ket{-}$, the eigenvector of $\sigma_x$ with eigenvalue $-1$, so the vanishing is the statement that the state has become orthogonal to $\ket{+}$.
+
+A detail of the same computation: $\langle\sigma_z\rangle=0$ at all times, so a measurement of $\sigma_z$ in this state gives the two outcomes with probability one half whenever it is made. The motion is invisible to one family of measurements and periodic in another, which is possible because $\sigma_x$ and $\sigma_z$ do not commute (Chapter~\ref{ch:10}). What oscillates is the relative phase of the two energy components, and a probability for $\sigma_x$ is where that phase is read.
+
+The same evolution written in three numbers. With $a=\ee^{-\ii\omega t/2}/\sqrt2$ and $b=\ee^{\ii\omega t/2}/\sqrt2$ the expectations are
+\[
+  \langle\sigma_z\rangle=\abs{a}^2-\abs{b}^2=0,\qquad
+  \langle\sigma_x\rangle=2\operatorname{Re}(\bar a b)=\cos\omega t,
+\]
+\[
+  \langle\sigma_y\rangle=\ii(a\bar b-\bar a b)=\sin\omega t.
+\]
+The triple $(\langle\sigma_x\rangle,\langle\sigma_y\rangle,\langle\sigma_z\rangle)=(\cos\omega t,\sin\omega t,0)$ turns once about the third axis in the time $2\pi/\omega$. The initial vector $\ket{+}$ is not stationary: it is a superposition of the two energies, and the relative phase of its components is what turns. The geometry of such triples is the subject of Chapter~\ref{ch:14}.
+
+\section{Ehrenfest's relations}
+
+The state moves, so the expectation of an observable moves with it. The rate is a commutator.
+
+\begin{theorem}[Ehrenfest]
+\label{thm:13-ehrenfest}
+Let $H$ be self-adjoint and $A$ a bounded self-adjoint operator, and let $\ket{\psi(t)}=\ee^{-\ii tH/\hbar}\ket{\psi(0)}$ with $\ket{\psi(0)}$ and $A\ket{\psi(0)}$ in the domain of $H$. Then
+\[
+  \frac{\dd}{\dd t}\langle A\rangle=\frac{1}{\ii\hbar}\left\langle[A,H]\right\rangle,\qquad [A,H]=AH-HA.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $\ket{\dot\psi}$ for $\dd\ket{\psi}/\dd t$. The Schrödinger equation gives $\ket{\dot\psi}=-(\ii/\hbar)H\ket{\psi}$, and taking adjoints gives $\bra{\dot\psi}=(\ii/\hbar)\bra{\psi}H$. Hence
+\[
+  \frac{\dd}{\dd t}\langle A\rangle
+  =\braket{\dot\psi}{A\psi}+\braket{\psi}{A\dot\psi}
+  =\frac{\ii}{\hbar}\braket{\psi}{HA\psi}-\frac{\ii}{\hbar}\braket{\psi}{AH\psi}
+  =\frac{1}{\ii\hbar}\braket{\psi}{[A,H]\psi}.
+\]
+\end{proof}
+
+For a particle let $H=P^2/(2m)+V(Q)$, with $Q$ multiplication by $x$ and $P=-\ii\hbar\,\dd/\dd x$ acting on functions in the position representation. From $[Q,P]=\ii\hbar\id$ (Chapter~\ref{ch:11}) one gets $[Q,P^2]=2\ii\hbar P$, and from $[P,f(Q)]=-\ii\hbar f'(Q)$ one gets $[P,V(Q)]=-\ii\hbar V'(Q)$. The theorem then reads
+\[
+  \frac{\dd}{\dd t}\langle Q\rangle=\frac{\langle P\rangle}{m},\qquad
+  \frac{\dd}{\dd t}\langle P\rangle=-\langle V'(Q)\rangle.
+\]
+These are the closest equations in the theory to Newton's, and they are not a derivation of classical mechanics. They are equations for expectations; the second closes only when $V'$ is linear, as for the harmonic potential, where $\langle V'(Q)\rangle=m\omega^2\langle Q\rangle$ and the pair has the classical solution with $\langle Q\rangle$ and $\langle P\rangle$ in place of $q$ and $p$. For a general potential the right-hand side is the expectation of a function of $Q$ and not a function of $\langle Q\rangle$: an average of a force is not the force at the average.
+
+\begin{corollary}[Conserved observables]
+\label{cor:13-conserved}
+If $[A,H]=0$ with $A$ bounded, then $\langle A\rangle$ is constant in time, and more: the distribution is constant, $\braket{\psi(t)}{E_A(\Delta)\psi(t)}=\braket{\psi(0)}{E_A(\Delta)\psi(0)}$ for every set $\Delta$.
+\end{corollary}
+
+\begin{proof}
+Since $A$ commutes with $H$ it commutes with every polynomial in $H$ and, $A$ being bounded, with the norm limit $U(t)$ of the exponential series when $H$ is bounded; for unbounded $H$ the same conclusion is read from the spectral theorem. Hence $U(t)^{*}AU(t)=A$, and, $E_A(\Delta)$ being a function of $A$ in the functional calculus, also $U(t)^{*}E_A(\Delta)U(t)=E_A(\Delta)$. The first claim then follows from the theorem with $[A,H]=0$, or directly from this identity. A conserved observable has a constant distribution, and that is all conservation means here.
+\end{proof}
+
+\section{Energy and time}
+
+The two sides of Robertson's inequality in Chapter~\ref{ch:11} are self-adjoint operators. Time is not among the observables of Chapter~\ref{ch:10}, and the next proposition says why the obvious candidate cannot be added.
+
+\begin{proposition}[No time operator]
+\label{prop:13-notime}
+Let $H$ be self-adjoint and bounded below, that is, $\langle H\rangle\ge E_0$ for some real $E_0$ and every unit vector in its domain. There is no self-adjoint operator $T$ on $\Hil$ satisfying $[T,H]=\ii\hbar\id$ on a dense domain that both operators preserve.
+\end{proposition}
+
+\begin{proof}
+Suppose there is one. For real $\lambda$ put $U_\lambda=\ee^{-\ii\lambda T}$, which is unitary. On the common domain,
+\[
+  \frac{\dd}{\dd\lambda}\bigl(U_\lambda HU_\lambda^{*}\bigr)
+  =-\ii T U_\lambda HU_\lambda^{*}+\ii U_\lambda HU_\lambda^{*}T
+  =\ii U_\lambda(HT-TH)U_\lambda^{*}=\hbar\,\id,
+\]
+where the middle step uses that $U_\lambda$ commutes with $T$. Integrating from $\lambda=0$ gives $U_\lambda HU_\lambda^{*}=H+\hbar\lambda\id$. Conjugation by a unitary operator leaves the spectrum unchanged, so $\sigma(H)+\hbar\lambda=\sigma(H)$ for every $\lambda$. Since $\langle\psi,(H-E_0)\psi\rangle\ge0$ for every $\psi$, the operator $H-E_0$ is positive and its spectrum lies in $[0,\infty)$, so $\sigma(H)\subseteq[E_0,\infty)$. The spectrum of a self-adjoint operator is not empty (Chapter~\ref{ch:08}), so there is a $\mu\in\sigma(H)$; then $\mu-n\hbar\in\sigma(H)$ for every natural number $n$, which contradicts the lower bound.
+\end{proof}
+
+For bounded $H$ the differentiation is justified by the norm-convergent exponential series. For unbounded $H$ the identity is checked on the common domain and the conclusion about the spectrum is read from the spectral theorem; the result is stated in that form here and the domains are not managed.
+
+The proposition is the content of Pauli's remark about the time--energy pair. The obstruction is not that time is measured imprecisely. It is that a commutator $[T,H]=\ii\hbar$ shifts the spectrum of $H$ by every multiple of $\hbar$, which a Hamiltonian with a ground state cannot allow. The commutator $[Q,P]=\ii\hbar$ escapes because the spectrum of $P$ is all of $\R$: there is no lowest momentum.
+
+What is true is a relation between the spread of the energy and the rate at which some other observable changes.
+
+\begin{theorem}[Mandelstam--Tamm]
+\label{thm:13-mt}
+Let $A$ be bounded and self-adjoint, $H$ self-adjoint, and $\ket{\psi(t)}$ an evolving state for which the expectations and the derivative below are defined. With $\Delta H$ and $\Delta A$ the spreads of Chapter~\ref{ch:11} in that state,
+\[
+  \Delta H\,\Delta A\ \ge\ \frac{\hbar}{2}\left|\frac{\dd}{\dd t}\langle A\rangle\right|.
+\]
+When the derivative does not vanish, the time scale $\Delta t_A=\Delta A\big/\abs{\dd\langle A\rangle/\dd t}$ satisfies $\Delta H\,\Delta t_A\ge\hbar/2$.
+\end{theorem}
+
+\begin{proof}
+Robertson's inequality, proved in Chapter~\ref{ch:11}, applied to the self-adjoint operators $A$ and $H$ in the state $\psi(t)$ gives $\Delta A\,\Delta H\ge\tfrac12\abs{\langle[A,H]\rangle}$. The Ehrenfest relation of this chapter gives $\dd\langle A\rangle/\dd t=(\ii\hbar)^{-1}\langle[A,H]\rangle$, so $\abs{\langle[A,H]\rangle}=\hbar\abs{\dd\langle A\rangle/\dd t}$. Substituting gives the first display; dividing by the derivative gives the second.
+\end{proof}
+
+The quantity $\Delta t_A$ belongs to the state and to the chosen observable $A$: it is the time the expectation takes to move by its own spread. It is not the spread of a reading of a clock, and no operator for time has been introduced anywhere in the theorem. The inequality is a theorem; the phrase energy--time uncertainty relation, used without the definition of $\Delta t$, names a family of heuristics and not this result.
+
+\begin{warning}
+The mistake is to treat $\Delta E\,\Delta t\ge\hbar/2$ as a relation between two observables and to look for its proof in Robertson's inequality with a time operator in place of $B$. There is no such operator: the proposition above excludes $[T,H]=\ii\hbar$ whenever $H$ has a ground state. The proved inequality is the Mandelstam--Tamm relation, and its $\Delta t$ is $\Delta A/\abs{\dd\langle A\rangle/\dd t}$ for a chosen observable, a rate of change and not a spread of readings on a clock. Claims about the duration of a measurement are model-dependent and are not consequences of Robertson's inequality.
+\end{warning}
+
+\section{The pictures of evolution}
+
+In the postulate the motion is assigned to the state and the observable stands still. Since the theorem on the preservation of statistics says that the numbers do not change under a simultaneous opposite motion of both, the same physics can be written with the motion assigned to the operator instead. The three standard assignments are collected in Table~\ref{tab:13-pictures}.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.05cm}XX@{}}
+\toprule
+Picture & What is fixed & What moves \\
+\midrule
+Schrödinger & the observable $A$ & the state $\ket{\psi(t)}=U(t)\ket{\psi(0)}$ \\[3pt]
+Heisenberg & the state $\ket{\psi(0)}$ & the observable $A(t)=U(t)^{*}AU(t)$ \\[3pt]
+Interaction & the free part $H_0$ & $\ket{\psi_I(t)}=U_0(t)^{*}\ket{\psi(t)}$ and $A_I(t)=U_0(t)^{*}AU_0(t)$ \\
+\bottomrule
+\end{tabularx}
+\caption{The three pictures of time evolution. The expectation is one number in all three: it is computed as $\braket{\psi(t)}{A\psi(t)}$ in the first row, as $\braket{\psi(0)}{A(t)\psi(0)}$ in the second, and as $\braket{\psi_I(t)}{A_I(t)\psi_I(t)}$ in the third. In the last row $H=H_0+V$ and $U_0(t)=\ee^{-\ii tH_0/\hbar}$.}
+\label{tab:13-pictures}
+\end{table}
+
+In the Heisenberg picture the operator itself obeys the equation $\dd A(t)/\dd t=(\ii\hbar)^{-1}[A(t),H]$, which is the Ehrenfest formula promoted from an expectation to an operator identity. In the interaction picture the motion is distributed between the two objects by the free part $H_0$, and the state obeys $\ii\hbar\,\dd\ket{\psi_I}/\dd t=V_I(t)\ket{\psi_I}$. The three pictures differ by a time-dependent unitary change of bookkeeping. The physics is in the matrix elements $\braket{\phi}{\psi(t)}$, which are the same numbers in each.
+
+The interaction-picture equation follows directly. With $V_I(t)=U_0(t)^{*}VU_0(t)$ and $H=H_0+V$, differentiating $\ket{\psi_I(t)}=U_0(t)^{*}\ket{\psi(t)}$ and using $U_0(t)^{*}H_0U_0(t)=H_0$ gives $\ii\hbar\,\dd\ket{\psi_I}/\dd t=V_I(t)\ket{\psi_I}$: in that picture the state is moved by the interaction part alone.
+
+\section{The order of the postulates}
+
+The third postulate is third because the first two are prior to it. A state is fixed by its statistics, an observable by its spectral measure, and neither notion mentions time. The dynamics is then required to preserve the statistics and to be reversible, and that is what the postulate says. A formulation that began with a differential equation would have to derive the statistics from it, and no such derivation is available in general: the equation of motion presupposes the Hilbert space, the inner product and the observables on which it acts. The axiom also says nothing about measurement. A measurement is not the unitary evolution of this chapter, and what happens to the state when one is made is the subject of Chapter~\ref{ch:19}.
+
+\begin{history}
+Section 5, Deductive Development of the Theory (pages 157--184), derives the statistical assertions from the operator calculus. Time enters the section through a one-parameter group of unitary transformations of the Hilbert space. The generator of the group is the energy operator, and the spectral values of the energy are the possible results of an energy measurement. The two formulations of 1925 and 1926, Heisenberg's matrices and Schrödinger's differential equation, are presented there as two ways of writing one operator equation, so that the motion is a unitary motion of one Hilbert space in either presentation.
+\end{history}
+
+\begin{takeaway}
+Between measurements the state moves by a strongly continuous group of unitaries, generated by a self-adjoint $H$ through Stone's theorem. Unitary motion preserves all the statistics of Chapter~\ref{ch:11}. Eigenstates of $H$ only acquire a phase; superpositions oscillate at the energy differences. The Ehrenfest formula relates the rate of an expectation to a commutator, and a commuting observable is conserved. There is no self-adjoint operator for time when $H$ has a ground state; the proved energy--time inequality is Mandelstam--Tamm, with a time scale defined by an observable.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:13.1} Let $H$ be self-adjoint on a finite-dimensional Hilbert space with spectral decomposition $H=\sum_n E_nP_n$. Show that $U(t)=\sum_n\ee^{-\ii E_nt/\hbar}P_n$ is unitary for every $t$ and that $U(s+t)=U(s)U(t)$.
+\item\label{ex:13.2} Let $H\ket{E}=E\ket{E}$ with $\ket{E}$ a unit vector. Show that $\ket{\psi(t)}=\ee^{-\ii Et/\hbar}\ket{E}$ and that $\braket{\psi(t)}{A\psi(t)}=\braket{E}{AE}$ for every bounded observable $A$.
+\item\label{ex:13.3} For $H=\tfrac{\hbar\omega}{2}\sigma_x$ and initial state $\ket0$, compute $\ket{\psi(t)}$, the probability of the outcome $+1$ for $\sigma_z$, and the three expectations $\langle\sigma_x\rangle,\langle\sigma_y\rangle,\langle\sigma_z\rangle$ as functions of $t$.
+\item\label{ex:13.4} For $A=\sigma_x$ and $H=\tfrac{\hbar\omega}{2}\sigma_z$ in the state $\ket{\psi(t)}$ of the worked example, compute both sides of the Ehrenfest relation and check that they agree.
+\item\label{ex:13.5} Show that if $[A,H]=0$ with $A$ bounded and $H$ self-adjoint, then $\braket{\psi(t)}{A\psi(t)}=\braket{\psi(0)}{A\psi(0)}$ for all $t$, using $U(t)^{*}AU(t)=A$ and not the Ehrenfest formula.
+\item\label{ex:13.6} Suppose $H$ has an eigenvector with eigenvalue $E$ and $T$ is self-adjoint with $[T,H]=\ii\hbar$ on a domain containing $\ket{E}$ and $T\ket{E}$. Show that $T\ket{E}$ is an eigenvector of $H$ with eigenvalue $E-\hbar$, and conclude that a Hamiltonian with a lowest eigenvalue admits no such $T$.
+\end{exercises}

@@ -1,0 +1,132 @@
+\chapter{Glossary}
+\label{app:glossary}
+
+A term is defined where it is first used and indexed there; this list gives the
+one-line sense in which the book uses each word. Where a definition needs a
+formula, the formula is the definition.
+
+\newcommand{\gterm}[2]{%
+  \par\addvspace{4.5pt}\noindent
+  \begin{minipage}{\textwidth}\raggedright
+  \textbf{#1}\enspace #2
+  \end{minipage}\par}
+
+\gterm{State}{A ray in the Hilbert space of the system: a unit vector with its overall phase forgotten (Chapter~\ref{ch:09}). For a mixed preparation, a density operator (Chapter~\ref{ch:14}).}
+
+\gterm{Ray}{A one-dimensional subspace of a Hilbert space, written $\ket{\psi}$ with $\ket{\psi}$ and $\ee^{\ii\theta}\ket{\psi}$ identified.}
+
+\gterm{Hilbert space}{A complex vector space with an inner product, complete in the norm the inner product defines, and separable (Chapter~\ref{ch:07}).}
+
+\gterm{Inner product}{The map $\braket{\phi}{\psi}$, linear in $\psi$ and conjugate-linear in $\phi$, with $\braket{\psi}{\psi}>0$ for $\psi\ne0$.}
+
+\gterm{Observable}{A self-adjoint operator $A$ on the Hilbert space. Its possible values are the numbers in the spectrum $\sigma(A)$ (Chapter~\ref{ch:10}).}
+
+\gterm{Spectral measure}{The family $E_A(\Delta)$ of projections attached to a self-adjoint operator, one for each set $\Delta$ of real numbers, with $E_A(\mathbb{R})=\id$ and $A=\int\lambda\,\dd E_A(\lambda)$ (Chapter~\ref{ch:08}).}
+
+\gterm{Born rule}{The probability that a measurement of $A$ in the state $\psi$ gives a value in $\Delta$ is $\braket{\psi}{E_A(\Delta)\psi}$ (Chapter~\ref{ch:11}).}
+
+\gterm{Expectation}{$\langle A\rangle=\braket{\psi}{A\psi}$, or $\Tr(\rho A)$ for a mixed state.}
+
+\gterm{Uncertainty relation}{For two self-adjoint operators and a state, $\Delta A\,\Delta B\ge\tfrac12|\braket{\psi}{[A,B]\psi}|$ (Robertson, Chapter~\ref{ch:11}).}
+
+\gterm{Density operator}{A positive operator $\rho$ with $\Tr\rho=1$; it carries the statistics of a preparation that is a mixture, or of a subsystem of a larger system (Chapter~\ref{ch:14}).}
+
+\gterm{Pure state}{A density operator with $\rho^2=\rho$; equivalently a ray.}
+
+\gterm{Mixed state}{A density operator that is not a projection onto a ray. It is a statement about a preparation, not about ignorance of a pure state.}
+
+\gterm{Bloch sphere}{The unit ball of a qubit's density operators, $\rho=\tfrac12(\id+\boldsymbol r\cdot\boldsymbol\sigma)$ with $|\boldsymbol r|\le1$; the surface is the pure states (Chapter~\ref{ch:14}).}
+
+\gterm{Effect}{An operator $E$ with $0\le E\le\id$: the yes/no question whose answer has probability $\braket{\psi}{E\psi}$ (Chapter~\ref{ch:12}).}
+
+\gterm{POVM}{A family $\{E_i\}$ of effects with $\sum_iE_i=\id$: a generalised measurement. A PVM is the special case of orthogonal projections.}
+
+\gterm{Instrument}{A family $\{K_i\}$ of operators with $\sum_iK_i^{*}K_i=\id$, where the outcome $i$ has probability $\Tr(K_i\rho K_i^{*})$ and leaves the state $K_i\rho K_i^{*}/p_i$ (Chapter~\ref{ch:19}).}
+
+\gterm{Completely positive}{A linear map $\Phi$ of the operators such that $\Phi\otimes\id_k$ is positive for every $k$. The trace-preserving completely positive maps are the quantum channels (Chapter~\ref{ch:19}).}
+
+\gterm{Kraus representation}{$\Phi(\rho)=\sum_iK_i\rho K_i^{*}$ with $\sum_iK_i^{*}K_i=\id$; every completely positive trace-preserving map of a finite-dimensional space has one (Chapter~\ref{ch:19}).}
+
+\gterm{Stinespring dilation}{The representation of a completely positive map as a unitary evolution of the system together with an ancilla, followed by tracing out the ancilla (Chapter~\ref{ch:19}).}
+
+\gterm{Tensor product}{The space $\Hil\otimes\mathcal K$ of a composite system, of dimension $mn$ when the factors have dimensions $m$ and $n$, spanned by products $\ket{\psi}\ket{\phi}$ (Chapter~\ref{ch:16}).}
+
+\gterm{Partial trace}{The map $\rho\mapsto\rho_A$ on a composite state defined by $\Tr(\rho(A\otimes\id))=\Tr(\rho_AA)$ for all $A$: the state of one factor alone (Chapter~\ref{ch:16}).}
+
+\gterm{Product state}{A state of the form $\rho_A\otimes\rho_B$; otherwise the state is entangled.}
+
+\gterm{Entangled state}{A state that is not a product. For a pure state, one whose Schmidt decomposition has more than one term (Chapter~\ref{ch:17}).}
+
+\gterm{Schmidt decomposition}{The normal form $\sum_i\sqrt{p_i}\ket{a_i}\ket{b_i}$ of a vector in a tensor product, with orthonormal $\{a_i\}$ and $\{b_i\}$.}
+
+\gterm{Bell state}{One of the four maximally entangled states of two qubits; each of $\ket{\Phi^\pm}$, $\ket{\Psi^\pm}$ has both reductions equal to $\tfrac12\id$.}
+
+\gterm{No-signalling}{The marginal state of one subsystem does not depend on any operation performed on the other (Chapter~\ref{ch:17}).}
+
+\gterm{Monogamy}{The impossibility of one system being maximally entangled with two others at once (Chapter~\ref{ch:17}).}
+
+\gterm{Decoherence}{The decay of the off-diagonal elements of the reduced state of a system that interacts with an environment that distinguishes its pointer states (Chapter~\ref{ch:21}).}
+
+\gterm{Pointer basis}{The basis of the system selected by the form of its interaction with the environment; a state in it is left unentangled, up to approximation.}
+
+\gterm{Einselection}{The selection of a preferred basis by the interaction with the environment, rather than by a postulate.}
+
+\gterm{Master equation}{The differential equation for a reduced state, $\dot\rho=-\ii[H,\rho]+\sum_k\gamma_k(L_k\rho L_k^{*}-\tfrac12\{L_k^{*}L_k,\rho\})$, with the decay rates $\gamma_k\ge0$ (Chapters~\ref{ch:21} and~\ref{ch:25}).}
+
+\gterm{von Neumann entropy}{$S(\rho)=-\Tr(\rho\log_2\rho)$, the Shannon entropy of the eigenvalues of $\rho$ (Chapter~\ref{ch:22}).}
+
+\gterm{Relative entropy}{$S(\rho\|\sigma)=\Tr\rho(\log\rho-\log\sigma)\ge0$; it does not increase under a channel (Chapter~\ref{ch:23}).}
+
+\gterm{Mutual information}{$I(A:B)=S(A)+S(B)-S(AB)\ge0$; for a Bell pair it equals $2$ bits.}
+
+\gterm{Channel}{A trace-preserving completely positive map: what a quantum system can be subjected to between preparation and measurement (Chapter~\ref{ch:23}).}
+
+\gterm{Data processing}{The inequality $S(\Phi(\rho)\|\Phi(\sigma))\le S(\rho\|\sigma)$ for a channel $\Phi$: a channel cannot make states more distinguishable.}
+
+\gterm{Holevo quantity}{$\chi=S(\sum_ip_i\rho_i)-\sum_ip_iS(\rho_i)$, the bound on the classical information extractable from a channel's outputs (Chapter~\ref{ch:23}).}
+
+\gterm{No-cloning}{The absence of a unitary with $U(\ket{\psi}\ket a)=\ket{\psi}\ket{\psi}$ for every $\psi$ (Chapter~\ref{ch:24}).}
+
+\gterm{No-broadcasting}{The absence of a process producing a joint state whose two marginals both equal the input, for non-commuting states (Chapters~\ref{ch:23} and~\ref{ch:24}).}
+
+\gterm{Error-correcting code}{A subspace of a tensor product in which any error from a given set acts as one of a few orthogonal operations that can be identified and undone (Chapter~\ref{ch:25}).}
+
+\gterm{Knill--Laflamme conditions}{The error set $\{E_a\}$ is correctable on the code with projector $P$ exactly when $PE_a^{*}E_bP=c_{ab}P$ for all $a,b$.}
+
+\gterm{Threshold theorem}{For a noise model below a fixed error rate, fault-tolerant coding makes the logical error rate arbitrarily small at a logarithmic cost.}
+
+\gterm{Hidden variable}{A quantity $\lambda$ whose distribution, together with the settings, determines the outcomes of a measurement.}
+
+\gterm{Local hidden-variable model}{A hidden-variable model in which the outcome on one side depends on the setting there and on $\lambda$, and not on the setting on the other side.}
+
+\gterm{Bell inequality}{Any inequality satisfied by the correlations of a local hidden-variable model and violated by some quantum states; the CHSH inequality is $\abs{S}\le2$.}
+
+\gterm{CHSH}{The combination $S=E(a,b)-E(a,b')+E(a',b)+E(a',b')$ of four correlations; $\abs S\le2$ for local hidden variables, and quantum mechanics reaches $2\sqrt2$ (Chapter~\ref{ch:26}).}
+
+\gterm{Tsirelson bound}{The quantum maximum $\abs S\le2\sqrt2$ for the CHSH combination (Chapter~\ref{ch:26}).}
+
+\gterm{Contextuality}{The dependence of an assigned value on the other observables measured with it. No noncontextual hidden-variable model reproduces quantum statistics (Chapter~\ref{ch:27}).}
+
+\gterm{Kochen--Specker theorem}{In dimension three and higher there is no function on the projections with values in $\{0,1\}$, giving $\id$ the value $1$, and additive on orthogonal families (Chapter~\ref{ch:27}).}
+
+\gterm{$\psi$-ontic and $\psi$-epistemic}{A model is $\psi$-ontic if distinct quantum states correspond to disjoint sets of underlying states, and $\psi$-epistemic if a single underlying state can underlie two of them. PBR excludes the second (Chapter~\ref{ch:28}).}
+
+\gterm{Measurement problem}{The incompatibility of unitary dynamics, single definite outcomes, and the completeness of the state as a description (Chapter~\ref{ch:20}).}
+
+\gterm{Process 1 and process 2}{Von Neumann's names for the change a measurement makes and the unitary change between measurements (Chapter~\ref{ch:18}).}
+
+\gterm{Wigner's friend}{The argument that a laboratory treated as a quantum system is in a superposition, while the observer inside it records a definite result (Chapters~\ref{ch:20} and~\ref{ch:28}).}
+
+\gterm{Gleason's theorem}{In dimension three and higher, every additive assignment of probabilities to the projections is $\Tr(\rho P)$ for one density operator $\rho$ (Chapter~\ref{ch:15}).}
+
+\gterm{Naimark dilation}{The realisation of a POVM as the restriction of a projection-valued measure on a larger space (Chapter~\ref{ch:12}).}
+
+\gterm{Many worlds}{The reading in which the unitary evolution is exact and the other terms of a superposition describe other branches (Chapter~\ref{ch:30}).}
+
+\gterm{Spontaneous collapse}{A modification of the dynamics that localises superpositions at a rate depending on mass, so that the outcome is part of the dynamics (Chapter~\ref{ch:30}).}
+
+\gterm{Bohmian mechanics}{The reading in which systems have definite positions guided by the wave function; it is nonlocal and contextual (Chapters~\ref{ch:27} and~\ref{ch:30}).}
+
+\gterm{Consistent histories}{The reading in which probabilities are assigned to sequences of projections that satisfy a decoherence condition (Chapter~\ref{ch:30}).}
+
+\gterm{QBism}{The reading in which a state is an agent's probability assignment rather than a description of a system (Chapter~\ref{ch:30}).}

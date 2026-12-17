@@ -1,0 +1,317 @@
+\chapter{Vector Spaces}
+\label{ch:04}
+\chapterlead{A set becomes a vector space when an addition and a scaling are given on it and the familiar rules hold. This chapter states those rules, builds the notions of basis and dimension on them, and carries the finite-dimensional theory as far as linear maps, matrices and duality.}
+
+\section{What a vector space is built on}
+
+Vectors are added and scaled, and the numbers by which they are scaled come from a field. Chapter~\ref{ch:02} fixed the field axioms for $\R$ and Chapter~\ref{ch:03} verified them for $\C$; the book uses no other field.
+
+\begin{definition}[Field]
+\label{def:04-field}
+A field\idx{field} is a set $\F$ with two operations $+$ and $\cdot$, and two distinct elements $0$ and $1$ of $\F$, such that for all $a,b,c\in\F$: addition and multiplication are commutative and associative; $a+0=a$ and $a\cdot1=a$; there is an element $-a$ with $a+(-a)=0$, and for $a\ne0$ an element $a^{-1}$ with $aa^{-1}=1$; and $a(b+c)=ab+ac$.
+\end{definition}
+
+Both $\R$ and $\C$ are fields, by Chapter~\ref{ch:02} and Theorem~\ref{thm:03-field}. The rationals are a field and $\Z$ is not, since $2$ has no inverse in $\Z$. Of the field axioms the one used most below is the existence of inverses; a reader may keep $\R$ in mind throughout and lose nothing of the argument.
+
+\section{Vector spaces}
+
+\begin{definition}[Vector space]
+\label{def:04-vectorspace}
+Let $\F$ be a field. A vector space\idx{vector space} over $\F$ is a set $V$ with two operations, an addition $V\times V\to V$ and a scaling $\F\times V\to V$, written $(u,v)\mapsto u+v$ and $(\alpha,v)\mapsto\alpha v$, such that for all $u,v,w\in V$ and all $\alpha,\beta\in\F$:
+\begin{enumerate}[label=(\roman*)]
+\item $u+(v+w)=(u+v)+w$;
+\item $u+v=v+u$;
+\item there is $0\in V$ with $0+v=v$ for every $v\in V$;
+\item for each $v\in V$ there is $-v\in V$ with $v+(-v)=0$;
+\item $\alpha(u+v)=\alpha u+\alpha v$;
+\item $(\alpha+\beta)v=\alpha v+\beta v$;
+\item $(\alpha\beta)v=\alpha(\beta v)$;
+\item $1v=v$.
+\end{enumerate}
+Elements of $V$ are called vectors and elements of $\F$ scalars\idx{scalar}.
+\end{definition}
+
+Axioms (i) to (iv) say that $V$ is an abelian group under addition, and the rest say that scaling respects that group and the arithmetic of the field. The eight axioms settle at once the small facts one uses without comment.
+
+\begin{theorem}
+\label{thm:04-consequences}
+In a vector space over a field $\F$: (a) the zero vector is unique; (b) the negative of a vector is unique; (c) $0v=0$ for every $v$; (d) $\alpha0=0$ for every scalar $\alpha$; (e) $(-1)v=-v$; (f) if $\alpha v=0$ then $\alpha=0$ or $v=0$.
+\end{theorem}
+\begin{proof}
+(a) If $0$ and $0'$ both satisfy (iii), then $0=0+0'=0'$. (b) If $v+w=0$ and $v+w'=0$, then $w=w+0=w+(v+w')=(w+v)+w'=0+w'=w'$.
+
+(c) $(0v)+(0v)=(0+0)v=0v$ by (vi); adding the negative of $0v$ to both sides gives $0v=0$. (d) $(\alpha0)+(\alpha0)=\alpha(0+0)=\alpha0$ by (v); adding the negative gives $\alpha0=0$.
+
+(e) $v+(-1)v=1v+(-1)v=(1+(-1))v=0v=0$ by (viii), (vi) and (c); so $(-1)v$ is a negative of $v$ and equals $-v$ by (b). (f) If $\alpha\ne0$ and $\alpha v=0$, then $v=1v=(\alpha^{-1}\alpha)v=\alpha^{-1}(\alpha v)=\alpha^{-1}0=0$ by (vii), (viii) and (d).
+\end{proof}
+
+\begin{example}
+\label{ex:04-examples}
+Each of the following is a vector space, and in each case the eight axioms are inherited coordinate by coordinate from $\F$:
+\begin{itemize}
+\item $\F^n$, the $n$-tuples $(x_1,\dots,x_n)$ with coordinatewise addition and scaling; the cases $\F=\R$ and $\F=\C$ give $\R^n$ and $\C^n$;
+\item the polynomials of degree at most three over $\R$, written $P_3$, with the usual addition and scalar multiplication;
+\item all polynomials over $\R$; and, for any set $X$, the functions $X\to\R$ with $(f+g)(x)=f(x)+g(x)$ and $(\alpha f)(x)=\alpha f(x)$;
+\item the $m\times n$ matrices with entries in $\F$, with entrywise addition and scaling.
+\end{itemize}
+\end{example}
+
+\section{Subspaces, span and independence}
+
+\begin{definition}[Subspace]
+\label{def:04-subspace}
+A subset $U$ of a vector space $V$ is a subspace\idx{subspace} if $U$ is non-empty and $\alpha u+\beta v\in U$ for all $u,v\in U$ and all scalars $\alpha,\beta$.
+\end{definition}
+
+A subspace contains $0$, since $0=0u\in U$ for any $u\in U$. The set $\{0\}$ and $V$ itself are subspaces of $V$; a line through the origin in $\R^2$ is a subspace and a line not through the origin is not, since it misses $0$.
+
+\begin{definition}[Span]
+\label{def:04-span}
+The span of a subset $S$ of $V$ is the set of all finite linear combinations $\alpha_1v_1+\cdots+\alpha_kv_k$ with $v_1,\dots,v_k\in S$ and $k\ge0$; the span of the empty set is $\{0\}$. The span is the smallest subspace containing $S$: a sum of two finite combinations is a finite combination, a scalar multiple of one is one, and every subspace that contains $S$ contains all finite combinations of its elements.
+\end{definition}
+
+\begin{definition}[Linear independence]
+\label{def:04-independence}
+A subset $\{v_1,\dots,v_k\}$ of $V$ is linearly independent\idx{linearly independent} if $\alpha_1v_1+\cdots+\alpha_kv_k=0$ forces $\alpha_1=\cdots=\alpha_k=0$. A set that is not linearly independent is dependent.
+\end{definition}
+
+The empty set is independent, and a set containing $0$ is dependent. Dependence is the same as one element lying in the span of the others.
+
+\begin{proposition}
+\label{prop:04-dependent}
+A finite set $\{v_1,\dots,v_k\}$ is dependent if and only if some $v_j$ lies in the span of the remaining elements.
+\end{proposition}
+\begin{proof}
+If $v_j$ is a combination of the others, then subtracting it from both sides gives a non-trivial combination equal to $0$. Conversely, if $\sum_i\alpha_iv_i=0$ with $\alpha_j\ne0$, then $v_j=-\sum_{i\ne j}(\alpha_i/\alpha_j)v_i$.
+\end{proof}
+
+\section{Basis, dimension and the exchange argument}
+
+\begin{definition}[Basis]
+\label{def:04-basis}
+A basis\idx{basis} of $V$ is a subset $B\subseteq V$ that spans $V$ and is linearly independent.
+\end{definition}
+
+A basis is a set and not a list, so the order of its elements carries no information. The next result is what makes the word dimension legitimate.
+
+\begin{lemma}[Exchange]
+\label{lem:04-exchange}
+Let $w_1,\dots,w_n$ span $V$ and let $u_1,\dots,u_m$ be linearly independent in $V$. Then $m\le n$.
+\end{lemma}
+\begin{proof}
+Suppose $m>n$. It is enough to show that for each $j=1,\dots,n$ the space $V$ is spanned by a list of $n$ vectors formed from $u_1,\dots,u_j$ and $n-j$ of the $w$'s. For $j=0$ this is the hypothesis. Suppose it holds for $j-1$, and write the list as $u_1,\dots,u_{j-1},x_j,\dots,x_n$, where the $x$'s are some of the $w$'s. Since the list spans $V$,
+\[
+  u_j = \sum_{i<j} a_i u_i + \sum_{i\ge j} b_i x_i
+\]
+for scalars $a_i,b_i$. Some $b_i\ne0$: otherwise $u_j$ would be a combination of $u_1,\dots,u_{j-1}$, against the independence of the $u$'s. For such an $i$,
+\[
+  x_i = b_i^{-1}\Big(u_j - \sum_{l<j} a_l u_l - \sum_{l\ge j,\, l\ne i} b_l x_l\Big)
+\]
+is a combination of the new list, in which $x_i$ has been replaced by $u_j$. Every element of the old list is therefore a combination of the new one, so the new list still spans $V$, and the induction advances. At $j=n$ the list $u_1,\dots,u_n$ spans $V$, so $u_{n+1}$ is a combination of it, contradicting the independence of the $u$'s. Hence $m\le n$.
+\end{proof}
+
+\begin{theorem}[Dimension is well defined]
+\label{thm:04-dimension}
+Let $V$ be spanned by a finite set. Then every basis of $V$ is finite, and any two bases of $V$ have the same number of elements.
+\end{theorem}
+\begin{proof}
+Let $B$ and $B'$ be bases of $V$ and let $w_1,\dots,w_n$ be a finite spanning set. The set $B'$ is independent and the $w$'s span, so the exchange lemma gives $\abs{B'}\le n$ and $B'$ is finite; the same argument makes $B$ finite. Now $B'$ independent and $B$ spanning give $\abs{B'}\le\abs{B}$, while $B$ independent and $B'$ spanning give $\abs{B}\le\abs{B'}$.
+\end{proof}
+
+\begin{definition}[Dimension]
+\label{def:04-dimension}
+For a space $V$ spanned by a finite set, the dimension\idx{dimension} $\dim V$ is the common number of elements in its bases, and $V$ is finite-dimensional. A space that no finite set spans is infinite-dimensional.
+\end{definition}
+
+Thus $\dim\F^n=n$, with the standard basis\idx{standard basis} $e_1,\dots,e_n$; $\dim P_3=4$ with basis $1,x,x^2,x^3$; the $m\times n$ matrices have dimension $mn$, with basis the matrices $E_{ij}$ having $1$ in position $(i,j)$ and $0$ elsewhere; and the functions on a finite set of $n$ points have dimension $n$. Table~\ref{tab:04-dimensions} collects the examples.
+
+\begin{table}[htbp]
+\centering
+\caption{Dimension and a basis for five spaces. The field is $\R$ unless stated.}
+\label{tab:04-dimensions}
+\begin{tabular}{@{}llcl@{}}
+\toprule
+Space & Field & Dimension & A basis \\
+\midrule
+$\R^3$ & $\R$ & $3$ & $e_1,e_2,e_3$ \\
+$\C^2$ & $\C$ & $2$ & $(1,0),(0,1)$ \\
+polynomials of degree at most $3$ & $\R$ & $4$ & $1,x,x^2,x^3$ \\
+all polynomials & $\R$ & infinite & $1,x,x^2,\dots$ \\
+$m\times n$ matrices & $\R$ & $mn$ & $E_{ij}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two further facts about finite-dimensional spaces are needed for the rank--nullity theorem and are proved together.
+
+\begin{lemma}
+\label{lem:04-subspace}
+Let $V$ be finite-dimensional with $\dim V=n$. Then every linearly independent subset of $V$ has at most $n$ elements; every linearly independent subset of $V$ extends to a basis of $V$; and every subspace of $V$ has a basis of at most $n$ elements.
+\end{lemma}
+\begin{proof}
+The size bound is the exchange lemma applied to a spanning list of $n$ vectors. For the other two statements let $S$ be a linearly independent subset of $V$, and among the independent subsets of $V$ containing $S$ choose one $B$ of largest size; one exists because the sizes are bounded by $n$. If $B$ did not span $V$, there would be a vector $z$ outside its span, and $B\cup\{z\}$ would still be independent: in a combination $\beta z+\sum\alpha_i b_i=0$ a non-zero $\beta$ would place $z$ in the span of $B$, and $\beta=0$ forces all $\alpha_i=0$. That contradicts the choice of $B$, so $B$ spans $V$ and is a basis containing $S$. The same argument carried out inside a subspace $U$ of $V$, with the same bound $n$ on independent subsets of $U$, gives $U$ a basis of at most $n$ elements.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth,font=\small]
+  \fill[seal!12] (0,0) -- (2.3,0) -- (3.35,0.95) -- (1.05,0.95) -- cycle;
+  \draw[seal!45,thin] (0,0) -- (2.3,0) -- (3.35,0.95) -- (1.05,0.95) -- cycle;
+  \draw[->,very thick,indigo] (0,0) -- (2.25,0) node[below right] {$e_1$};
+  \draw[->,very thick,indigo] (0,0) -- (1.0,0.9) node[above left] {$e_2$};
+  \draw[->,very thick,rust] (0,0) -- (0,1.9) node[above] {$e_3$};
+  \node[inkdim,font=\scriptsize] at (2.5,0.35) {span of $e_1,e_2$};
+\end{tikzpicture}
+\caption{An oblique drawing of $\R^3$. The shaded parallelogram is the plane spanned by $e_1$ and $e_2$; the vector $e_3$ leaves that plane, so the three vectors are linearly independent and span $\R^3$. A third vector lying in the shaded plane would add no dimension.}
+\label{fig:04-three}
+\end{figure}
+
+\section{The trivial space and infinite dimension}
+
+The space $\{0\}$ has dimension $0$: the empty set spans it, since the empty combination is $0$, and the empty set is independent. A space of dimension $0$ has one vector, and $\{0\}$ is the only one.
+
+Dimension can be infinite, and the simplest case shows why a new idea is needed. Let $V$ be the set of sequences $(a_1,a_2,\dots)$ of elements of $\F$ that have only finitely many terms different from $0$, with coordinatewise addition and scaling, and let $e_n$ be the sequence with $1$ in position $n$ and $0$ elsewhere.
+
+\begin{proposition}
+\label{prop:04-infinite}
+The set $\{e_1,e_2,\dots\}$ is a basis of $V$, and $V$ is not finite-dimensional.
+\end{proposition}
+\begin{proof}
+A sequence $(a_n)$ of finite support is the finite combination $\sum_n a_ne_n$, so the $e_n$ span $V$. A finite combination $\sum_{n=1}^N\alpha_ne_n$ that is $0$ has $n$-th coordinate $\alpha_n$, so all its coefficients are $0$ and the $e_n$ are independent. Let now $S\subseteq V$ be finite. Each element of $S$ has finitely many non-zero coordinates, so there is an index $N$ at which every element of $S$ has coordinate $0$. Every finite combination of elements of $S$ has coordinate $N$ equal to $0$, while $e_N$ has coordinate $N$ equal to $1$. Hence $e_N$ lies in the span of no finite subset of $V$, and $V$ is infinite-dimensional.
+\end{proof}
+
+An algebraic basis does not settle the vectors that matter here. In the larger space of all sequences, with coordinatewise operations, the vector $(1,\frac12,\frac14,\dots)$ is not a finite combination of the $e_n$: reaching it needs a sum of infinitely many terms, and such a sum is a limit, which Chapter~\ref{ch:06} constructs. The abstract space of Section 3 of the 1932 text is of that second kind, and the length of that section is the cost of replacing finite sums by limits; its bases span in the sense of limits, not of finite sums (Chapter~\ref{ch:07}).
+
+\section{Linear maps}
+
+\begin{definition}[Linear map]
+\label{def:04-linearmap}
+Let $V$ and $W$ be vector spaces over the same field $\F$. A map $T:V\to W$ is linear if $T(\alpha u+\beta v)=\alpha Tu+\beta Tv$ for all $u,v\in V$ and all $\alpha,\beta\in\F$. The kernel of $T$ is $\ker T=\{v\in V:Tv=0\}$ and its image is $\operatorname{im}T=\{Tv:v\in V\}$.
+\end{definition}
+
+Note that $T0=T(0\cdot0)=0\cdot T0=0$, so a linear map always sends $0$ to $0$.
+
+\begin{proposition}
+\label{prop:04-ker-image}
+The kernel of a linear map $T:V\to W$ is a subspace of $V$ and its image is a subspace of $W$.
+\end{proposition}
+\begin{proof}
+If $u,v\in\ker T$ then $T(\alpha u+\beta v)=\alpha Tu+\beta Tv=0$, so $\alpha u+\beta v\in\ker T$. If $Tu,Tv$ are in the image then $\alpha Tu+\beta Tv=T(\alpha u+\beta v)$ is in the image. Both sets are non-empty since they contain $0$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:04-kernel}
+A linear map $T:V\to W$ is injective if and only if $\ker T=\{0\}$.
+\end{theorem}
+\begin{proof}
+If $T$ is injective and $Tv=0$, then $Tv=T0$ and $v=0$, so the kernel is $\{0\}$. Conversely, suppose $\ker T=\{0\}$ and $Tu=Tv$; then $T(u-v)=Tu-Tv=0$, so $u-v\in\ker T=\{0\}$ and $u=v$.
+\end{proof}
+
+A linear map that is bijective is called an isomorphism\idx{isomorphism}, and then $V$ and $W$ are isomorphic. Its inverse is linear: if $x=Tu$ and $y=Tv$, then $T^{-1}(\alpha x+\beta y)=T^{-1}(T(\alpha u+\beta v))=\alpha u+\beta v=\alpha T^{-1}x+\beta T^{-1}y$. For example $(a,b)\mapsto a+bx$ is an isomorphism from $\R^2$ to the polynomials of degree at most one. A linear map with non-trivial kernel loses information and cannot be injective; the derivative $D:P_3\to P_3$ has kernel the constants.
+
+\section{Matrices, composition and a change of basis}
+
+Let $V$ have a basis $E=(e_1,\dots,e_n)$ and $W$ a basis $F=(f_1,\dots,f_m)$. Each $v\in V$ is a combination $v=\sum_jx_je_j$ in exactly one way, by spanning and independence; the scalars $x_j$ are the coordinates of $v$ relative to $E$.
+
+\begin{definition}[Matrix of a linear map]
+\label{def:04-matrix}
+The matrix\idx{matrix} of $T:V\to W$ relative to $E$ and $F$ is the $m\times n$ array with entries $A_{ij}$ determined by
+\[
+  Te_j = \sum_{i=1}^{m} A_{ij}f_i \qquad (j=1,\dots,n).
+\]
+The $j$-th column of $A$ holds the coordinates of $Te_j$ relative to $F$.
+\end{definition}
+
+If $v=\sum_jx_je_j$ then $Tv=\sum_jx_j\sum_iA_{ij}f_i=\sum_iy_if_i$ with $y_i=\sum_jA_{ij}x_j$; the coordinates multiply by the matrix. Matrices compose as maps do.
+
+\begin{proposition}
+\label{prop:04-composition}
+Let $T:V\to W$ have matrix $A$ relative to $E,F$ and $S:W\to U$ have matrix $B$ relative to $F,G$. Then $ST$ has matrix $BA$ relative to $E,G$, with $(BA)_{ik}=\sum_jB_{ij}A_{jk}$.
+\end{proposition}
+\begin{proof}
+$ST(e_k)=S(\sum_jA_{jk}f_j)=\sum_jA_{jk}\sum_iB_{ij}g_i=\sum_i(BA)_{ik}g_i$.
+\end{proof}
+
+Replacing a basis by another changes the matrix, and the change is by conjugation.
+
+\begin{theorem}[Change of basis]
+\label{thm:04-change}
+Let $V$ be finite-dimensional with bases $E=(e_1,\dots,e_n)$ and $E'=(e'_1,\dots,e'_n)$, and let $S$ be the matrix with $e'_j=\sum_iS_{ij}e_i$. If $A$ and $A'$ are the matrices of $T:V\to V$ relative to $E$ and $E'$, then $A'=S^{-1}AS$.
+\end{theorem}
+\begin{proof}
+The matrix $S$ is invertible, because the map sending the coordinates of a vector relative to $E'$ to its coordinates relative to $E$ is a linear bijection with matrix $S$. Now
+$Te'_k=\sum_jS_{jk}Te_j=\sum_jS_{jk}\sum_iA_{ij}e_i=\sum_i(AS)_{ik}e_i$,
+while
+$Te'_k=\sum_lA'_{lk}e'_l=\sum_lA'_{lk}\sum_iS_{il}e_i=\sum_i(SA')_{ik}e_i$.
+The $e_i$ form a basis, so the coefficients agree, $AS=SA'$, and $A'=S^{-1}AS$.
+\end{proof}
+
+For an explicit case take $V=\R^2$ and $T(x,y)=(2x+y,\,3y)$, whose matrix relative to the standard basis is
+$A=\begin{pmatrix}2&1\\0&3\end{pmatrix}$.
+The vectors $e'_1=(1,1)$ and $e'_2=(1,0)$ form a basis, and $Te'_1=(3,3)=3e'_1$, $Te'_2=(2,0)=2e'_2$, so the matrix of $T$ relative to $E'$ is
+$A'=\begin{pmatrix}3&0\\0&2\end{pmatrix}$.
+The formula agrees: $S=\begin{pmatrix}1&1\\1&0\end{pmatrix}$, $S^{-1}=\begin{pmatrix}0&1\\1&-1\end{pmatrix}$, and
+\[
+  S^{-1}AS = \begin{pmatrix}0&1\\1&-1\end{pmatrix}
+  \begin{pmatrix}2&1\\0&3\end{pmatrix}
+  \begin{pmatrix}1&1\\1&0\end{pmatrix}
+  = \begin{pmatrix}3&0\\0&2\end{pmatrix}.
+\]
+
+\section{Rank and nullity}
+
+The rank\idx{rank} of $T:V\to W$ is $\dim\operatorname{im}T$ and its nullity is $\dim\ker T$, when these dimensions are finite.
+
+\begin{theorem}[Rank--nullity]
+\label{thm:04-rank-nullity}
+Let $V$ be finite-dimensional and $T:V\to W$ linear. Then $\dim V=\dim\ker T+\dim\operatorname{im}T$.
+\end{theorem}
+\begin{proof}
+Write $n=\dim V$ and let $u_1,\dots,u_k$ be a basis of $\ker T$, which exists by Lemma~\ref{lem:04-subspace}. Extend it to a basis $u_1,\dots,u_k,v_1,\dots,v_{n-k}$ of $V$. The vectors $Tv_1,\dots,Tv_{n-k}$ span $\operatorname{im}T$: any $Tu$ with $u=\sum a_iu_i+\sum b_jv_j$ is $\sum b_jTv_j$. They are independent: if $\sum b_jTv_j=0$, then $\sum b_jv_j\in\ker T$, so $\sum b_jv_j=\sum a_iu_i$, and the independence of the basis of $V$ forces every $b_j$ to vanish. Hence $\dim\operatorname{im}T=n-k$.
+\end{proof}
+
+The theorem has the consequence that for a linear map $T:V\to V$ from a finite-dimensional space to itself, injective, surjective and bijective are the same condition: injective means $\ker T=\{0\}$, hence $\dim\operatorname{im}T=\dim V$, hence the image, a subspace of the same dimension, is all of $V$; and a surjective finite-dimensional map has trivial kernel in the same way. The equivalence can fail in infinite dimension, and Chapter~\ref{ch:06} shows where.
+
+\section{Linear functionals and the dual space}
+
+\begin{definition}[Functional, dual space]
+\label{def:04-functional}
+A functional\idx{functional} on $V$ is a linear map $\varphi:V\to\F$. The set of all linear functionals on $V$ is the dual space\idx{dual space} $V^*$, with addition and scaling defined pointwise, $(\varphi+\psi)(v)=\varphi(v)+\psi(v)$ and $(\alpha\varphi)(v)=\alpha\varphi(v)$.
+\end{definition}
+
+The axioms for $V^*$ are checked point by point, so $V^*$ is a vector space. On $\C^n$ it can be described completely.
+
+\begin{theorem}
+\label{thm:04-functionals}
+Let $\varphi:\C^n\to\C$ be linear. Then there is a unique $c\in\C^n$ with
+\[
+  \varphi(\psi)=\sum_{j=1}^n\bar c_j\psi_j=\braket{c}{\psi}
+  \qquad \text{for all } \psi\in\C^n.
+\]
+\end{theorem}
+\begin{proof}
+Let $e_1,\dots,e_n$ be the standard basis and put $c_j=\overline{\varphi(e_j)}$. For $\psi=\sum_j\psi_je_j$, linearity gives $\varphi(\psi)=\sum_j\psi_j\varphi(e_j)=\sum_j\bar c_j\psi_j$. If $c'$ has the same property, take $\psi=e_j$: then $\bar c_j=\varphi(e_j)=\bar c'_j$, so $c_j=c'_j$.
+\end{proof}
+
+The map $c\mapsto\braket{c}{\cdot}$ is thus a bijection from $\C^n$ to the dual space. It is conjugate-linear rather than linear, since $\braket{\lambda c}{\psi}=\bar\lambda\braket{c}{\psi}$, so the dual space has dimension $n$ but the representing vector is not a linear function of the functional. On $\R^n$ the same proof gives every functional as a dot product with a vector, with no conjugate. The pairing of Definition~\ref{def:03-pairing} becomes the inner product of Chapter~\ref{ch:05}, and the extension of this theorem from $\C^n$ to every Hilbert space is the Riesz theorem of Chapter~\ref{ch:07}.
+
+\begin{warning}
+The coordinates of a vector are numbers, and the vector is not a tuple of numbers. A reader who computes that $2+3x-x^2$ has coordinates $(2,3,-1)$ relative to the basis $1,x,x^2$, and then carries $(2,3,-1)$ around as though it were the polynomial, has exchanged two different spaces. Coordinates are coordinates relative to a named basis: the vector $(1,1)$ of $\R^2$ has coordinates $(1,1)$ in the standard basis and $(1,0)$ in the basis $(1,1),(1,0)$.
+\end{warning}
+
+\begin{history}
+Section 3 of the 1932 text is called Abstract Hilbert Space and runs from page 18 to page 101. Its subject is an infinite-dimensional space, and the eighty pages it takes are the price of that dimension. The finite-dimensional linear algebra of this chapter is short because a finite basis spans by finite sums; in Section 3 the vectors are sequences and functions, sums are infinite, and every statement about spanning, closed subspaces and projection needs a notion of limit. The abstract space is introduced first and the geometry put on it afterwards; completeness, and with it the projection theorem, is assumed throughout.
+\end{history}
+
+\begin{takeaway}
+A vector space is a set with an addition and a scaling by a field satisfying eight axioms; from them follow $0v=0$, $\alpha0=0$ and the uniqueness of the zero and of the negative. Span, linear independence, basis and dimension are built from finite linear combinations, and two bases of a finitely spanned space have the same size by the exchange argument. A linear map is injective exactly when its kernel is trivial, and $\dim V=\dim\ker T+\dim\operatorname{im}T$. On $\C^n$ every functional is $\psi\mapsto\braket{c}{\psi}$ for a unique $c$; the general case is Chapter~\ref{ch:07}.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:04.1} Decide whether $\{(1,1,0),(0,1,1),(1,0,1)\}$ is a basis of $\R^3$.
+\item\label{ex:04.2} For the linear map $T:\R^4\to\R^3$ with $T(x_1,x_2,x_3,x_4)=(x_1-x_2,x_2-x_3,x_3-x_4)$, find the kernel and the image, and check the rank--nullity theorem.
+\item\label{ex:04.3} Show that $\{1,x,x^2\}$ is a basis of the polynomials of degree at most two, and find the coordinates of $2+3x-x^2$ relative to it.
+\item\label{ex:04.4} Let $P_2$ and $P_3$ be the polynomials of degree at most two and at most three over $\R$, and let $T(f)=xf$. Show that $T:P_2\to P_3$ is linear and injective, and not surjective.
+\item\label{ex:04.5} Let $\varphi(z_1,z_2)=3z_1-\ii z_2$ on $\C^2$. Find $c\in\C^2$ with $\varphi(\psi)=\braket{c}{\psi}$ for all $\psi$.
+\item\label{ex:04.6} Find the dimension of the span of $\{(1,2,3),(2,4,6),(1,0,1)\}$ in $\R^3$.
+\end{exercises}

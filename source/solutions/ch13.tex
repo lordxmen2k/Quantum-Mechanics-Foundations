@@ -1,0 +1,47 @@
+\begin{solution}{ex:13.1}
+By the spectral theorem of Chapter~\ref{ch:08} the projections $P_n$ satisfy $P_nP_m=\delta_{nm}P_n$, $P_n^{*}=P_n$ and $\sum_nP_n=\id$, the sum being finite. Set $U(t)=\sum_n\ee^{-\ii E_nt/\hbar}P_n$. Its adjoint is $\sum_n\ee^{\ii E_nt/\hbar}P_n$, so
+\[
+U(t)^{*}U(t)=\sum_{n,m}\ee^{\ii(E_n-E_m)t/\hbar}P_nP_m=\sum_nP_n=\id,
+\]
+and the same computation gives $U(t)U(t)^{*}=\id$. For the group law, $U(s)U(t)=\sum_n\ee^{-\ii E_n(s+t)/\hbar}P_n=U(s+t)$, again by the orthogonality of the projections.
+\end{solution}
+
+\begin{solution}{ex:13.2}
+Write $H=\sum_nE_nP_n$. Since $\ket{E}$ is a unit vector with $H\ket{E}=E\ket{E}$ it lies in the eigenspace of $E$, so $P_n\ket{E}=0$ when $E_n\ne E$ and $P_n\ket{E}=\ket{E}$ when $E_n=E$. Hence
+\[
+\ket{\psi(t)}=\sum_n\ee^{-\ii E_nt/\hbar}P_n\ket{E}=\ee^{-\ii Et/\hbar}\ket{E}.
+\]
+Then $\braket{\psi(t)}{A\psi(t)}=\ee^{\ii Et/\hbar}\ee^{-\ii Et/\hbar}\braket{E}{AE}=\braket{E}{AE}$: the phase is conjugate-linear in the first argument and linear in the second, so it cancels.
+\end{solution}
+
+\begin{solution}{ex:13.3}
+Here $\sigma_x\ket0=\ket1$, so $\sigma_x^2=\id$ and $U(t)=\cos(\omega t/2)\,\id-\ii\sin(\omega t/2)\,\sigma_x$. Therefore
+\[
+\ket{\psi(t)}=\cos\frac{\omega t}{2}\ket0-\ii\sin\frac{\omega t}{2}\ket1.
+\]
+The probability of $\sigma_z=+1$ is $\abs{\braket{0}{\psi(t)}}^2=\cos^2(\omega t/2)$. With $a=\cos(\omega t/2)$ and $b=-\ii\sin(\omega t/2)$: $\langle\sigma_z\rangle=\abs a^2-\abs b^2=\cos\omega t$, $\langle\sigma_x\rangle=2\operatorname{Re}(\bar ab)=0$, and $\langle\sigma_y\rangle=\ii(a\bar b-\bar ab)=-\sin\omega t$.
+\end{solution}
+
+\begin{solution}{ex:13.4}
+In the worked example $\langle\sigma_x\rangle=\cos\omega t$, so the left side is $-\omega\sin\omega t$. On the right, $\sigma_x\sigma_z=-\sigma_z\sigma_x=-\ii\sigma_y$, hence $[\sigma_x,\sigma_z]=-2\ii\sigma_y$ and $[\sigma_x,H]=-\ii\hbar\omega\sigma_y$. Then
+\[
+(\ii\hbar)^{-1}\langle[\sigma_x,H]\rangle=\frac{-\ii}{\hbar}(-\ii\hbar\omega)\langle\sigma_y\rangle=-\omega\sin\omega t.
+\]
+Here the commutator is evaluated in the Pauli algebra of Chapter~\ref{ch:10}, and the expectation of $\sigma_y$ is the value computed in the worked example. The two sides agree for every $t$.
+\end{solution}
+
+\begin{solution}{ex:13.5}
+Since $A$ commutes with $H$, it commutes with every polynomial in $H$ and, for bounded $H$, with the norm limit $U(t)$ of the exponential series; for unbounded $H$ the same holds by the spectral theorem. Hence $U(t)^{*}AU(t)=U(t)^{*}U(t)A=A$. Therefore
+\[
+\braket{\psi(t)}{A\psi(t)}=\braket{\psi(0)}{U(t)^{*}AU(t)\psi(0)}=\braket{\psi(0)}{A\psi(0)}.
+\]
+The same argument with the spectral projection $E_A(\Delta)$ in place of $A$ gives constancy of the whole distribution.
+\end{solution}
+
+\begin{solution}{ex:13.6}
+From $[T,H]=\ii\hbar$ we have $TH=HT+\ii\hbar$ on the domain. Thus
+\[
+HT\ket{E}=(TH-\ii\hbar)\ket{E}=E\,T\ket{E}-\ii\hbar\ket{E}=(E-\hbar)\,T\ket{E}.
+\]
+So $T\ket{E}$ is an eigenvector with eigenvalue $E-\hbar$, unless it is zero. If $E$ were the lowest eigenvalue the vector would have to vanish, but then $[T,H]\ket{E}=TH\ket{E}-HT\ket{E}=E\,0-0=0\ne\ii\hbar\ket{E}$. Hence $T\ket{E}\ne0$ gives an eigenvalue below $E$, a contradiction; iterating, $E-n\hbar$ would all be eigenvalues.
+\end{solution}

@@ -1,0 +1,31 @@
+\begin{solution}{ex:12.1}
+Write $E_i=\tfrac13(\id+n_i\cdot\sigma)$ with $n_1=(0,0,1)$, $n_2=(-\tfrac{\sqrt3}{2},0,-\tfrac12)$ and $n_3=(\tfrac{\sqrt3}{2},0,-\tfrac12)$. Each $n_i$ is a unit vector, so $E_i$ has eigenvalues $\tfrac13(1\pm1)$ and $0$, both in $[0,1]$; and $n_1+n_2+n_3=0$, so $\sum_iE_i=\id$. In $\ket{+}$ the expectations are $\langle\sigma_x\rangle=1$, $\langle\sigma_z\rangle=0$, so $p_1=\tfrac13$, $p_2=\tfrac13(1-\tfrac{\sqrt3}{2})=\tfrac{2-\sqrt3}{6}$ and $p_3=\tfrac{2+\sqrt3}{6}$. The sum is $\tfrac13+\tfrac46=1$.
+\end{solution}
+
+\begin{solution}{ex:12.2}
+With $\eta=\tfrac12$ the effects are $E_+=\operatorname{diag}(\tfrac34,\tfrac14)$ and $E_-=\operatorname{diag}(\tfrac14,\tfrac34)$. In $\ket{0}$ the probabilities are $p_+=\tfrac34$ and $p_-=\tfrac14$, and the expectation of the label is $(+1)(\tfrac34)+(-1)(\tfrac14)=\tfrac12=\eta$. But $E_+^2=\operatorname{diag}(\tfrac{9}{16},\tfrac{1}{16})\ne\operatorname{diag}(\tfrac34,\tfrac14)=E_+$, and $E_-^2\ne E_-$ likewise: neither is a projection.
+\end{solution}
+
+\begin{solution}{ex:12.3}
+The square roots are $E_+^{1/2}=\operatorname{diag}(\tfrac{\sqrt3}{2},\tfrac12)$ and $E_-^{1/2}=\operatorname{diag}(\tfrac12,\tfrac{\sqrt3}{2})$. With $e_+,e_-$ the basis of $\C^2$ of ancilla states, the isometry sends $\psi=(c_0,c_1)$ to $V\psi=E_+^{1/2}\psi\otimes e_++E_-^{1/2}\psi\otimes e_-$, that is, in the basis $e_+\otimes\ket{0}$, $e_+\otimes\ket{1}$, $e_-\otimes\ket{0}$, $e_-\otimes\ket{1}$,
+\[
+V(c_0,c_1)=\bigl(\tfrac{\sqrt3}{2}c_0,\tfrac12c_1,\tfrac12c_0,\tfrac{\sqrt3}{2}c_1\bigr).
+\]
+Its norm squared is $\tfrac34\abs{c_0}^2+\tfrac14\abs{c_1}^2+\tfrac14\abs{c_0}^2+\tfrac34\abs{c_1}^2=\abs{c_0}^2+\abs{c_1}^2$, so norms are preserved.
+\end{solution}
+
+\begin{solution}{ex:12.4}
+Let $P$ be a projection. Then $\braket{\psi}{P\psi}=\braket{P\psi}{P\psi}=\norm{P\psi}^2\ge0$, so $P\ge0$. Also $\id-P$ is a projection, so $\braket{\psi}{(\id-P)\psi}=\norm{(\id-P)\psi}^2\ge0$, which is $P\le\id$. Hence $0\le P\le\id$ and $P$ is an effect. A PVM is a family of projections with $\sum_iP_i=\id$ by its definition as a spectral measure (Chapter~\ref{ch:10}), so it is a POVM, and the rule of Definition~\ref{def:12-povm} with $E_i=P_i$ is the rule of Chapter~\ref{ch:11}.
+\end{solution}
+
+\begin{solution}{ex:12.5}
+With $\eta=\tfrac12\le1/\sqrt2$ take $G_{ab}=\tfrac14(\id+\tfrac{a}{2}\sigma_z+\tfrac{b}{2}\sigma_x)$ for $a,b\in\{\pm1\}$. The marginals are right: $\sum_bG_{ab}=\tfrac14(2\id+a\sigma_z)=\tfrac12(\id+\tfrac{a}{2}\sigma_z)=E_a$, and $\sum_aG_{ab}=F_b$ likewise. For positivity, $(\tfrac12(a\sigma_z+b\sigma_x))^2=\tfrac12\id$, so $\tfrac12(a\sigma_z+b\sigma_x)$ has eigenvalues $\pm1/\sqrt2$ and $G_{ab}$ has eigenvalues $\tfrac14(1\pm1/\sqrt2)$, positive because $1/\sqrt2<1$. The four sum to $\id$. So $\{G_{ab}\}$ is a joint POVM.
+\end{solution}
+
+\begin{solution}{ex:12.6}
+Suppose $E_i^2=E_i$ for all $i$. Then
+\[
+E_i=E_i\,\id\,E_i=\sum_kE_iE_kE_i=E_i+\sum_{k\ne i}E_iE_kE_i,
+\]
+using $E_i^3=E_i$, so $\sum_{k\ne i}E_iE_kE_i=0$. Each term $E_iE_kE_i=(E_k^{1/2}E_i)^*(E_k^{1/2}E_i)$ is positive, so each is zero; hence $\norm{E_k^{1/2}E_i\psi}^2=\braket{\psi}{E_iE_kE_i\psi}=0$ for every $\psi$, giving $E_k^{1/2}E_i=0$ and $E_kE_i=E_k^{1/2}(E_k^{1/2}E_i)=0$ for $k\ne i$. The projections are mutually orthogonal and sum to $\id$, so they are the spectral measure of $A=\sum_ia_iE_i$ for distinct $a_i$: a PVM.
+\end{solution}

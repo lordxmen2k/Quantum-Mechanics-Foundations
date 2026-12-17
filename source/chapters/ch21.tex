@@ -1,0 +1,408 @@
+\chapter{Decoherence}
+\label{ch:21}
+\chapterlead{A real object is never isolated, and the many degrees of freedom that surround it change the state of the object in a way that the model of the preceding chapter leaves out. This chapter computes that change in a model that can be solved exactly, states what the computation settles, and separates the reduced state of the object from the question of which outcome occurs.}
+
+\section{The third system}
+
+The model of Chapter~\ref{ch:18} contains two systems: an object with a Hilbert space, an apparatus with
+another, and a unitary interaction that correlates them. A preparation in a laboratory has more than two. The
+object sits in air, or in the thermal radiation of the walls of a room, or in a block of glass; each of those
+is a quantum system, each interacts with the object, and none is read. The collection is the
+environment\idx{environment}. It is not a special substance and it is not a name for an observer: it is whatever degrees
+of freedom are present, couple to the object, and are never read.
+
+The distinguishing property of an environment is number. One spin or one atom can be added to the description of the object and followed in the equations. A cubic centimetre of air holds of order $10^{19}$ molecules, each with translational degrees of freedom and internal ones, and no analysis follows them. What can be done instead is what Chapter~\ref{ch:16} defined: the state of the object alone is the partial trace over the environment of the state of the pair, and the result is a density operator.
+
+The proposal to treat the environment as the system over which the state is traced is in the paper of Zeh \sref{On the interpretation of measurement in quantum theory}{Zeh, 1970}. The programme that followed from it is reviewed by Zurek \sref{Decoherence and the Transition from Quantum to Classical}{Zurek, 1991}. The subject has a name, decoherence\idx{decoherence}: the suppression of the off-diagonal entries of a density operator in a particular basis, and the reasons why those entries are not observed for a class of states.
+
+\section{A collision model solved exactly}
+
+The next model replaces a continuous environment by a supply of qubits. Every step of the model is a matrix multiplication, and the mechanism of the effect appears in the calculation without an approximation.
+
+\begin{definition}[Collision model]
+\label{def:21-collision}
+The object is a qubit with orthonormal basis $\ket0,\ket1$. Fix a unit vector $\ket e$ of $\C^2$ with real entries and an angle $\theta$. A \emph{collision} applies to the object together with one fresh environment qubit, prepared in $\ket e$,
+\[
+  U=\ketbra{0}{0}\otimes\id+\ketbra{1}{1}\otimes R(\theta),\qquad
+  R(\theta)=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix},
+\]
+the matrix being written in the basis in which $\ket e$ is real. The two environment states of the model are $\ket{e_0}=\ket e$ and $\ket{e_1}=R(\theta)\ket e$. After a collision the environment qubit is discarded without being read, and the next collision uses a new one.
+\end{definition}
+
+\begin{lemma}[Overlap of the two environment states]
+\label{lem:21-overlap}
+For every unit vector $\ket e=u\ket0+v\ket1$ with $u,v\in\R$ and every $\theta$,
+\[ \braket{e}{R(\theta)e}=\cos\theta. \]
+\end{lemma}
+\begin{proof}
+The rotation sends $\ket e$ to $(u\cos\theta-v\sin\theta)\ket0+(u\sin\theta+v\cos\theta)\ket1$. The inner product is linear in the second argument, so
+\[ \braket{e}{R(\theta)e}=u(u\cos\theta-v\sin\theta)+v(u\sin\theta+v\cos\theta)=(u^2+v^2)\cos\theta=\cos\theta, \]
+because the cross terms cancel and $u^2+v^2=1$.
+\end{proof}
+
+Write $c=\braket{e_0}{e_1}=\cos\theta$. Then $0\le c\le1$, and $c=1$ only at $\theta=0$, where the interaction of Definition~\ref{def:21-collision} is the identity on the object and nothing happens. A collision distinguishes the two basis states of the object exactly when $c<1$.
+\begin{theorem}[One collision]
+\label{thm:21-one}
+Let $\rho$ be the density operator of the object before a collision and let the environment qubit be in $\ketbra e e$. After the collision the density operator of the object is
+\[
+  \rho'=\begin{pmatrix}\rho_{00}&c\rho_{01}\\ c\rho_{10}&\rho_{11}\end{pmatrix},
+\]
+with $c=\cos\theta$.
+\end{theorem}
+\begin{proof}
+Expand $\rho=\sum_{i,j}\rho_{ij}\ketbra ij$. The state of object and environment after the collision is
+\[
+  \sigma=\sum_{i,j}\rho_{ij}\ketbra ij\otimes U_i\ketbra e e U_j^{*},
+\]
+with $U_0=\id$ and $U_1=R(\theta)$. The partial trace over the environment gives, in the entry $(i,j)$,
+\[
+  \rho'_{ij}=\rho_{ij}\Tr\bigl(U_i\ketbra e e U_j^{*}\bigr)=\rho_{ij}\braket{e}{U_j^{*}U_i e}=\rho_{ij}\braket{e_j}{e_i},
+\]
+because $\Tr(U_i\ketbra e e U_j^{*})=\braket{e}{U_j^{*}U_i e}$ and $U_m\ket e=\ket{e_m}$. For $i=j$ the factor is $\braket{e_i}{e_i}=1$, so $\rho'_{00}=\rho_{00}$ and $\rho'_{11}=\rho_{11}$. For $i=0$, $j=1$ the factor is $\braket{e_1}{e_0}=\overline{c}=c$; for $i=1$, $j=0$ it is $\braket{e_0}{e_1}=c$; both are real by Lemma~\ref{lem:21-overlap}.
+\end{proof}
+
+The single collision has therefore done two things. It has left the diagonal of $\rho$ in the basis $\ket0,\ket1$ exactly as it was, and it has multiplied the off-diagonal entry by the real number $c$. Nothing was assumed about $\rho$, which may itself be mixed.
+
+\begin{theorem}[$N$ collisions]
+\label{thm:21-many}
+Let the object start in $\rho(0)$ and undergo $N$ collisions with fresh environment qubits, each prepared in $\ket e$, with no environment qubit read in between. Then
+\[
+  \rho(N)=\begin{pmatrix}\rho_{00}(0)&c^{N}\rho_{01}(0)\\ c^{N}\rho_{10}(0)&\rho_{11}(0)\end{pmatrix}.
+\]
+\end{theorem}
+\begin{proof}
+Induction on $N$. For $N=1$ the statement is Theorem~\ref{thm:21-one}. Suppose it holds for $N$. Write the joint state of the object and the first $N$ environment qubits as $\sum_{i,j}\ketbra ij\otimes X_{ij}$, so that the object's marginal has entries $\rho_{ij}(N)=\Tr X_{ij}$. The next collision acts with $U$ on the object and the fresh qubit and not on the first $N$ qubits; after it every environment qubit is traced out. The computation of Theorem~\ref{thm:21-one} applied to this block form gives
+\[
+  \rho_{ij}(N+1)=\Tr(X_{ij})\braket{e_j}{e_i}=\rho_{ij}(N)\braket{e_j}{e_i},
+\]
+because the map of Theorem~\ref{thm:21-one} is linear and the first $N$ environment qubits enter only through $X_{ij}$. The factor is $1$ for $i=j$ and $c$ for $i\ne j$, so the diagonal is unchanged at every step and the off-diagonal is multiplied by $c$ once more. By the induction hypothesis it is $c^{N}\rho_{01}(0)$ after $N$ steps, hence $c^{N+1}\rho_{01}(0)$ after $N+1$.
+\end{proof}
+
+Write the result with $c=\ee^{-|\log c|}$, natural logarithms being taken here. Then $c^{N}=\ee^{-N/\tau_c}$ with
+\[
+  \tau_c=\frac{1}{|\log c|},
+\]
+the number of collisions over which the off-diagonal element falls by the factor $\ee^{-1}$. Two numbers fix the scale. With $c=0.9$ one has $\log c=-0.10536$, so $100$ collisions give $c^{100}=\ee^{-10.536}=2.7\times10^{-5}$. With $c=0.999$ one has $\log c=-0.0010005$, so $10^4$ collisions give $c^{10^4}=\ee^{-10.005}=4.5\times10^{-5}$, and $\tau_c=999.5$: ten thousand collisions are ten coherence times.
+
+Table~\ref{tab:21-decay} collects the same computation at four values of $c$. The fourth column is the number
+of collisions at which the off-diagonal element has fallen by $10^3$, namely $N_3=3\ln 10/|\log c|$ rounded
+up; the fifth is the factor left after one hundred collisions. The suppression is exponential in the number of
+collisions, so a modest loss per collision produces a large suppression after a number of collisions that
+grows only logarithmically in the suppression demanded, and as $1/(1-c)$ in the strength of one collision.
+
+\begin{table}[htbp]
+\centering
+\begin{tabularx}{\textwidth}{l*{4}{>{\centering\arraybackslash}X}}
+\toprule
+$c$ & $|\log c|$ & $\tau_c$ & $N_3$ & $c^{100}$ \\
+\midrule
+$0.5$   & $0.693$   & $1.4$   & $10$   & $7.9\times10^{-31}$ \\[2pt]
+$0.9$   & $0.105$   & $9.5$   & $66$   & $2.7\times10^{-5}$ \\[2pt]
+$0.99$  & $0.0101$  & $99.5$  & $688$  & $0.366$ \\[2pt]
+$0.999$ & $0.00100$ & $999.5$ & $6905$ & $0.905$ \\
+\bottomrule
+\end{tabularx}
+\caption{The collision model of Theorem~\ref{thm:21-many}. The columns are the factor $c=\cos\theta$ of one collision, the exponent $|\log c|$, the coherence time $\tau_c=1/|\log c|$ in collisions, the number $N_3$ of collisions at which the off-diagonal element falls by $10^3$, and the factor $c^{100}$ left after one hundred collisions. Every entry is computed from $c$; the last column shows that a factor of $0.999$ per collision removes all but a thousandth of the coherence in seven thousand collisions.}
+\label{tab:21-decay}
+\end{table}
+\section{The basis that survives}
+
+The map of Theorem~\ref{thm:21-many} is not symmetric in the basis of the object. It leaves $\rho_{00}$ and
+$\rho_{11}$ alone and multiplies $\rho_{01}$ by $c^{N}$. In the basis $\ket+,\ket-$ the same map has a
+different form. The component of the state along $\sigma_x$ makes the point:
+$\Tr(\rho\sigma_x)=2\Re\rho_{01}$, so after $N$ collisions it has fallen from $2\Re\rho_{01}(0)$ to
+$2\Re\rho_{01}(0)c^{N}$, while $\Tr(\rho\sigma_z)=\rho_{00}-\rho_{11}$ has not moved. One component of the
+spin has decayed and another has not, and the interaction decides which is which.
+
+\begin{definition}[Pointer basis]
+\label{def:21-pointer}
+Let a system with Hilbert space $\Hil$ interact with an environment with Hilbert space $\mathcal{K}$ through a
+unitary $U$ on $\Hil\otimes\mathcal{K}$, and let $A$ be an observable on $\Hil$ with spectral projections
+$P_m$. If
+\[
+  U=\sum_m P_m\otimes V_m
+\]
+for unitaries $V_m$ on $\mathcal{K}$, then $A$ is a \emph{pointer observable} of the interaction and the
+eigenspaces of $A$ are the \emph{pointer subspaces}; a basis adapted to them is a pointer basis\idx{pointer basis} of $A$.
+When the spectrum of $A$ is simple, the eigenbasis of $A$ is a pointer basis.
+\end{definition}
+
+The condition of the definition is that $U$ commute with $A\otimes\id$: a sum of the displayed form commutes
+with $A\otimes\id$, and conversely a unitary that commutes with $A\otimes\id$ maps each subspace
+$\operatorname{ran}P_m\otimes\mathcal{K}$ into itself, and its restriction is a unitary $V_m$. In the
+collision model of Definition~\ref{def:21-collision} the operator $\sigma_z$ is a pointer observable with
+$P_0=\ketbra00$, $P_1=\ketbra11$, $V_0=\id$ and $V_1=R(\theta)$.
+
+For an interaction described by an interaction energy $\sum_kS_k\otimes E_k$, the pointer observable is an $A$
+that commutes with every $S_k$. If the spectrum of such an $A$ is simple then $[A,S_k]=0$ forces each $S_k$ to
+be diagonal in the eigenbasis of $A$: $S_k=\sum_m s_k^{(m)}P_m$ with real numbers $s_k^{(m)}$. Those are the
+operators whose joint eigenbasis the interaction singles out, and the next theorem says what is preserved.
+
+\begin{theorem}[Stability of a pointer observable]
+\label{thm:21-stable}
+Let $A$ have a simple spectrum with eigenbasis $\ket{a_m}$ and projections $P_m=\ketbra{a_m}{a_m}$, and let
+\[
+  U=\exp\bigl(-\ii\sum_k S_k\otimes E_k\bigr)\qquad\text{with}\quad S_k=\sum_m s_k^{(m)}P_m .
+\]
+Then $U=\sum_m P_m\otimes V_m$ with $V_m=\exp(-\ii\sum_k s_k^{(m)}E_k)$ unitary on $\mathcal{K}$. If the
+environment begins in the product state $\ketbra e e$, then after the interaction:
+\begin{enumerate}
+\item the distribution of $A$ is unchanged, $\Tr(P_m\rho')=\Tr(P_m\rho)$ for every $m$;
+\item every block $P_m\rho'P_m$ is unchanged, so the coherence within an eigenspace of $A$ is preserved
+exactly;
+\item a block $P_m\rho'P_n$ with $m\ne n$ is multiplied by $\braket{e}{V_n^{*}V_m e}$, a complex number of
+modulus at most $1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $S_k$ is diagonal in the eigenbasis of $A$, the exponent is $\sum_m P_m\otimes(\sum_k s_k^{(m)}E_k)$, a
+block-diagonal sum whose blocks are self-adjoint; exponentiating block by block gives $U=\sum_mP_m\otimes V_m$
+with $V_m=\exp(-\ii\sum_ks_k^{(m)}E_k)$ and $V_m^{*}V_m=\id$. Then
+\[
+  \sigma'=U( \rho\otimes\ketbra e e)U^{*}=\sum_{m,n}P_m\rho P_n\otimes V_m\ketbra e e V_n^{*},
+\]
+and the trace of the environment factor is $\braket{e}{V_n^{*}V_m e}$, so
+\[
+  \rho'=\sum_{m,n}P_m\rho P_n\braket{e}{V_n^{*}V_m e}.
+\]
+For $m=n$ the factor is $\braket{e}{V_m^{*}V_m e}=\braket ee=1$, which gives $P_m\rho'P_m=P_m\rho P_m$ and, on
+taking the trace, $\Tr(P_m\rho')=\Tr(P_m\rho)$. For $m\ne n$ the modulus is at most $1$ by the Cauchy--Schwarz
+inequality of Chapter~\ref{ch:05}, since $\abs{\braket{e}{V_n^{*}V_m e}}\le\norm e\norm{V_n^{*}V_me}=1$.
+\end{proof}
+
+The theorem is the precise form of a principle that the literature calls einselection\idx{einselection}: the environment
+does not destroy every basis equally, and the states it leaves alone are those whose observables commute with
+the interaction. The pointer basis was named by Zurek \sref{Pointer basis of quantum apparatus: Into what
+mixture does the wave packet collapse?}{Zurek, 1981} and the principle is developed in his later review
+\sref{Decoherence, einselection, and the quantum origins of the classical}{Zurek, 2003}. The three parts of
+the theorem are three separate statements: the distribution of $A$ is frozen from the first collision onwards,
+the coherence inside an eigenspace of $A$ is untouched, and the coherence between different eigenvalues is
+multiplied at each collision by a factor of modulus at most one.
+
+An observable that does not commute with some $S_k$ has no such protection. In the collision model, $\sigma_z$
+is a pointer observable and $\sigma_x$ is not, and the calculation above shows
+$\Tr(\rho(N)\sigma_x)=c^{N}\Tr(\rho(0)\sigma_x)$, which is $1$ for the state $\ket+$ at $N=0$ and $c^{N}$
+after $N$ collisions. The theorem shows that commuting with the interaction is what protection means, and that
+no further condition is involved.
+
+What the environment learns is the eigenvalue of $A$ and nothing inside an eigenspace: for a system in the
+eigenstate $\ket{a_m}$ the joint state after the interaction is $\ket{a_m}\otimes V_m\ket e$, so the
+environment's state depends on $m$ through the vector $V_m\ket e$. When those vectors are the same for all
+$m$, the factors of part (iii) have modulus one and no coherence is lost. When they differ, the environment
+records $m$ and the coherence between different eigenvalues decays: the record and the decay are one fact read
+in two ways. The interaction, not a measurement by an outside agent, picks out the observable whose eigenbasis
+is stable.
+
+The reduced state of the object after many collisions is diagonal in a pointer basis, and its diagonal entries
+are $p_m=\Tr(P_m\rho)$, the Born probabilities of $A$ in the state $\rho$ (Chapter~\ref{ch:11}). A macroscopic
+variable whose observable is a pointer observable therefore has the statistics of a classical random variable
+in a restricted sense: a fixed probability distribution, the same at every later collision, and no
+interference between its values. Whether one of the values is realised on a given run is not a question this
+description answers.\section{The master equation}
+
+A single collision is a small disturbance when $\theta$ is small: $c=\cos\theta$ is then close to one, and the
+factor lost per collision is near $\ee^{-\theta^2/2}$. When collisions are frequent and each is weak, the
+state changes by small amounts in short intervals and the sequence is described by a differential equation for
+$\rho(t)$. The general form of the equation is fixed by complete positivity.
+
+\begin{definition}[Lindblad form]
+\label{def:21-lindblad}
+A \emph{master equation in \idx{Lindblad form}} is an equation
+\[
+  \dot\rho=-\ii[H,\rho]+\sum_k\gamma_k\Bigl(L_k\rho L_k^{*}-\tfrac12\{L_k^{*}L_k,\rho\}\Bigr),
+\]
+with $H=H^{*}$ an observable, real numbers $\gamma_k\ge0$, and bounded operators $L_k$; the index $k$ runs
+over a finite set.
+\end{definition}
+
+The first term is the evolution of Chapter~\ref{ch:13}. With every $\gamma_k=0$ the equation is
+$\dot\rho=-\ii[H,\rho]$, solved by $\rho(t)=\ee^{-\ii Ht}\rho(0)\ee^{\ii Ht}$. The remaining terms are the new
+part, and each is arranged so that the trace is preserved. By cyclicity of the trace, $\Tr(L_k\rho
+L_k^{*})=\Tr(L_k^{*}L_k\rho)$, so
+\[
+\Tr\Bigl(L_k\rho
+L_k^{*}-\tfrac12\{L_k^{*}L_k,\rho\}\Bigr)=\Tr(L_k^{*}L_k\rho)-\tfrac12\Tr(L_k^{*}L_k\rho)-\tfrac12\Tr(\rho
+L_k^{*}L_k)=0,
+\]
+and the sum of the terms has zero trace. The equation therefore moves density operators to density operators
+as far as the trace is concerned. Positivity is a further condition on the coefficients, and complete
+positivity is the condition that selects the displayed form among the equations with $\gamma_k\ge0$.
+
+The theorem of Gorini, Kossakowski and Sudarshan for a finite-dimensional space, and of Lindblad for a bounded
+generator on a Hilbert space, states that a linear map which generates a semigroup of trace-preserving
+completely positive maps has the Lindblad form with $\gamma_k\ge0$, and that every map of that form generates
+such a semigroup \sref{Completely positive dynamical semigroups of N-level systems}{Gorini, Kossakowski \&
+Sudarshan, 1976} \sref{On the generators of quantum dynamical semigroups}{Lindblad, 1976}. The proof is not
+given here. What would be shown is that the part of the generator beyond the commutator is a quadratic form in
+the $L_k$ whose matrix of coefficients must be positive semidefinite, and that the $\gamma_k$ are the diagonal
+entries of a diagonal form of that matrix. Complete positivity is the condition that makes that matrix
+positive.
+
+The dephasing case is one operator and no Hamiltonian.
+
+\begin{theorem}[Dephasing]
+\label{thm:21-dephasing}
+Let $H=0$ and let the sum in Definition~\ref{def:21-lindblad} have one term with $L=\sigma_z/\sqrt2$ and
+$\gamma>0$. Then the solution with initial state $\rho(0)$ satisfies
+\[
+  \rho_{00}(t)=\rho_{00}(0),\quad\rho_{11}(t)=\rho_{11}(0),\quad\rho_{01}(t)=\ee^{-\gamma t}\rho_{01}(0).
+\]
+\end{theorem}
+\begin{proof}
+For $L=\sigma_z/\sqrt2$ one has $L^{*}L=\sigma_z^{2}/2=\id/2$ and $L\rho L^{*}=\tfrac12\sigma_z\rho\sigma_z$,
+so the equation reads $\dot\rho=\gamma(\tfrac12\sigma_z\rho\sigma_z-\tfrac12\rho)$. Since
+$\sigma_z=\operatorname{diag}(1,-1)$, the matrix $\sigma_z\rho\sigma_z$ has the diagonal entries of $\rho$ and
+the off-diagonal entries $-\rho_{01}$ and $-\rho_{10}$. Hence
+$\dot\rho_{00}=\gamma(\tfrac12-\tfrac12)\rho_{00}=0$, so $\rho_{00}$ is constant, and
+$\dot\rho_{01}=\gamma(-\tfrac12-\tfrac12)\rho_{01}=-\gamma\rho_{01}$. The function $x(t)=x(0)\ee^{-\gamma t}$
+solves $\dot x=-\gamma x$, and it is the only solution because $\dd(x\ee^{\gamma t})/\dd t=0$ forces
+$x\ee^{\gamma t}$ to be constant. The entry $\rho_{10}=\overline{\rho_{01}}$ follows from self-adjointness.
+\end{proof}
+
+The state remains a density operator for every $t$. The diagonal is constant and non-negative, and the
+determinant is $\rho_{00}\rho_{11}-\abs{\rho_{01}(0)}^2\ee^{-2\gamma
+t}\ge\rho_{00}\rho_{11}-\abs{\rho_{01}(0)}^2\ge0$, the last inequality being the positivity of $\rho(0)$. With
+a Hamiltonian term present the off-diagonal entries turn in the complex plane at the frequency fixed by $H$
+while their moduli shrink at the rate $\gamma$.
+
+The rate $\gamma$ is the continuous form of the factor $c$ of Theorem~\ref{thm:21-many}. If $N$ collisions
+occur in a unit of time and each multiplies the off-diagonal element by $c$, then in a time $t$ there have
+been $Nt$ collisions and the factor is $c^{Nt}=\ee^{-Nt|\log c|}$: the same exponential with $\gamma=N|\log
+c|$. The two descriptions agree on the time scale $\tau_c=1/|\log c|$ and differ only in whether the
+collisions come one at a time.
+\section{What the reduced state explains}
+
+Four questions about the classical appearance of macroscopic objects have answers in what has been proved.
+Each answer is a statement about the reduced state of the object.
+
+The absence of interference. An experiment that superposes two values of the pointer observable has a term
+proportional to the off-diagonal entry, which after $N$ collisions is $c^{N}\rho_{01}(0)$. With $c=0.999$ and
+seven thousand collisions, the numbers of Table~\ref{tab:21-decay} leave a thousandth of the coherence. A
+superposition of two values of a macroscopic variable is then a state whose interference term exists in the
+formalism and lies below the accuracy of any measurement. Joos and Zeh compute the rate for a body whose
+centre of mass is in a superposition of two positions, with scattering of photons and molecules as the
+interaction; they derive an equation of Boltzmann type for the density operator of the centre of mass and show
+that its coherence length falls towards the thermal de Broglie wavelength of the body, even for small dust
+particles or large molecules \sref{The emergence of classical properties through interaction with the
+environment}{Joos \& Zeh, 1985}. The structure is the one computed here: one overlap of environment states for
+each scattering event, raised to the number of events.
+
+Stability of the pointer observable. By Theorem~\ref{thm:21-stable} the observable that commutes with the
+interaction keeps its distribution, its eigenspaces are preserved, and the coherence between different
+eigenvalues is suppressed. The variable that appears classically is the pointer observable of the interaction
+that acts.
+
+Robustness of the preferred basis. The basis is fixed by the operators $S_k$ of the interaction and not by the
+state of the environment. The environment enters only through the factors $\braket{e}{V_n^{*}V_m e}$, which
+set the rate; the basis in which the state becomes diagonal is the joint eigenbasis of the $S_k$ for any
+environment state whose factors have modulus below one.
+
+Generic classical behaviour. Most interactions are sums of products of an operator of the object with an
+operator of the environment, and are diagonal in some basis; most environments have many degrees of freedom. A
+stable diagonal in a fixed basis, with Born probabilities on it, is then the expected outcome rather than a
+tuned one.
+
+Each of these is a statement about the reduced state. Nothing has been said about the state of the object
+together with the environment, which is the state the theory gives.
+
+\section{What the reduced state does not explain}
+
+A mixture is not a selection. Let the object begin in $a\ket0+b\ket1$. After $N$ collisions the state of
+object and environment is
+\[
+  a\ket0\ket{e_0}^{\otimes N}+b\ket1\ket{e_1}^{\otimes N},
+\]
+a superposition of two terms, as it was at the start. Theorem~\ref{thm:21-many} computed its partial trace, a
+diagonal matrix with diagonal $\abs a^2,\abs b^2$. No term has been deleted and none has been marked: what
+decayed is an entry of the matrix that describes the object alone.
+
+The diagonal carries the Born probabilities, $p_m=\Tr(P_m\rho(0))$, so decoherence gives the right statistics
+for the pointer variable: the probabilities of Chapter~\ref{ch:11}, frozen in time. It gives no account of
+which value is realised in a single run. Nothing in Theorems~\ref{thm:21-one} and \ref{thm:21-many} selects
+among the terms, and no object in the mathematics of the reduced state could do so; Chapter~\ref{ch:20} states
+the resulting problem as a theorem about unitary interactions. The review of Schlosshauer sets out the same
+division of labour, decoherence for the suppression of interference and for the preferred basis, a further
+assumption for the selection of one outcome \sref{Decoherence, the measurement problem, and interpretations of
+quantum mechanics}{Schlosshauer, 2005}. That is also this book's reading.
+
+The Born rule is not derived here. It is proved in Chapter~\ref{ch:15} from additivity for effects, and is
+used here twice: to read $\Tr(P_m\rho)$ as a probability, and to treat the diagonal of the reduced state as a
+distribution.
+
+The division into object and environment is an input to the analysis. Which degrees of freedom are traced out,
+and which couplings are included, decide the pointer basis and the rate; the same object with the walls of the
+room included and with only the air included gives different $c$. The division is also approximate: nothing is
+exactly isolated. The formalism does not choose among the divisions.
+
+The environment is assumed to start in a product state. The derivation began from $\rho\otimes\ketbra e e$. If
+object and environment are entangled at the start, the factorisation into $\ket{e_0}^{\otimes N}$ and
+$\ket{e_1}^{\otimes N}$ is not available and $c^{N}$ does not follow. The assumption concerns a time before
+the experiment, and it is what makes the decay point from coherence to incoherence.
+
+\section{A calculated decoherence time}
+
+The formula $c^{N}$ is only as useful as the $c$ that can be computed for a named system. Tegmark computed one
+rate for a superposition of the resting and firing states of a neuron \sref{Importance of quantum decoherence
+in brain processes}{Tegmark, 2000}. In that model the two states differ in the positions of the ions that
+carry the membrane current: of order a million ions displaced across the membrane by about ten nanometres,
+with the surrounding ions and water as environment. The rate is computed from the cross-section for ion-ion
+collisions and gives a coherence time of order $10^{-20}$ s; a second model in the paper, of polarisation
+excitations along microtubules, gives $10^{-13}$ s. Both are compared with the times over which the electrical
+state of a neuron changes, $10^{-3}$ to $10^{-1}$ s. The numbers belong to that model and carry its
+assumptions: the number of ions, the separation, the cross-section. They are a statement about those degrees
+of freedom, not about thought. What the calculation illustrates is the general point: the number of collisions
+in a macroscopic time is enormous.
+
+\section{Section 7 and the second apparatus}
+
+Chapter~\ref{ch:18} took Section 7 of the 1932 text, The Measuring Process (pages 222--237), as the place
+where the apparatus is treated as a quantum system and the state of the object afterwards is read from the
+mixture induced by the apparatus. This chapter adds a second and larger apparatus. The environment does what
+the apparatus of Section 7 does, and differs in two ways: the interaction is diagonal in a definite basis, so
+the mixture has a preferred basis, and it has many degrees of freedom, so the mixture is reached fast. Neither
+difference changes the position of the mixture: it is the state of one part of an entangled pair.
+
+\begin{history}
+Section 7, The Measuring Process (pages 222--237), is the last section of the book. It treats the apparatus as
+a second quantum system, couples object and apparatus by a unitary interaction, and reads the state of the
+object from the mixture that the apparatus induces when the apparatus itself is not examined. The section
+raises the question of what happens in a single run and does not settle it. No third system appears in it: the
+apparatus is read or discarded, and an environment is not considered. The programme of this chapter is what
+follows when a third system is restored, and it belongs to the 1970s and after.
+\end{history}
+
+\begin{warning}
+The environment is an observer, so decoherence is collapse. It is not. The environment is a quantum system
+like the object; the interaction with it is a unitary on the pair; the joint state after the collisions is
+still a superposition, $a\ket0\ket{e_0}^{\otimes N}+b\ket1\ket{e_1}^{\otimes N}$. What has decayed is an
+off-diagonal entry of the reduced state, not the number of terms, and no value has been selected. If an
+observer in the sense of Chapter~\ref{ch:11} is brought in, the theory needs a rule for the resulting state,
+and this chapter supplies none.
+\end{warning}
+
+\begin{takeaway}
+An environment of many qubits, each colliding once with the object, multiplies the off-diagonal entry of the
+object's density operator by $c=\braket{e_0}{e_1}$ at each collision and leaves the diagonal alone, so
+$\rho_{01}(N)=c^{N}\rho_{01}(0)$ and the reduced state is diagonal once $N$ is several times $1/|\log c|$. The
+basis that survives is the one in which the interaction is diagonal: an observable commuting with the
+interaction keeps its distribution, and its eigenspaces are untouched. The Lindblad form is the continuous
+version of the same decay. None of this selects a value of the pointer variable.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:21.1} A variant of the collision model takes $U=\ketbra00\otimes\id+\ketbra11\otimes\sigma_x$,
+with the environment qubit in $\ket e=(\sqrt3/2)\ket0+(1/2)\ket1$ and the object in $\ket+$. Compute the
+reduced state of the object after one collision and its purity.
+\item\label{ex:21.2} For the model of Exercise~21.1 compute the off-diagonal entry $\rho_{01}(N)$ after $N=10$
+collisions and compare it with the value after one collision.
+\item\label{ex:21.3} Let $S=(\sigma_z+\sigma_x)/\sqrt2$ and let the interaction be $U=\exp(-\ii g S\otimes E)$
+with $E$ an observable of the environment. Find the pointer basis, and the observable whose distribution the
+interaction leaves unchanged.
+\item\label{ex:21.4} Solve $\dot\rho=-\ii[H,\rho]+\gamma(\tfrac12\sigma_z\rho\sigma_z-\tfrac12\rho)$ with
+$H=(\omega/2)\sigma_z$ and give $\rho_{01}(t)$.
+\item\label{ex:21.5} Estimate the number of collisions needed to reduce the modulus of the off-diagonal entry
+by a factor of $10^3$ when $c=0.99$ and when $c=0.9$.
+\item\label{ex:21.6} Let $U=\ketbra00\otimes U_0+\ketbra11\otimes U_1$ with $U_0,U_1$ arbitrary unitaries of
+the environment. Show that the diagonal entries of the object's density operator are unchanged by one
+collision.
+\end{exercises}

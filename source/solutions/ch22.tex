@@ -1,0 +1,48 @@
+\begin{solution}{ex:22.1}
+For $(\tfrac12,\tfrac12)$: $H=-\tfrac12\log_2\tfrac12-\tfrac12\log_2\tfrac12=1$
+bit. For the uniform distribution on four outcomes,
+$H=-4\cdot\tfrac14\log_2\tfrac14=\log_24=2$ bits. The rule is
+$H\le\log_2n$ with equality at the uniform distribution
+(Theorem~\ref{thm:22-max}), so a uniform distribution on $n$ outcomes has
+entropy $\log_2n$ bits.
+\end{solution}
+
+\begin{solution}{ex:22.2}
+By Theorem~\ref{thm:22-spectral} the entropy is
+$-\lambda\log_2\lambda-(1-\lambda)\log_2(1-\lambda)$, which is the function
+plotted in Figure~\ref{fig:22-binary} with $p=\lambda$. Theorem~\ref{thm:22-max}
+with $n=2$ bounds it by $\log_22=1$ bit, with equality exactly at the uniform
+distribution, that is at $\lambda=\tfrac12$.
+\end{solution}
+
+\begin{solution}{ex:22.3}
+If $\rho$ is pure then $\rho=\ketbra{\psi}{\psi}$ has eigenvalues $1$ and zeros,
+so every term $-\lambda\log_2\lambda$ vanishes and $S=0$. Conversely, if $S=0$
+then every term vanishes, so each eigenvalue is $0$ or $1$; the eigenvalues sum
+to one, so exactly one is $1$ and the rest are $0$, which means $\rho$ is the
+projection onto a ray.
+\end{solution}
+
+\begin{solution}{ex:22.4}
+$S(\id/2)=\log_22=1$ bit: two equal eigenvalues $\tfrac12$. $S(\id/4)=\log_24=2$
+bits: four equal eigenvalues $\tfrac14$. The difference is the dimension,
+because the entropy of a maximally mixed state is $\log_2d$
+(Theorem~\ref{thm:22-props}).
+\end{solution}
+
+\begin{solution}{ex:22.5}
+$\rho_{AB}$ is a rank-one projection, so $S(AB)=0$. Each reduction is
+$\tfrac12\id$ by the computation of Chapter~\ref{ch:16}, so $S(A)=S(B)=1$ bit.
+Then $I(A:B)=1+1-0=2$ bits and $S(A|B)=S(AB)-S(B)=0-1=-1$ bit.
+\end{solution}
+
+\begin{solution}{ex:22.6}
+Take $\rho=\ketbra{0}{0}$ and $\sigma=\ketbra{+}{+}$, which do not commute, so
+take instead $\rho=\ketbra{0}{0}$ and $\sigma=\ketbra{1}{1}$ with $t=\tfrac12$.
+Both sides of the inequality are equal here, so this pair is no use for a
+strict case; take $\rho=\ketbra{0}{0}$ and
+$\sigma=\tfrac12\id$, again commuting. Then
+$\tfrac12\rho+\tfrac12\sigma=\operatorname{diag}(\tfrac34,\tfrac14)$ with entropy
+$0.811$ bits, while $\tfrac12S(\rho)+\tfrac12S(\sigma)=0+\tfrac12=0.5$ bits.
+The inequality is strict, by $0.311$ bits.
+\end{solution}

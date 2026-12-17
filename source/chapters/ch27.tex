@@ -1,0 +1,242 @@
+\chapter{Contextuality: The Kochen--Specker Theorem}
+\label{ch:27}
+\chapterlead{A hidden variable of the kind Chapter 26 considered is asked to give every observable a value before it is measured. This chapter shows that in dimension three and above this cannot be done while the value of an observable is independent of the observables measured with it.}
+
+\section{Values of projections}
+
+Chapter~\ref{ch:15} asked which functions on the projections of a Hilbert space add over orthogonal alternatives, and found that in dimension three and above only the trace rule does. The question here is a different one about the same functions, with probabilities replaced by values. Suppose a hidden variable decides, before a measurement, whether the outcome marked by a projection occurs. The answer is $0$ or $1$. It belongs to the projection and not to a procedure, so it does not depend on what else is measured at the same time. And it adds on alternatives that exclude one another.
+
+\begin{definition}[Valuation]
+\label{def:27-valuation}
+A \emph{valuation} on the projections of a Hilbert space $\Hil$ is a function $v$ from the projections to $\{0,1\}$ such that $v(\id)=1$ and $v(P+Q)=v(P)+v(Q)$ whenever $P$ and $Q$ are orthogonal projections.
+\end{definition}
+
+Two consequences are used throughout. Since $0$ is orthogonal to $0$ and $0+0=0$, the second condition gives $v(0)=2v(0)$, so $v(0)=0$. Since $P$ and $\id-P$ are orthogonal and sum to $\id$, the first condition gives
+\[
+  v(P)+v(\id-P)=1,
+\]
+so $v(\id-P)=1-v(P)$. And if $P\le Q$ then $Q-P$ is a projection orthogonal to $P$ with $P+(Q-P)=Q$, so $v(Q-P)=v(Q)-v(P)$. The two conditions are the two things one asks of valuation on projections\idx{valuation on projections}: the value is attached to the projection and not to the context in which it is measured, and the values of exclusive alternatives add. A function with these properties is a noncontextual value assignment\idx{noncontextual value assignment}, and the question of this chapter is whether one exists.
+
+The sum rule has content for orthogonal projections only. For projections that are not orthogonal, $P+Q$ is not a projection, so no projection is named by the alternative marked by $P$ or by $Q$, and the condition says nothing about it. This is the restriction Chapter~\ref{ch:15} imposed on a measure, for the same reason: exclusive alternatives are the only ones whose probabilities add.
+
+\section{Dimension two}
+
+In dimension two the question has been answered already, and the answer is the counterexample of Chapter~\ref{ch:15}. The measure $f$ on the projections of $\C^2$ constructed in Theorem~\ref{thm:15-dim-two} takes only the values $0$ and $1$, and a measure on the projections with values in $\{0,1\}$ is exactly a valuation: $f(\id)=1$ by definition of a measure, $f(P+Q)=f(P)+f(Q)$ for orthogonal $P,Q$ likewise, and $f(P)\in\{0,1\}$. So a qubit admits a valuation, and in fact very many of them; the rule of that theorem, which selects one ray from each orthogonal pair, is one. The object it selects is not a density operator, and need not be: a valuation is a clause about a hidden variable, not about a state.
+
+\section{The theorem of Kochen and Specker}
+
+\begin{theorem}[Kochen and Specker]
+\label{thm:27-ks}
+If $\dim\Hil\ge3$ there is no valuation on the projections of $\Hil$.
+\end{theorem}
+
+The theorem is the result of Kochen and Specker \sref{The Problem of Hidden Variables in Quantum Mechanics}{Kochen \& Specker, 1967}. Their proof exhibits a configuration of 117 projections in a three-dimensional space. The projections fall into families of mutually orthogonal ones that sum to the identity of a plane; a valuation gives the value $1$ to exactly one member of each family, and the relations between the families are then followed until some projection is forced to take both values. The number 117 is the size of that argument and not the minimum: smaller configurations have been exhibited since. The proof given here is the contradiction found by Mermin and Peres for a system of dimension four \sref{Simple unified form for the major no-hidden-variables theorems}{Mermin, 1990} \sref{Incompatible results of quantum measurements}{Peres, 1990}. It needs nine observables and a parity count rather than 117 projections and a bookkeeping of orthogonality relations, and it is the same theorem with fewer vectors.
+
+\section{The Mermin--Peres square}
+
+Let $X=\sigma_x$, $Y=\sigma_y$ and $Z=\sigma_z$ be the Pauli operators on $\C^2$ (Chapter~\ref{ch:10}), each of which squares to $\id$, and write products on $\C^2\otimes\C^2$ as tensor products. The nine observables of Table~\ref{tab:27-square} are placed in a three-by-three array. A row or a column is a set of three observables that may be measured together; such a set is called a context\idx{context}. The array is the Mermin--Peres square\idx{Mermin--Peres square}.
+
+\begin{table}[htbp]
+\centering
+\caption{The nine observables of the Mermin--Peres square as a $3\times3$ array. The last column gives the product of each row and the last row the product of each column; the six contexts therefore multiply to $+\id$ five times and to $-\id$ once.}
+\label{tab:27-square}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & context 1 & context 2 & context 3 & product \\
+\midrule
+row 1 & $X\otimes\id$ & $\id\otimes X$ & $X\otimes X$ & $+\id$ \\
+row 2 & $\id\otimes Y$ & $Y\otimes\id$ & $Y\otimes Y$ & $+\id$ \\
+row 3 & $X\otimes Y$ & $Y\otimes X$ & $Z\otimes Z$ & $+\id$ \\
+\midrule
+product & $+\id$ & $+\id$ & $-\id$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each entry of the array is self-adjoint and has spectrum in $\{+1,-1\}$, because it is a tensor product of Pauli operators and $\id$, and each of those squares to $\id$. The following computation is the whole of the arithmetic on which the theorem rests.
+
+\begin{lemma}[The rows and columns of the square]
+\label{lem:27-products}
+Any two entries of a row commute, any two entries of a column commute, and the products of the three entries of the six contexts are
+\[
+  \text{rows: } +\id,\ +\id,\ +\id;\qquad \text{columns: } +\id,\ +\id,\ -\id.
+\]
+\end{lemma}
+\begin{proof}
+Use $XY=\ii Z$, $YX=-\ii Z$ and $(A\otimes B)(C\otimes D)=AC\otimes BD$. In row one, row two, column one and column two the two entries agree on one factor or one of them is the identity on that factor, so the entries commute in each factor separately and therefore as operators on the product. In row three the three pairwise products are
+\[
+  (X\otimes Y)(Y\otimes X)=(XY)\otimes(YX)=(\ii Z)\otimes(-\ii Z)=Z\otimes Z,
+\]
+\[
+  (X\otimes Y)(Z\otimes Z)=(XZ)\otimes(YZ)=(-\ii Y)\otimes(\ii X)=Y\otimes X,
+\]
+\[
+  (Y\otimes X)(Z\otimes Z)=(YZ)\otimes(XZ)=(\ii X)\otimes(-\ii Y)=X\otimes Y,
+\]
+and reversing the order of the two factors gives the same three operators; so the three entries of row three commute. The same computation in column three gives the pairwise products $-Z\otimes Z$, $-Y\otimes Y$ and $-X\otimes X$, again in either order, so the entries of column three commute.
+
+The context products now follow. Row one gives $(X\otimes\id)(\id\otimes X)(X\otimes X)=X^2\otimes X^2=\id$, and row two gives $\id$ in the same way. Row three gives $Z\otimes Z$ multiplied by $Z\otimes Z$, which is $\id$. Column one gives $(X\otimes\id)(\id\otimes Y)(X\otimes Y)=X^2\otimes Y^2=\id$, and column two gives $\id$. Column three gives $(X\otimes X)(Y\otimes Y)=(XY)\otimes(XY)=(\ii Z)\otimes(\ii Z)=-Z\otimes Z$, and $(-Z\otimes Z)(Z\otimes Z)=-\id$.
+\end{proof}
+
+The nine observables are to receive values. The natural form of a value assignment for them is multiplicative on a context, and the next lemma says that this is what a valuation gives.
+
+\begin{lemma}[Values of observables with spectrum $\{+1,-1\}$]
+\label{lem:27-multiplicative}
+Let $v$ be a valuation, and let $A$ and $B$ be commuting self-adjoint operators whose spectra lie in $\{+1,-1\}$. Let $P_A$ be the projection onto the eigenspace of $A$ at $+1$ and put $v(A)=2v(P_A)-1$. Then $v(AB)=v(A)v(B)$.
+\end{lemma}
+\begin{proof}
+The operators $A$ and $B$ commute, so they have a joint orthonormal eigenbasis and the four joint projections
+\[
+  P_{++}=P_AP_B,\qquad P_{+-}=P_A(\id-P_B),
+\]
+\[
+  P_{-+}=(\id-P_A)P_B,\qquad P_{--}=(\id-P_A)(\id-P_B)
+\]
+are pairwise orthogonal and sum to $\id$. Their values under $v$ are in $\{0,1\}$ and add to $v(\id)=1$, so exactly one of them has value $1$ and the other three have value $0$. In each of the four cases the two definitions give the same product:
+\[
+  \begin{array}{lccc}
+  \text{case} & v(A) & v(B) & v(AB)\\
+  \hline
+  P_{++}=1 & +1 & +1 & +1\\
+  P_{+-}=1 & +1 & -1 & -1\\
+  P_{-+}=1 & -1 & +1 & -1\\
+  P_{--}=1 & -1 & -1 & +1
+  \end{array}
+\]
+In each row the third column equals the product of the first two. Here $v(AB)$ is read from $2v(P_{AB})-1$, where $P_{AB}=P_{++}+P_{--}$ is the projection onto the $+1$ eigenspace of $AB$, and $v(P_A)=v(P_{++})+v(P_{+-})$, $v(P_B)=v(P_{++})+v(P_{-+})$ by additivity on orthogonal projections.
+\end{proof}
+
+\begin{theorem}[The square]
+\label{thm:27-square}
+There is no valuation on the projections of $\C^2\otimes\C^2$.
+\end{theorem}
+\begin{proof}
+Suppose $v$ is a valuation. By Lemma~\ref{lem:27-multiplicative} each of the nine observables has a value $v(O)\in\{+1,-1\}$, and by the same lemma the product of the three values in a context is the value of the product of the three observables. By Lemma~\ref{lem:27-products} the product of a context is $+\id$ in five contexts, and $v(+\id)=1$; in the third column the product is $-\id$, and $v(-\id)=2v(P_{-\id})-1=2v(0)-1=-1$, since the $+1$ eigenspace of $-\id$ is the zero subspace. Multiplying the six context products, the right side is
+\[
+  (+1)^5(-1)=-1.
+\]
+The left side is a product over the six contexts in which each of the nine observables appears exactly twice, once in its row and once in its column, so it is
+\[
+  \prod_{c}\ \prod_{O\in c} v(O)=\prod_{i=1}^{9}v(O_i)^2=+1,
+\]
+because $v(O_i)^2=1$ for every $i$. A product of six numbers equal to $+1$ and equal to $-1$ is a contradiction.
+\end{proof}
+
+\section{What the argument costs}
+
+The hypothesis that the proof uses is a single one: that a hidden variable assigns to each of the nine observables a value which is the same in the row and in the column that contain it. Every step after that hypothesis is arithmetic on numbers in $\{+1,-1\}$. So the theorem excludes a class of theories: those in which the observables of a four-dimensional system receive context-independent values. Any hidden-variable account of quantum theory must therefore be contextual\idx{contextual}: the value it gives to an observable is a function of the whole context in which the observable is measured, and not of the observable alone. Chapter~\ref{ch:30} sets out where each account of the theory pays this.
+
+The argument differs from that of Chapter~\ref{ch:26} in what it does not use. There are no two separated parties and no pair of systems whose settings are chosen independently, so there is no locality assumption and no measurement independence. There are no probabilities and no frequencies, so nothing is averaged and nothing is estimated. There is no state: the derivation never mentions a preparation, and the same nine observables give the same contradiction whatever the system is prepared in. The word for this is state-independent contextuality\idx{state-independent contextuality}, and the contrast with Hardy's state-dependent argument of Chapter~\ref{ch:28} is exact.
+
+One caution about dimensions. The square acts on $\C^2\otimes\C^2$, and that is a system of dimension four; the 1967 theorem is about a single three-level system. Contextuality does not require two particles. The two qubits of the square are one system with four orthogonal alternatives, and what the theorem denies is an assignment of values to the nine observables of that one system.
+
+\section{Noncontextuality in general}
+
+The hypothesis of the theorem was written in the language of projections. Spekkens gave a definition of noncontextuality for preparations, transformations and measurements which makes no reference to projections and does not assume that a measurement is sharp \sref{Contextuality for preparations, transformations, and unsharp measurements}{Spekkens, 2005}.
+
+\begin{definition}[Operational equivalence]
+\label{def:27-operational}
+Two preparation procedures are \emph{operationally equivalent} when they give the same probability for every outcome of every measurement. Two measurement procedures are operationally equivalent when they give the same probability for every outcome on every preparation.
+\end{definition}
+
+A model of such procedures assigns to each preparation a probability distribution over a set of ontic states and to each measurement, given an ontic state, a probability for each outcome. The model is \idx{noncontextuality} noncontextual when operationally equivalent procedures are represented by the same object of the model: equivalent preparations by the same distribution, and equivalent measurements by the same family of outcome probabilities. That is the criterion, and it is a criterion about the model and not about the statistics, since any model that reproduces the statistics agrees on the probabilities of equivalent procedures by definition.
+
+The 1967 theorem is the sharp case of this definition. A measurement of a projection $P$ on its own and a measurement of $P$ together with a projection $Q$ that commutes with it are operationally equivalent, so a noncontextual model must give the same response function to both; and a sharp measurement determines its projections, so the operational equivalence classes of sharp measurements are singletons. Noncontextuality for sharp measurements is therefore exactly the requirement that the value of a projection not depend on the context in which it is measured, which is the hypothesis of Theorem~\ref{thm:27-square}.
+
+\section{Sharp and unsharp observables}
+
+The theorem is about projections, that is, about sharp observables. Chapter~\ref{ch:12} allowed effects $E$ with $0\le E\le\id$ and POVMs, and for an unsharp observable the assumption that fails is sharpness. This is not a small qualification. Two unsharp observables can be jointly measurable where their sharp counterparts are not, and the sum rule that carries the contradiction has no counterpart for effects: the orthogonality of the alternatives is what makes $P+Q$ a projection and makes the values add, and a family of effects that is jointly measurable has no such relation among its members. An unsharp observable is a number in $[0,1]$ assigned to an outcome, not a value in $\{0,1\}$, and a hidden-variable account of unsharp observables assigns a number in $[0,1]$ in each context. A Kochen--Specker argument for effects therefore does not exist in the same form.
+
+\section{Five rays in three dimensions}
+
+The square gives a contradiction with no numbers in it. A second test of the same obstruction works in a three-dimensional space, in the form of an inequality, and its value depends on the state. Klyachko and colleagues described a configuration of five rays \sref{Simple Test for Hidden Variables in Spin-1 Systems}{Klyachko et al., 2008}.
+
+\begin{definition}[The five-ray configuration]
+\label{def:27-pentagon}
+Let $\theta$ satisfy $\cos^2\theta=1/\sqrt5$, and for $j=0,1,2,3,4$ let
+\[
+  v_j=\bigl(\sin\theta\cos(2\pi j/5),\ \sin\theta\sin(2\pi j/5),\ \cos\theta\bigr)\in\R^3\subset\C^3 .
+\]
+Then $\norm{v_j}=1$ and $v_j\cdot v_{j+2}=0$ for every $j$, the indices taken modulo $5$.
+\end{definition}
+\begin{proof}
+The norm is $\sin^2\theta+\cos^2\theta=1$. Since the two vectors differ in their azimuthal angle by $4\pi/5$,
+\[
+  v_j\cdot v_{j+2}=\sin^2\theta\cos(4\pi/5)+\cos^2\theta .
+\]
+Now $\cos(4\pi/5)=-(1+\sqrt5)/4$ and $\sin^2\theta=1-1/\sqrt5=(\sqrt5-1)/\sqrt5$, so
+\[
+  v_j\cdot v_{j+2}=-\frac{(1+\sqrt5)(\sqrt5-1)}{4\sqrt5}+\frac{1}{\sqrt5}=-\frac{4}{4\sqrt5}+\frac{1}{\sqrt5}=0.
+\]
+\end{proof}
+
+Each ray is orthogonal to the two rays two steps away from it, and the five pairs $\{v_j,v_{j+2}\}$ are the orthogonal pairs. A valuation on the corresponding projections has to satisfy $w_j+w_{j+2}\le1$ for each $j$, where $w_j=v(P_j)$.
+
+\begin{theorem}[The five-ray bound]
+\label{thm:27-pentagon}
+Let $v$ be a valuation on the projections of $\C^3$, and put $w_j=v(P_j)$ with $P_j=\ketbra{v_j}{v_j}$ for $j=0,\dots,4$. Then $\sum_{j}w_j\le2$.
+\end{theorem}
+\begin{proof}
+For each $j$ the projections $P_j$ and $P_{j+2}$ are orthogonal, so $P_j+P_{j+2}$ is a projection and $w_j+w_{j+2}=v(P_j+P_{j+2})$. Moreover $P_j+P_{j+2}$ is orthogonal to $\id-P_j-P_{j+2}$, so their values add to $v(\id)=1$ and both are non-negative; hence $w_j+w_{j+2}\le1$. Summing over the five values of $j$, each $w_j$ appears twice:
+\[
+  2\sum_{j=0}^4 w_j\le5 .
+\]
+The left side is even, so $\sum_j w_j\le5/2$, and since each $w_j$ is an integer, $\sum_j w_j\le2$.
+\end{proof}
+
+The quantum sum for a state is the expectation of $\sum_j P_j$. Take the state along the axis of the pentagon, $\ket{\psi}=\ket{100}$; then $\braket{v_j}{\psi}=\cos\theta$ for every $j$, so
+\[
+  \sum_{j=0}^4\braket{\psi}{P_j\psi}=\sum_{j=0}^4\cos^2\theta=\frac{5}{\sqrt5}=\sqrt5>2 .
+\]
+So the state violates the bound of Theorem~\ref{thm:27-pentagon}, and the gap is a fixed number rather than an exact zero. The five probabilities used in the sum are estimated from the five compatible pairs, since $P_j$ commutes with $P_{j+2}$; a measurement of the pair gives both marginals.
+
+The five-ray configuration is tested by estimating the five probabilities from the compatible pairs; experiments on single three-level systems report a sum above the noncontextual bound. The trapped-ion experiment of Kirchmair and colleagues \sref{State-independent experimental test of quantum contextuality}{Kirchmair et al., 2009} tests the square rather than the five rays: two qubits are encoded in four internal states of a single ion, the six contexts of Table~\ref{tab:27-square} are measured on that ion, and a violation of the noncontextual bound is reported. Because the square's contradiction refers to no state, that test is state-independent: the same nine observables give the same contradiction for every preparation. The five-ray inequality is the state-dependent form of the same obstruction.
+
+\section{The lattice of projections}
+
+Birkhoff and von Neumann observed that the projections of a Hilbert space form a lattice with a complementation, and proposed it as a propositional calculus \sref{The Logic of Quantum Mechanics}{Birkhoff \& von Neumann, 1936}: a projection stands for a proposition, the order for implication, and meet and join for conjunction and disjunction.
+
+\begin{definition}[The lattice of projections]
+\label{def:27-lattice}
+For projections $P,Q$ on $\Hil$ write $P\le Q$ when $PQ=P$. Let $P\wedge Q$ be the projection onto $\operatorname{ran}P\cap\operatorname{ran}Q$, let $P\vee Q$ be the projection onto the closed span of $\operatorname{ran}P\cup\operatorname{ran}Q$, and put $P^\perp=\id-P$.
+\end{definition}
+
+\begin{lemma}[Meet, join and orthomodularity]
+\label{lem:27-orthomodular}
+The operations of Definition~\ref{def:27-lattice} are the greatest lower bound and the least upper bound in the order, and if $P\le Q$ then $Q=P\vee(Q\wedge P^\perp)$.
+\end{lemma}
+\begin{proof}
+If $PQ=P$ then $Qv=QPv=Pv=v$ for every $v$ fixed by $P$, so $\operatorname{ran}P\subseteq\operatorname{ran}Q$; the converse gives $QP=P$ and, taking adjoints, $PQ=P$. Hence $P\wedge Q$, whose range is contained in both ranges, is a lower bound, and every projection $R\le P$ with $R\le Q$ has range in the intersection, so $R\le P\wedge Q$. Dually, any projection $R$ with $P\le R$ and $Q\le R$ has a closed range containing both, hence containing their closed span, so $P\vee Q\le R$.
+
+If $P\le Q$ then $PQ=QP=P$, so $(Q-P)^2=Q-P$ and $Q-P$ is a projection. It satisfies $(Q-P)P=QP-P=0$, and $(Q-P)v=0$ exactly when $Qv=Pv$, that is when $v\in\operatorname{ran}Q\cap\operatorname{ran}P^\perp$. So $Q-P$ is the projection onto $\operatorname{ran}Q\cap\operatorname{ran}P^\perp$, which is $Q\wedge P^\perp$, and since $P$ is orthogonal to $Q-P$ their sum is the join.
+\end{proof}
+
+\begin{theorem}[The lattice in dimension two is not distributive]
+\label{thm:27-nondistributive}
+Let $P,Q,R$ be the rank-one projections onto three distinct rays of $\C^2$. Then
+\[
+  P\wedge(Q\vee R)=P\neq0=(P\wedge Q)\vee(P\wedge R).
+\]
+\end{theorem}
+\begin{proof}
+Two distinct lines of $\C^2$ span $\C^2$, so $Q\vee R=\id$ and $P\wedge\id=P$ by Lemma~\ref{lem:27-orthomodular}. The line of $P$ is different from the lines of $Q$ and $R$, so the three intersections are $\{0\}$ and $P\wedge Q=0$, $P\wedge R=0$; the join of two zeros is zero. Since $P\neq0$ the two sides differ.
+\end{proof}
+
+The five projections $0,P,Q,R,\id$ form the smallest non-distributive lattice with a complement: three atoms, each pair of which has meet $0$ and join $\id$. So the lattice of projections is not a Boolean algebra, and the calculus Birkhoff and von Neumann proposed is not classical logic. That failure of distributivity is not yet the Kochen--Specker theorem; the theorem is about valuations, which are maps from the lattice to $\{0,1\}$ that preserve $0$, $1$, complements and joins of orthogonal pairs. The contradiction of Theorem~\ref{thm:27-square} uses the orthogonality relations, not distributivity.
+
+\begin{warning}
+The mistake is to read the theorem as saying that the observables of a quantum system have no values. It says that no single assignment of values to all of them at once can be independent of the context. In each context the three observables of the square commute, are measured together, and have a joint distribution over the eight sign patterns; a measurement of that context has an outcome. What fails is the assumption that the value of an entry is the same in its row and in its column. \idx{contextuality}
+\end{warning}
+
+\begin{takeaway}
+Contextuality is the failure of a noncontextual value assignment: no function from the projections to $\{0,1\}$ that adds over orthogonal projections exists in dimension three and above, and in dimension two such functions exist and are plentiful. The nine observables of the Mermin--Peres square give the contradiction in a four-dimensional system by a parity count: five contexts multiply to $+\id$, the sixth to $-\id$, and each entry appears in exactly two of them. The argument uses one system, no statistics and no state. Every hidden-variable account of the theory must therefore be contextual.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:27.1} Verify that the entries of each row and each column of Table~\ref{tab:27-square} commute, both from the Pauli relations and by multiplying the $4\times4$ matrices.
+\item\label{ex:27.2} Compute the product of the three entries in each of the six contexts of the square, expressing each product as $\pm\id$.
+\item\label{ex:27.3} Suppose each of the nine observables has a value $v(O)\in\{+1,-1\}$ and the product of the values in each context equals the value of the context product. Show that the six context products multiply to $\bigl(\prod_iv(O_i)\bigr)^2$, and deduce that no consistent assignment exists.
+\item\label{ex:27.4} Using the $4\times4$ matrices of the nine observables in the basis $\ket{00},\ket{01},\ket{10},\ket{11}$, compute the product of row three and the product of column three.
+\item\label{ex:27.5} Show that the projections of $\C^2$ do not form a distributive lattice: find three of them with $P\wedge(Q\vee R)\neq(P\wedge Q)\vee(P\wedge R)$ and justify each side.
+\item\label{ex:27.6} Show that $\C^2$ admits a valuation: construct a function $v$ on the projections of $\C^2$ with $v(\id)=1$ and $v(P+Q)=v(P)+v(Q)$ for orthogonal $P,Q$.
+\end{exercises}

@@ -1,0 +1,48 @@
+\begin{solution}{ex:08.1}
+The adjoint is the conjugate transpose: conjugate each entry and transpose,
+\[
+  A^{*}=\begin{pmatrix}1&0\\-2\ii&1+\ii\end{pmatrix}.
+\]
+It differs from $A$, so $A$ is not self-adjoint. For unitarity the columns must be orthonormal; $Ae_1=(1,0)$ has norm $1$, while $Ae_2=(2\ii,1-\ii)$ has norm squared $4+2=6$, so $\norm{Ae_2}\ne\norm{e_2}$ and $A$ is neither an isometry nor unitary. Directly,
+\[
+  A^{*}A=\begin{pmatrix}1&2\ii\\-2\ii&6\end{pmatrix}\ne\id .
+\]
+\end{solution}
+
+\begin{solution}{ex:08.2}
+Linearity is clear. For $\psi\in\ell^2$, $\norm{D\psi}^2=\sum_n\abs{a_n}^2\abs{\psi_n}^2\le(\sup_n\abs{a_n})^2\sum_n\abs{\psi_n}^2=(\sup_n\abs{a_n})^2\norm{\psi}^2$, so $D$ is bounded with $\norm{D}\le\sup_n\abs{a_n}$. On the other hand $De_k=a_ke_k$, so $\norm{De_k}=\abs{a_k}\le\norm{D}$ for every $k$, and taking the least upper bound gives $\sup_n\abs{a_n}\le\norm{D}$. Hence $\norm{D}=\sup_n\abs{a_n}$. In particular $D$ is self-adjoint when the $a_n$ are real, and its spectrum is the closure of the set of values $\{a_n\}$.
+\end{solution}
+
+\begin{solution}{ex:08.3}
+Since $Ae_n=n^{-1}e_n$, applying $A$ twice gives $A^2e_n=n^{-2}e_n$: $A^2$ is diagonal with entries $n^{-2}$. Likewise $(\id+A)e_n=(1+\tfrac1n)e_n$, so $(\id+A)^{-1}e_n=\tfrac{n}{n+1}e_n$ and the inverse is diagonal with entries $n/(n+1)$. For the functional calculus, the projection $E_A(\Delta)$ keeps the basis vectors whose eigenvalue lies in $\Delta$: here $n^{-1}\le\tfrac12$ exactly for $n\ge2$, so
+\[
+  E_A([0,\tfrac12])\psi=\sum_{n\ge2}\braket{e_n}{\psi}e_n
+  =\psi-\braket{e_1}{\psi}e_1 .
+\]
+\end{solution}
+
+\begin{solution}{ex:08.4}
+Self-adjointness: by Theorem~\ref{thm:08-adjproperties}, $(A^{*}A)^{*}=A^{*}A^{**}=A^{*}A$. Positivity: for every $\psi$,
+\[
+  \braket{\psi}{A^{*}A\psi}=\braket{A\psi}{A\psi}=\norm{A\psi}^2\ge0 .
+\]
+For the norm, $A^{*}A$ is self-adjoint, and the first step of the proof of Theorem~\ref{thm:08-spectralradius} gives
+\[
+  \norm{A^{*}A}=\sup_{\norm{\psi}=1}\abs{\braket{\psi}{A^{*}A\psi}}
+  =\sup_{\norm{\psi}=1}\norm{A\psi}^2=\norm{A}^2 .
+\]
+\end{solution}
+
+\begin{solution}{ex:08.5}
+Multiplication by $x$ is self-adjoint with $\norm{M_x}=1$ and spectrum $[0,1]$, as in Theorem~\ref{thm:08-multx}. For $M_{x^2}$ the same three steps apply with $x^2$ in place of $x$: the essential range of $x^2$ on $[0,1]$ is $[0,1]$, and $\norm{M_{x^2}}=1=\sup_{\lambda\in[0,1]}\abs{\lambda}$. An eigenvalue $\lambda$ would require $(x^2-\lambda)f=0$ almost everywhere for a non-zero $f\in L^2$, which forces $f=0$ almost everywhere because the set where $x^2=\lambda$ has measure zero. So neither operator has an eigenvector.
+\end{solution}
+
+\begin{solution}{ex:08.6}
+For $\phi,\psi$ in the domain of $T$, integration by parts gives
+\[
+  \braket{\phi}{T\psi}=-\ii\int_0^1\bar\phi\,\psi'
+  =-\ii\bigl[\bar\phi\psi\bigr]_0^1+\ii\int_0^1\bar\phi'\psi
+  =\braket{T\phi}{\psi},
+\]
+since $\psi(0)=\psi(1)=0$. So $T$ is symmetric. To see it is not self-adjoint, let $g$ be any absolutely continuous function with $g'\in L^2$ and no boundary condition; then for $\psi$ in the domain of $T$ the same calculation gives $\braket{g}{T\psi}=-\ii\int_0^1\bar g'\psi=\braket{Tg}{\psi}$, which is bounded in the $L^2$ norm by $\norm{g'}\norm{\psi}$. So $g$ lies in the domain of the adjoint, with $T^{*}g=-\ii g'$, and the domain of $T^{*}$ is strictly larger than that of $T$.
+\end{solution}

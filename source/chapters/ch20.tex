@@ -1,0 +1,228 @@
+\chapter{The Measurement Problem}
+\label{ch:20}
+\chapterlead{An interaction between an object and an apparatus can be written down and solved, and it does not by itself say which of the alternatives in the solution occurred. This chapter states the difficulty exactly, proves what the mathematics does and does not imply, and lists what an answer would have to supply.}
+
+\idx{measurement problem}\idx{preferred basis}
+
+\section{Three claims}
+
+Chapter~\ref{ch:18} modelled a measurement as an interaction. The object begins in a state, the apparatus in a ready state, the pair evolves by a unitary operator, and the outcome is read from the apparatus. The model gives the correlation and the probabilities. This chapter asks what it does not give.
+
+Three claims are used together whenever the theory is applied. Write them as (U), (O) and (C).
+
+\begin{definition}[The three claims]
+\label{def:20-claims}
+(U) Between measurements the state of an isolated system evolves by a unitary operator $U(t)=\ee^{-\ii tH/\hbar}$, as in Chapter~\ref{ch:13}.
+(O) A measurement has a single outcome: at the end of one run the apparatus has one pointer value, and the description after the measurement records which.
+(C) The state is a complete description of the system: two preparations that assign the same state are indistinguishable by every measurement.
+\end{definition}
+
+Each claim is used in an earlier chapter. (U) is the third postulate and the time evolution of Chapter~\ref{ch:13}. (O) is what makes a probability a frequency and an apparatus a device. (C) is the content of Chapter~\ref{ch:14}, where a preparation produces a density operator and nothing else, and of Chapter~\ref{ch:15}, where the state is what the statistics determine. The three are separated here because the chapter treats them as three assumptions and not as one.
+
+(U), (O) and (C) cannot all be maintained for a measurement on a superposition. The argument has three steps, and each of them is proved in this chapter. Under (U) the composite of object and apparatus after the interaction is a pure superposition of the correlated alternatives. That state is not a mixture, and in it no pointer value is certain. Hence, if (C) holds, the description of the composite contains no definite record, and (O) fails.
+
+\section{The composite state after an interaction}
+
+The model is the one of Chapter~\ref{ch:18}. The object has an orthonormal basis $\{\ket{n}\}$ and its state is $\ket{\psi}=\sum_nc_n\ket{n}$ with $\sum_n\abs{c_n}^2=1$. The apparatus has orthonormal pointer states $\ket{M_n}$, the first of which, $\ket{M_0}$, serves as the ready state. The interaction is a unitary $U$ on $\Hil\otimes\mathcal{K}$ with
+\[
+  U(\ket{n}\ket{M_0})=\ket{n}\ket{M_n}
+\]
+for every $n$. Starting from $\ket{\psi}\ket{M_0}$ and using linearity, the state of the pair after the interaction is
+\[
+  \ket{\Psi}=U(\ket{\psi}\ket{M_0})=\sum_nc_n\ket{n}\ket{M_n}.
+\]
+
+\begin{theorem}[The superposition is not a mixture]
+\label{thm:20-superposition}
+Let $\ket{\Psi}=\sum_nc_n\ket{n}\ket{M_n}$ with the vectors $\ket{n}\ket{M_n}$ orthonormal. If $c_n\ne0$ and $c_m\ne0$ for some $n\ne m$, then
+\[
+  \ketbra{\Psi}{\Psi}\ne\sum_k\abs{c_k}^2\ketbra{k}{k}\otimes\ketbra{M_k}{M_k}.
+\]
+\end{theorem}
+\begin{proof}
+The matrix of $\ketbra{\Psi}{\Psi}$ between $\ket{n}\ket{M_n}$ and $\ket{m}\ket{M_m}$ is
+\[
+  \braket{nM_n}{\Psi}\braket{\Psi}{mM_m}=c_n\bar c_m,
+\]
+because $\braket{nM_n}{\Psi}=c_n$ by orthonormality. The mixture has matrix $\abs{c_n}^2\delta_{nm}$ in the same place, which is $0$ for $n\ne m$. With $c_n$ and $c_m$ both non-zero the two operators differ.
+\end{proof}
+
+The difference is in the off-diagonal matrix elements between the alternatives $\ket{n}\ket{M_n}$ and $\ket{m}\ket{M_m}$. These are the coherence of the composite. A mixture of the pointer alternatives has none, and Theorem~\ref{thm:20-superposition} says that the composite produced by the interaction is not that mixture. The coherences are not visible in any measurement of the object alone or of the apparatus alone, which is the subject of the next theorem; they are visible if the pair is measured jointly in a basis of superpositions, which is Exercise~\ref{ex:20.6}.
+
+\section{The two reductions}
+
+\begin{theorem}[Both reductions are the pointer mixture]
+\label{thm:20-reduction}
+Let $\ket{\Psi}$ be as in Theorem~\ref{thm:20-superposition} and let $\rho_1$ and $\rho_2$ be its reductions to $\Hil$ and $\mathcal{K}$. Then
+\[
+  \rho_1=\sum_n\abs{c_n}^2\ketbra{n}{n},\qquad
+  \rho_2=\sum_n\abs{c_n}^2\ketbra{M_n}{M_n}.
+\]
+\end{theorem}
+\begin{proof}
+By the defining property of the partial trace (Chapter~\ref{ch:16}), $\rho_1$ is the operator with $\Tr(\rho_1A)=\Tr(\ketbra{\Psi}{\Psi}(A\otimes\id))$ for every operator $A$ on $\Hil$. The right side is
+\[
+  \braket{\Psi}{(A\otimes\id)\Psi}=\sum_{n,m}\bar c_nc_m\braket{n}{Am}\braket{M_n}{M_m}=\sum_n\abs{c_n}^2\braket{n}{An},
+\]
+since $\braket{M_n}{M_m}=\delta_{nm}$, and $\sum_n\abs{c_n}^2\braket{n}{An}=\Tr(\rho_1A)$. The two operators agree. The computation for $\rho_2$ is the same with the factors exchanged.
+\end{proof}
+
+So the statistics of the object alone are those of the diagonal mixture $\sum_n\abs{c_n}^2\ketbra{n}{n}$, and the statistics of the apparatus alone are those of the pointer mixture with weights $\abs{c_n}^2$. In this precise sense the theory looks classical from the inside of either subsystem: each is described by a probability distribution over the alternatives, out of which any single measurement returns one value with the corresponding frequency. It is not classical as a whole. The composite is a pure state, and its off-diagonal elements in the pointer basis are the terms that a joint measurement can see.
+
+The mixture of pointers is also where the weight $\abs{c_n}^2$ is interpreted statistically: repeated measurements on the object alone, or on the apparatus alone, give the relative frequencies $\abs{c_n}^2$. What the mixture does not say is that one of the alternatives was the case before the measurement was made on that subsystem.
+
+\begin{lemma}[No pointer value is certain]
+\label{lem:20-nocertain}
+In the state $\rho_2$ of Theorem~\ref{thm:20-reduction}, with at least two non-zero coefficients $c_n$, no rank-one projection $P$ of $\mathcal{K}$ satisfies $\Tr(\rho_2P)=1$.
+\end{lemma}
+\begin{proof}
+Suppose $\Tr(\rho_2P)=1$ for a projection $P$. Expanding,
+\[
+  1=\sum_n\abs{c_n}^2\braket{M_n}{PM_n}\leq\sum_n\abs{c_n}^2=1,
+\]
+so each term with $c_n\ne0$ is an equality: $\braket{M_n}{PM_n}=1$, which for a projection means $P\ket{M_n}=\ket{M_n}$. Two distinct orthonormal vectors are then both eigenvectors of $P$ with eigenvalue one, which a rank-one projection cannot have. So no pointer value is certain.
+\end{proof}
+
+The lemma is the formal content of the phrase that the apparatus has no definite pointer value. In a mixture $\sum_n\abs{c_n}^2\ketbra{M_n}{M_n}$ with two non-zero weights, every individual pointer state has probability strictly between zero and one.
+
+\section{The two processes}
+
+von Neumann separates two ways in which a state can change. The second is the solution of the equation of motion: the state of an isolated system is carried by the unitary group of Chapter~\ref{ch:13}. The first is the change that a measurement makes: the state is replaced by the projection of the state onto the eigenspace of the outcome, normalised, which is the Lüders rule of Chapter~\ref{ch:19} in the case of a projection. The theory supplies an equation for the second process and a rule for the first. It supplies no equation for the first.
+
+The question that Section 7 raises is the relation between the two. The interaction of object and apparatus is a process of the second kind; it produces the superposition of Theorem~\ref{thm:20-superposition}. The change to one alternative is a process of the first kind; it is not produced by that interaction, and Theorem~\ref{thm:20-nounitary} below shows that no unitary on the object reproduces it. The two processes therefore stand as two principles, and the question is whether the second is the first applied to a larger system or something else.
+
+It is worth being exact about what the 1932 text does not do. It does not derive the change of the first kind from the evolution of the second kind. The assumption appears as an assumption, beside the unitary evolution, and the discussion of the measuring process sets the interaction and the rule next to one another without reducing one to the other. The chapter takes that as the historical and mathematical situation to be explained, not as a result to be cited.
+
+\begin{theorem}[The projection is not a unitary change]
+\label{thm:20-nounitary}
+Let $\ket{\psi}=\sum_nc_n\ket{n}$ with at least two non-zero coefficients. Then there is no unitary $V$ on $\Hil$ with
+\[
+  V\ketbra{\psi}{\psi}V^{*}=\sum_n\abs{c_n}^2\ketbra{n}{n}.
+\]
+\end{theorem}
+\begin{proof}
+The left side is the pure state $\ketbra{V\psi}{V\psi}$, whose square is itself and whose trace of the square is $1$. For $\rho=\sum_n\abs{c_n}^2\ketbra{n}{n}$ one has
+\[
+  \Tr\rho^2=\sum_n\abs{c_n}^4<\Bigl(\sum_n\abs{c_n}^2\Bigr)^2=1,
+\]
+because the difference is $\sum_{n<m}2\abs{c_n}^2\abs{c_m}^2$, which is positive when two coefficients are non-zero. A state with $\Tr\rho^2<1$ is not pure (Chapter~\ref{ch:14}). So the right side is not pure, while the left side is, and the two cannot be equal.
+\end{proof}
+
+What the theorem excludes is one form of the reduction: the change cannot be obtained by a unitary acting on the object alone. It leaves open a unitary acting on the object together with an ancilla, which is the mechanism of Chapter~\ref{ch:19}, and that mechanism produces a correlation and not the selection of an alternative.
+
+\section{The preferred basis}
+
+The decomposition of $\ket{\Psi}$ into the alternatives $\ket{n}\ket{M_n}$ is the one selected by the interaction. The vector by itself does not select it. For two qubits with $c_0=c_1=1/\sqrt2$,
+\[
+  \ket{\Phi^+}=\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})=\tfrac{1}{\sqrt2}(\ket{+}{+}+\ket{-}{-}),
+\]
+since $\ket{0}=(\ket{+}+\ket{-})/\sqrt2$ and $\ket{1}=(\ket{+}-\ket{-})/\sqrt2$ give $\ket{00}+\ket{11}=(\ket{+}+\ket{-})(\ket{+}+\ket{-})/2+(\ket{+}-\ket{-})(\ket{+}-\ket{-})/2=\ket{+}{+}+\ket{-}{-}$. The same vector is a sum of the alternatives $\ket{00}$ and $\ket{11}$ with equal weights, and a sum of the alternatives $\ket{+}{+}$ and $\ket{-}{-}$ with equal weights. Theorem~\ref{thm:20-superposition} applies to both readings with the same vector. So the vector does not say which pairs of correlated states are the alternatives; a basis is a choice, or is fixed by something else.
+
+The interaction of Chapter~\ref{ch:18} fixes a basis for the object, because it couples to the observable and correlates its eigenvectors. It fixes nothing of the kind for the apparatus. The pointer states are where the correlation was placed, but a further measurement on the apparatus is a measurement in some basis of its own space, and the outcome of that measurement is another measurement, with a second apparatus and the same question. That is the regress of Chapter~\ref{ch:18}, and the preferred-basis question is its other face: with unitary dynamics the apparatus ends in a superposition of pointer states, and nothing in the dynamics alone says in which basis the state of the apparatus is to be read as a mixture. Chapter~\ref{ch:21} treats the selection of a basis by interaction with an environment, and what that selection does and does not give.
+
+\section{The single outcome}
+
+What a measurement adds to the interaction is that one of the alternatives obtains. Under (U) the state is a sum and no term is marked; under (O) one term is. Under (C) there is nothing but the state to do the marking, and the sum does not do it. That is the argument of Section 1, and it is a statement about what the formalism contains.
+
+The formalism contains no symbol for the sentence that the outcome was $n$. It contains the probability $p_n$ and the conditional state $\rho_n$, and both are statements about the collection of runs in which $n$ was recorded: they quantify over runs. Neither names $n$ as the realised one in a single run. An account of single outcomes must therefore do one of three things: add a term to the dynamics that breaks the symmetry between the alternatives, as Chapter~\ref{ch:30} describes; restrict what the state describes so that the alternatives are not all present, which is the route of Chapter~\ref{ch:26}; or change what the probabilities are probabilities of, which is the route of Chapters~\ref{ch:29} and \ref{ch:30}. The next two sections are the two standard examples of the difficulty in its sharpest form.
+
+\idx{cat, Schr\"odinger's}
+\section{The cat}
+\label{sec:20-cat}
+
+Schrödinger's argument of 1935 \sref{Die gegenwärtige Situation in der Quantenmechanik}{Schrödinger, 1935} applies the superposition principle to an animal. The model is the interaction of Chapter~\ref{ch:18} again. The object is an atom with two orthogonal states, $\ket{u}$ for not decayed and $\ket{d}$ for decayed, and the apparatus is a cat with two orthogonal states $\ket{\text{alive}}$ and $\ket{\text{dead}}$. The interaction $U$ has
+\[
+  U(\ket{u}\ket{\text{alive}})=\ket{u}\ket{\text{alive}},\qquad
+  U(\ket{d}\ket{\text{alive}})=\ket{d}\ket{\text{dead}}.
+\]
+On the pair $\ket{\text{alive}}$, the atom is prepared in $(\ket{u}+\ket{d})/\sqrt2$, so after the interaction the state is
+\[
+  \ket{\Psi_C}=\tfrac{1}{\sqrt2}\bigl(\ket{u}\ket{\text{alive}}+\ket{d}\ket{\text{dead}}\bigr).
+\]
+By Theorem~\ref{thm:20-reduction} the reduced state of the cat is
+\[
+  \rho_C=\tfrac12\bigl(\ketbra{\text{alive}}{\text{alive}}+\ketbra{\text{dead}}{\text{dead}}\bigr),
+\]
+a mixture with equal weights.
+
+The state $\ket{\Psi_C}$ is a solution of the equation of motion, by (U). That is the whole of the argument: the formalism does not forbid a superposition of two macroscopic states, and with the correlation written above the solution of the equation for the pair is that superposition. The conclusion is not a contradiction inside the mathematics, since no two theorems conflict; it is that the formalism has a solution which, read as a description of one cat, says that the cat is not in either of two states. A reason to reject that description has to be added: either the evolution is not unitary in this regime, or superpositions of such states are not admissible descriptions, or the state is not a description of one cat. Schrödinger's argument is a thought experiment about the superposition principle, and the animal is a rhetorical device; it is not an experiment on an animal, and it does not claim that a cat can be prepared in this state.
+
+\idx{Wigner's friend}
+\section{Wigner's friend}
+
+The laboratory of a friend is itself a quantum system with a memory, so the argument applies to it. Let $S$ be a qubit and $F$ a memory qubit with orthonormal states $\ket{0}$ and $\ket{1}$, prepared in $\ket{\psi}_S\ket{0}_F$ with $\ket{\psi}=\ket+$. The friend measures $S$ in the basis $\{\ket{0},\ket{1}\}$; the interaction is the unitary with
+\[
+  U(\ket{x}\ket{0})=\ket{x}\ket{x}\quad(x=0,1).
+\]
+By linearity the state of the pair afterwards is $\ket{\Psi_F}=(\ket{00}+\ket{11})/\sqrt2$.
+
+\begin{proposition}[Two descriptions of one state]
+\label{prop:20-friend}
+Let $\ket{\Psi_F}=(\ket{00}+\ket{11})/\sqrt2$. Then the reduced state of the memory is $\tfrac12\id$, and a measurement of the memory in the basis $\{\ket{+},\ket{-}\}$ returns each outcome with probability $\tfrac12$, leaving $S$ in $\ket{+}$ or $\ket{-}$ respectively.
+\end{proposition}
+\begin{proof}
+The memory is the second factor, so $\rho_F=\tfrac12(\ketbra{0}{0}+\ketbra{1}{1})=\tfrac12\id$ by Theorem~\ref{thm:20-reduction}. The effect $\id\otimes\ketbra{\pm}{\pm}$ gives probability
+\[
+  \norm{(\id\otimes\ketbra{\pm}{\pm})\ket{\Psi_F}}^2
+  =\tfrac12\bigl(\abs{\braket{\pm}{0}}^2+\abs{\braket{\pm}{1}}^2\bigr)=\tfrac12,
+\]
+and the conditional state is
+\[
+  \tfrac{1}{\sqrt{\frac12}}(\id\otimes\ketbra{\pm}{\pm})\ket{\Psi_F}
+  =\tfrac{1}{\sqrt2}\ket{\pm}\ket{\pm},
+\]
+by the same expansion. So the two outcomes have equal probability and the system is left in $\ket{\pm}$ or $\ket{-}$.
+\end{proof}
+
+The two descriptions are now explicit. From outside the laboratory the pair is in the state $\ket{\Psi_F}$: no basis of the memory is preferred, the memory has no definite value, and a measurement of it in the superposition basis finds $\ket{\pm}$ or $\ket{-}$ with equal probability and leaves the system in the same superposition. From inside the laboratory the memory holds a definite value and the system is correspondingly $\ket{0}$ or $\ket{1}$. Both are descriptions of the state $(\ket{00}+\ket{11})/\sqrt2$, and they disagree about whether a record is a fact. Under (C) a record is a fact only if the state contains it, and this state does not; under (O) the record is a fact; and under (U) the description of the pair from outside is the superposition above. The tension is left standing here: no further calculation removes it, and what an account of it must supply is the subject of the next section.
+
+\section{What would count as a solution}
+
+A solution has to do two things at once: reproduce the probabilities of Chapter~\ref{ch:11} and, for a single run, say what occurred. Definition~\ref{def:20-claims} gives three places to change something, and each place has a name.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.2cm}XX@{}}
+\toprule
+claim & what giving it up requires & where treated \\[2pt]
+\midrule
+(U) & a term in the dynamics that is not unitary and picks out one alternative in a superposition & collapse theories, Chapter~\ref{ch:30} \\[3pt]
+(O) & no alternative is realised; each is a relative state for the systems that record it & relative-state reading, Chapter~\ref{ch:29} \\[3pt]
+(C) & further variables supplement the state, and the probabilities are averages over them & hidden-variable constraints, Chapter~\ref{ch:26} \\
+\bottomrule
+\end{tabularx}
+\caption{The three claims of Definition~\ref{def:20-claims} and what giving each up requires. The table is a map of the later chapters, not a recommendation: the three rows are three consistent programmes, and the book does not choose among them.}
+\label{tab:20-routes}
+\end{table}
+
+The relative-state reading is the one that drops (O) outright, and it does so without adding anything: the state $\ket{\Psi}$ of Theorem~\ref{thm:20-superposition} is taken as the complete description, the alternatives are read as relative to the systems that record them, and no alternative is the realised one \sref{Relative State Formulation of Quantum Mechanics}{Everett, 1957}. The reading is consistent with (U) and (C) exactly because it gives up (O).
+
+A fourth route changes none of the three and adds a rule instead: a rule that selects the basis in which the alternatives are to be read, together with an account of the outcome. Chapter~\ref{ch:21} treats the selection of a basis by interaction with an environment and is explicit about what that selection supplies and what it leaves; a basis in which a subsystem's state is a mixture of alternatives is still a mixture. The reinterpretation of probability, which Chapters~\ref{ch:29} and \ref{ch:30} describe, changes what the weights $\abs{c_n}^2$ are probabilities of, and is a separate move from any of the three.
+
+\section{What the argument does not do}
+
+The argument of this chapter is not a proof that quantum mechanics is inconsistent. The three claims are assumptions, each is stated separately in the theorem that uses it, and the failure is of the three together. Dropping or changing one of them leaves a theory with the same predictions for the frequencies, as the later chapters show.
+
+It is not a complaint that the theory has no predictions. Every probability computed since Chapter~\ref{ch:11} stands. The point is narrower: the theory's description after an interaction is a superposition, the description of a subsystem is a mixture, and the three claims say both that the superposition is the whole description and that a single outcome is recorded. What is missing is a term in the formalism that would record it, and an interpretation is what would supply such a term, or would explain why none is needed. The postulates of the theory mention neither an observer nor a conscious agent; a measurement in the formalism is an interaction of a system with another system, as in Chapter~\ref{ch:18}.
+
+\begin{history}
+Section 7, The Measuring Process (pages 222--237), ends with the question rather than the answer. The unitary interaction of object and apparatus produces the superposition of correlated states; the state of the object afterwards is read from the mixture that corresponds to the probabilities of the outcome. The theory has no term for which element of the superposition is realised, and the rule that supplies an outcome is stated as an assumption about measurement, beside the equation of motion. Von Neumann states the assumption; he does not derive it.
+\end{history}
+
+\begin{warning}
+Two dismissals are wrong. The first can be checked against Theorems~\ref{thm:20-superposition} and \ref{thm:20-reduction}: after the interaction the apparatus alone is described by a mixture and the composite by a pure superposition, as a matter of calculation, and the question is what the pure state says occurred. That is a question about the formalism's claims, not a preference. The second confuses two things: removing the interference between the pointer alternatives of a subsystem, the subject of Chapter~\ref{ch:21}, leaves a mixture of those alternatives, and a mixture is not an account of one alternative having occurred.
+\end{warning}
+
+\begin{takeaway}
+Under unitary evolution the composite of object and apparatus is a pure superposition of correlated alternatives, not a mixture of them; its two reductions are the pointer mixtures, so each subsystem alone has the statistics of a definite outcome and the pair does not. No pointer value is certain in the reduced state, so a single outcome recorded in the state contradicts (U) together with (C). The mathematics has no term for which alternative occurred; an account must add a term to the dynamics, restrict what the state describes, or reinterpret the probabilities, and Chapters 21, 26, 29 and 30 take up those routes.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:20.1} Take $c_0=\tfrac35$ and $c_1=\tfrac45$ in $\ket{\Psi}=c_0\ket{00}+c_1\ket{11}$. Write the matrix of $\ketbra{\Psi}{\Psi}$ in the basis $\ket{00},\ket{01},\ket{10},\ket{11}$, name its two non-zero off-diagonal entries, and write the matrix of the mixture $\sum_n\abs{c_n}^2\ketbra{nM_n}{nM_n}$ in the same basis.
+\item\label{ex:20.2} Prove for general $c_n$ that the two reductions of $\ket{\Psi}=\sum_nc_n\ket{n}\ket{M_n}$ are the mixtures of Theorem~\ref{thm:20-reduction}. For the coefficients of Exercise~\ref{ex:20.1}, compute $\Tr\rho^2$ for the composite and for a reduction.
+\item\label{ex:20.3} For the cat state $\ket{\Psi_C}$ of Section~\ref{sec:20-cat}, compute the reduced state of the cat and of the atom, and the entropy of each (Chapter~\ref{ch:22}). Show that a measurement of the cat in the basis $\{\ket{\text{alive}},\ket{\text{dead}}\}$ returns each answer with probability one half and leaves the atom in the matching eigenstate. Show finally that a joint measurement in the basis $\{(|u,\text{alive}\rangle+|d,\text{dead}\rangle)/\sqrt2, (|u,\text{alive}\rangle-|d,\text{dead}\rangle)/\sqrt2\}$ returns the first outcome with certainty, which is the coherence that the reduced state does not show.
+\item\label{ex:20.4} In the two-qubit model of Proposition~\ref{prop:20-friend}, take the system in $\ket+$ and the memory in $\ket+$, with the same controlled-NOT. Compute the state after the interaction, the reduced state of the memory, and say why this is not a model of a measurement.
+\item\label{ex:20.5} Suppose a rule assigns to each unit vector of $\C^2$ one of the two vectors $\ket0$, $\ket1$, fixes $\ket0$ and $\ket1$, and sends a superposition to one of its terms. Show that the rule cannot be linear, and that on $\psi=(\sqrt3/2)\ket0+(1/2)\ket1$ it gives the outcome $0$ with certainty where Chapter~\ref{ch:11} gives the probability $\tfrac34$; show also that written in the basis $\{\ket{+},\ket{-}\}$ the same vector has coefficients whose squares are $(2+\sqrt3)/4$ and $(2-\sqrt3)/4$.
+\item\label{ex:20.6} For $\ket{\Psi}=c_0\ket{00}+c_1\ket{11}$ and $\ket{\pm}=(\ket0\pm\ket1)/\sqrt2$, compute the probability of the effect $\id\otimes\ketbra{\pm}{\pm}$ and the conditional state of the pair. Show that the conditional state of the object is $c_0\ket0+c_1\ket1$ up to a sign, and that the probability does not depend on the coefficients.
+\end{exercises}

@@ -1,0 +1,245 @@
+\chapter{Density Operators}
+\label{ch:14}
+\chapterlead{Some preparations issue one of several pure states on each run, chosen at random. This chapter constructs the object that such a preparation produces, proves its properties, and shows that the object and not the list of states is what the statistics determine.}
+
+\section{The preparation problem}
+
+A preparation in Chapter~\ref{ch:09} is a procedure that issues a state. Not every procedure issues one state. An oven emits particles whose direction varies from run to run; a shutter opens on one of two slits at random; a source set by a coin toss between two positions gives, on the runs with the first setting, one state, and on the runs with the second, another. In each case the preparation issues one of a list of pure states, with frequencies fixed by the procedure and no record of which. No single vector describes the output.
+
+Two objects must be kept apart. An ensemble\idx{ensemble} is the list itself: weights $p_i\ge0$ with $\sum_ip_i=1$, and a unit vector $\ket{\psi_i}$ for each index. The list is a statement about the procedure. What a single run produces is one of the states, chosen with probability $p_i$, and a measurement on that run sees the distribution of that state. Since the choice is not recorded, the distribution of an outcome over many runs is the weighted average of the distributions the pure states give.
+
+The mixed state is not the superposition of Chapter~\ref{ch:09}. A shutter that passes a state which is $\ket0$ on half the runs and $\ket1$ on the other half produces the ensemble with weights $\tfrac12,\tfrac12$, not the normalised sum $\tfrac{1}{\sqrt2}(\ket0+\ket1)$, which has a fixed relative phase and produces interference. The two are separated by a measurement that reads the phase: the superposition $\ket+$ gives the outcome $+1$ for $\sigma_x$ with probability one, while the mixture $\tfrac12\ketbra{0}{0}+\tfrac12\ketbra{1}{1}$ gives it with probability $\tfrac12$. In the basis $\ket0,\ket1$ the off-diagonal entries of $\rho$ are zero for the mixture and $\tfrac12$ for the superposition. A mixture carries no relative phase between its components; that is what distinguishes it from a superposition, and it follows from the rule that the probabilities of the components are averaged and the amplitudes are not.
+
+\section{The density operator}
+
+\begin{definition}[Density operator]
+\label{def:14-density}
+Let $\{p_i\}$ and $\{\ket{\psi_i}\}$ be an ensemble with $p_i\ge0$ and $\sum_ip_i=1$. Its density operator\idx{density operator} is
+\[
+  \rho=\sum_i p_i\ketbra{\psi_i}{\psi_i}.
+\]
+The ensemble is finite, which is all this chapter needs; a general density operator is the norm limit of such sums (Chapter~\ref{ch:08}).
+\end{definition}
+
+A state that is not pure is called mixed. The pure state $\ket{\psi}$ of Chapter~\ref{ch:09} is the ensemble with the single entry $p_1=1$, and its density operator is $\ketbra{\psi}{\psi}$. When a statement holds for both kinds this chapter writes state for the density operator and pure state for the vector.
+
+The definition uses a finite sum. For an infinite-dimensional space the sum is over a countable family, or the operator is defined directly as a positive trace-class operator of trace one in the sense of Chapter~\ref{ch:08}. The theorems below are proved for the finite sum and extend to the general case by the same arguments with the spectral theorem in its general form; nothing in the chapter depends on the difference, and finite sums may be kept throughout.
+
+\begin{theorem}[Every ensemble builds a state]
+\label{thm:14-properties}
+The operator $\rho$ of Definition~\ref{def:14-density} is self-adjoint, positive in the sense that $\braket{\phi}{\rho\phi}\ge0$ for every $\phi\in\Hil$, and $\Tr\rho=1$.
+\end{theorem}
+
+\begin{proof}
+For self-adjointness, $(\ketbra{\psi_i}{\psi_i})^{*}=\ketbra{\psi_i}{\psi_i}$ by the definition of the adjoint in Chapter~\ref{ch:08}, and a real linear combination of self-adjoint operators is self-adjoint. For positivity, with the inner product linear in the second argument,
+\[
+  \braket{\phi}{\rho\phi}=\sum_i p_i\braket{\phi}{\psi_i}\braket{\psi_i}{\phi} =\sum_i p_i\abs{\braket{\psi_i}{\phi}}^2\ge0,
+\]
+because $p_i\ge0$. For the trace, $\Tr\ketbra{\psi_i}{\psi_i}=\braket{\psi_i}{\psi_i}=1$ (Chapter~\ref{ch:08}) and the trace is linear, so $\Tr\rho=\sum_ip_i=1$.
+\end{proof}
+
+\begin{theorem}[Pure exactly when a projection]
+\label{thm:14-pure}
+Let $\rho$ be a density operator. Then $\rho^2=\rho$ if and only if $\rho=\ketbra{\psi}{\psi}$ for some unit vector $\psi$. Such a $\psi$ is determined by $\rho$ up to a phase.
+\end{theorem}
+
+\begin{proof}
+If $\rho=\ketbra{\psi}{\psi}$ then $\rho^2=\ketbra{\psi}{\psi}\ketbra{\psi}{\psi}=\braket{\psi}{\psi}\ketbra{\psi}{\psi}=\rho$. Conversely, $\rho$ is self-adjoint and positive, so the spectral theorem of Chapter~\ref{ch:08} gives an orthonormal family of eigenvectors $\ket{\phi_j}$ with non-negative eigenvalues, $\rho=\sum_j\lambda_j\ketbra{\phi_j}{\phi_j}$ with $\sum_j\lambda_j=\Tr\rho=1$. The hypothesis gives $\lambda_j^2=\lambda_j$ for every $j$, so each $\lambda_j$ is $0$ or $1$; the sum being one, exactly one is $1$, say $\lambda_1$, and $\rho=\ketbra{\phi_1}{\phi_1}$. Two unit vectors with the same rank-one operator span the same one-dimensional subspace and differ by a phase (Chapter~\ref{ch:09}).
+\end{proof}
+
+Positivity is where the weights enter as probabilities. If weights were allowed to be negative, $\rho$ would still be self-adjoint with trace one and $\Tr(\rho E_A(\Delta))$ would still be additive, but the number could be negative or exceed one; the condition $p_i\ge0$ is exactly what excludes that. In finite dimension the converse also holds: a self-adjoint operator with trace one and non-negative eigenvalues is the sum of its weighted eigenprojections, which is of the form of Definition~\ref{def:14-density}. The two theorems are the reason $\rho$ can be called the state.
+
+\section{Expectations and the Born rule in trace form}
+
+What a mixture predicts is fixed by the rule of Chapter~\ref{ch:11} and the weights: in a run that produces $\ket{\psi_i}$, the probability of an outcome in a set $\Delta$ is $\braket{\psi_i}{E_A(\Delta)\psi_i}$, and the run produces $\ket{\psi_i}$ with frequency $p_i$. The next theorem says that the average is a trace and depends on the list only through $\rho$.
+
+\begin{theorem}[Expectation as a trace]
+\label{thm:14-expectation}
+Let $\rho$ be the density operator of an ensemble and let $A$ be a bounded observable. Then
+\[
+  \sum_i p_i\braket{\psi_i}{A\psi_i}=\Tr(\rho A)=\Tr(A\rho),
+\]
+and for a set $\Delta$ of real numbers,
+\[
+  \sum_i p_i\braket{\psi_i}{E_A(\Delta)\psi_i}=\Tr\bigl(\rho E_A(\Delta)\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+By linearity of the trace, $\Tr(\rho A)=\sum_i p_i\Tr(\ketbra{\psi_i}{\psi_i}A)$, and $\Tr(\ketbra{\psi}{\psi}A)=\braket{\psi}{A\psi}$ (Chapter~\ref{ch:08}). The spectral projection $E_A(\Delta)$ is bounded and self-adjoint, so applying the first identity to it and using the rule $p(\Delta)=\braket{\psi}{E_A(\Delta)\psi}$ of Chapter~\ref{ch:11} gives the second display. The cyclic property $\Tr(\rho A)=\Tr(A\rho)$ holds for a trace-class operator and a bounded one (Chapter~\ref{ch:08}).
+\end{proof}
+
+In the notation of a single state the two displays read
+\[
+  \langle A\rangle=\Tr(\rho A),\qquad p(\Delta)=\Tr\bigl(\rho E_A(\Delta)\bigr),
+\]
+and for a pure state $\rho=\ketbra{\psi}{\psi}$ the first reduces to $\langle A\rangle=\braket{\psi}{A\psi}$. The trace form is von Neumann's \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}, and it is the form in which the statistical rule is used from here on.
+
+\section{The ensemble is not the state}
+
+Two different lists can give the same $\rho$. On one qubit the two pairs below do. The qubit conventions are those of Chapter~\ref{ch:10}: $\ket{\pm}=\tfrac{1}{\sqrt2}(\ket0\pm\ket1)$ and $\sigma_x,\sigma_y,\sigma_z$ are the Pauli operators.
+
+\begin{theorem}[Two ensembles, one state]
+\label{thm:14-ensembles}
+Let
+\[
+  \rho_1=\tfrac12\ketbra{0}{0}+\tfrac12\ketbra{1}{1},\qquad
+  \rho_2=\tfrac12\ketbra{+}{+}+\tfrac12\ketbra{-}{-}.
+\]
+Then $\rho_1=\rho_2=\tfrac12\id$. Consequently $\Tr(\rho_1A)=\Tr(\rho_2A)$ for every bounded observable $A$, and $\Tr(\rho_1E_A(\Delta))=\Tr(\rho_2E_A(\Delta))$ for every set $\Delta$.
+\end{theorem}
+
+\begin{proof}
+The pair $\{\ket0,\ket1\}$ is an orthonormal basis of $\C^2$, so $\ketbra{0}{0}+\ketbra{1}{1}=\id$ (Chapter~\ref{ch:07}). The pair $\{\ket+,\ket-\}$ is also orthonormal: $\braket{+}{-}=\tfrac12(1-1)=0$ and both vectors are unit (Chapter~\ref{ch:09}). Hence $\ketbra{+}{+}+\ketbra{-}{-}=\id$ as well, and each $\rho$ is $\tfrac12\id$. Then $\Tr(\rho_jA)=\tfrac12\Tr A$ for both $j$, and the second statement follows from the trace form of the rule (Theorem~\ref{thm:14-expectation}).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lXc@{}}
+\toprule
+Ensemble & $\rho$ & $\Tr\rho^2$; $\langle\sigma_z\rangle$; $\langle\sigma_x\rangle$ \\
+\midrule
+$\ket0,\ket1$; weights $\tfrac12,\tfrac12$ & $\tfrac12\id$ & $\tfrac12$; $0$; $0$ \\[3pt]
+$\ket+,\ket-$; weights $\tfrac12,\tfrac12$ & $\tfrac12\id$ & $\tfrac12$; $0$; $0$ \\[3pt]
+$\ket0,\ket+$; weights $\tfrac12,\tfrac12$ & $\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$ & $\tfrac34$; $\tfrac12$; $\tfrac12$ \\
+\bottomrule
+\end{tabularx}
+\caption{Three ensembles of a qubit. The first two have different lists of states and the same density operator, which is the content of Theorem~\ref{thm:14-ensembles}. The third has the same weights and a different density operator, so the weights alone do not determine the state. The entries of the last column are computed from $\rho$ by the trace form of the expectation (Theorem~\ref{thm:14-expectation})}
+\label{tab:14-ensembles}
+\end{table}
+
+The third row is computed in the open: $\rho=\tfrac12\ketbra{0}{0}+\tfrac12\ketbra{+}{+}=\tfrac12\begin{pmatrix}1&0\\0&0\end{pmatrix}+\tfrac14\begin{pmatrix}1&1\\1&1\end{pmatrix}=\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$, of trace one, and its last-column entries follow from $\Tr(\rho\sigma_j)$.
+
+The state $\tfrac12\id$ is also the uniform mixture over every orthonormal basis of $\C^2$, not only the two written in the theorem: for a unit vector $u$ with orthogonal complement $u^{\perp}$ one has $\ketbra{u}{u}+\ketbra{u^{\perp}}{u^{\perp}}=\id$, so the pair $\{u,u^{\perp}\}$ with weights $\tfrac12,\tfrac12$ gives the same operator. The list in a mixture can therefore be varied continuously while the density operator stays at the centre of the ball, which is the strongest form of the statement that the list is not the state.
+
+The last column of the table can be read as probabilities. For the third row, with $\rho=\tfrac14\begin{pmatrix}3&1\\1&1\end{pmatrix}$, the probability of $+1$ for $\sigma_z$ is $\Tr\bigl(\rho\tfrac12(\id+\sigma_z)\bigr)=\tfrac12(1+\tfrac12)=\tfrac34$, and the probability of $+1$ for $\sigma_x$ is the same, while the first two rows give $\tfrac12$ for both. The three expectations of Chapter~\ref{ch:11} are thus the coordinates of the state in the ball.
+
+The theorem is the central result of the chapter. The list of states and weights is not the state; the density operator is what all preparations with the same statistics have in common, in the sense in which the ray of Chapter~\ref{ch:09} was what all preparations of a pure state had in common. Two ensembles with the same $\rho$ cannot be told apart by any measurement, since every probability is $\Tr(\rho E_A(\Delta))$ and the right side depends on $\rho$ alone. One may still describe the preparation as having produced one of the states, unknown; that description carries more than the statistics of the system contain, and the warning box shows where it fails.
+
+\begin{proposition}[The statistics determine the density operator]
+\label{prop:14-determine}
+Let $\rho$ and $\sigma$ be density operators on a finite-dimensional Hilbert space. If $\Tr(\rho A)=\Tr(\sigma A)$ for every bounded operator $A$, then $\rho=\sigma$.
+\end{proposition}
+
+\begin{proof}
+For vectors $\phi,\psi$ the rank-one operator $A=\ketbra{\phi}{\psi}$ is bounded, and in an orthonormal basis $\{e_n\}$
+\[
+  \Tr(\rho\ketbra{\phi}{\psi})=\sum_n\braket{e_n}{\rho\phi}\braket{\psi}{e_n}=\braket{\psi}{\rho\phi}.
+\]
+The hypothesis gives $\braket{\psi}{\rho\phi}=\braket{\psi}{\sigma\phi}$ for all $\phi,\psi$. Taking $\psi=(\rho-\sigma)\phi$ gives $\braket{(\rho-\sigma)\phi}{(\rho-\sigma)\phi}=0$, so $(\rho-\sigma)\phi=0$ for every $\phi$, and $\rho=\sigma$.
+\end{proof}
+
+The proposition is the precise sense of the phrase that the density operator is the state: it is the operator, not the list, that the collection of all expectations determines.
+
+\section{The Bloch vector}
+
+On $\C^2$ a density operator has three real parameters beyond the trace.
+
+\begin{theorem}[The qubit ball]
+\label{thm:14-bloch}
+Every density operator on $\C^2$ has the form
+\[
+  \rho=\tfrac12\bigl(\id+r_1\sigma_x+r_2\sigma_y+r_3\sigma_z\bigr)
+\]
+for one vector $r=(r_1,r_2,r_3)\in\R^3$, and $r_j=\Tr(\rho\sigma_j)$. The operator is positive if and only if $\abs r\le1$, and pure if and only if $\abs r=1$.
+\end{theorem}
+
+\begin{proof}
+A $2\times2$ Hermitian matrix has four real parameters: two real diagonal entries and one complex off-diagonal entry, which is two real numbers. The matrices $\id,\sigma_x,\sigma_y,\sigma_z$ are Hermitian and linearly independent over $\R$: the trace of $a\id+b\cdot\sigma=0$ gives $2a=0$, and multiplying by $\sigma_j$ and taking the trace gives $2b_j=0$, because $\Tr\sigma_j=0$ and $\Tr(\sigma_j\sigma_k)=2\delta_{jk}$. So they form a basis of the Hermitian matrices. Writing $\rho=a\id+b_1\sigma_x+b_2\sigma_y+b_3\sigma_z$, the condition $\Tr\rho=1$ gives $a=\tfrac12$, and $\Tr(\rho\sigma_j)=2b_j$ sets $r=2b$. Hence $\rho=\tfrac12(\id+r\cdot\sigma)$ with $r_j=\Tr(\rho\sigma_j)$. For positivity, if $r\ne0$ put $n=r/\abs r$. The matrix $n\cdot\sigma$ has trace zero and $(n\cdot\sigma)^2=\id$, so its eigenvalues are $\pm1$ and the eigenvalues of $\rho$ are $\tfrac12(1\pm\abs r)$; for $r=0$ both are $\tfrac12$. A self-adjoint operator is positive exactly when its eigenvalues are non-negative, which is $\abs r\le1$. Finally $\rho^2=\tfrac14\bigl((1+\abs r^2)\id+2r\cdot\sigma\bigr)$, so $\rho^2=\rho$ exactly when $\abs r=1$; Theorem~\ref{thm:14-pure} turns this into the statement about pure states.
+\end{proof}
+
+The vector $r$ is the Bloch vector\idx{Bloch vector} of the state. Chapter~\ref{ch:13} formed the triple of expectations of the three Pauli operators for a pure state; for a density operator the same triple is $r$, since $\Tr(\rho\sigma_j)=\braket{\psi}{\sigma_j\psi}$ when $\rho=\ketbra{\psi}{\psi}$. The calculation of Chapter~\ref{ch:13}, in which the triple $(\cos\omega t,\sin\omega t,0)$ turned about the third axis, is therefore a statement about the Bloch vector under $H=\tfrac{\hbar\omega}{2}\sigma_z$: it turns about the $z$-axis with angular frequency $\omega$ and stays on the surface $\abs r=1$.
+
+By the theorem, every $r$ with $\abs r\le1$ gives a density operator and every density operator is of this form. The set of density operators of a qubit is the closed unit ball in $\R^3$. The centre $r=0$ is the maximally mixed state\idx{maximally mixed state} $\tfrac12\id$; the surface is the set of pure states. Six pure states sit at the ends of the three axes:
+\[
+  \ket0:\ (0,0,1),\qquad \ket1:\ (0,0,-1),\qquad \ket{\pm}:\ (\pm1,0,0),
+\]
+\[
+  \ket{\pm\ii}=\tfrac{1}{\sqrt2}(\ket0\pm\ii\ket1):\ (0,\pm1,0).
+\]
+Every other point of the surface is also pure; every point of the interior is mixed. The name maximally mixed is justified by the radius: no state of a qubit has a shorter Bloch vector.
+
+Mixing is linear in the vector: for an ensemble with Bloch vectors $r_i$ and weights $p_i$ one has $r=\sum_ip_ir_i$, because $\Tr(\rho\sigma_j)$ is linear in $\rho$. So the states obtained by mixing are exactly the convex combinations of the points $r_i$, and a point of the ball is a mixture of other points unless it lies on the surface.
+
+\section{Convexity and extreme points}
+
+\begin{theorem}[Convex combinations]
+\label{thm:14-convex}
+Let $\rho_1$ and $\rho_2$ be density operators and $0\le t\le1$. Then $\rho=t\rho_1+(1-t)\rho_2$ is a density operator.
+\end{theorem}
+
+\begin{proof}
+Self-adjointness is linear. For positivity, $\braket{\phi}{\rho\phi}=t\braket{\phi}{\rho_1\phi}+(1-t)\braket{\phi}{\rho_2\phi}\ge0$ by the two hypotheses. For the trace, $\Tr\rho=t\Tr\rho_1+(1-t)\Tr\rho_2=t+(1-t)=1$.
+\end{proof}
+
+The theorem says that the density operators on a space form a convex set. A preparation that first chooses between two procedures by a coin with bias $t$, and then runs the first procedure with probability $t$ and the second with probability $1-t$, has the density operator $t\rho_1+(1-t)\rho_2$. Convex combinations are therefore themselves ensembles, and the set of density operators is closed under the formation of mixtures. Repeating the operation produces every weighted average of pure states, which is why the extreme points of the convex set are the objects to identify.
+
+A point of a convex set is an extreme point if it is not a convex combination with $0<t<1$ of two different points of the set.
+
+\begin{theorem}[The extreme points are the pure states]
+\label{thm:14-extreme}
+A density operator is an extreme point of the set of density operators if and only if it is pure.
+\end{theorem}
+
+\begin{proof}
+Let $P=\ketbra{\psi}{\psi}$ be pure and suppose $P=t\rho_1+(1-t)\rho_2$ with $0<t<1$ and $\rho_1,\rho_2$ density operators. For a density operator $\sigma=\sum_jq_j\ketbra{\phi_j}{\phi_j}$ the number $\braket{\psi}{\sigma\psi}=\sum_jq_j\abs{\braket{\phi_j}{\psi}}^2$ lies in $[0,1]$. Hence
+\[
+  1=\braket{\psi}{P\psi}=t\braket{\psi}{\rho_1\psi}+(1-t)\braket{\psi}{\rho_2\psi}
+\]
+forces both numbers to be $1$. If $\braket{\psi}{\sigma\psi}=1$ then every term with $q_j>0$ has $\abs{\braket{\phi_j}{\psi}}=1$, so each such $\phi_j$ is a phase multiple of $\psi$ and $\sigma=\ketbra{\psi}{\psi}=P$. Thus $\rho_1=\rho_2=P$, and $P$ is extreme.
+
+Conversely let $\rho$ be mixed. By the spectral decomposition $\rho=\sum_j\lambda_j\ketbra{\phi_j}{\phi_j}$ with at least two positive $\lambda_j$; call one of them $\lambda_1=\lambda$. Then
+\[
+  \rho=\lambda\ketbra{\phi_1}{\phi_1}+(1-\lambda)\sigma,\qquad
+  \sigma=\frac{1}{1-\lambda}\sum_{j\ge2}\lambda_j\ketbra{\phi_j}{\phi_j},
+\]
+with $0<\lambda<1$ and $\sigma$ a density operator different from $\ketbra{\phi_1}{\phi_1}$. So $\rho$ is not extreme.
+\end{proof}
+
+\section{Mixed states that are not ignorance}
+
+A density operator can arise in two ways, and the formalism does not distinguish them. The first is the ensemble of the opening section, a procedure that issues a list. The second is a composite system in a pure state one part of which is examined alone.
+
+The reduced state of one qubit of a pair in the pure state $\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$ is $\tfrac12\id$ (Chapter~\ref{ch:16} computes the partial trace). The pair is in one fixed pure state; there is no unknown entry in a list. The mixedness of the single qubit is a statement about the correlations of the pair and not about a choice that was made and not recorded. Every density operator arises in the second way: for $\rho=\sum_j\lambda_j\ketbra{\phi_j}{\phi_j}$ the vector $\sum_j\sqrt{\lambda_j}\ket{\phi_j}\ket{\phi_j}$ on $\Hil\otimes\C^N$ has reduced state $\rho$, which is the purification of $\rho$ constructed in Chapter~\ref{ch:16}. A density operator is therefore not an addition to the pure states of the theory; it is what a pure state of a larger system looks like from one side.
+
+One is tempted to say that a mixed state contains less information than a pure state. The phrase needs a meaning before it can be asserted, and this chapter supplies only one number that comes close: the purity $\Tr\rho^2$, which is $1$ on the surface of the ball and $\tfrac12$ at the centre. For the two ensembles of Theorem~\ref{thm:14-ensembles} the purity is the same and the lists differ; for the Bell pair there is no list at all. The purity is a property of the state and of its statistics, and it does not measure how much a preparation failed to tell.
+
+What is shared by the two sources is the object $\rho$ and its statistics: every prediction is $\Tr(\rho E_A(\Delta))$, and no measurement asks where the $\rho$ came from. The second source is taken up in Chapter~\ref{ch:17}.
+
+\section{Evolution and what this chapter does not treat}
+
+An ensemble evolves under the postulate of Chapter~\ref{ch:13}: each vector $\ket{\psi_i}$ moves to $U(t)\ket{\psi_i}$, so
+\[
+  \rho(t)=\sum_i p_i U(t)\ketbra{\psi_i}{\psi_i}U(t)^{*}=U(t)\rho U(t)^{*}.
+\]
+The purity is preserved, $\Tr(\rho(t)^2)=\Tr(U\rho^2U^{*})=\Tr\rho^2$, and so is every eigenvalue of $\rho$, since conjugation by a unitary leaves the spectrum unchanged. A state that is mixed stays mixed with the same eigenvalues, and only its eigenvectors move.
+
+For a qubit under $H=\tfrac{\hbar\omega}{2}\sigma_z$ the conjugation turns the Bloch vector about the $z$-axis by the angle $\omega t$: if $r=(r_1,r_2,r_3)$ before the evolution, then after it
+\[
+  r_1(t)=r_1\cos\omega t-r_2\sin\omega t,\quad r_2(t)=r_1\sin\omega t+r_2\cos\omega t,\quad r_3(t)=r_3.
+\]
+The radius is unchanged, as it must be since the eigenvalues of $\rho$ are preserved; the state of Chapter~\ref{ch:13}, with $r(t)=(\cos\omega t,\sin\omega t,0)$, is the case $r(0)=(1,0,0)$.
+
+What this chapter does not describe is what happens to the state when a measurement is made. A measurement whose outcome is not known in advance replaces the state by one of several states with the outcome's probabilities; that demands a map from $\rho$ to a family of density operators and not the conjugation above, and it is the subject of Chapter~\ref{ch:19}. This chapter has supplied the object on which such a map is defined.
+
+\begin{history}
+Section 4, The Quantum Statistics (pages 101--157), is where von Neumann writes the expectation of an observable as a trace against an operator. To a preparation he attaches an operator $R$ with $\Tr R=1$ and $R\ge0$, called the statistical operator, and the expectation of an observable $A$ is $\Tr(AR)$. The operator is not required to be a projection onto a one-dimensional subspace, so a mixture of preparations is described by the same kind of object, a sum of weighted projections. The formula $\Tr(AR)$ and the name statistical operator are his; the conditions $\Tr R=1$ and $R\ge0$ are the ones proved here to be inherited from the ensemble.
+\end{history}
+
+\begin{warning}
+One says that a mixed state is a pure state that happens not to be known, and takes every mixed state to arise that way. A pair of qubits in the pure state $\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$ has the reduced state $\tfrac12\id$ on each side while the state of the pair is pure and fixed; there is no pure state of the single qubit that is the unknown truth. The test is the correlation $\langle\sigma_x\otimes\sigma_x\rangle$: the pure pair gives $1$, while the ignorance mixture $\tfrac12\ketbra{00}{00}+\tfrac12\ketbra{11}{11}$, which has the same reduction, gives $0$. Chapter~\ref{ch:17} computes both.
+\end{warning}
+
+\begin{takeaway}
+A statistical mixture is described by a density operator $\rho=\sum_ip_i\ketbra{\psi_i}{\psi_i}$, which is self-adjoint, positive and of trace one, and pure exactly when $\rho^2=\rho$. All statistics are traces: $\langle A\rangle=\Tr(\rho A)$ and $p(\Delta)=\Tr(\rho E_A(\Delta))$. Two different ensembles, $\{\ket0,\ket1\}$ and $\{\ket+,\ket-\}$ with equal weights, give the same $\rho=\tfrac12\id$, so the state is not the list. The density operators of a qubit form the ball $\abs r\le1$, with the pure states on the surface, which are the extreme points of the set. Evolution acts by conjugation, $\rho\mapsto U\rho U^{*}$.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:14.1} Compute the density operator of the 50--50 mixture of $\ket0$ and $\ket+$. Give its Bloch vector and its purity.
+\item\label{ex:14.2} Show that a density operator satisfies $\Tr\rho^2=1$ if and only if it is pure, by diagonalising $\rho$ and using $\sum_j\lambda_j=1$ with $\lambda_j\ge0$.
+\item\label{ex:14.3} For the two ensembles $\{\ket0,\ket1\}$ and $\{\ket+,\ket-\}$ with equal weights, compute $\langle\sigma_x\rangle$, $\langle\sigma_y\rangle$ and $\langle\sigma_z\rangle$ in both and check that every observable agrees. Use the trace form of the expectation.
+\item\label{ex:14.4} For $\rho=\tfrac12\begin{pmatrix}1&\tfrac12\\\tfrac12&1\end{pmatrix}$ compute the Bloch vector and the purity $\Tr\rho^2$, and check that $\Tr\rho^2=\tfrac12(1+\abs r^2)$.
+\item\label{ex:14.5} Show that a convex combination of two density operators is a density operator, and that the weights in a convex combination may be absorbed into a single ensemble.
+\item\label{ex:14.6} Using the Bloch ball, show that a density operator of a qubit with $\abs r<1$ is not extreme, and that the points with $\abs r=1$ are the extreme points.
+\end{exercises}

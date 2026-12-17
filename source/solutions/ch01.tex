@@ -1,0 +1,23 @@
+\begin{solution}{ex:01.1}
+Suppose $A\subseteq B$ and let $x\in A\cup B$. Either $x\in A$, in which case $x\in B$, or $x\in B$. In both cases $x\in B$, so $A\cup B\subseteq B$. Since $B\subseteq A\cup B$ always, $A\cup B=B$. Conversely, if $A\cup B=B$ and $x\in A$, then $x\in A\cup B=B$, so $A\subseteq B$. For the intersection, if $A\subseteq B$ then every $x\in A$ lies in $B$ and hence in $A\cap B$, while $A\cap B\subseteq A$ always, so $A\cap B=A$. If $A\cap B=A$ then $A=A\cap B\subseteq B$.
+\end{solution}
+
+\begin{solution}{ex:01.2}
+Induction on $n$. For $n=0$ the set $A$ is empty and $\mathcal P(A)=\{\emptyset\}$ has $2^{0}=1$ element. For the step, take $a\in A$ and let $A'=A\setminus\{a\}$, a set with $n$ elements. By the induction hypothesis $\mathcal P(A')$ has $2^{n}$ elements. A subset of $A$ either omits $a$, in which case it is a subset of $A'$, or contains $a$, in which case it is $B\cup\{a\}$ for a unique $B\subseteq A'$. The two kinds are disjoint, and each has $2^{n}$ members, so $\mathcal P(A)$ has $2^{n}+2^{n}=2^{n+1}$ elements.
+\end{solution}
+
+\begin{solution}{ex:01.3}
+For each $n$ let $F_n$ be the set of subsets of $\N$ with exactly $n$ elements. The map $(a_1,\dots,a_n)\mapsto\{a_1,\dots,a_n\}$ from $\N^{n}$ onto $F_n$ is surjective, and $\N^{n}$ is countable by Theorem~\ref{thm:01-nxn} and induction on $n$, so each $F_n$ is countable. The set of pairs $(n,E)$ with $E\in F_n$ is countable, being a union of countably many countable rows $\{n\}\times F_n$, and the countable union of countable sets is countable; projecting onto the second coordinate gives the set of finite subsets, which is therefore countable. It is infinite since it contains $\{n\}$ for every $n$.
+\end{solution}
+
+\begin{solution}{ex:01.4}
+Define $f\colon\N\to\Z$ by $f(1)=0$, $f(2k)=k$ and $f(2k+1)=-k$ for $k\ge1$; the list is $0,1,-1,2,-2,\dots$. It is injective: the value at an even index is positive, at an odd index greater than one it is negative, and $f(1)=0$, and within each family the formula is strictly monotone. It is surjective: $0=f(1)$, a positive integer $m$ equals $f(2m)$, and $-m$ equals $f(2m+1)$. Hence $f$ is a bijection, and it is its own inverse up to reindexing.
+\end{solution}
+
+\begin{solution}{ex:01.5}
+Write $a\sim b$ when $3$ divides $a-b$. Reflexive: $a-a=0=3\cdot0$. Symmetric: if $a-b=3k$ then $b-a=3(-k)$. Transitive: if $a-b=3k$ and $b-c=3l$ then $a-c=3(k+l)$. The class of $1$ is $\{1,4\}$, of $2$ is $\{2,5\}$, of $3$ is $\{3,6\}$; these are distinct since a difference of $3$ links only the pairs within them. The partition is $\{\{1,4\},\{2,5\},\{3,6\}\}$. A quick check: each pair inside a block differs by a multiple of $3$, and pairs from different blocks do not.
+\end{solution}
+
+\begin{solution}{ex:01.6}
+Two ordered pairs are equal exactly when their first coordinates agree and their second coordinates agree, which is Theorem~\ref{thm:01-pair}. An object lies in $A\times(B\cup C)$ when it is a pair $(a,x)$ with $a\in A$ and $x\in B$ or $x\in C$; this holds exactly when $(a,x)$ lies in $A\times B$ or in $A\times C$. Hence the two sides have the same members and are equal by extensionality. The same substitution with and in place of or gives $A\times(B\cap C)=(A\times B)\cap(A\times C)$.
+\end{solution}

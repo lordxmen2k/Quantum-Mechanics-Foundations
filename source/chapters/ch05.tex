@@ -1,0 +1,358 @@
+\chapter{Inner Products, Norms and Orthogonality}
+\label{ch:05}
+\chapterlead{A vector space knows how to add and how to scale. It does not know how long a vector is, or when two vectors are at right angles. An inner product supplies both, and this chapter builds the geometry that the later chapters use.}
+
+\section{The inner product}
+
+Chapter~\ref{ch:04} produced vector spaces, and a vector space has no geometry: nothing in its axioms tells one basis of $\C^n$ from another. This chapter adds a product of two vectors that produces a number. The axioms are three, and the only new ingredient is a bar over a complex number, which is what makes the product of a vector with itself real and non-negative.
+
+\begin{definition}[Inner product]
+\label{def:05-inner-product}
+Let $V$ be a complex vector space. An inner product\idx{inner product} on $V$ is a map $\braket{\cdot}{\cdot}$ assigning to each ordered pair $(\phi,\psi)$ a complex number $\braket{\phi}{\psi}$ so that, for all vectors $\phi,\psi,\chi$ and all $\alpha,\beta$ in $\C$,
+\begin{enumerate}
+\item $\braket{\phi}{\alpha\psi+\beta\chi}=\alpha\braket{\phi}{\psi}+\beta\braket{\phi}{\chi}$;
+\item $\braket{\phi}{\psi}=\overline{\braket{\psi}{\phi}}$;
+\item $\braket{\psi}{\psi}\ge 0$, and $\braket{\psi}{\psi}=0$ only when $\psi=0$.
+\end{enumerate}
+\end{definition}
+
+Axioms 1 and 2 together give conjugate-linearity in the first argument:
+\[
+\braket{\alpha\phi}{\psi}=\bar\alpha\braket{\phi}{\psi},\qquad
+\braket{\phi+\chi}{\psi}=\braket{\phi}{\psi}+\braket{\chi}{\psi}.
+\]
+Axiom 2 also makes $\braket{\psi}{\psi}$ equal to its own conjugate, so by axiom 3 that number is a non-negative real. The choice of which argument carries the bar is a convention. The Dirac notation of the book is built on it; with the opposite convention every formula of this chapter is the conjugate of ours with the bar moved to the other factor, and no theorem changes.
+
+Over $\R$ the second axiom is a tautology and the bar is absent: a real inner product is a symmetric bilinear form with $\braket{\psi}{\psi}\ge0$. Over $\C$ the bar is forced by the third axiom. Without it, the sum of squares of the coordinates of $(1,\ii)$ would be $1+\ii^2=0$, so a non-zero vector would have $\braket{\psi}{\psi}=0$. On $\R^n$ and $\C^n$ the standard inner product is the one of Example~\ref{exm:05-inner-products}.
+
+\begin{example}[Two inner products]
+\label{exm:05-inner-products}
+On $\C^n$, $\braket{\phi}{\psi}=\sum_{i=1}^{n}\bar\phi_i\psi_i$. Each axiom is checked term by term; axiom 3 holds because $\sum_i|\psi_i|^2$ is a sum of non-negative reals. On the continuous complex-valued functions on $[0,1]$, $\braket{f}{g}=\int_0^1\overline{f(x)}\,g(x)\,\dd x$. Axiom 3 there uses the fact that a continuous function which is non-negative and has integral zero vanishes.
+\end{example}
+
+\begin{definition}[Norm and distance]
+\label{def:05-norm}
+The \idx{norm} of $\psi$ is $\norm{\psi}=\sqrt{\braket{\psi}{\psi}}$, and the distance between $\phi$ and $\psi$ is $d(\phi,\psi)=\norm{\phi-\psi}$.
+\end{definition}
+
+Scaling is homogeneous of degree one, $\norm{\alpha\psi}=|\alpha|\norm{\psi}$, and $\norm{\psi}=0$ only when $\psi=0$. The distance is symmetric, positive for distinct vectors, and vanishes only for equal ones. Two inequalities are still missing, and they are what makes the norm behave like a length.
+
+\section{Two inequalities}
+
+\begin{theorem}[Cauchy--Schwarz inequality]
+\label{thm:05-cauchy-schwarz}
+For all $\phi$ and $\psi$,
+\[
+\abs{\braket{\phi}{\psi}}\le\norm{\phi}\norm{\psi},
+\]
+with equality if and only if $\phi$ and $\psi$ are linearly dependent.
+\end{theorem}
+\begin{proof}
+If $\psi=0$ both sides vanish and the vectors are dependent. Suppose $\psi\ne0$, put $c=\braket{\psi}{\phi}/\norm{\psi}^2$, and let $\eta=\phi-c\psi$. Expanding,
+\[
+\norm{\eta}^2=\norm{\phi}^2-\bar c\braket{\psi}{\phi}-c\braket{\phi}{\psi}+\abs{c}^2\norm{\psi}^2,
+\]
+and substituting $c$ turns the last three terms into $-\abs{\braket{\psi}{\phi}}^2/\norm{\psi}^2$. So $\norm{\eta}^2=\norm{\phi}^2-\abs{\braket{\psi}{\phi}}^2/\norm{\psi}^2\ge0$; multiplying by $\norm{\psi}^2$ is the inequality. Equality means $\eta=0$, hence $\phi=c\psi$, hence dependence. If conversely $\phi=c\psi$ then the left side is $|c|\norm{\psi}^2$ and the right side is $|c|\norm{\psi}\norm{\psi}$, which agree.
+\end{proof}
+
+\begin{theorem}[Triangle inequality]
+\label{thm:05-triangle}
+For all $\phi$ and $\psi$, $\norm{\phi+\psi}\le\norm{\phi}+\norm{\psi}$. The distance of Definition~\ref{def:05-norm} satisfies $d(\phi,\chi)\le d(\phi,\psi)+d(\psi,\chi)$.
+\end{theorem}
+\begin{proof}
+Expand the square and apply the Cauchy--Schwarz inequality:
+\[
+\norm{\phi+\psi}^2=\norm{\phi}^2+\norm{\psi}^2+\braket{\phi}{\psi}+\braket{\psi}{\phi}
+\le\norm{\phi}^2+\norm{\psi}^2+2\norm{\phi}\norm{\psi},
+\]
+which is $(\norm{\phi}+\norm{\psi})^2$; take square roots. For $d$, apply the same inequality to the two vectors $\phi-\psi$ and $\psi-\chi$, whose sum is $\phi-\chi$.
+\end{proof}
+
+For unit vectors the Cauchy--Schwarz inequality says $\abs{\braket{\phi}{\psi}}\le1$. There is no real angle between two complex vectors: the inner product is a complex number, and its modulus is what survives. Equality holds exactly when one vector is a scalar multiple of the other, and for unit vectors the scalar then has modulus one.
+
+\section{The parallelogram law and the polarization identity}
+
+The next two identities are the same four expansions read in two ways. Together they say that the norm and the inner product carry exactly the same information.
+
+\begin{theorem}[Parallelogram law and polarization identity]
+\label{thm:05-parallelogram}
+For all $\phi$ and $\psi$,
+\[
+\norm{\phi+\psi}^2+\norm{\phi-\psi}^2=2\norm{\phi}^2+2\norm{\psi}^2,
+\]
+and
+\[
+\braket{\phi}{\psi}=\tfrac14\Big(\norm{\phi+\psi}^2-\norm{\phi-\psi}^2+\ii\norm{\phi-\ii\psi}^2-\ii\norm{\phi+\ii\psi}^2\Big).
+\]
+\end{theorem}
+\begin{proof}
+The four expansions are
+$\norm{\phi\pm\psi}^2=\norm{\phi}^2+\norm{\psi}^2\pm\braket{\phi}{\psi}\pm\braket{\psi}{\phi}$ with the two signs alike, and
+$\norm{\phi\pm\ii\psi}^2=\norm{\phi}^2+\norm{\psi}^2\pm\ii\braket{\phi}{\psi}\mp\ii\braket{\psi}{\phi}$. Adding the first kind with opposite signs cancels both cross terms and gives the first identity. In the second identity the two terms with $\pm\psi$ contribute $2\braket{\phi}{\psi}+2\braket{\psi}{\phi}$ and the two terms with $\pm\ii\psi$ contribute $2\braket{\phi}{\psi}-2\braket{\psi}{\phi}$; the sum is $4\braket{\phi}{\psi}$.
+\end{proof}
+
+The polarization identity\idx{polarization identity} recovers the inner product from the norm: four squared norms, combined with the coefficients $1,-1,\ii,-\ii$, give $\braket{\phi}{\psi}$. The parallelogram law is a condition on the norm alone, and a norm that fails it is not the norm of any inner product.
+
+\section{Orthogonality}
+
+\begin{definition}[Orthogonal, orthonormal]
+\label{def:05-orthogonal}
+Two vectors are \idx{orthogonal}, written $\phi\perp\psi$, when $\braket{\phi}{\psi}=0$. A set is orthogonal when its members are pairwise orthogonal, and orthonormal when in addition each member has norm one.
+\end{definition}
+
+The zero vector is orthogonal to every vector, and no other vector is orthogonal to itself, by axiom 3. For a list $e_1,\dots,e_n$ the orthonormality condition is $\braket{e_i}{e_j}=0$ for $i\ne j$ together with $\braket{e_i}{e_i}=1$.
+
+\begin{lemma}
+\label{lem:05-independent}
+An orthonormal list is linearly independent.
+\end{lemma}
+\begin{proof}
+If $\sum_ic_ie_i=0$ then for each $k$,
+$0=\braket{e_k}{\sum_ic_ie_i}=\sum_i c_i\braket{e_k}{e_i}=c_k$, because every term with $i\ne k$ vanishes.
+\end{proof}
+
+\begin{theorem}[Pythagoras]
+\label{thm:05-pythagoras}
+If $\phi\perp\psi$ then $\norm{\phi+\psi}^2=\norm{\phi}^2+\norm{\psi}^2$. If $v_1,\dots,v_n$ are pairwise orthogonal then $\norm{v_1+\cdots+v_n}^2=\norm{v_1}^2+\cdots+\norm{v_n}^2$.
+\end{theorem}
+\begin{proof}
+For two vectors, $\norm{\phi+\psi}^2=\norm{\phi}^2+\norm{\psi}^2+\braket{\phi}{\psi}+\braket{\psi}{\phi}$ and both cross terms are zero. For a finite list, argue by induction: the sum of the first $n-1$ vectors is orthogonal to $v_n$, since its inner product with $v_n$ is a sum of zeros, so the two-vector case applies.
+\end{proof}
+
+Pythagoras also has a converse, and in a complex space it needs both a real and an imaginary part.
+
+\begin{proposition}
+\label{prop:05-pythagoras-converse}
+If $\norm{\phi+\psi}^2=\norm{\phi}^2+\norm{\psi}^2$ then $\phi\perp\psi$.
+\end{proposition}
+\begin{proof}
+Expanding the square gives $\braket{\phi}{\psi}+\braket{\psi}{\phi}=2\operatorname{Re}\braket{\phi}{\psi}=0$. Apply the same hypothesis to the pair $\phi$ and $\ii\psi$, whose norms are unchanged: the expansion now gives $2\operatorname{Re}(\ii\braket{\phi}{\psi})=-2\operatorname{Im}\braket{\phi}{\psi}=0$. A complex number with zero real and zero imaginary part is zero.
+\end{proof}
+
+\section{Orthonormal lists by Gram--Schmidt}
+
+\begin{theorem}[Gram--Schmidt procedure]
+\label{thm:05-gram-schmidt}
+Let $v_1,\dots,v_n$ be linearly independent. There are orthonormal vectors $e_1,\dots,e_n$ such that $\operatorname{span}\{e_1,\dots,e_k\}=\operatorname{span}\{v_1,\dots,v_k\}$ for every $k$. They may be taken as
+\[
+e_k=\frac{w_k}{\norm{w_k}},\qquad
+w_k=v_k-\sum_{j=1}^{k-1}\braket{e_j}{v_k}e_j .
+\]
+\end{theorem}
+\begin{proof}
+Induct on $k$. Independence makes $v_1\ne0$, so $e_1=v_1/\norm{v_1}$ exists and spans the same line as $v_1$. Suppose $e_1,\dots,e_{k-1}$ are constructed. For $j<k$, $\braket{e_j}{w_k}=\braket{e_j}{v_k}-\braket{e_j}{v_k}=0$, so $w_k$ is orthogonal to each earlier vector. Also $w_k\ne0$: otherwise $v_k=\sum_{j<k}\braket{e_j}{v_k}e_j$ would lie in $\operatorname{span}\{v_1,\dots,v_{k-1}\}$, against independence. So $e_k=w_k/\norm{w_k}$ has norm one and is orthogonal to the earlier vectors. Finally $v_k=w_k+\sum_{j<k}\braket{e_j}{v_k}e_j$ shows that the spans of the first $k$ vectors agree.
+\end{proof}
+
+\begin{corollary}
+\label{cor:05-onb}
+Every finite-dimensional complex space with an inner product has an orthonormal basis.
+\end{corollary}
+\begin{proof}
+Apply the procedure to any basis. The lists have the same length and the last span is the whole space.
+\end{proof}
+
+\begin{example}[Gram--Schmidt in $\C^2$]
+\label{exm:05-gram-schmidt}
+Take $v_1=(1,\ii)$ and $v_2=(1,0)$. Since $\norm{v_1}^2=2$, the first vector is $e_1=\frac{1}{\sqrt2}(1,\ii)$. Then $\braket{e_1}{v_2}=\frac{1}{\sqrt2}$, so
+\[
+w_2=v_2-\frac{1}{\sqrt2}e_1=\Big(\tfrac12,-\tfrac{\ii}{2}\Big),\qquad \norm{w_2}^2=\tfrac14+\tfrac14=\tfrac12,
+\]
+and $e_2=\frac{1}{\sqrt2}(1,-\ii)$. The check $\braket{e_1}{e_2}=\frac12+\frac{\ii^2}{2}=0$ confirms the orthogonality, and $\frac{1}{\sqrt2}e_1+\frac{1}{\sqrt2}e_2=(1,0)$ recovers $v_2$.
+\end{example}
+
+In an orthonormal basis the coordinates of a vector are inner products. This is the formula the rest of the book uses more than any other.
+
+\begin{proposition}
+\label{prop:05-coordinates}
+Let $e_1,\dots,e_n$ be an orthonormal basis of $V$. Then for every $\psi$,
+\[
+\psi=\sum_{i=1}^{n}\braket{e_i}{\psi}e_i,
+\qquad
+\braket{\phi}{\psi}=\sum_{i=1}^{n}\overline{\braket{e_i}{\phi}}\braket{e_i}{\psi}.
+\]
+\end{proposition}
+\begin{proof}
+Let $s=\sum_i\braket{e_i}{\psi}e_i$. For each $j$, $\braket{e_j}{\psi-s}=\braket{e_j}{\psi}-\braket{e_j}{\psi}=0$. If $\psi-s\ne0$, expand it in the basis, $\psi-s=\sum_jc_je_j$: then $c_j=\braket{e_j}{\psi-s}=0$, by the same computation. So $\psi=s$. Substituting both expansions and using linearity in the second argument gives the formula for the inner product.
+\end{proof}
+
+\begin{theorem}
+\label{thm:05-coordinate-map}
+Let $e_1,\dots,e_n$ be an orthonormal basis of $V$ and define $C(\psi)=\big(\braket{e_1}{\psi},\dots,\braket{e_n}{\psi}\big)$. Then $C$ maps $V$ bijectively onto $\C^n$ and preserves inner products, $\braket{C\phi}{C\psi}=\braket{\phi}{\psi}$.
+\end{theorem}
+\begin{proof}
+The formula for $\braket{\phi}{\psi}$ in Proposition~\ref{prop:05-coordinates} is exactly $\braket{C\phi}{C\psi}$ with the standard inner product on $\C^n$, so $C$ preserves inner products and hence norms. Injectivity follows: $C(\psi)=0$ forces $\braket{e_i}{\psi}=0$ for all $i$, hence $\psi=0$ by the same proposition. A linear map between spaces of the same finite dimension that has trivial kernel is surjective. The map reverses nothing, so $\C^n$ is $V$ with a choice of orthonormal coordinates.
+\end{proof}
+
+\section{Bessel, Parseval and projections}
+
+\begin{theorem}[Bessel's inequality]
+\label{thm:05-bessel}
+Let $e_1,\dots,e_n$ be orthonormal in $V$. Then for every $\psi$,
+\[
+\sum_{i=1}^{n}\abs{\braket{e_i}{\psi}}^2\le\norm{\psi}^2,
+\]
+with equality if and only if $\psi\in\operatorname{span}\{e_1,\dots,e_n\}$.
+\end{theorem}
+\begin{proof}
+Put $s=\sum_i\braket{e_i}{\psi}e_i$ and $\eta=\psi-s$. As in Proposition~\ref{prop:05-coordinates}, $\braket{e_j}{\eta}=0$ for every $j$, so $\eta$ is orthogonal to each $e_i$ and hence to $s$. Pythagoras gives $\norm{\psi}^2=\norm{s}^2+\norm{\eta}^2$. Orthonormality gives $\norm{s}^2=\sum_i\abs{\braket{e_i}{\psi}}^2$, and $\norm{\eta}^2\ge0$, with equality exactly when $\eta=0$, that is when $\psi=s$ lies in the span.
+\end{proof}
+
+\begin{corollary}[Parseval's identity]
+\label{cor:05-parseval}
+If $e_1,\dots,e_n$ is an orthonormal basis then $\sum_{i=1}^{n}\abs{\braket{e_i}{\psi}}^2=\norm{\psi}^2$ for every $\psi$.
+\end{corollary}
+
+\begin{theorem}[Projection onto a finite-dimensional subspace]
+\label{thm:05-projection}
+Let $e_1,\dots,e_n$ be orthonormal and set $M=\operatorname{span}\{e_1,\dots,e_n\}$. Put
+\[
+P\psi=\sum_{i=1}^{n}\braket{e_i}{\psi}e_i .
+\]
+Then $P\psi\in M$ and $\psi-P\psi\perp M$. The map $P$ is linear, $P^2=P$, and $\braket{P\phi}{\psi}=\braket{\phi}{P\psi}$. For every $\eta$ in $M$,
+$\norm{\psi-\eta}^2=\norm{\psi-P\psi}^2+\norm{\eta-P\psi}^2$, so $P\psi$ is the unique element of $M$ closest to $\psi$.
+\end{theorem}
+\begin{proof}
+The first two claims restate the proof of Bessel's inequality, and linearity is plain from the formula. Since $Pe_i=e_i$, applying $P$ twice changes nothing: $P^2\psi=\sum_i\braket{e_i}{\psi}Pe_i=P\psi$. For the symmetry,
+\[
+\braket{P\phi}{\psi}=\sum_i\overline{\braket{e_i}{\phi}}\braket{e_i}{\psi}
+=\braket{\phi}{P\psi}.
+\]
+For $\eta\in M$ one has $P\psi-\eta\in M$ and $\psi-P\psi\perp M$, so Pythagoras applied to $\psi-\eta=(\psi-P\psi)+(P\psi-\eta)$ gives the displayed formula. Its left side is smallest when $\eta=P\psi$, and uniquely so.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1,>={Stealth[length=2mm]}]
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (3.66,1.33);
+  \coordinate (Q) at (3.20,2.60);
+  \draw[inkdim] (-0.9,-0.33) -- (4.7,1.71);
+  \node[inkdim, below right] at (4.62,1.68) {$M$};
+  \draw[->, thick, indigo] (O) -- (P) node[midway, below] {$P_M\ket{\psi}$};
+  \draw[->, thick, ink] (O) -- (Q) node[above] {$\ket{\psi}$};
+  \draw[->, dashed, rust] (P) -- (Q);
+  \node[rust, right=1pt] at (3.43,1.97) {$\ket{\psi}-P_M\ket{\psi}$};
+  \draw[ink] (3.425,1.245) -- (3.340,1.480) -- (3.574,1.565);
+\end{tikzpicture}
+\caption{The projection of $\ket{\psi}$ onto a line $M$ spanned by a unit vector $e$. The residual $\ket{\psi}-P_M\ket{\psi}$ meets $M$ at a right angle, so Pythagoras (Theorem~\ref{thm:05-pythagoras}) gives $\norm{\psi}^2=\norm{P_M\psi}^2+\norm{\psi-P_M\psi}^2$, and the first term is $\abs{\braket{e}{\psi}}^2$ by Theorem~\ref{thm:05-projection}.}
+\label{fig:05-projection}
+\end{figure}
+
+The sum $\sum_i\ketbra{e_i}{e_i}$ is the orthogonal projection\idx{orthogonal projection} onto $M$. The theorem says that it keeps the part of a vector in $M$ and deletes the part orthogonal to $M$. With $Q=\id-P$ the same argument shows that $Q$ projects onto the orthogonal complement, and that $\norm{\psi}^2=\norm{P\psi}^2+\norm{Q\psi}^2$.
+
+The distance from $\psi$ to $M$ is therefore $\norm{\psi-P\psi}=\sqrt{\norm{\psi}^2-\sum_i\abs{\braket{e_i}{\psi}}^2}$. The quantity under the root is non-negative by Bessel's inequality, and it is zero exactly when $\psi$ already lies in $M$. Bessel's inequality is thus the statement that a projection is never longer than the vector projected.
+
+The two properties of $P$ in Theorem~\ref{thm:05-projection}, idempotence and symmetry, already determine it.
+
+\begin{theorem}[Characterisation of a projection]
+\label{thm:05-projection-converse}
+Let $P$ be a linear map on $V$ with $P^2=P$ and $\braket{P\phi}{\psi}=\braket{\phi}{P\psi}$, and let $M$ be the range of $P$. Then $P\psi\in M$, $\psi-P\psi\perp M$, and $P\psi$ is the unique closest point of $M$ to $\psi$.
+\end{theorem}
+\begin{proof}
+$P\psi$ lies in the range by definition. For $\eta\in M$ write $\eta=P\chi$; then
+$\braket{\psi-P\psi}{\eta}=\braket{\psi}{P\chi}-\braket{P\psi}{P\chi}=\braket{\psi}{P\chi}-\braket{\psi}{P^2\chi}=0$.
+So $\psi-P\psi\perp M$, and Pythagoras applied to $\psi-\eta=(\psi-P\psi)+(P\psi-\eta)$ gives the distance formula and uniqueness exactly as in Theorem~\ref{thm:05-projection}.
+\end{proof}
+
+\section{Unitary and Hermitian matrices}
+
+\begin{definition}[Adjoint, Hermitian, unitary]
+\label{def:05-adjoint}
+For a matrix $A$ with complex entries the adjoint\idx{adjoint} $A^*$ is the conjugate transpose, with entries $(A^*)_{ij}=\overline{A_{ji}}$. A matrix is Hermitian\idx{Hermitian} when $A^*=A$, and unitary\idx{unitary} when $U^*U=UU^*=\id$.
+\end{definition}
+
+For all $\phi,\psi$ in $\C^n$ one has $\braket{A\phi}{\psi}=\braket{\phi}{A^*\psi}$. Expanding the left side,
+$\braket{A\phi}{\psi}=\sum_{i,j}\bar A_{ij}\bar\phi_j\psi_i=\sum_j\bar\phi_j\sum_i\bar A_{ij}\psi_i$, and $\sum_i\bar A_{ij}\psi_i$ is the $j$-th coordinate of $A^*\psi$.
+
+\begin{theorem}[Unitary matrices preserve the inner product]
+\label{thm:05-unitary}
+If $U$ is unitary then $\braket{U\phi}{U\psi}=\braket{\phi}{\psi}$ and $\norm{U\psi}=\norm{\psi}$ for all $\phi$ and $\psi$.
+\end{theorem}
+\begin{proof}
+$\braket{U\phi}{U\psi}=\braket{\phi}{U^*U\psi}=\braket{\phi}{\psi}$ by the identity above and $U^*U=\id$. Setting $\phi=\psi$ gives the statement about norms.
+\end{proof}
+
+\begin{theorem}[Hermitian matrices]
+\label{thm:05-hermitian}
+Let $A$ be Hermitian. Its eigenvalues are real, and eigenvectors belonging to distinct eigenvalues are orthogonal.
+\end{theorem}
+\begin{proof}
+If $A\psi=\lambda\psi$ with $\psi\ne0$, then $\lambda\norm{\psi}^2=\braket{\psi}{A\psi}=\braket{A\psi}{\psi}=\bar\lambda\norm{\psi}^2$, using $A^*=A$; hence $\lambda=\bar\lambda$. If also $A\phi=\mu\phi$ with $\phi\ne0$ and $\mu$ real, then
+$\mu\braket{\phi}{\psi}=\braket{\phi}{A\psi}=\braket{A\phi}{\psi}=\lambda\braket{\phi}{\psi}$, so $(\mu-\lambda)\braket{\phi}{\psi}=0$.
+\end{proof}
+
+That argument needs an eigenvector to start from. The next lemma supplies one, and it is the only place in this chapter where the fundamental theorem of algebra is used.
+
+\begin{lemma}
+\label{lem:05-eigenvector}
+Every complex matrix has an eigenvalue.
+\end{lemma}
+\begin{proof}
+Choose $\psi\ne0$. The $n+1$ vectors $\psi,A\psi,\dots,A^n\psi$ in an $n$-dimensional space are dependent, so some non-zero polynomial $p$ of degree at most $n$ satisfies $p(A)\psi=0$. Constant polynomials do not qualify, since $p(A)\psi=c\psi\ne0$ for $c\ne0$. Take $p$ of least degree among those that do qualify. By the fundamental theorem of algebra, $p(t)=q(t)(t-\lambda)$ with $\lambda$ in $\C$ and $q$ of degree one less. Minimality gives $q(A)\psi\ne0$, while $(A-\lambda)q(A)\psi=p(A)\psi=0$. So $q(A)\psi$ is an eigenvector with eigenvalue $\lambda$.
+\end{proof}
+
+\begin{theorem}[Spectral theorem in finite dimension]
+\label{thm:05-spectral}
+Let $A$ be a Hermitian $n\times n$ matrix. Then there is an orthonormal basis $e_1,\dots,e_n$ of $\C^n$ and real numbers $\lambda_1,\dots,\lambda_n$ with $Ae_i=\lambda_ie_i$. Equivalently,
+\[
+A=\sum_{i=1}^{n}\lambda_i\ketbra{e_i}{e_i}.
+\]
+\end{theorem}
+\begin{proof}
+Induct on $n$. The case $n=1$ is empty. For $n\ge2$, the lemma gives an eigenvector $e$ with eigenvalue $\lambda$, which is real by Theorem~\ref{thm:05-hermitian}; scale $e$ to norm one. Let $M$ be the set of vectors orthogonal to $e$. Every $\psi$ equals $\braket{e}{\psi}e+(\psi-\braket{e}{\psi}e)$, the second summand lies in $M$, and $\braket{e}{e}=1$, so $\C^n$ is the direct sum of $\operatorname{span}\{e\}$ and $M$, and $\dim M=n-1$. The subspace $M$ is invariant under $A$: for $\psi\in M$,
+$\braket{e}{A\psi}=\braket{A^*e}{\psi}=\lambda\braket{e}{\psi}=0$. On $M$ the condition $\braket{\phi}{A\psi}=\braket{A\phi}{\psi}$ is inherited, so the restriction is Hermitian. By induction $M$ has an orthonormal basis of eigenvectors; adjoining $e$ gives a basis of $\C^n$ of the required kind. Expanding $A\psi$ in that basis and using $Ae_i=\lambda_ie_i$ gives the displayed formula.
+\end{proof}
+
+In matrix form the theorem reads $A=U\Lambda U^*$, where $\Lambda$ has the eigenvalues of $A$ on its diagonal and the columns of the unitary matrix $U$ are the eigenvectors $e_i$. Theorem~\ref{thm:05-unitary} then says that the conjugated form $\braket{U^*\phi}{AU^*\psi}$ is the diagonal form in the original coordinates.
+
+Table~\ref{tab:05-four-matrices} lists four $2\times2$ matrices with their eigenbases. In the second row $X(1,1)=(1,1)$ and $X(1,-1)=(-1,1)=-(1,-1)$, so the eigenvalues are $1$ and $-1$; in the third, $Y(-\ii,1)=(-\ii,1)$, and $Y$ is Hermitian since $\overline{Y_{21}}=\overline{\ii}=-\ii=Y_{12}$. The eigenvalues in every row are real, as Theorem~\ref{thm:05-hermitian} requires, and each matrix is unitary as well as Hermitian.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Matrix & Eigenvalues & Orthonormal eigenvectors \\
+\midrule
+$\id=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ & $1,\ 1$ & $(1,0),\ (0,1)$ \\
+$X=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ & $1,\ -1$ & $\frac{1}{\sqrt2}(1,1),\ \frac{1}{\sqrt2}(1,-1)$ \\
+$Y=\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}$ & $1,\ -1$ & $\frac{1}{\sqrt2}(-\ii,1),\ \frac{1}{\sqrt2}(\ii,1)$ \\
+$Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ & $1,\ -1$ & $(1,0),\ (0,1)$ \\
+\bottomrule
+\end{tabular}
+\caption{Four Hermitian $2\times2$ matrices with the orthonormal eigenbasis promised by Theorem~\ref{thm:05-spectral}. Each is also unitary, and the first is the identity.}
+\label{tab:05-four-matrices}
+\end{table}
+
+\begin{definition}[Positive operator]
+\label{def:05-positive}
+A Hermitian matrix $A$ is \idx{positive} when $\braket{\psi}{A\psi}\ge0$ for every $\psi$.
+\end{definition}
+
+The spectral theorem turns this into a condition on the eigenvalues: $\braket{\psi}{A\psi}=\sum_i\lambda_i\abs{\braket{e_i}{\psi}}^2$ is non-negative for all $\psi$ exactly when each $\lambda_i\ge0$. Products give the standard example: $\braket{\psi}{A^*A\psi}=\norm{A\psi}^2\ge0$, so $A^*A$ is positive, and $(A^*A)^*=A^*A$.
+
+\section{The square of an inner product}
+
+For unit vectors $\phi$ and $\psi$ the Cauchy--Schwarz inequality puts $\abs{\braket{\phi}{\psi}}$ between $0$ and $1$, and its square does as well. The number $\abs{\braket{\phi}{\psi}}^2$ is named here because Chapter~\ref{ch:09} will read it as a probability. Another bilinear form on the same space would not do that work: it would carry no norm, no orthogonal projection, and no Pythagorean split of a vector into a part kept and a part deleted. That the inner product carries all three is why the rest of the book is written in its language.
+
+\begin{history}
+Section 3 of the 1932 text, Abstract Hilbert Space, occupies pages 18--101 and builds the geometry this chapter begins. The inner product is complex-valued from the start, conjugate symmetric and positive definite, so that the inner product of a vector with itself is a non-negative real number. From it von Neumann forms the norm, establishes the Cauchy--Schwarz inequality, and defines orthogonal vectors, orthonormal sets and the orthogonal complement of a closed subspace. The projection theorem proved there is what Chapter~\ref{ch:07} of this book proves for the infinite-dimensional case, and its statement requires the completeness that Chapter~\ref{ch:06} supplies.
+\end{history}
+
+\begin{warning}
+One may suppose that the norm is the only data needed, and that the polarization identity rebuilds an inner product from every norm. It does not. An inner product can be rebuilt only when the parallelogram law holds, and on $\R^2$ the supremum norm $\norm{x}=\max\{\abs{x_1},\abs{x_2}\}$ fails it. For $x=(1,0)$ and $y=(0,1)$ the left side of Theorem~\ref{thm:05-parallelogram} is $1+1=2$ while the right side is $2+2=4$. No inner product on $\R^2$ has the supremum norm as its norm.
+\end{warning}
+
+\begin{takeaway}
+The inner product is linear in its second argument and conjugate-linear in its first, and it gives a norm and a distance. The Cauchy--Schwarz inequality and the triangle inequality hold; the parallelogram law and the polarization identity tie the norm and the inner product to each other. Orthogonality, Pythagoras and Gram--Schmidt give every finite-dimensional space an orthonormal basis, in which coordinates are inner products and Parseval holds. Projection onto a finite-dimensional subspace keeps one part of a vector and deletes the orthogonal part. Hermitian matrices have real eigenvalues and an orthonormal basis of eigenvectors, and unitary matrices preserve the inner product.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:05.1} In $\C^2$ let $\phi=(1,\ii)$ and $\psi=(2-\ii,1)$. Compute $\braket{\phi}{\psi}$, $\braket{\psi}{\phi}$, $\norm{\phi}$, $\norm{\psi}$ and $d(\phi,\psi)$.
+\item\label{ex:05.2} In $\C^3$ let $\phi=(1,2,\ii)$ and $\psi=(2,\ii,1)$. Compute both sides of the Cauchy--Schwarz inequality for this pair, and then for the pair $\phi$ and $3\phi$.
+\item\label{ex:05.3} Apply Gram--Schmidt to $1,x,x^2$ in the space of polynomials of degree at most two with $\braket{f}{g}=\int_0^1\overline{f(x)}g(x)\,\dd x$.
+\item\label{ex:05.4} Compute the eigenvalues of $\begin{pmatrix}2&\ii\\-\ii&1\end{pmatrix}$ and check that they are real. Is the matrix Hermitian?
+\item\label{ex:05.5} Find the projection matrix onto the span of $(1,\ii)$ in $\C^2$, and the projection onto its orthogonal complement.
+\item\label{ex:05.6} Let $U$ be a $2\times2$ unitary matrix. Show that $\norm{U\psi}=\norm{\psi}$ for every $\psi$, and verify the claim for $U=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$.
+\end{exercises}

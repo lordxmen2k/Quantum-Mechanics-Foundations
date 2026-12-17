@@ -1,0 +1,73 @@
+\begin{solution}{ex:30.1}
+Collapse: gives up (U) of Chapter~\ref{ch:20}, that between measurements the evolution is unitary, since the localisation term is not. It is not excluded by the theorems of Part~VI, which concern theories that reproduce the statistics by hidden variables or by an incomplete state; but Bell's theorem constrains it, because a collapse dynamics that reproduces the correlations of Chapter~\ref{ch:26} must be nonlocal.
+
+Hidden variables: gives up locality (Chapter~\ref{ch:26}) and noncontextuality (Chapter~\ref{ch:27}). It keeps (U), (O) and (C), which is why it needs both theorems to exclude it.
+
+Many worlds: gives up single outcomes, (O) of Chapter~\ref{ch:20}, and with it (S) of Chapter~\ref{ch:28}. It keeps (U) and (C) and adds nothing.
+
+Consistent histories: gives up the assignment of a single outcome outside a framework, which is the single-outcome assumption (S) again; the probabilities belong to a family of histories and not to a history by itself.
+
+QBism: gives up universal validity, (Q) of Chapter~\ref{ch:28}, in the sense that the state is a summary of an agent's betting and not a claim about a system as it is in itself.
+
+The statistical reading: gives up the completeness of the state, (C) of Chapter~\ref{ch:20}, reading the state as a catalogue of statistics; what it owes is an account of the single outcome.
+\end{solution}
+
+\begin{solution}{ex:30.2}
+With $\psi=2^{-1/2}(\ket0+\ket1)$ and $\phi=2^{-1/2}(\ket0-\ket1)$ the sum is $\psi+\phi=\sqrt2\ket0$. Then
+\[
+  F(\psi+\phi)=\frac{L_0(\sqrt2\ket0)}{\norm{L_0(\sqrt2\ket0)}}=\frac{\sqrt2\ket0}{\sqrt2}=\ket0,
+\]
+while
+\[
+  F(\psi)=\frac{\ket0+\epsilon\ket1}{\sqrt{1+\epsilon^2}},\qquad
+  F(\phi)=\frac{\ket0-\epsilon\ket1}{\sqrt{1+\epsilon^2}},\qquad
+  F(\psi)+F(\phi)=\frac{2\ket0}{\sqrt{1+\epsilon^2}}.
+\]
+The two results differ: $\ket0$ is not $2\ket0/\sqrt{1+\epsilon^2}$ unless $\epsilon=1$, when the operation is the identity. So $F$ is not linear. Note that $L_0$ itself is linear; it is the normalisation that breaks linearity, and with it the map takes a superposition to one of its terms rather than to the superposition of the images.
+
+The consequence for the principle of Chapter~\ref{ch:06} is that a nonlinear evolution of this kind does not superpose. If a state is a superposition of two terms and each term is evolved by the rule, the result is not the evolution of the superposition; so a state of an apparatus that is a sum of two pointer states is not carried to a sum of the two pointer states. That is the price the position pays: the superposition principle is an exact statement about the unitary part of the evolution and not about the whole of it.
+\end{solution}
+
+\begin{solution}{ex:30.3}
+For one free particle in one dimension with $\psi=R\,\ee^{\ii S/\hbar}$ the guidance law of the position is
+\[
+  m\frac{\dd x}{\dd t}=\frac{\partial S}{\partial x},
+\]
+the phase of the wave function playing the part of the classical action; the acceleration is $m\ddot x=\partial_x(-\hbar^2/(2m)\nabla^2R/R)$ because the term of the Schrödinger equation that involves the amplitude is a potential for the particle, called the quantum potential.
+
+For $\psi=(2\pi\sigma^2)^{-1/4}\exp(-x^2/(4\sigma^2)+\ii kx)$ the amplitude is the real positive Gaussian and the phase is $S=\hbar kx$, so $\partial_xS=\hbar k$ and
+\[
+  \frac{\dd x}{\dd t}=\frac{\hbar k}{m}.
+\]
+The velocity is constant and independent of $\sigma$: it is the classical velocity of a particle of momentum $\hbar k$. The width of the packet enters the quantum potential and the initial distribution of positions, not the velocity field, which is what the phase alone fixes.
+\end{solution}
+
+\begin{solution}{ex:30.4}
+With $\rho=\ketbra{+}{+}$, $P_0=\ketbra00$, $P_1=\ketbra11$, $Q_\pm=\ketbra{\pm}{\pm}$ and $U=\id$, the definition of Chapter~30's Definition~\ref{def:30-history} gives
+\[
+  D\bigl((0,+),(0,+)\bigr)=\Tr\bigl(Q_+P_0\rho P_0Q_+\bigr).
+\]
+Since $P_0\rho P_0=\tfrac12\ketbra00$, we have $Q_+P_0\rho P_0Q_+=\tfrac12\abs{\braket{+}{0}}^2\ketbra{+}{+}=\tfrac14\ketbra{+}{+}$ and the trace is $\tfrac14$. For the off-diagonal element,
+\[
+  D\bigl((0,+),(1,+)\bigr)=\Tr\bigl(Q_+P_0\rho P_1Q_+\bigr).
+\]
+Now $P_0\rho P_1=\tfrac12\ketbra01$, so $Q_+P_0\rho P_1Q_+=\tfrac12\braket{+}{0}\braket{1}{+}\ketbra{+}{+}=\tfrac14\ketbra{+}{+}$ and the trace is $\tfrac14$. The off-diagonal element equals the diagonal one, so the family is not consistent: the two histories $(0,+)$ and $(1,+)$ interfere and cannot be given probabilities that add.
+
+The four numbers are $p(k,j)=\Tr(Q_jP_k\rho P_kQ_j)=\tfrac12\abs{\braket{j}{k}}^2=\tfrac14$ each, and they sum to one. That the sum is one is not the consistency condition: the condition is that the off-diagonal elements vanish, and here they do not. The lesson of Exercise~\ref{ex:30.4} is that a family can have numbers that add to one and still fail the condition under which the numbers are probabilities of exclusive alternatives.
+\end{solution}
+
+\begin{solution}{ex:30.5}
+Bell's theorem constrains the hidden-variable position, since its guidance law is nonlocal, and it constrains the collapse position, since a collapse term that reproduces the correlations must be nonlocal as well.
+
+The Kochen--Specker theorem constrains the hidden-variable position again, and in a different way: the same theory is contextual, since the value of a pointer observable depends on which observables are measured with it.
+
+The theorem of Pusey, Barrett and Rudolph constrains the statistical reading and any position in which the state is incomplete information about a state of reality: the state cannot be such a summary for independent preparations. The statistical reading escapes the letter of the theorem by not postulating the underlying state, and owes instead an account of why one run has an outcome.
+
+The argument of Frauchiger and Renner constrains the positions that keep (Q), (C) and (S) together. Many worlds and consistent histories give up (S); QBism gives up (Q); the hidden-variable position keeps (S) and must say which assumption of the chain it rejects.
+
+Decoherence is not a position of the list but a theorem about the formalism, and it is constrained by none of them: Theorem~\ref{thm:30-decoherence} is a calculation that every position accepts.
+\end{solution}
+
+\begin{solution}{ex:30.6}
+Decoherence produces a reduced state that is diagonal in the pointer basis, and Theorem~\ref{thm:30-decoherence} shows that this reduced state is the same as the reduced state of a preparation in which one outcome occurred with probability $\abs{c_n}^2$. It therefore selects a basis and does not select an outcome: the same statistics of object and apparatus arise whether or not an outcome occurred, so no measurement on them can settle the question, and the total state of object, apparatus and environment is still the pure superposition of all the terms.
+\end{solution}

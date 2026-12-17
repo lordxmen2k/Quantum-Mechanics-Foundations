@@ -1,0 +1,31 @@
+\begin{solution}{ex:02.1}
+Suppose $m^{2}=3n^{2}$ with $n>0$, and choose $n$ least among all solutions, as in the proof of Theorem~\ref{thm:02-sqrt2}. If an integer $m$ is written $m=3k+r$ with $r\in\{0,1,2\}$, then $m^{2}$ leaves remainder $r^{2}$, that is $0$ or $1$, modulo $3$. Since $m^{2}=3n^{2}$ is divisible by $3$, the remainder is $0$, so $3$ divides $m$. Write $m=3k$; then $9k^{2}=3n^{2}$, so $n^{2}=3k^{2}$, and the same argument gives $3$ dividing $n$. Writing $n=3l$ gives $k^{2}=3l^{2}$ with $l<n$, contradicting the minimality of $n$.
+\end{solution}
+
+\begin{solution}{ex:02.2}
+For the odd numbers, the base case $n=1$ reads $1=1^{2}$. If the sum of the first $n$ odd numbers is $n^{2}$, then adding the next odd number gives $n^{2}+(2n+1)=(n+1)^{2}$, so the identity holds for all $n$ by induction. Each even number $2k$ exceeds the odd number $2k-1$ by $1$, so $2+4+\cdots+2n$ exceeds $1+3+\cdots+(2n-1)$ by $n$: it equals $n^{2}+n$. Adding the two sums gives $1+2+\cdots+2n=n^{2}+n^{2}+n=2n^{2}+n$.
+\end{solution}
+
+\begin{solution}{ex:02.3}
+Let $d=b-a>0$. By the Archimedean property choose $n\in\N$ with $1/n<d$. The set of integers $k$ with $k/n>a$ is non-empty, so by well-ordering it has a least member $k$. Then $k/n>a$, while $(k-1)/n\le a$. Hence
+\[
+  a<\frac{k}{n}\le a+\frac{1}{n}<a+d=b,
+\]
+and $k/n$ is a rational number in $(a,b)$. Theorem~\ref{thm:02-dense}, applied to the rationals to either side, gives infinitely many more in the interval.
+\end{solution}
+
+\begin{solution}{ex:02.4}
+Suppose for contradiction that the primes are $p_1,\dots,p_N$, a finite list. Let $M=p_1p_2\cdots p_N+1$, an integer greater than $1$, and let $p$ be a prime divisor of $M$. Since the list contains all primes, $p=p_i$ for some $i$. Then $p_i$ divides both $M$ and the product $p_1\cdots p_N$, so it divides their difference $M-p_1\cdots p_N=1$, which is impossible. So no finite list contains every prime, and there are infinitely many primes.
+\end{solution}
+
+\begin{solution}{ex:02.5}
+The proof is by contrapositive. Suppose $x$ is odd, so $x=2k+1$ for some integer $k$. Then
+\[
+  x^{2}=4k^{2}+4k+1=2(2k^{2}+2k)+1
+\]
+is odd. This proves that odd $x$ have odd squares; by Theorem~\ref{thm:02-contra}, the statement equivalent to it is that an even square comes from an even $x$. Hence $x^{2}$ even forces $x$ even. A direct check of the contrapositive is shorter than a contradiction argument and uses no additional assumption.
+\end{solution}
+
+\begin{solution}{ex:02.6}
+Suppose $q^{2}=6$ with $q=m/n$, $m\in\Z$, $n\in\N$; then $m^{2}=6n^{2}$. Choose a solution with $n$ least. Now $2$ divides $m^{2}$, and an odd integer has an odd square, so $m$ is even: $m=2k$. Substituting gives $4k^{2}=6n^{2}$, that is $2k^{2}=3n^{2}$. Thus $2$ divides $3n^{2}$, hence $2$ divides $n^{2}$, hence $2$ divides $n$: write $n=2l$. Then $2k^{2}=12l^{2}$, so $k^{2}=6l^{2}$ with $l<n$, contradicting the choice of $n$. No rational number has square $6$.
+\end{solution}

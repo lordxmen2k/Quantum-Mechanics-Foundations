@@ -1,0 +1,23 @@
+\begin{solution}{ex:11.1}
+For $A=\sigma_x$ the spectral projections are $P_\pm=\tfrac12(\id\pm\sigma_x)$, onto $\ket\pm$. In $\ket{0}$: $\braket{+}{0}=\tfrac1{\sqrt2}$, so $p_+=p_-=\tfrac12$ and $\sum_na_np_n=(1)(\tfrac12)+(-1)(\tfrac12)=0$. Directly: $\sigma_x\ket{0}=\ket{1}$ and $\braket{0}{1}=0$, so $\braket{0}{\sigma_x0}=0$. In $\ket{+}$: $\braket{+}{+}=1$ gives $p_+=1$, $p_-=0$ and $\langle\sigma_x\rangle=1$; directly $\sigma_x(\ket{0}+\ket{1})=\ket{1}+\ket{0}$ gives $\sigma_x\ket{+}=\ket{+}$.
+\end{solution}
+
+\begin{solution}{ex:11.2}
+In $\ket{0}$: $\Delta\sigma_x=1$ (Exercise 11.1) and $\Delta\sigma_z=0$, so the product is $0$. The state has real coordinates, so $\langle\sigma_y\rangle=0$ and the right side $\tfrac12\abs{\braket{0}{-2\ii\sigma_y0}}=\abs{\langle\sigma_y\rangle}$ is $0$: equality. For $\psi=\tfrac15(3\ket{0}+4\ii\ket{1})$: $\bar c_0c_1=\tfrac{12\ii}{25}$, so $\langle\sigma_x\rangle=0$, $\langle\sigma_y\rangle=\tfrac{24}{25}$, $\langle\sigma_z\rangle=\tfrac{9-16}{25}=-\tfrac7{25}$. Then $(\Delta\sigma_x)^2=1$ and $(\Delta\sigma_z)^2=1-\tfrac{49}{625}=\tfrac{576}{625}$, so $\Delta\sigma_x\Delta\sigma_z=\tfrac{24}{25}$, and $\tfrac12\abs{\braket{\psi}{[\sigma_x,\sigma_z]\psi}}=\abs{\langle\sigma_y\rangle}=\tfrac{24}{25}$. Equality again.
+\end{solution}
+
+\begin{solution}{ex:11.3}
+Write $\sigma_z=\ketbra{0}{0}-\ketbra{1}{1}$ and $\ket{+}=\tfrac1{\sqrt2}(\ket{0}+\ket{1})$. Then $p_{+1}=\abs{\braket{0}{+}}^2=\tfrac12$ and $p_{-1}=\tfrac12$, so $\langle\sigma_z\rangle=1\cdot\tfrac12-1\cdot\tfrac12=0$ and $(\Delta\sigma_z)^2=(1-0)^2\tfrac12+(-1-0)^2\tfrac12=1$; the spread is $1$. From the operator: $\sigma_z^2=\id$, so $\langle\sigma_z^2\rangle=1$ and $(\Delta\sigma_z)^2=1-0^2=1$, the same.
+\end{solution}
+
+\begin{solution}{ex:11.4}
+Put $E=E_A(\{a\})$, so that $E$ is the projection onto the eigenspace $M_a$. By hypothesis $\norm{E\psi}^2=\braket{\psi}{E\psi}=1$, and $\norm{\psi}^2=1$ as well. From $\psi=E\psi+(\id-E)\psi$ with the two terms orthogonal, $1=\norm{E\psi}^2+\norm{(\id-E)\psi}^2$, so $(\id-E)\psi=0$ and $\psi=E\psi\in M_a$. Since $M_a$ is the eigenspace, $A\psi=a\psi$. The converse is Theorem~\ref{thm:11-certainty} read backwards: $A\psi=a\psi$ implies $E\psi=\psi$ and probability one.
+\end{solution}
+
+\begin{solution}{ex:11.5}
+The matrix of $A$ is diagonal: $2$ with eigenspace spanned by $\ket{1},\ket{2}$ and $-1$ with eigenvector $\ket{3}$. So $p_\psi(\{2\})=\abs{\braket{1}{\psi}}^2+\abs{\braket{2}{\psi}}^2=\tfrac14+\tfrac14=\tfrac12$ and $p_\psi(\{-1\})=\abs{\braket{3}{\psi}}^2=\tfrac12$. Hence $\langle A\rangle_\psi=2\cdot\tfrac12+(-1)\cdot\tfrac12=\tfrac12$, and $(\Delta A)^2=(2-\tfrac12)^2\tfrac12+(-1-\tfrac12)^2\tfrac12=\tfrac94$, so $\Delta A=\tfrac32$. As a check, $\langle A^2\rangle=4\cdot\tfrac12+1\cdot\tfrac12=\tfrac52$ and $\tfrac52-\tfrac14=\tfrac94$.
+\end{solution}
+
+\begin{solution}{ex:11.6}
+For every $\Delta$, $p_{\ee^{\ii\theta}\psi}(\Delta)=\braket{\ee^{\ii\theta}\psi}{E_A(\Delta)\ee^{\ii\theta}\psi}$. Since the inner product is conjugate-linear in the first argument and linear in the second, the two factors $\ee^{-\ii\theta}$ and $\ee^{\ii\theta}$ cancel and the probability is $\braket{\psi}{E_A(\Delta)\psi}$. The same cancellation gives $\braket{\ee^{\ii\theta}\psi}{A\ee^{\ii\theta}\psi}=\braket{\psi}{A\psi}$ and $\braket{\ee^{\ii\theta}\psi}{A^2\ee^{\ii\theta}\psi}=\braket{\psi}{A^2\psi}$, so the spread is unchanged as well.
+\end{solution}

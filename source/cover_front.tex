@@ -1,0 +1,138 @@
+% =====================================================================
+%  Front cover — Mathematical Foundations of Quantum Mechanics
+%  Style drawn for this title: vintage NASA poster (research/cover_draw.json).
+%  The plate is drawn here in TikZ: a spherical grid above a horizon rule,
+%  a vector from the centre and its shadow on the equator. Nothing on the
+%  cover is a photograph, a 3D mock-up or a generated image.
+%  Vertical positions are measured in inches from the top of the page.
+% =====================================================================
+\documentclass{article}
+\usepackage[paperwidth=6in,paperheight=9in,margin=0pt]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{microtype}
+\usetikzlibrary{calc,arrows.meta}
+
+\newfontfamily\displayfont{Libertinus Serif Display}[
+  Path=../fonts/, Extension=.otf, UprightFont=LibertinusSerifDisplay-Regular,
+  BoldFont=LibertinusSerif-Semibold]
+\newfontfamily\displaybold{Libertinus Serif Display}[
+  Path=../fonts/, Extension=.otf, UprightFont=LibertinusSerif-Semibold]
+\setmainfont{Libertinus Serif}[Path=../fonts/, Extension=.otf,
+  UprightFont=LibertinusSerif-Regular, ItalicFont=LibertinusSerif-Italic,
+  BoldFont=LibertinusSerif-Bold]
+\setsansfont{Libertinus Sans}[Path=../fonts/, Extension=.otf,
+  UprightFont=LibertinusSans-Regular, ItalicFont=LibertinusSans-Italic,
+  BoldFont=LibertinusSans-Bold]
+\setmonofont{Libertinus Mono}[Path=../fonts/, Extension=.otf,
+  UprightFont=LibertinusMono-Regular, Scale=0.92]
+
+\input{identity.tex}
+
+\definecolor{ground}{HTML}{131C31}
+\definecolor{deep}{HTML}{0C1322}
+\definecolor{cream}{HTML}{F2EDE0}
+\definecolor{faint}{HTML}{8FA0BF}
+\definecolor{ember}{HTML}{C2542D}
+\definecolor{teal}{HTML}{5F9E8B}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\begin{tikzpicture}[remember picture,overlay]
+
+  % ---- ground, full bleed ------------------------------------------------
+  \fill[ground] (current page.south west) rectangle (current page.north east);
+  % the lower band, a shade deeper: the horizon is a colour change as well as a rule
+  \fill[deep] ([yshift=3.20in]current page.south west) rectangle (current page.south east);
+  \draw[ember, line width=1.6pt]
+    ([yshift=3.20in]current page.south west) -- ([yshift=3.20in]current page.south east);
+
+  % ---- the plate: a spherical grid, a vector, its shadow -----------------
+  \begin{scope}[shift={($(current page.north west)+(2.05in,-4.42in)$)}]
+    % the sphere
+    \begin{scope}
+      \clip (0,0) circle (0.98in);
+      \draw[cream, line width=1.1pt] (0,0) circle (0.98in);
+      % meridians
+      \draw[faint, line width=0.5pt] (0,0) ellipse ({0.98in*0.34} and {0.98in});
+      \draw[faint, line width=0.5pt] (0,0) ellipse ({0.98in*0.68} and {0.98in});
+      \draw[faint, line width=0.5pt] (0,{0.98in*-0.34}) ellipse ({0.98in*0.94} and {0.98in*0.2});
+      \draw[faint, line width=0.5pt] (0,{0.98in*0.34}) ellipse ({0.98in*0.94} and {0.98in*0.2});
+      \draw[faint, line width=0.5pt] (0,0) ellipse ({0.98in} and {0.98in*0.2});
+      % the equator, drawn stronger: the shadow falls here
+      \draw[teal, line width=0.9pt] (0,0) ellipse ({0.98in} and {0.98in*0.2});
+    \end{scope}
+    \draw[cream, line width=1.1pt] (0,0) circle (0.98in);
+    % the vector: from the centre to a point on the upper right of the sphere
+    \draw[ember, line width=1.7pt, -{Latex[length=7pt,width=5pt]}]
+      (0,0) -- (55:{0.98in});
+    \fill[ember] (0,0) circle (1.6pt);
+    % its shadow on the equator plane
+    \draw[ember, dashed, line width=0.8pt] (55:{0.98in}) -- ({0.98in*cos(55)},{0.98in*0.2*sin(55)});
+    \fill[ember] ({0.98in*cos(55)},{0.98in*0.2*sin(55)}) circle (1.5pt);
+    % tick marks around the dial, outside the sphere
+    \foreach \a in {0,10,...,350} {
+      \draw[faint, line width=0.35pt] (\a:{1.06in}) -- (\a:{1.11in});
+    }
+  \end{scope}
+
+  % ---- a flat spectrum to the right of the sphere ------------------------
+  \foreach \x/\h in {3.62/0.34, 3.92/0.72, 4.22/0.48, 4.52/1.02, 4.82/0.62, 5.12/0.28} {
+    \draw[cream, line width=1.5pt] ($(current page.north west)+(\x in,-5.80in)$) -- ++(0,\h in);
+    \fill[ember] ($(current page.north west)+(\x in,-5.80in)$) circle (1.4pt);
+  }
+
+  % ---- the tagline -------------------------------------------------------
+  \node[anchor=north west, inner sep=0pt]
+    at ($(current page.north west)+(0.44in,-0.40in)$)
+    {\sffamily\bfseries\fontsize{7.4}{9}\selectfont\addfontfeature{LetterSpace=14}%
+     \textcolor{ember}{MATHEMATICS FROM ZERO TO THE QUANTUM FRONTIER}};
+
+  % ---- the title ---------------------------------------------------------
+  \node[anchor=north west, inner sep=0pt, text=cream]
+    at ($(current page.north west)+(0.40in,-0.66in)$)
+    {\displayfont\fontsize{33}{34}\selectfont Mathematical};
+
+  \node[anchor=north west, inner sep=0pt, text=cream]
+    at ($(current page.north west)+(0.40in,-1.14in)$)
+    {\displayfont\fontsize{33}{34}\selectfont Foundations};
+
+  \node[anchor=north west, inner sep=0pt, text=cream]
+    at ($(current page.north west)+(0.40in,-1.62in)$)
+    {\displayfont\fontsize{33}{34}\selectfont of Quantum};
+
+  \node[anchor=north west, inner sep=0pt, text=cream]
+    at ($(current page.north west)+(0.40in,-2.10in)$)
+    {\displayfont\fontsize{33}{34}\selectfont Mechanics};
+
+  \node[anchor=north west, inner sep=0pt]
+    at ($(current page.north west)+(0.44in,-2.66in)$)
+    {\itshape\fontsize{14}{17}\selectfont\textcolor{teal}{For Non Physicists}};
+
+  % ---- the credits, on the deeper band -----------------------------------
+  \node[anchor=north west, inner sep=0pt]
+    at ($(current page.north west)+(0.44in,-6.22in)$)
+    {\sffamily\bfseries\fontsize{11}{13}\selectfont\addfontfeature{LetterSpace=6}%
+     \textcolor{cream}{GERALD ENRIQUE NELSON MC KENZIE}};
+
+  \node[anchor=north west, inner sep=0pt]
+    at ($(current page.north west)+(0.44in,-6.58in)$)
+    {\sffamily\fontsize{8.4}{10.5}\selectfont\textcolor{faint}{Tico Internet LLC \quad\textperiodcentered\quad \bookEdition}};
+
+  \node[anchor=north west, inner sep=0pt]
+    at ($(current page.north west)+(0.44in,-6.82in)$)
+    {\ttfamily\fontsize{7.8}{9.5}\selectfont\textcolor{faint}{DOI \bookDOI}};
+
+  \draw[ember, line width=1.0pt]
+    ($(current page.north west)+(0.44in,-7.72in)$) -- ($(current page.north west)+(2.30in,-7.34in)$);
+
+  \node[anchor=north west, inner sep=0pt]
+    at ($(current page.north west)+(0.44in,-7.90in)$)
+    {\sffamily\bfseries\fontsize{6.4}{8}\selectfont\addfontfeature{LetterSpace=10}%
+     \textcolor{teal}{30 CHAPTERS \quad\textperiodcentered\quad 63 SOURCES CHECKED \quad\textperiodcentered\quad 8 PROGRAMS}};
+
+\end{tikzpicture}
+\end{document}

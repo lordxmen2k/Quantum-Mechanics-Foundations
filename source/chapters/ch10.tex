@@ -1,0 +1,289 @@
+\chapter{Observables and Their Spectra}
+\label{ch:10}
+\chapterlead{The second postulate identifies the quantities that can be measured with the self-adjoint operators and the possible outcomes with their spectra. This chapter records what the identification gives, computes the spectra of the Pauli operators and of one sum of them, and says what the postulate leaves to later chapters.}
+
+\section{The second postulate}
+
+The first postulate named the state. The second names what can be measured, and it names it with the operators of Chapter~\ref{ch:08}: the self-adjoint ones, and no others. The order of the postulates follows the order of the mathematics, since the Hilbert space and its operators were built before anything was said about statistics.
+
+\begin{axiom}[The second postulate]
+\label{ax:10-second}
+To every quantity that can be measured on a system with Hilbert space $\Hil$ there corresponds a self-adjoint operator $A$ on $\Hil$. The possible outcomes of a measurement of that quantity are the elements of the spectrum $\sigma(A)$.
+\end{axiom}
+
+\begin{definition}[Observable]
+\label{def:10-observable}
+An observable\idx{observable} is a self-adjoint operator on $\Hil$. The word names the operator and not a procedure in a laboratory: one observable may be realised by several instruments, and one instrument may realise an observable only approximately.
+\end{definition}
+
+Self-adjointness is forced by two requirements, both proved in Chapter~\ref{ch:08}. Outcomes of a measurement are real numbers and a self-adjoint operator has real spectrum, while an operator that is not self-adjoint need not: the diagonal matrix $\operatorname{diag}(\ee^{\ii\phi},\ee^{-\ii\phi})$ is unitary and has the complex eigenvalues $\ee^{\pm\ii\phi}$ whenever $\phi$ is not a multiple of $\pi$. The spectral projections of a self-adjoint operator are mutually orthogonal, so the projection for a set of outcomes and the projection for its complement split the space into two orthogonal parts; without that split the probabilities of the parts would not add to the probability of the whole. And the number $\braket{\psi}{A\psi}$ is real for self-adjoint $A$ and unit $\psi$, since $\braket{\psi}{A\psi} = \braket{A\psi}{\psi} = \overline{\braket{\psi}{A\psi}}$; a complex number in the place where an expectation is computed could not be an expectation.
+
+The postulate says spectrum and not set of eigenvalues. Chapter~\ref{ch:08} gave an operator with no eigenvectors whose spectrum is an interval, multiplication by $x$ on $L^2([0,1])$. Outcomes are the points of the spectrum whether or not eigenvectors exist for them, and the object that carries the statistics in general is the spectral measure and not a list of eigenvectors.
+
+The identification of the observable with a self-adjoint operator, and of its possible outcomes with the spectrum, is the one made in the 1932 text \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}, where the statistical assertions are attached to the spectral projections of that operator.
+
+\section{The spectral measure}
+
+For a finite matrix the spectral theorem is a sum over eigenspaces. For an operator with a continuous spectrum the sum is replaced by a measure. Chapter~\ref{ch:08} stated the general form; this section fixes the notation and sets out the discrete case in full.
+
+\begin{definition}[Spectral measure]
+\label{def:10-spectral-measure}
+Let $\Hil$ be a Hilbert space. A spectral measure\idx{spectral measure} on $\R$ is an assignment $\Delta\mapsto E(\Delta)$ carrying each Borel set $\Delta\subseteq\R$ to a projection on $\Hil$, with
+\begin{enumerate}
+\item $E(\R) = \id$ and $E(\emptyset) = 0$;
+\item $E(\Delta\cap\Gamma) = E(\Delta)E(\Gamma)$ for all sets $\Delta,\Gamma$;
+\item for pairwise disjoint $\Delta_1,\Delta_2,\dots$ and every $\psi\in\Hil$, the vector $E(\Delta_1\cup\Delta_2\cup\cdots)\psi$ is the limit in norm of the partial sums $\sum_{n=1}^N E(\Delta_n)\psi$.
+\end{enumerate}
+\end{definition}
+
+By the second condition the ranges of projections for disjoint sets are orthogonal, so the numbers $\norm{E(\Delta_n)\psi}^2$ are the terms of a convergent series of non-negative numbers and the limit in the third condition exists.
+
+Chapter~\ref{ch:08} stated the spectral theorem for bounded self-adjoint operators: each such $A$ determines a spectral measure $E_A$ with $E_A(\sigma(A)) = \id$ and
+\[
+  A = \int \lambda \,\dd E_A(\lambda),
+\]
+and for a bounded real function $f$ one writes $f(A) = \int f\,\dd E_A$. The expression that carries the statistics is
+\[
+  p_A(\Delta) = \braket{\psi}{E_A(\Delta)\psi} , \qquad \Delta\subseteq\R,
+\]
+for a unit $\psi$. Chapter~\ref{ch:11} turns this number into the probability that a measurement of $A$ on the state $\psi$ returns a value in $\Delta$. It is recorded here so that the rest of this chapter has the right object in view; the reading of $p_A$ as a probability, and the proof that the numbers add correctly over disjoint sets, belong to that chapter.
+
+\begin{definition}[Discrete spectral decomposition]
+\label{def:10-discrete}
+Let $A$ be a self-adjoint operator on $\Hil$ whose spectrum $\{a_1,\dots,a_m\}$ is finite, with the $a_n$ distinct. Put $P_n = E_A(\{a_n\})$. The numbers $a_n$ are the eigenvalues of $A$, the projections $P_n$ are the projections onto the eigenspaces $M_{a_n} = \ker(A-a_n\id)$, and
+\[
+  A = \sum_{n=1}^m a_n P_n .
+\]
+\end{definition}
+
+\begin{proposition}[The discrete decomposition]
+\label{prop:10-discrete}
+With $A$, $a_n$ and $P_n$ as in Definition~\ref{def:10-discrete}: each $P_n$ is a projection, $P_nP_k = 0$ for $n\neq k$, $\sum_nP_n = \id$, $P_nA = AP_n = a_nP_n$, and the range of $P_n$ is exactly the eigenspace $M_{a_n}$.
+\end{proposition}
+\begin{proof}
+Each $P_n = E_A(\{a_n\})$ is a projection by Definition~\ref{def:10-spectral-measure}. If $n\neq k$, then $P_nP_k = E_A(\{a_n\}\cap\{a_k\}) = E_A(\emptyset) = 0$, and $\sum_nP_n = E_A(\{a_1,\dots,a_m\}) = E_A(\sigma(A)) = \id$. Because the spectral measure is supported on the finite set $\sigma(A)$, the integral defining $A$ is the sum $A = \sum_n a_nP_n$. Multiplying that sum on the right by $P_k$ gives $AP_k = a_kP_k$, and on the left gives $P_kA = a_kP_k$ since the projections are self-adjoint. So $AP_k\psi = a_kP_k\psi$: every vector in the range of $P_k$ is an eigenvector for $a_k$. Conversely, if $A\psi = a_k\psi$, then for $n\neq k$ one has $a_nP_n\psi = P_nA\psi = a_kP_n\psi$, hence $(a_n-a_k)P_n\psi = 0$ and $P_n\psi = 0$; therefore $\psi = \sum_nP_n\psi = P_k\psi$ lies in the range of $P_k$.
+\end{proof}
+
+An operator whose spectrum is not finite has no such sum. Multiplication by $x$ on $L^2([0,1])$ has $E(\Delta)$ equal to multiplication by the indicator of $\Delta$, and no eigenvectors at all; for a unit $\psi$ the number $p_A(\Delta)$ is $\int_\Delta \abs{\psi(x)}^2\,\dd x$. One formula covers the sum and the integral, which is the reason the spectral measure is the general object and the list of eigenvalues a special case.
+
+\section{Degeneracy and complete sets}
+
+\begin{definition}[Eigenspace and degeneracy]
+\label{def:10-degeneracy}
+For an eigenvalue $a$ of $A$ the eigenspace\idx{eigenspace} is $M_a = \ker(A-a\id)$, the range of the projection $E_A(\{a\})$. Its dimension is the multiplicity of $a$, and $a$ is degenerate\idx{degenerate} when that dimension exceeds one.
+\end{definition}
+
+An outcome $a$ is compatible with any state whose representative lies in $M_a$, and when the dimension of $M_a$ exceeds one that is a family of rays and not a single ray. The outcome fixes the value and not the state.
+
+Take $A = \operatorname{diag}(2,2,-1)$ on $\C^3$, with standard basis $e_1,e_2,e_3$. The value $2$ has multiplicity two and $M_2 = \operatorname{span}\{e_1,e_2\}$. The unit vectors $e_1$ and $(e_1+e_2)/\sqrt2$ are different rays and both lie in $M_2$. A measurement of $A$ that returns $2$ does not tell them apart, and no function of $A$ can, because every spectral projection of $A$ acts as the identity on $M_2$ and as zero on $M_2^{\perp}$.
+
+A second observable that commutes with $A$ can separate vectors inside $M_a$. Let $B = \operatorname{diag}(1,-1,0)$ on the same space. The joint eigenspaces $\ker(A-a\id)\cap\ker(B-b\id)$ are the three lines $\operatorname{span}\{e_1\}$ for $(a,b) = (2,1)$, $\operatorname{span}\{e_2\}$ for $(2,-1)$, and $\operatorname{span}\{e_3\}$ for $(-1,0)$. Each has dimension one, and the pair of values now names the ray.
+
+\begin{definition}[Complete set]
+\label{def:10-complete}
+A family $A_1,\dots,A_k$ of commuting self-adjoint operators on $\Hil$ is a complete set of commuting observables\idx{complete set of commuting observables} when every joint eigenspace
+\[
+  M_{a_1,\dots,a_k} = \ker(A_1-a_1\id)\cap\cdots\cap\ker(A_k-a_k\id)
+\]
+that is not $\{0\}$ has dimension one.
+\end{definition}
+
+When the family is complete, a tuple of joint outcomes fixes the ray: a unit vector in the one-dimensional joint eigenspace is unique up to a phase. For a single degenerate operator no list of its own outcomes can be complete, and for the pair $A,B$ of the example the list is. Completeness is a property of the family and not of any one member, which is the sense in which a state is fixed by several observables at once.
+
+\section{Compatible observables}
+
+\begin{definition}[Compatibility]
+\label{def:10-compatible}
+Two observables $A$ and $B$ are compatible\idx{compatible} when their operators commute, $AB = BA$. A family is compatible when its members commute pairwise.
+\end{definition}
+
+For bounded operators the product is defined everywhere and $AB = BA$ can be checked. For unbounded self-adjoint operators the products are defined only on domains and the condition needs care; Chapter~\ref{ch:13} treats that situation. The theorem below is for finite dimension, where every operator is bounded.
+
+\begin{theorem}[Commuting operators and a common eigenbasis]
+\label{thm:10-commuting}
+Let $A$ and $B$ be self-adjoint operators on a finite-dimensional Hilbert space $\Hil$. Then $AB = BA$ if and only if $\Hil$ has an orthonormal basis consisting of vectors that are eigenvectors of both $A$ and $B$.
+\end{theorem}
+\begin{proof}
+Suppose first that such a basis $e_1,\dots,e_d$ exists. For each $k$ there are real numbers $a_k,b_k$ with $Ae_k = a_ke_k$ and $Be_k = b_ke_k$, so $ABe_k = a_kb_ke_k = BAe_k$. Two linear maps that agree on a basis agree everywhere, so $AB = BA$.
+
+Conversely suppose $AB = BA$. By the finite-dimensional spectral theorem of Chapter~\ref{ch:05}, $A$ has an orthonormal eigenbasis, and $\Hil$ is the orthogonal direct sum of the eigenspaces $M_a = \ker(A-a\id)$ over the finitely many eigenvalues $a$ of $A$. For $v\in M_a$ one has
+\[
+  A(Bv) = B(Av) = a(Bv),
+\]
+so $Bv\in M_a$: every eigenspace of $A$ is carried into itself by $B$. The restriction $B_a$ of $B$ to $M_a$ is self-adjoint on $M_a$, since for $v,w\in M_a$,
+\[
+  \braket{v}{B_aw} = \braket{v}{Bw} = \braket{B^{*}v}{w} = \braket{Bv}{w} = \braket{B_av}{w}.
+\]
+Applying the finite-dimensional spectral theorem again, inside $M_a$, gives an orthonormal basis of $M_a$ made of eigenvectors of $B_a$, hence of $B$. Each of those vectors is also an eigenvector of $A$, with eigenvalue $a$. The union of these bases over the finitely many $a$ is an orthonormal basis of $\Hil$ of joint eigenvectors.
+\end{proof}
+
+Compatibility therefore has two consequences. The first is that a joint list of outcomes exists: in the common eigenbasis each vector carries a pair $(a_k,b_k)$ and the pair is the full description of the vector within the basis. The second is algebraic and is the next proposition.
+
+\begin{proposition}[Joint projections]
+\label{prop:10-joint}
+Let $A$ and $B$ be commuting self-adjoint operators on a finite-dimensional space with finite spectra, and let $P_a = E_A(\{a\})$ be the projection onto $M_a$ and $Q_b = E_B(\{b\})$ the projection onto $N_b = \ker(B-b\id)$. Then $P_a$ and $Q_b$ commute and $P_aQ_b$ is the projection onto $M_a\cap N_b$; the family $\{P_aQ_b\}$ consists of mutually orthogonal projections summing to $\id$.
+\end{proposition}
+\begin{proof}
+Since $AB = BA$, every eigenspace $M_a$ of $A$ is carried into itself by $B$, as in the proof of Theorem~\ref{thm:10-commuting}; since $B = B^{*}$, the orthogonal complement $M_a^{\perp}$ is also carried into itself by $B$. Hence $P_aB = BP_a$. In finite dimension each $Q_b$ is a polynomial in $B$, namely the interpolating polynomial that takes the value $1$ at $b$ and $0$ at the other points of $\sigma(B)$; so $P_aQ_b = Q_bP_a$. A product of commuting projections is a projection: it is self-adjoint because $(P_aQ_b)^{*} = Q_bP_a = P_aQ_b$, and $(P_aQ_b)^2 = P_a^2Q_b^2 = P_aQ_b$. A vector $x$ satisfies $P_aQ_bx = x$ only if $P_a(P_aQ_bx) = P_aQ_bx$ and $Q_b(P_aQ_bx) = P_aQ_b^2x = P_aQ_bx$, so $x\in M_a\cap N_b$; conversely any vector of $M_a\cap N_b$ is fixed by both $P_a$ and $Q_b$ and hence by their product. Finally $P_aQ_bP_{a'}Q_{b'} = 0$ unless $a = a'$ and $b = b'$, and $\sum_{a,b}P_aQ_b = (\sum_aP_a)(\sum_bQ_b) = \id$.
+\end{proof}
+
+Suppose now that $AB\neq BA$. By Theorem~\ref{thm:10-commuting} there is no orthonormal basis of joint eigenvectors of $A$ and $B$, so no assignment of pairs of values labels the rays of the space. A single vector may still be an eigenvector of both, but its pair of values does not extend to the remaining vectors, which cannot be labelled by pairs. The general theorem — that in dimension three there is no assignment of a value to every projection that is consistent on every family of commuting projections — is the subject of Chapter~\ref{ch:27}. For two observables, Theorem~\ref{thm:10-commuting} is the whole statement.
+
+\section{The Pauli operators}
+
+On $\C^2$ three operators occur throughout the book. In the basis $\ket0,\ket1$ they are the $2\times2$ matrices
+\[
+  \sigma_z = \begin{pmatrix}1&0\\0&-1\end{pmatrix}, \qquad
+  \sigma_x = \begin{pmatrix}0&1\\1&0\end{pmatrix}, \qquad
+  \sigma_y = \begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}.
+\]
+They are the Pauli matrices\idx{Pauli matrices}. Each is Hermitian: $\sigma_x$ and $\sigma_z$ are real symmetric, and the transpose of $\sigma_y$ is $\begin{pmatrix}0&\ii\\-\ii&0\end{pmatrix}$, whose conjugate is $\sigma_y$ again. Each is therefore an observable in the sense of the second postulate.
+
+Each squares to the identity:
+\[
+  \sigma_x^2 = \begin{pmatrix}0&1\\1&0\end{pmatrix}^{\!2} = \begin{pmatrix}1&0\\0&1\end{pmatrix}, \qquad
+  \sigma_z^2 = \begin{pmatrix}1&0\\0&-1\end{pmatrix}^{\!2} = \begin{pmatrix}1&0\\0&1\end{pmatrix},
+\]
+\[
+  \sigma_y^2 = \begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}^{\!2}
+    = \begin{pmatrix}(-\ii)\ii&0\\0&\ii(-\ii)\end{pmatrix} = \begin{pmatrix}1&0\\0&1\end{pmatrix}.
+\]
+An eigenvalue $\lambda$ of an operator whose square is $\id$ satisfies $\lambda^2 = 1$: if $A\psi = \lambda\psi$ with $\psi\neq0$, then $\psi = A^2\psi = \lambda^2\psi$, so $\lambda^2 = 1$. Since the operators are self-adjoint, $\lambda$ is real, and so $\lambda = \pm1$. The characteristic polynomial gives the same answer: $\det(\sigma_z-\lambda\id) = (1-\lambda)(-1-\lambda) = \lambda^2-1$, $\det(\sigma_x-\lambda\id) = \lambda^2-1$, and $\det(\sigma_y-\lambda\id) = \lambda^2-(-\ii)(\ii) = \lambda^2-1$. So each of the three has spectrum $\{+1,-1\}$.
+
+The eigenvectors are found by applying the matrices. For $\sigma_z$, $\sigma_z\ket0 = \ket0$ and $\sigma_z\ket1 = -\ket1$. For $\sigma_x$, the definitions of $\ket\pm$ give $\sigma_x\ket+ = \ket+$ and $\sigma_x\ket- = -\ket-$. For $\sigma_y$,
+\[
+  \sigma_y\begin{pmatrix}1\\\ii\end{pmatrix}
+   = \begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}\begin{pmatrix}1\\\ii\end{pmatrix}
+   = \begin{pmatrix}1\\\ii\end{pmatrix}, \qquad
+  \sigma_y\begin{pmatrix}1\\-\ii\end{pmatrix}
+   = \begin{pmatrix}-1\\\ii\end{pmatrix}
+   = -\begin{pmatrix}1\\-\ii\end{pmatrix},
+\]
+so $\ket{y_+} = (\ket0+\ii\ket1)/\sqrt2$ has eigenvalue $+1$ and $\ket{y_-} = (\ket0-\ii\ket1)/\sqrt2$ has eigenvalue $-1$. The results are collected in Table~\ref{tab:10-pauli}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Operator & Matrix & $+1$ eigenvector & $-1$ eigenvector\\
+    \midrule
+    $\sigma_x$ & $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ & $\ket+$ & $\ket-$\\
+    $\sigma_y$ & $\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}$ & $\tfrac1{\sqrt2}(\ket0+\ii\ket1)$ & $\tfrac1{\sqrt2}(\ket0-\ii\ket1)$\\
+    $\sigma_z$ & $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ & $\ket0$ & $\ket1$\\
+    \bottomrule
+  \end{tabular}
+  \caption{The three Pauli operators in the basis $\{\ket0,\ket1\}$. Each matrix is self-adjoint and squares to $\id$, so its spectrum is contained in $\{+1,-1\}$; the vectors shown are orthonormal and attain the two values.}
+  \label{tab:10-pauli}
+\end{table}
+
+The eigenbases of $\sigma_z$ and $\sigma_x$ expressed in one another are
+\[
+  \ket0 = \frac{1}{\sqrt2}\big(\ket+ + \ket-\big), \qquad
+  \ket1 = \frac{1}{\sqrt2}\big(\ket+ - \ket-\big),
+\]
+together with the definition $\ket\pm = (\ket0\pm\ket1)/\sqrt2$. The inner products are therefore
+\[
+  \braket{0}{+} = \tfrac{1}{\sqrt2}, \quad \braket{0}{-} = \tfrac{1}{\sqrt2}, \quad
+  \braket{1}{+} = \tfrac{1}{\sqrt2}, \quad \braket{1}{-} = -\tfrac{1}{\sqrt2}.
+\]
+Every eigenstate of $\sigma_z$ has an inner product of modulus $1/\sqrt2$, and so a squared modulus of $\tfrac12$, with every eigenstate of $\sigma_x$.
+
+The sum of two Pauli operators has a spectrum that is not $\{+1,-1\}$. Let $A = \sigma_z+\sigma_x$.
+
+\begin{proposition}[Spectrum of $\sigma_z+\sigma_x$]
+\label{prop:10-zx}
+The self-adjoint operator $A = \sigma_z+\sigma_x$ on $\C^2$ has spectrum $\{+\sqrt2, -\sqrt2\}$.
+\end{proposition}
+\begin{proof}
+In the basis $\ket0,\ket1$ the matrix of $A$ is the sum of the two matrices,
+\[
+  A = \begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Its characteristic polynomial is
+\[
+  \det(A-\lambda\id) = \det\begin{pmatrix}1-\lambda&1\\1&-1-\lambda\end{pmatrix}
+  = (1-\lambda)(-1-\lambda) - 1 = \lambda^2 - 2,
+\]
+whose roots are $\pm\sqrt2$. Since $A$ is self-adjoint its eigenvalues are real, and a $2\times2$ matrix has at most two distinct eigenvalues, so these are all of them. Two checks from the matrix: $A^2 = \begin{pmatrix}1&1\\1&-1\end{pmatrix}^{\!2} = \begin{pmatrix}2&0\\0&2\end{pmatrix} = 2\id$, so an eigenvalue $\lambda$ satisfies $\lambda^2 = 2$; and $\operatorname{Tr}A = 0$, so the two eigenvalues sum to zero, as $\sqrt2$ and $-\sqrt2$ do. An eigenvector for $+\sqrt2$ is proportional to $(1,\sqrt2-1)$, since
+\[
+  A\begin{pmatrix}1\\\sqrt2-1\end{pmatrix} = \begin{pmatrix}\sqrt2\\2-\sqrt2\end{pmatrix} = \sqrt2\begin{pmatrix}1\\\sqrt2-1\end{pmatrix},
+\]
+using $\sqrt2(\sqrt2-1) = 2-\sqrt2$.
+\end{proof}
+
+\begin{proposition}[$\sigma_z$ and $\sigma_x$ share no eigenvector]
+\label{prop:10-no-common}
+The operators $\sigma_z$ and $\sigma_x$ have no common eigenvector. Hence they have no common orthonormal eigenbasis and they do not commute.
+\end{proposition}
+\begin{proof}
+Write $v = (v_1,v_2)$. For $+1$ the condition $\sigma_zv = v$ is $(\sigma_z-\id)v = 0$, and $\sigma_z-\id$ is the matrix with first row zero and second row $(0,-2)$; the condition is $-2v_2 = 0$, so $v$ is a multiple of $\ket0$. For $-1$ the condition $(\sigma_z+\id)v = 0$ has $\sigma_z+\id$ with first row $(2,0)$ and second row zero, so $v_1 = 0$ and $v$ is a multiple of $\ket1$. The eigenvectors of $\sigma_z$ lie on the two rays of $\ket0$ and $\ket1$. But $\sigma_x\ket0 = \ket1$ is not a multiple of $\ket0$, and $\sigma_x\ket1 = \ket0$ is not a multiple of $\ket1$. So neither $\ket0$ nor $\ket1$ is an eigenvector of $\sigma_x$, and no vector is an eigenvector of both.
+
+A common orthonormal eigenbasis would consist of such vectors, so none exists. Finally
+\[
+  \sigma_z\sigma_x = \begin{pmatrix}0&1\\-1&0\end{pmatrix} = \ii\sigma_y,
+  \qquad
+  \sigma_x\sigma_z = \begin{pmatrix}0&-1\\1&0\end{pmatrix} = -\ii\sigma_y,
+\]
+so the two products differ, the operators do not commute, and Theorem~\ref{thm:10-commuting} is consistent with the absence of a common basis.
+\end{proof}
+
+The two are therefore not compatible, and the modulus $1/\sqrt2$ computed above is the quantitative side of it: every eigenstate of one is an equal superposition of the two eigenstates of the other.
+
+\section{What the postulate says and does not say}
+
+The second postulate says that a measurement of $A$ yields a value in $\sigma(A)$, and that is all it says. It gives no frequency: the number $p_A(\Delta)$ becomes a probability, and the proof that the probabilities add up and lie between $0$ and $1$, in Chapter~\ref{ch:11}. It gives no joint measurement of two observables: for compatible $A$ and $B$ the products of Proposition~\ref{prop:10-joint} provide the joint events, and for incompatible ones there is no joint list of values; what an instrument does in either case is the subject of Chapter~\ref{ch:19}. It says nothing about an apparatus, which is itself a physical system with a Hilbert space, and nothing about a disturbance of the object. It says nothing about the state after a measurement: that is a separate rule, stated and analysed in Chapter~\ref{ch:19}, and it is not a consequence of the present postulate. A postulate of this kind fixes the vocabulary; the content comes from the rules that use it.
+
+\section{Density operators and the trace form}
+
+\begin{definition}[Density operator]
+\label{def:10-density}
+A density operator\idx{density operator} on $\Hil$ is a positive operator $\rho$ with $\Tr\rho = 1$.
+\end{definition}
+
+When a preparation is described by a density operator rather than by a unit vector, the expressions for the statistics take the trace form
+\[
+  p_A(\Delta) = \Tr\big(\rho\, E_A(\Delta)\big), \qquad
+  \langle A\rangle = \Tr(\rho\,A).
+\]
+For a state given by a unit vector $\psi$, the density operator is $\rho = \ketbra{\psi}{\psi}$. Then for any operator $B$ for which the trace is defined,
+\[
+  \Tr\big(\ketbra{\psi}{\psi} B\big)
+  = \sum_k \braket{e_k}{\psi}\braket{\psi}{Be_k}
+  = \sum_k \braket{\psi}{Be_k}\braket{e_k}{\psi}
+  = \braket{\psi}{B\psi},
+\]
+where $\{e_k\}$ is an orthonormal basis and the last step is Parseval's identity of Chapter~\ref{ch:07}. With $B = E_A(\Delta)$ this is $p_A(\Delta)$, and with $B = A$ it is the expectation written in Chapter~\ref{ch:11}. The trace form is stated here because it shows the shape of the general rule: the observable appears only through its spectral measure and the state only through a positive operator of trace one. Which preparations require a density operator, and why, belong to Chapter~\ref{ch:14}.
+
+\section{Position and momentum}
+
+Two observables of a particle on the line have neither finite spectrum nor eigenvectors. On $L^2(\R)$ the position operator acts by $(Q\psi)(x) = x\psi(x)$ on the domain of functions with $\int x^2\abs{\psi(x)}^2\,\dd x$ finite, and the momentum operator acts by $(P\psi)(x) = -\ii\,\dd\psi/\dd x$, with $\hbar$ set to one, on the functions whose derivative lies in $L^2(\R)$. Both are self-adjoint on their domains and both are unbounded. Their spectra are the whole real line. Neither has an eigenvector in $L^2(\R)$: a vector with $x\psi(x) = a\psi(x)$ vanishes off the single point $a$ and so is the zero vector, and a vector with $-\ii\psi' = a\psi$ is a multiple of $\ee^{\ii ax}$, whose modulus is constant and which is not square-integrable.
+
+The spectral measure of $Q$ is multiplication by the indicator of $\Delta$,
+\[
+  \big(E_Q(\Delta)\psi\big)(x) = \mathbf{1}_\Delta(x)\,\psi(x), \qquad
+  \braket{\psi}{E_Q(\Delta)\psi} = \int_\Delta \abs{\psi(x)}^2\,\dd x,
+\]
+which is the position case of the formula for $p_A(\Delta)$ and the reading of the squared modulus proposed by Born in 1926 \sref{Zur Quantenmechanik der Stoßvorgänge}{Born, 1926}. The honest treatment of these two operators, of their domains, and of the commutator $[Q,P]$ as a statement about domains is Chapter~\ref{ch:13}.
+
+\begin{warning}
+The sentence that an observable is a self-adjoint operator can be read as an identification of a matrix with an instrument on a bench. That reading is wrong in both directions. The operator is a family of projections $E_A(\Delta)$ with real labels; it fixes which outcomes are possible and, from Chapter~\ref{ch:11}, with what probabilities. Which instrument realises those projections, how it is built, how it is coupled to the object, and what it leaves behind are separate questions, and the second postulate answers none of them. No calculation with a matrix decides them either.
+\end{warning}
+
+\begin{history}
+Section 5, Deductive Development of the Theory, occupies pages 157 to 184. It takes the operator calculus of the surrounding sections and derives the statistical assertions from it: the observables are the self-adjoint operators, their spectral projections carry the probabilities, and expectations appear as traces. The word deductive marks the direction of the argument. The statistics are not added as a separate axiom but drawn from the axioms about states and operators that precede the section, and the operator calculus is set up so that the self-adjoint operators, bounded or not, are treated in one form.
+\end{history}
+
+\begin{takeaway}
+An observable is a self-adjoint operator; its possible outcomes are the points of its spectrum, and a set $\Delta$ of outcomes is carried by the projection $E_A(\Delta)$. In finite dimension $A = \sum a_nP_n$, with $P_n$ projecting onto the eigenspace of $a_n$; eigenspaces may be degenerate, so an outcome fixes the value and not the state, while a complete set of commuting observables fixes the ray. Two self-adjoint operators commute exactly when they have a common orthonormal eigenbasis; then their projections have joint products, and when they do not commute no such basis exists. The Pauli operators have spectra $\pm1$, $\sigma_z+\sigma_x$ has spectrum $\pm\sqrt2$, and $\sigma_z$ and $\sigma_x$ share no eigenvector.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:10.1} Find the spectral decomposition of $A = \begin{pmatrix}2&1\\1&2\end{pmatrix}$: its eigenvalues, the projections $P_a = E_A(\{a\})$, and the sum $\sum_a aP_a$.
+\item\label{ex:10.2} Let $E_{\sigma_x}(\{+1\})$ be the spectral projection of $\sigma_x$ for the value $+1$. Compute $\braket{0}{E_{\sigma_x}(\{+1\})0}$.
+\item\label{ex:10.3} On $\C^3$ let $A = \operatorname{diag}(2,2,-1)$. Exhibit two unit vectors that both give $p_A(\{2\}) = 1$, and explain why the outcome $2$ does not determine the state.
+\item\label{ex:10.4} Using the matrices of the three Pauli operators, show that $\sigma_x\sigma_y = \ii\sigma_z$ and $\sigma_z\sigma_x = \ii\sigma_y$.
+\item\label{ex:10.5} Let $A$ and $B$ be bounded self-adjoint operators with $AB = BA$. Show that $AB$ is self-adjoint.
+\item\label{ex:10.6} For $A = \operatorname{diag}(2,2,-1)$ on $\C^3$ and the unit vector $\psi = (e_1+e_2+e_3)/\sqrt3$, compute $\braket{\psi}{E_A(\{2\})\psi}$.
+\end{exercises}

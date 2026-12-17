@@ -1,0 +1,224 @@
+\chapter{States, Rays and Superposition}
+\label{ch:09}
+\chapterlead{A quantum state is a unit vector with its overall phase forgotten, and every statistic the theory asserts about a preparation depends on that vector only through squared inner products. This chapter states the postulate, proves that the phase is the only thing the statistics forget, and computes interference from the algebra of adding amplitudes.}
+
+\section{Preparations and states}
+
+A preparation is a procedure carried out on a system: an atom sent through a field, a photon emitted by a source, a beam brought up to two slits. Repeating a preparation gives the frequencies of outcomes, and those frequencies are the data the theory predicts. Two procedures that no experiment can tell apart are counted as the same preparation, and the word state names what they share. The postulate below gives that name its mathematical content, and it asks only for the Hilbert space of Chapter~\ref{ch:07}.
+
+\begin{axiom}[The first postulate]
+\label{ax:09-first}
+To every preparation of a system with Hilbert space $\Hil$ there is associated a ray in $\Hil$. The state\idx{state} of the system is that ray, and every statistical assertion the theory makes about the preparation is an assertion about the representatives of the ray.
+\end{axiom}
+
+\begin{definition}[Ray]
+\label{def:09-ray}
+Two unit vectors $\psi,\psi'$ in $\Hil$ determine the same \idx{ray} when $\psi' = \ee^{\ii\theta}\psi$ for some real $\theta$. A ray is the equivalence class of such unit vectors, and any member of the class is a representative, written $\ket\psi$.
+\end{definition}
+
+The definition keeps apart two things that ordinary speech joins. A preparation\idx{preparation} is a procedure in a laboratory; a state is what all preparations giving the same statistics have in common. On this reading the state is a bookkeeping device for statistics, the object from which the numbers are computed. Whether the state is more than a bookkeeping device, whether the vector records a matter of fact about the system before any measurement, is not settled by the postulate. That is the question of Part~VI.
+
+The postulate does say what kind of object the state is. It is a vector of a Hilbert space, and not a wave in a medium, an orbit, or a list of hidden values. The programme of attaching a vector to a preparation and deriving every statistical claim from it is von Neumann's \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}.
+
+\section{The overall phase}
+
+Two representatives of one ray differ by a number of modulus one. The first fact to prove is that no statistic of the theory can see that number. The statistics of Chapter~\ref{ch:11} are built from the squared moduli $\abs{\braket{\phi_n}{\psi}}^2$ over an orthonormal family $\{\phi_n\}$, so it is enough that each squared modulus is unchanged.
+
+\begin{theorem}[Overall phase]
+\label{thm:09-phase}
+Let $\phi,\psi\in\Hil$ and let $\theta\in\R$. Then
+\[
+  \abs{\braket{\phi}{\ee^{\ii\theta}\psi}} = \abs{\braket{\phi}{\psi}} .
+\]
+If $\alpha,\beta\in\C$ satisfy $\abs\alpha = \abs\beta = 1$, then $\abs{\braket{\alpha\phi}{\beta\psi}} = \abs{\braket{\phi}{\psi}}$.
+\end{theorem}
+\begin{proof}
+The inner product is linear in the second argument, so $\braket{\phi}{\ee^{\ii\theta}\psi} = \ee^{\ii\theta}\braket{\phi}{\psi}$. The number $\ee^{\ii\theta}$ has modulus one, hence $\abs{\braket{\phi}{\ee^{\ii\theta}\psi}} = \abs{\ee^{\ii\theta}}\abs{\braket{\phi}{\psi}} = \abs{\braket{\phi}{\psi}}$. For the second claim, conjugate-linearity in the first argument and linearity in the second give $\braket{\alpha\phi}{\beta\psi} = \bar\alpha\beta\braket{\phi}{\psi}$, and $\abs{\bar\alpha\beta} = 1$.
+\end{proof}
+
+Squaring the identity gives $\abs{\braket{\phi}{\ee^{\ii\theta}\psi}}^2 = \abs{\braket{\phi}{\psi}}^2$, so every probability of Chapter~\ref{ch:11} is the same for all representatives of a ray. That is why the postulate is stated for rays and not for unit vectors.
+
+The number $\theta$ in $\psi\mapsto\ee^{\ii\theta}\psi$ is the overall phase\idx{overall phase}, and it is the only thing the statistics forget. A phase that is not overall is a different matter. If $\psi = a_1\phi_1+a_2\phi_2$ and one coefficient is multiplied by $\ee^{\ii\theta}$ while the other is left alone, the ray changes, and the statistics change with it. How much they change is computed after the next postulate.
+
+The set of rays of $\Hil$ is not a vector space. Addition is defined on vectors; two rays have no sum until representatives are chosen, and changing the representative of one summand changes the representative of the result. Multiplication of a ray by a number produces the same ray for every number of modulus one, and no ray is obtained by scaling by zero. Every calculation in this book is made on vectors: a representative is chosen at the start, the linear operations of the space are applied, and the ray is read off at the end. Whenever a quantity built from vectors is claimed to describe a state, the first check is that it is unchanged under multiplication of all vectors by one phase.
+
+\section{Superposition}
+
+Vectors of a Hilbert space add, and Chapter~\ref{ch:04} set out the axioms the addition obeys. The postulate asserts that the addition has physical content.
+
+\begin{axiom}[Superposition]
+\label{ax:09-superposition}
+If $\psi_1$ and $\psi_2$ are states of a system, then every nonzero vector $a_1\psi_1+a_2\psi_2$ with $a_1,a_2\in\C$ represents a state of the system once normalised.
+\end{axiom}
+
+The postulate is an assumption and not a theorem. Nothing in the axioms of a Hilbert space forces the set of preparable states to be closed under linear combination. A theory that admitted only orthogonal combinations, or only one coefficient at a time, would have the same mathematics and different predictions.
+
+Superposition\idx{Superposition} is where the complex numbers are used. A coefficient $a_j = r_j\ee^{\ii\theta_j}$ has a modulus and a phase, so a combination of two unit states carries one relative phase $\theta_1-\theta_2$ besides two weights. The relative phase is a real parameter of the state, and its predictions are computed in the two sections after this one. That $\C$ is the arithmetic offering both a norm and a phase is a motivation from Chapter~\ref{ch:03}; it is not a proof that a physical theory must be built on it.
+
+Normalisation is the only further condition. With $a_1,a_2$ not both zero, the vector $a_1\psi_1+a_2\psi_2$ vanishes only when $\psi_1$ and $\psi_2$ are parallel and the coefficients cancel exactly; the postulate excludes the zero vector. In every other case dividing by the norm gives a unit vector, and Theorem~\ref{thm:09-phase} makes the choice of representative immaterial.
+
+An amplitude\idx{amplitude} is a complex number attached to an alternative; the amplitude for a collection of alternatives is the sum of their amplitudes; the squared modulus of the amplitude for a set of outcomes is the probability of that set. Chapter~\ref{ch:11} states the rule that makes these sentences precise. What can be proved here is the algebra of the sum.
+
+The reading of a squared modulus as a probability density is the proposal of Born's 1926 paper on collision processes, which reads $\abs\psi^2$ for the scattered particle in that way \sref{Zur Quantenmechanik der Stoßvorgänge}{Born, 1926}. For a point of a screen the relevant quantity is the squared modulus of an amplitude for arrival, and the position case of the general rule is the subject of Chapter~\ref{ch:11}.
+
+\begin{theorem}[Interference identity]
+\label{thm:09-interference}
+For all $a_1,a_2\in\C$,
+\[
+  \abs{a_1+a_2}^2 = \abs{a_1}^2+\abs{a_2}^2+2\operatorname{Re}(\bar a_1 a_2).
+\]
+\end{theorem}
+\begin{proof}
+Expand: $\abs{a_1+a_2}^2 = (a_1+a_2)(\bar a_1+\bar a_2) = \abs{a_1}^2+\abs{a_2}^2+a_1\bar a_2+\bar a_1a_2$. The last two terms are conjugates of one another, since $\overline{\bar a_1a_2} = a_1\bar a_2$, and $z+\bar z = 2\operatorname{Re} z$ for every complex number $z$. Taking $z = \bar a_1a_2$ gives the identity.
+\end{proof}
+
+The middle term $2\operatorname{Re}(\bar a_1a_2)$ is the interference\idx{interference} term. Writing $a_j = r_j\ee^{\ii\theta_j}$ with $r_j\ge0$ gives $\bar a_1a_2 = r_1r_2\ee^{\ii(\theta_2-\theta_1)}$, so
+\[
+  2\operatorname{Re}(\bar a_1 a_2) = 2r_1r_2\cos(\theta_2-\theta_1).
+\]
+Its modulus is at most $2r_1r_2$; it is positive when the phases agree, zero when they differ by a quarter turn, and negative when they oppose. With $a_2 = -a_1$ it equals $-2\abs{a_1}^2$, so $\abs{a_1+a_2}^2 = 0$ although $\abs{a_1}^2+\abs{a_2}^2 = 2\abs{a_1}^2$.
+
+This is why amplitudes are not probabilities. Probabilities of exclusive alternatives add; amplitudes add in every case, and the square of a sum is not the sum of the squares. Two amplitudes can cancel exactly, which two positive numbers cannot do.
+
+Three or more alternatives are treated by repeating the expansion. With total amplitude $a_1+a_2+a_3$ the squared modulus is the sum of the three squared moduli plus one cross term $2\operatorname{Re}(\bar a_ja_k)$ for each pair, and a pair of terms can cancel as before. When the alternatives are distinguished by mutually orthogonal labels, each cross term carries the inner product of two distinct label vectors and vanishes; the section after the next carries out that calculation in full.
+
+\section{Two paths and a screen}
+
+Two slits are cut in a screen, and a second screen behind them records where particles arrive. A particle detected at a point $x$ of the second screen has two routes to it, through the first slit or through the second. The theory attaches an amplitude to each route, $a_1$ and $a_2$, and by the superposition postulate the amplitude for arrival at $x$ through either route is $a_1+a_2$. The probability density of detection at $x$ is proportional to $\abs{a_1+a_2}^2$, with the same constant of proportionality at every $x$.
+
+Take the two routes to have equal modulus, $\abs{a_1} = \abs{a_2} = A$, and phases $\theta_1,\theta_2$. The phase of a route is fixed by its length: a route longer by $\delta$ carries $2\pi\delta/\lambda$ more phase than the shorter one, where $\lambda$ is the wavelength. So $\theta_1-\theta_2 = 2\pi\delta/\lambda$, and Theorem~\ref{thm:09-interference} gives
+\[
+  \abs{a_1+a_2}^2 = 2A^2+2A^2\cos(\theta_1-\theta_2)
+    = 2A^2\Big(1+\cos\frac{2\pi\delta}{\lambda}\Big)
+    = 4A^2\cos^2\frac{\pi\delta}{\lambda},
+\]
+the last step using $1+\cos(2u) = 2\cos^2 u$.
+
+Let the slits be a distance $d$ apart and the recording screen a distance $L$ away, with $x$ measured from the axis of symmetry. The route through the nearer slit is shorter by $\delta = d\sin\alpha$, where $\alpha$ is the angle that the point subtends, and $\sin\alpha \approx x/L$ for $x$ small compared with $L$. Two conclusions follow from $4A^2\cos^2(\pi\delta/\lambda)$:
+
+\begin{itemize}
+\item where $\delta = n\lambda$ for an integer $n$, the cosine squared is $1$ and the density is $4A^2$; these are the bright fringes;
+\item where $\delta = (n+\tfrac12)\lambda$, the cosine squared is $0$ and the density is $0$; these are the dark fringes.
+\end{itemize}
+
+The spacing of the bright fringes is $\lambda L/d$. With $d = 1$ mm, $\lambda = 500$ nm and $L = 1$ m, the spacing is $(5\times10^{-7})(1)/(1\times10^{-3})$ m $= 5\times10^{-4}$ m, which is half a millimetre. For the same choice of $d$, $\lambda$ and $L$ the dark fringes lie halfway between the bright ones, at $x = (n+\tfrac12)\lambda L/d$, so adjacent fringes of the two kinds are $\lambda L/(2d) = 0.25$ mm apart.
+
+Two checks on the arithmetic. At $\delta = 0$ the density is $4A^2$, four times the single-route value $A^2$. And the average of $\cos^2$ over a period is $\tfrac12$, so the average of the pattern across the screen is $2A^2$, which is exactly $\abs{a_1}^2+\abs{a_2}^2$: the fringes move probability from one place to another and conserve the total. The single-route density $\abs{a_j}^2$ is constant in $x$ in this model, since $A$ was taken independent of $x$; what the interference adds is the oscillation.
+
+\section{Which path is taken}
+
+The computation above used two amplitudes and nothing else. Suppose that another system keeps a record of the route, and that the two records are orthogonal states $\ket L$ and $\ket R$. The state of the object together with the record is
+\[
+  \ket\Psi = a_1\ket{\psi_1}\otimes\ket L + a_2\ket{\psi_2}\otimes\ket R ,
+\]
+where $\ket{\psi_j}$ is the state of the object on route $j$. The symbol $\otimes$ pairs two systems into one; the only fact about it needed here is that the inner product of two paired vectors factorises, $\braket{\phi\otimes\chi}{\psi\otimes\omega} = \braket{\phi}{\psi}\braket{\chi}{\omega}$.
+
+The recording screen registers position and does not read the record. The amplitude for arrival at the point $x$ is the vector $a_1\braket{x}{\psi_1}\ket L + a_2\braket{x}{\psi_2}\ket R$ in the space of the record, and the probability density is its squared norm. Expand the squared norm as in the proof of Theorem~\ref{thm:09-interference}, using $\norm{u+v}^2 = \norm u^2+\norm v^2+2\operatorname{Re}\braket{u}{v}$:
+\[
+\begin{split}
+  P(x) &= \abs{a_1}^2\abs{\braket{x}{\psi_1}}^2 + \abs{a_2}^2\abs{\braket{x}{\psi_2}}^2 \\
+       &\quad + 2\operatorname{Re}\big(\bar a_1 a_2\,\braket{\psi_1}{x}\braket{x}{\psi_2}\,\braket LR\big).
+\end{split}
+\]
+Because $\ket L$ and $\ket R$ are orthogonal, $\braket LR = 0$, and the last line vanishes:
+\[
+  P(x) = \abs{a_1}^2\abs{\braket{x}{\psi_1}}^2 + \abs{a_2}^2\abs{\braket{x}{\psi_2}}^2 .
+\]
+That is the sum of the two single-route densities. There are no fringes. The disappearance is a consequence of orthogonality and of nothing else. No assumption was made that the record disturbs the object, that a detector recoils, or that the two routes influence one another. A record that separates the routes puts the two alternatives into orthogonal vectors, and the cross term of the scalar amplitudes is multiplied by the inner product of those vectors.
+
+The same formula covers a partial record. If $\braket LR = s$ with $\abs s<1$, the cross term survives with the factor $s$. With $\abs{a_1} = \abs{a_2} = A$ and the object phases $\theta_1,\theta_2$ as before, the density becomes
+\[
+  P(x) = 2A^2\Big(1 + \abs s\cos\big(\theta_1-\theta_2-\arg s\big)\Big),
+\]
+which oscillates between $2A^2(1-\abs s)$ and $2A^2(1+\abs s)$. A record of modulus one is no record, since the label states are then parallel; a record of modulus zero removes the fringes. A record of modulus between them gives a pattern of reduced contrast, and $\abs s$ is the visibility of the pattern.
+
+Which-path information\idx{Which-path information} is the content of the record, and the argument shows that its effect on the pattern is a factor in an inner product. Nothing in the derivation refers to the size of the disturbance or to the strength of any coupling; the only quantity that enters is $\braket LR$, which is fixed by how well the record distinguishes the routes.
+
+\section{One qubit}
+
+The smallest Hilbert space with more than one ray is $\C^2$. Its standard orthonormal basis is written
+\[
+  \ket0 = \begin{pmatrix}1\\0\end{pmatrix}, \qquad \ket1 = \begin{pmatrix}0\\1\end{pmatrix},
+\]
+and a general unit vector is $a\ket0+b\ket1$ with $\abs a^2+\abs b^2 = 1$. Two combinations are used throughout the book:
+\[
+  \ket\pm = \frac{1}{\sqrt2}\big(\ket0 \pm \ket1\big).
+\]
+Each has norm one, and they are orthogonal: $\braket{+}{-} = \tfrac12(1-1) = 0$. So $\{\ket+ , \ket-\}$ is an orthonormal basis of $\C^2$ as well as $\{\ket0, \ket1\}$. A system whose Hilbert space is $\C^2$ is called a qubit\idx{qubit}.
+
+Table~\ref{tab:09-qubit-states} collects the squared moduli $\abs{\braket{\phi}{\psi}}^2$ for the four states $\ket0,\ket1,\ket+,\ket-$ against the two bases. Each entry is an inner product squared; Chapter~\ref{ch:11} states the rule that reads these numbers as probabilities for the two families of outcomes.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    $\ket\psi$ & $\abs{\braket{0}{\psi}}^2$ & $\abs{\braket{1}{\psi}}^2$ & $\abs{\braket{+}{\psi}}^2$ & $\abs{\braket{-}{\psi}}^2$\\
+    \midrule
+    $\ket0$ & $1$ & $0$ & $\tfrac12$ & $\tfrac12$\\
+    $\ket1$ & $0$ & $1$ & $\tfrac12$ & $\tfrac12$\\
+    $\ket+$ & $\tfrac12$ & $\tfrac12$ & $1$ & $0$\\
+    $\ket-$ & $\tfrac12$ & $\tfrac12$ & $0$ & $1$\\
+    \bottomrule
+  \end{tabular}
+  \caption{The four one-qubit states and the squared moduli of their overlaps with the two orthonormal bases $\{\ket0,\ket1\}$ and $\{\ket+,\ket-\}$. Each row is computed from the definitions of the four vectors. Chapter~\ref{ch:11} reads an entry as the probability of one outcome.}
+  \label{tab:09-qubit-states}
+\end{table}
+
+The rows for $\ket+$ and $\ket-$ agree in the two middle columns and disagree in the two right-hand columns. Both give $\tfrac12$ against $\ket0$ and $\tfrac12$ against $\ket1$; against the second basis one gives $1$ and $0$ and the other $0$ and $1$. A statement that two states have the same statistics is therefore a statement about a named family of measurements. $\ket+$ and $\ket-$ are the same for the family $\{\ket0,\ket1\}$ and opposite for the family $\{\ket+,\ket-\}$. They are different rays, and the theorem of the next section says that some family must distinguish them.
+
+The relative phase of a superposition is what moves a state through this table. For $\theta\in\R$ put
+\[
+  \ket{\psi_\theta} = \frac{1}{\sqrt2}\big(\ket0 + \ee^{\ii\theta}\ket1\big).
+\]
+Then $\braket{+}{\psi_\theta} = \tfrac12(1+\ee^{\ii\theta})$, so
+\[
+  \abs{\braket{+}{\psi_\theta}}^2 = \tfrac14\abs{1+\ee^{\ii\theta}}^2 = \tfrac12(1+\cos\theta) = \cos^2\frac{\theta}{2}.
+\]
+At $\theta = 0$ the state is $\ket+$ and the squared overlap is $1$; at $\theta = \pi$ the state is $\ket-$ and the squared overlap is $0$. The values of $\theta$ between them give the intermediate entries $\tfrac12(1+\cos\theta)$. An overall phase would have multiplied both components and changed nothing; the relative phase is the parameter that the family $\{\ket+,\ket-\}$ reads off.
+
+\section{The ray is determined by the statistics}
+
+Theorem~\ref{thm:09-phase} proved one direction: the representatives of a ray have the same squared overlaps with every unit vector. The converse says that two different rays always differ somewhere, so that the ray is exactly what the statistics of all families together determine. The proof is given in $\C^2$, the case used most in this book; the general statement follows it.
+
+\begin{theorem}[Ray determined by statistics, $\C^2$]
+\label{thm:09-ray}
+Let $\psi,\psi'\in\C^2$ be unit vectors. If $\abs{\braket{\phi}{\psi}} = \abs{\braket{\phi}{\psi'}}$ for every unit $\phi\in\C^2$, then $\psi' = \ee^{\ii\theta}\psi$ for some $\theta\in\R$.
+\end{theorem}
+\begin{proof}
+Write $\psi = (a,b)$ and $\psi' = (a',b')$ relative to $\ket0,\ket1$, so $\abs a^2+\abs b^2 = \abs{a'}^2+\abs{b'}^2 = 1$.
+
+First take $\phi = \ket0$, then $\phi = \ket1$. The hypothesis gives $\abs a = \abs{a'}$ and $\abs b = \abs{b'}$.
+
+Next take $\phi = (\ket0+\ket1)/\sqrt2$, for which $\braket{\phi}{\psi} = (a+b)/\sqrt2$. The hypothesis gives $\abs{a+b}^2 = \abs{a'+b'}^2$. Expanding both sides as $\abs a^2+\abs b^2+2\operatorname{Re}(\bar ab)$ and cancelling the moduli already known leaves $\operatorname{Re}(\bar ab) = \operatorname{Re}(\bar a'b')$.
+
+Finally take $\phi = (\ket0+\ii\ket1)/\sqrt2$, for which $\braket{\phi}{\psi} = (a-\ii b)/\sqrt2$. Expanding $\abs{a-\ii b}^2 = \abs a^2+\abs b^2-2\operatorname{Re}(\ii\bar ab) = \abs a^2+\abs b^2+2\operatorname{Im}(\bar ab)$ leaves $\operatorname{Im}(\bar ab) = \operatorname{Im}(\bar a'b')$.
+
+Hence $\bar a'b' = \bar ab$ as complex numbers. If $a\neq0$ then $a'\neq0$ and $\lambda = a'/a$ has modulus one; from $\bar a' = \bar\lambda\bar a$ and $\bar a'b' = \bar ab$ we get $b' = b/\bar\lambda = \lambda b$, so $\psi' = \lambda\psi$. If $a = 0$ then $a' = 0$ and $\abs b = \abs{b'} = 1$, so $\psi' = \mu\psi$ with $\mu = b'/b$ of modulus one. In both cases $\psi' = \ee^{\ii\theta}\psi$ for some real $\theta$.
+\end{proof}
+
+Nothing in the argument is special to two dimensions except the number of test vectors. In $\C^n$ use $\ket{e_j}$, $(\ket{e_j}+\ket{e_k})/\sqrt2$ and $(\ket{e_j}+\ii\ket{e_k})/\sqrt2$ for all $j<k$; the hypothesis determines every $\abs{a_j}$ and every product $\bar a_j a_k$, hence the operator $\ketbra{\psi}{\psi}$. A rank-one projection determines its ray: if $\ketbra{\psi'}{\psi'} = \ketbra{\psi}{\psi}$, applying both sides to $\psi$ gives $\psi = \braket{\psi'}{\psi}\psi'$, and taking norms gives $\abs{\braket{\psi'}{\psi}} = 1$, so $\psi$ is a phase times $\psi'$. The infinite-dimensional case is not a matter of more test vectors; it needs a theory of probability measures on projections, which Part~VI takes up.
+
+The two theorems together say that the map from a state to its table of squared overlaps is one-to-one onto the tables that arise from rays. The ray is a lossless description: nothing in the statistics distinguishes two representatives of one ray, and nothing else yields the same statistics. Whether the ray is more than a description of statistics is, as stated at the start, a separate question.
+
+\begin{warning}
+The sentence that the phase is unobservable is true of the overall phase and false of every other one. A state is a ray, so $\ket\psi$ and $\ee^{\ii\theta}\ket\psi$ are one state; but $\ket0+\ket1$ and $\ket0+\ee^{\ii\theta}\ket1$ are two states, and with the relative phase at $\pi$ they are orthogonal. Relative phase is the parameter that carries interference: the squared overlap $\abs{\braket{+}{\psi_\theta}}^2 = \cos^2(\theta/2)$ runs from $1$ to $0$ as $\theta$ runs from $0$ to $\pi$.
+\end{warning}
+
+\begin{history}
+Section 4, The Quantum Statistics, runs from page 101 to page 157 and converts the statistical problem posed at the start of the book into a mathematical one. To a preparation there belongs a vector of the Hilbert space built in Section 3, and the statistical assertions of the theory are assertions about that vector. The statistical operator enters here, and expectations are written as its traces. The insistence that the state is a mathematical object fixed by the statistics it yields, and not a picture of a wave, is the same point as the ray of this chapter.
+\end{history}
+
+\begin{takeaway}
+A state is a ray: a unit vector with its overall phase forgotten, and every probability the theory assigns depends on it only through squared inner products. Conversely, two unit vectors with the same squared overlaps with every unit vector are the same ray. A superposition is a normalised complex linear combination, and its squared modulus contains the cross term $2\operatorname{Re}(\bar a_1a_2)$; with equal amplitudes and a phase difference fixed by a path difference $\delta$, the pattern is $\cos^2(\pi\delta/\lambda)$. A label that distinguishes two routes orthogonally removes the cross term, because the inner product in the label is zero. Amplitudes add, and are therefore not probabilities.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:09.1} Two alternatives have amplitudes $a_1 = \tfrac12$ and $a_2 = \tfrac12\ee^{\ii\pi/3}$. Compute $\abs{a_1+a_2}^2$ from Theorem~\ref{thm:09-interference}, then again by evaluating $a_1+a_2$ directly.
+\item\label{ex:09.2} Let $\psi\in\Hil$ be a nonzero vector, not assumed unit, and let $\phi$ be a unit vector. Show that $\abs{\braket{\phi}{\psi}}^2/\braket{\psi}{\psi}$ is unchanged when $\psi$ is replaced by $\lambda\psi$ with $\lambda\neq0$. Why does this make normalisation a convention?
+\item\label{ex:09.3} Show that $\abs{\braket{\phi}{\psi}}$ is unchanged when $\phi$ is replaced by $\ee^{\ii\theta}\phi$ and $\psi$ by $\ee^{\ii\eta}\psi$, for real $\theta,\eta$.
+\item\label{ex:09.4} Let $\psi = \tfrac12\ket0 + \tfrac{\sqrt3}{2}\ket1$. List the unit vectors $\psi'$ with $\abs{\braket{0}{\psi'}} = \abs{\braket{0}{\psi}}$ and $\abs{\braket{1}{\psi'}} = \abs{\braket{1}{\psi}}$, and decide which of them lie on the same ray as $\psi$. Show that the test vector $(\ket0+\ket1)/\sqrt2$ separates the remaining rays.
+\item\label{ex:09.5} Find a unit vector in $\C^2$ orthogonal to $(\ket0+\ii\ket1)/\sqrt2$. How many such rays are there?
+\item\label{ex:09.6} Two routes carry amplitudes $a_1,a_2$, the object states on them are the unit vectors $\psi_1,\psi_2$, and the label states $\ket L,\ket R$ are orthogonal. Using the identity for $\norm{u+v}^2$, show that $\norm{a_1\ket{\psi_1}\otimes\ket L + a_2\ket{\psi_2}\otimes\ket R}^2$ has no cross term.
+\end{exercises}

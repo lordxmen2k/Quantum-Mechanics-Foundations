@@ -1,0 +1,282 @@
+\chapter{Hilbert Space}
+\label{ch:07}
+\chapterlead{A complex vector space with an inner product, complete in the norm that inner product defines: this chapter defines the Hilbert space, proves the projection theorem for closed subspaces, and shows that separable Hilbert spaces are all the same space.}
+
+\section{Definition and examples}
+
+A Hilbert space is the space in which the states of a quantum system are going to live. Two structures have been built separately. An inner product, in Chapter~\ref{ch:05}, gives lengths and angles; completeness, in Chapter~\ref{ch:06}, says that a sequence whose terms crowd together has a limit. A Hilbert space is a complex vector space with both, the norm taken from the inner product and the completeness required for that norm.
+
+\begin{definition}[Hilbert space]
+\label{def:07-hilbert}
+A Hilbert space\idx{Hilbert space} is a complex vector space $\Hil$ with an inner product $\braket{\cdot}{\cdot}$, linear in the second argument and conjugate-linear in the first, which is complete in the norm $\norm{\psi}=\braket{\psi}{\psi}^{1/2}$. It is assumed separable\idx{separable}: there is a countable set of vectors whose closure under the norm is $\Hil$.
+\end{definition}
+
+The book follows von Neumann in taking a Hilbert space to be separable \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}. The non-separable theory exists and nothing in this book uses it; a Hilbert space that is not separable is given by $\ell^2(I)$ with $I$ uncountable, where distinct unit vectors $e_i$ are at distance $\sqrt2$ from one another, so no countable set is dense. The inner product is the convention fixed in Chapter~\ref{ch:05}: linear in the second argument, conjugate-linear in the first, so that $\braket{\psi}{\psi}\ge0$ with equality only for $\psi=0$.
+
+Three examples will be used throughout. In $\C^n$ the inner product is $\braket{\phi}{\psi}=\sum_{k=1}^{n}\bar\phi_k\psi_k$. Convergence is coordinatewise convergence, a Cauchy sequence has Cauchy coordinates with limits in $\C$ (Chapter~\ref{ch:06}), and the $n$ limits form a vector of $\C^n$; so $\C^n$ is complete. It is separable, because the vectors whose coordinates have rational real and imaginary parts form a countable dense set.
+
+In $\ell^2(\N)$ the elements are the square-summable sequences\idx{square-summable sequences} and the inner product is $\braket{\phi}{\psi}=\sum_{n=1}^{\infty}\bar\phi_n\psi_n$. This space is complete by the theorem of Chapter~\ref{ch:06} that a Cauchy sequence in $\ell^2$ has coordinate limits which themselves form a sequence in $\ell^2$. It is separable: the sequences with rational entries that vanish from some index onward form a countable dense set.
+
+In $L^2([0,1])$ the inner product is $\braket{f}{g}=\int_0^1\bar f(x)g(x)\,\dd x$. Completeness is the theorem of Riesz and Fischer, quoted from Chapter~\ref{ch:06}. That theorem is the one standard fact of Part~I that the book does not prove, and it is what makes $L^2$ available as the space in which the wave functions of Part~II are written.
+
+\section{Closed subspaces and their complements}
+
+A subspace of $\Hil$ is a subset closed under addition and under multiplication by complex numbers, in the sense of Chapter~\ref{ch:04}. A closed subspace\idx{closed subspace} is a subspace that is also closed in the norm: if $\psi_n\in M$ and $\psi_n\to\psi$, then $\psi\in M$. Two vectors are orthogonal, written $\phi\perp\psi$, when $\braket{\phi}{\psi}=0$. For a subset $M$ of $\Hil$ the orthogonal complement is
+
+\[
+  M^{\perp}=\{\phi\in\Hil : \braket{\phi}{\eta}=0 \text{ for every } \eta\in M\}.
+\]
+
+\begin{theorem}[Orthogonal complement]
+\label{thm:07-orthclosed}
+For every subset $M$ of a Hilbert space $\Hil$, the set $M^{\perp}$ is a closed linear subspace, and $M\cap M^{\perp}=\{0\}$.
+\end{theorem}
+\begin{proof}
+Let $\phi,\chi\in M^{\perp}$ and let $\alpha,\beta\in\C$. For every $\eta\in M$, the conjugate-linearity in the first argument gives
+\[
+  \braket{\alpha\phi+\beta\chi}{\eta}
+  =\bar\alpha\braket{\phi}{\eta}+\bar\beta\braket{\chi}{\eta}=0,
+\]
+so $M^{\perp}$ is closed under addition and scaling. If $\phi_n\in M^{\perp}$ and $\phi_n\to\phi$, then for each $\eta\in M$ the Cauchy--Schwarz inequality gives
+\[
+  \abs{\braket{\phi}{\eta}-\braket{\phi_n}{\eta}}
+  =\abs{\braket{\phi-\phi_n}{\eta}}
+  \le\norm{\phi-\phi_n}\,\norm{\eta}\longrightarrow 0,
+\]
+so $\braket{\phi}{\eta}=0$ and $\phi\in M^{\perp}$. Last, if $\phi\in M\cap M^{\perp}$, then $\braket{\phi}{\phi}=0$, and the inner product is positive definite, so $\phi=0$.
+\end{proof}
+
+The definition asks only for the inner products with the elements of $M$ to vanish, and a vector orthogonal to $M$ is orthogonal to every finite linear combination of elements of $M$, hence by continuity to the closure of their span. So $M^{\perp}$ depends only on the closed linear span of $M$, and when $M^{\perp}$ is in question the set $M$ may be replaced by the closed subspace it spans.
+
+\section{The projection theorem}
+
+The central result of the chapter is the infinite-dimensional form of dropping a perpendicular. In the plane the nearest point of a line to a given point is its orthogonal projection, and it is unique. The theorem asserts the same for every closed subspace of a Hilbert space, and it is the theorem that turns geometry into algebra: the subspace and its orthogonal complement are complementary, and the complement is reached by subtraction.
+
+\begin{theorem}[Projection theorem]
+\label{thm:07-projection}
+Let $M$ be a closed subspace of $\Hil$ and let $\psi\in\Hil$. There is exactly one $\varphi\in M$ with
+\[
+  \norm{\psi-\varphi}=\inf_{\eta\in M}\norm{\psi-\eta}=:d,
+\]
+and a vector $\varphi\in M$ has this property exactly when $\psi-\varphi\in M^{\perp}$.
+\end{theorem}
+\begin{proof}
+The set of numbers $\norm{\psi-\eta}$ with $\eta\in M$ is non-empty and bounded below by $0$, so it has an infimum $d$. Choose $\eta_n\in M$ with $\norm{\psi-\eta_n}\to d$. For two indices $n,m$ the parallelogram identity of Chapter~\ref{ch:05}, applied to $a=\psi-\eta_n$ and $b=\psi-\eta_m$, reads
+\[
+  \norm{\eta_n-\eta_m}^2
+  =2\norm{\psi-\eta_n}^2+2\norm{\psi-\eta_m}^2
+   -4\norm{\psi-\tfrac12(\eta_n+\eta_m)}^2 .
+\]
+The midpoint $\tfrac12(\eta_n+\eta_m)$ lies in $M$, so the last term is at least $4d^2$; the two middle terms tend to $2d^2$ each. Hence $\norm{\eta_n-\eta_m}^2\to0$, and $(\eta_n)$ is Cauchy. Completeness gives a limit $\varphi$ and closedness gives $\varphi\in M$; the norm is continuous, so $\norm{\psi-\varphi}=d$.
+
+Suppose $\psi-\varphi\in M^{\perp}$ and $\eta\in M$. Then $\varphi-\eta\in M$ and is orthogonal to $\psi-\varphi$, so Pythagoras gives
+\[
+  \norm{\psi-\eta}^2=\norm{\psi-\varphi}^2+\norm{\varphi-\eta}^2\ge\norm{\psi-\varphi}^2,
+\]
+with equality only when $\eta=\varphi$. So a vector with $\psi-\varphi\in M^{\perp}$ is the unique minimiser.
+
+Conversely let $\varphi$ minimise the distance, let $\eta\in M$ and let $t$ be real. Then $\varphi+t\eta\in M$, and
+\[
+  0\le\norm{\psi-\varphi-t\eta}^2-\norm{\psi-\varphi}^2
+  =-2t\operatorname{Re}\braket{\psi-\varphi}{\eta}+t^2\norm{\eta}^2.
+\]
+Dividing by $t>0$ and letting $t\to0$ gives $\operatorname{Re}\braket{\psi-\varphi}{\eta}\ge0$, and dividing by $t<0$ gives the reverse inequality, so the real part is $0$. Replacing $\eta$ by $\ii\eta$ multiplies the inner product by $\ii$, by linearity in the second argument, so the real part of $\ii\braket{\psi-\varphi}{\eta}$ is $-\operatorname{Im}\braket{\psi-\varphi}{\eta}$ and the imaginary part vanishes too. Thus $\psi-\varphi\in M^{\perp}$.
+\end{proof}
+
+Write $P_M\psi=\varphi$ for the minimiser and $\psi=P_M\psi+(\psi-P_M\psi)$ for the decomposition. The vector $P_M\psi$ lies in $M$ and the residual $\psi-P_M\psi$ lies in $M^{\perp}$, so a Hilbert space is the orthogonal sum $M\oplus M^{\perp}$. The map $P_M$ is linear: if $\psi=\varphi+\eta$ and $\psi'=\varphi'+\eta'$ are the two decompositions and $\alpha,\beta\in\C$, then $\alpha\psi+\beta\psi'=(\alpha\varphi+\beta\varphi')+(\alpha\eta+\beta\eta')$ is a decomposition with the first term in $M$ and the second in $M^{\perp}$, and the minimiser is unique, so $P_M(\alpha\psi+\beta\psi')=\alpha P_M\psi+\beta P_M\psi'$. It also satisfies $P_M^2=P_M$, with $P_M\psi=\psi$ exactly for $\psi\in M$ and $P_M\psi=0$ exactly for $\psi\in M^{\perp}$. Pythagoras applied to the decomposition gives
+\[
+  \norm{\psi}^2=\norm{P_M\psi}^2+\norm{\psi-P_M\psi}^2,
+\]
+so $\norm{P_M\psi}\le\norm{\psi}$: the projection does not lengthen a vector, and the norm of the projected part is the distance from $\psi$ to $M^{\perp}$. The name \idx{projection} is justified by Figure~\ref{fig:07-projection}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex,scale=1.0]
+  \fill[panel] (-1.9,-0.55) -- (1.3,-0.55) -- (2.5,0.9) -- (-0.7,0.9) -- cycle;
+  \draw[rule,thick] (-1.9,-0.55) -- (1.3,-0.55) -- (2.5,0.9) -- (-0.7,0.9) -- cycle;
+  \node at (0.35,0.1) {$M$};
+  \coordinate (O) at (0,0.1);
+  \coordinate (P) at (1.0,0.35);
+  \coordinate (Psi) at (0.592,1.999);
+  \draw[->,thick,indigo] (O) -- node[left,font=\small] {$\psi$} (Psi);
+  \draw[->,thick] (O) -- node[below,font=\small] {$P_M\psi$} (P);
+  \draw[->,thick,rust] (P) -- node[right,font=\small] {$(\id-P_M)\psi$} (Psi);
+  \draw[inkdim] (1.194,0.398) -- (1.146,0.592) -- (0.952,0.544);
+  \node[right,font=\small,inkdim] at (0.75,1.55) {$\psi-P_M\psi\in M^{\perp}$};
+\end{tikzpicture}
+\caption{The projection theorem: the vector $\psi$ splits into its part $P_M\psi$ in the closed subspace $M$ and its residual $(\id-P_M)\psi$ in $M^{\perp}$, which is orthogonal to $M$ and is shorter than $\psi-\eta$ for every other $\eta\in M$.}
+\label{fig:07-projection}
+\end{figure}
+
+The second consequence of the theorem is that taking the orthogonal complement twice returns a closed subspace.
+
+\begin{theorem}[Double complement]
+\label{thm:07-doubleorth}
+If $M$ is a closed subspace of $\Hil$, then $(M^{\perp})^{\perp}=M$.
+\end{theorem}
+\begin{proof}
+Every $\eta\in M$ is orthogonal to every element of $M^{\perp}$, so $M\subseteq M^{\perp\perp}$. Let $\psi\in M^{\perp\perp}$ and write $\psi=\varphi+\chi$ with $\varphi=P_M\psi\in M$ and $\chi=\psi-\varphi\in M^{\perp}$. Since $\varphi\in M\subseteq M^{\perp\perp}$ and $\psi\in M^{\perp\perp}$, the difference $\chi=\psi-\varphi$ also lies in $M^{\perp\perp}$. So $\chi\in M^{\perp}\cap M^{\perp\perp}$, which is $\{0\}$ by Theorem~\ref{thm:07-orthclosed} applied to the subset $M^{\perp}$. Hence $\chi=0$ and $\psi=\varphi\in M$.
+\end{proof}
+
+For a subspace that is not closed the conclusion fails: if $M$ is a proper dense subspace, then $M^{\perp}=\{0\}$ and $M^{\perp\perp}=\Hil$. In $\ell^2(\N)$ the sequences with only finitely many non-zero terms are such a subspace: the truncations of a square-summable sequence converge to it in norm, while no non-zero vector is orthogonal to every sequence with a single non-zero term.
+
+\section{Orthonormal bases}
+
+Chapter~\ref{ch:05} introduced orthonormal sets in a finite-dimensional space. The definition is the same in infinite dimension, but the word basis has to be read with care. In the sense of Chapter~\ref{ch:04} a basis is an algebraic basis: every vector is a finite linear combination of its elements. An infinite orthonormal set is not a basis in that sense, because no finite combination of its elements is an arbitrary vector of the space. The span is closed first, and then it can equal the space.
+
+\begin{definition}[Orthonormal basis]
+\label{def:07-onb}
+An orthonormal set\idx{orthonormal set} in $\Hil$ is a set $\{e_i\}$ of unit vectors with $\braket{e_i}{e_j}=0$ when $i\ne j$. It is an orthonormal basis\idx{orthonormal basis}, also called a complete orthonormal system, when the closure of its linear span is $\Hil$.
+\end{definition}
+
+\begin{theorem}[Existence of an orthonormal basis]
+\label{thm:07-onbexists}
+Every separable Hilbert space has a countable orthonormal basis.
+\end{theorem}
+\begin{proof}
+Let $d_1,d_2,\ldots$ be a countable set dense in $\Hil$ and let $V_n$ be the linear span of $d_1,\ldots,d_n$. Apply Gram--Schmidt, as in Chapter~\ref{ch:05}, to the sequence $d_n$: at step $n$, if $d_n$ lies in $V_{n-1}$ discard it, and otherwise subtract from $d_n$ its projection on $V_{n-1}$, following Chapter~\ref{ch:05}, and divide by the norm of what remains. The vectors kept are unit vectors and orthogonal to each other, each lies in $V_n$, and $V_n$ is spanned by the vectors kept at steps $1,\ldots,n$. At most countably many vectors are kept. Let $\mathcal{S}$ be their closed linear span. Each $d_n$ lies in $V_n\subseteq\mathcal{S}$, so $\mathcal{S}$ is a closed set containing the dense set $\{d_n\}$, hence $\mathcal{S}=\Hil$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:07-countable}
+In a separable Hilbert space every orthonormal set is finite or countably infinite.
+\end{proposition}
+\begin{proof}
+Distinct vectors $e_i,e_j$ of an orthonormal set are at distance $\norm{e_i-e_j}=\sqrt2$. Let $\{d_n\}$ be a countable dense set. The open ball of radius $\sqrt2/2$ about each $e_i$ contains some $d_n$, and the balls are pairwise disjoint, because a point of two of them would put $e_i$ and $e_j$ at distance less than $\sqrt2$. The chosen points $d_n$ are therefore distinct, which gives an injection of the orthonormal set into a countable set.
+\end{proof}
+
+\begin{theorem}[Bessel's inequality]
+\label{thm:07-bessel}
+Let $\{e_1,e_2,\ldots\}$ be an orthonormal set, finite or countably infinite, and let $\psi\in\Hil$. Then
+\[
+  \sum_n\abs{\braket{e_n}{\psi}}^2\le\norm{\psi}^2 .
+\]
+\end{theorem}
+\begin{proof}
+Put $c_n=\braket{e_n}{\psi}$ and $\psi_N=\sum_{n=1}^{N}c_ne_n$. For $k\le N$,
+\[
+  \braket{e_k}{\psi-\psi_N}=c_k-\sum_{n=1}^{N}c_n\braket{e_k}{e_n}=c_k-c_k=0,
+\]
+so $\psi-\psi_N$ is orthogonal to the linear span of $e_1,\ldots,e_N$, and in particular to $\psi_N$. Pythagoras gives $\norm{\psi}^2=\norm{\psi_N}^2+\norm{\psi-\psi_N}^2\ge\norm{\psi_N}^2$, and orthonormality gives $\norm{\psi_N}^2=\sum_{n=1}^{N}\abs{c_n}^2$. Every partial sum of the series is at most $\norm{\psi}^2$; letting $N$ grow gives the inequality.
+\end{proof}
+
+\begin{theorem}[Parseval's identity]
+\label{thm:07-parseval}
+Let $\{e_1,e_2,\ldots\}$ be an orthonormal basis of $\Hil$. Then for every $\psi\in\Hil$ the series $\sum_n\braket{e_n}{\psi}e_n$ converges in norm to $\psi$, and
+\[
+  \norm{\psi}^2=\sum_n\abs{\braket{e_n}{\psi}}^2 .
+\]
+\end{theorem}
+\begin{proof}
+Put $c_n=\braket{e_n}{\psi}$ and $\psi_N=\sum_{n=1}^{N}c_ne_n$. For $N<N'$ orthonormality gives $\norm{\psi_{N'}-\psi_N}^2=\sum_{n=N+1}^{N'}\abs{c_n}^2$, which tends to $0$ by Bessel's inequality; the partial sums are Cauchy and have a limit $\varphi$. For each $k$, the inner product is continuous, so
+\[
+  \braket{e_k}{\psi-\varphi}=c_k-\lim_{N}\braket{e_k}{\psi_N}=c_k-c_k=0 .
+\]
+Thus $\psi-\varphi$ is orthogonal to every $e_k$, hence to their closed linear span, which is $\Hil$; taking the inner product with $\psi-\varphi$ itself gives $\norm{\psi-\varphi}^2=0$ and $\varphi=\psi$. The norm identity is $\norm{\psi_N}^2=\sum_{n=1}^{N}\abs{c_n}^2$ with $N$ growing, the left side tending to $\norm{\psi}^2$ because $\psi_N\to\psi$.
+\end{proof}
+
+Bessel's inequality and Parseval's identity read exactly as in a finite-dimensional space. The convergence in Parseval's identity is convergence in norm, and nothing stronger is asserted. If $\psi$ is a function in $L^2([0,1])$ and $\{e_n\}$ is an orthonormal basis, the partial sums need not converge to $\psi$ at any given point, and such a question belongs to the theory of functions rather than to Hilbert space. What the theory uses is that the norm of the tail tends to $0$. For the same reason the sum can be taken in any order: since $\sum_n\abs{c_n}^2$ converges, the norm of the sum of the terms outside any given finite set tends to $0$.
+
+\section{Every bounded functional is an inner product}
+
+\begin{definition}[Bounded linear functional]
+\label{def:07-functional}
+A linear functional on $\Hil$ is a map $L:\Hil\to\C$ with $L(\alpha\phi+\beta\psi)=\alpha L(\phi)+\beta L(\psi)$ for all vectors and scalars. It is a bounded linear functional\idx{bounded linear functional} if there is a constant $C$ with $\abs{L(\psi)}\le C\norm{\psi}$ for every $\psi\in\Hil$; the smallest such $C$ is written $\norm{L}$.
+\end{definition}
+
+In finite dimension Chapter~\ref{ch:04} showed that every linear functional on $\C^n$ is an inner product with a vector. The next theorem is the infinite-dimensional statement, and its proof uses the projection theorem through the orthogonal complement of a closed hyperplane.
+
+\begin{theorem}[Riesz representation theorem]
+\label{thm:07-riesz}
+Let $L$ be a bounded linear functional on $\Hil$. There is exactly one $\phi\in\Hil$ with
+\[
+  L(\psi)=\braket{\phi}{\psi}\qquad\text{for every }\psi\in\Hil,
+\]
+and for this $\phi$ one has $\norm{\phi}=\norm{L}$.
+\end{theorem}
+\begin{proof}
+Let $K=\{\psi\in\Hil: L(\psi)=0\}$. If $\psi_n\in K$ and $\psi_n\to\psi$, then $\abs{L(\psi)}=\abs{L(\psi-\psi_n)}\le\norm{L}\norm{\psi-\psi_n}\to0$, so $K$ is a closed subspace. If $K=\Hil$, then $L=0$ and $\phi=0$ serves. Otherwise $K^{\perp}\ne\{0\}$, because $K^{\perp}=\{0\}$ would give $K=K^{\perp\perp}=\Hil$ by Theorem~\ref{thm:07-doubleorth}.
+
+Choose a unit vector $\chi\in K^{\perp}$ and write $\alpha=L(\chi)$. Then $\alpha\ne0$, since $\chi\notin K$. For any $\psi$ the vector $\psi-(L(\psi)/\alpha)\chi$ has $L$ applied to it equal to $L(\psi)-L(\psi)=0$, so it lies in $K$ and is orthogonal to $\chi$:
+\[
+  0=\braket{\chi}{\psi-(L(\psi)/\alpha)\chi}
+   =\braket{\chi}{\psi}-\frac{L(\psi)}{\alpha}\braket{\chi}{\chi},
+\]
+so $L(\psi)=\alpha\braket{\chi}{\psi}$. Set $\phi=\bar\alpha\,\chi$. Then
+\[
+  \braket{\phi}{\psi}=\braket{\bar\alpha\chi}{\psi}=\alpha\braket{\chi}{\psi}=L(\psi)
+\]
+for every $\psi$, by conjugate-linearity in the first argument. If $\phi'$ also represents $L$, then $\braket{\phi-\phi'}{\psi}=0$ for all $\psi$, and choosing $\psi=\phi-\phi'$ gives $\norm{\phi-\phi'}^2=0$, so $\phi'=\phi$.
+
+Finally $\norm{L}=\sup_{\norm{\psi}=1}\abs{\braket{\phi}{\psi}}=\norm{\phi}$: the inequality $\le$ is Cauchy--Schwarz and $\ge$ is attained at $\psi=\phi/\norm{\phi}$.
+\end{proof}
+
+Let $\Hil^{*}$ be the set of bounded linear functionals on $\Hil$, with the norm of Definition~\ref{def:07-functional} and the pointwise addition and scaling. The map $\phi\mapsto(\psi\mapsto\braket{\phi}{\psi})$ carries $\Hil$ onto $\Hil^{*}$, is injective by the uniqueness in the theorem, and is isometric because $\norm{L}=\norm{\phi}$. It is conjugate-linear, since multiplying $\phi$ by $\alpha$ multiplies $\braket{\phi}{\psi}$ by $\bar\alpha$; the identification of $\Hil$ with its dual is therefore not an isomorphism of complex vector spaces but an isomorphism of $\Hil$ with the conjugate of $\Hil^{*}$. The theorem is used in Chapter~\ref{ch:08} to define the adjoint of an operator, and it is the reason the bra $\bra{\phi}$ can be regarded as the vector $\phi$ itself, with the inner product written as a pairing between a functional and a vector.
+
+For $\ell^2(\N)$ the theorem has a concrete form. A sequence $c=(c_n)$ of complex numbers defines a bounded functional $L_c(\psi)=\sum_nc_n\psi_n$ exactly when $c\in\ell^2(\N)$, and then $\norm{L_c}=\norm{c}$: sufficiency is Cauchy--Schwarz and necessity is the theorem, applied to the vector $\phi$ with $\bar\phi_n=c_n$.
+
+\section{There is only one Hilbert space}
+
+The examples of the first section do not give different kinds of space. Any two separable infinite-dimensional Hilbert spaces are the same space with different names for its vectors.
+
+\begin{theorem}
+\label{thm:07-isometry}
+Every separable infinite-dimensional Hilbert space $\Hil$ is isometrically isomorphic to $\ell^2(\N)$: there is a linear bijection $U:\Hil\to\ell^2(\N)$ with $\norm{U\psi}=\norm{\psi}$ for every $\psi$.
+\end{theorem}
+\begin{proof}
+Let $\{e_n\}$ be a countable orthonormal basis of $\Hil$, which exists by Theorem~\ref{thm:07-onbexists}, and put $U\psi=(\braket{e_1}{\psi},\braket{e_2}{\psi},\ldots)$. Bessel's inequality says $U\psi\in\ell^2$ and Parseval's identity says $\norm{U\psi}=\norm{\psi}$; linearity of the inner product in the second argument says $U$ is linear. An isometry is injective. Given $c=(c_n)\in\ell^2$, the partial sums of $\sum_nc_ne_n$ are Cauchy, because the squared norm of the sum from $N+1$ to $N'$ is $\sum_{n=N+1}^{N'}\abs{c_n}^2$, which tends to $0$; let $\psi$ be the norm limit. For each $k$,
+\[
+  \braket{e_k}{\psi}=\lim_{N}\sum_{n=1}^{N}c_n\braket{e_k}{e_n}=c_k,
+\]
+so $U\psi=c$ and $U$ is onto.
+\end{proof}
+
+The theorem is a statement of uniformity. A separable infinite-dimensional Hilbert space has one orthonormal basis with which to compare another, and the comparison is an isometry. The map $U$ is not canonical: it depends on which orthonormal basis was chosen, and the definition of a Hilbert space does not single one out. When the book writes a state as a sequence of numbers it is using the theorem. When it writes a wave function it is using a particular identification of $L^2([0,1])$ with $\ell^2(\N)$ supplied by a particular orthonormal basis.
+
+\section{What is not in the space}
+
+Two objects that physicists write often are not vectors of a Hilbert space, and both matter for what comes later.
+
+The Dirac delta\idx{Dirac delta} is the first. A narrow spike of height $1/\varepsilon$ and width $\varepsilon$ has $L^2$ norm $1/\sqrt{\varepsilon}$, which grows without bound as $\varepsilon\to0$; no square-integrable function is concentrated at a point.
+
+\begin{warning}
+The Dirac delta is not a vector in $L^2$. The spike $\varepsilon^{-1}$ on an interval of length $\varepsilon$ has squared $L^2$ norm $\varepsilon^{-1}$, which diverges as $\varepsilon\to0$. Consequently the object $\delta(x-a)$, the formal eigenvector of the position operator, and the plane wave $\ee^{\ii px}$ on $L^2(\R)$, the formal eigenvector of momentum, are not elements of the space, and an equation such as $Q\ket{a}=a\ket{a}$ with $\ket{a}=\delta(x-a)$ is a formal rewriting and not an eigenvalue equation. What replaces them is the spectral measure of Chapter~\ref{ch:08}: the position operator is described by a projection attached to each interval of the line, not by an eigenvector.
+\end{warning}
+
+The second object is a space with an inner product that fails to be complete. The continuous functions on $[0,1]$ carry the inner product $\braket{f}{g}=\int_0^1\bar f(x)g(x)\,\dd x$ and the norm it defines, and they form a subspace of $L^2([0,1])$, which is dense.
+
+\begin{theorem}
+\label{thm:07-continuous}
+Let $V$ be the space of continuous complex functions on $[0,1]$ with $\braket{f}{g}=\int_0^1\bar f(x)g(x)\,\dd x$. Then $V$ is not complete: there is a Cauchy sequence in $V$ with no limit in $V$.
+\end{theorem}
+\begin{proof}
+For $n\ge2$ let $f_n$ be the continuous function that is $0$ on $[0,\tfrac12-\tfrac1n]$, equals $1$ on $[\tfrac12,1]$, and is linear on the interval between: $f_n(x)=n(x-\tfrac12)+1$ for $\tfrac12-\tfrac1n\le x\le\tfrac12$. Let $h$ be the function equal to $1$ on $[0,\tfrac12)$ and $0$ on $[\tfrac12,1]$. On the only interval where they differ, $f_n-h=n(x-\tfrac12)$ on $[\tfrac12-\tfrac1n,\tfrac12]$, so
+\[
+  \norm{f_n-h}^2=\int_{-1/n}^{0}n^2u^2\,\dd u
+  =n^2\cdot\frac{1}{3n^3}=\frac{1}{3n}\longrightarrow0 .
+\]
+The sequence is Cauchy, since $\norm{f_n-f_m}\le\norm{f_n-h}+\norm{h-f_m}\to0$.
+
+Suppose a continuous $g$ had $\norm{f_n-g}\to0$. Then $\norm{h-g}\le\norm{h-f_n}+\norm{f_n-g}\to0$, so $\int_0^1\abs{g-h}^2=0$ and $g=h$ almost everywhere. A continuous $g$ that equals $1$ almost everywhere on $[0,\tfrac12)$ takes the value $1$ at points arbitrarily close to $\tfrac12$ from below, so $g(\tfrac12)=1$; a continuous $g$ that equals $0$ almost everywhere on $(\tfrac12,1]$ takes the value $0$ at points arbitrarily close to $\tfrac12$ from above, so $g(\tfrac12)=0$. No function satisfies both. So the sequence has no limit in $V$, and $V$ is not complete.
+\end{proof}
+
+The sequence $x^n$ is sometimes offered at this point. It does not serve: $x^n$ converges in the $L^2$ norm to the zero function, which is continuous. The step $f_n$ above converges to the indicator of $[0,\tfrac12]$, which is not a continuous function at all.
+
+This failure is what completeness and closedness are protecting. In $L^2([0,1])$ the continuous functions form a proper dense subspace $V$. The distance from the indicator $h$ of the theorem to $V$ is $0$, because the $f_n$ lie in $V$ and tend to $h$, and no element of $V$ attains it, since $h\notin V$. The projection theorem cannot be applied: its proof takes the norm limit of a minimising sequence, and that limit need not lie in the subspace unless the subspace is closed. A subspace of a Hilbert space that is not closed has no orthogonal complement that complements it, no nearest point to a general vector, and no projection operator.
+
+\begin{history}
+Section 3 of the 1932 text, Abstract Hilbert Space, runs from page 18 to page 101 and is the longest of the seven sections. It begins with an abstract set of vectors carrying a complex inner product, requires completeness and separability, and proves the geometry this chapter restates: orthogonal complements, the closest point in a closed subspace, the orthogonal decomposition, orthonormal bases, and the identification of the abstract space with the space of square-summable sequences. Completeness is assumed at the start and used at every step where a limit is taken. The section is the source of the definition still in use.
+\end{history}
+
+\begin{takeaway}
+A Hilbert space is a complex vector space with an inner product that is complete in the norm the inner product defines; the book takes such spaces to be separable. Every closed subspace has an orthogonal complement, and every vector decomposes uniquely as a vector in the subspace plus one orthogonal to it. Orthonormal bases exist in every separable space, they expand every vector in norm, and by that expansion the space is isometrically isomorphic to $\ell^2$. Every bounded linear functional is an inner product with a unique vector, which is what will give an operator an adjoint.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:07.1} Let $M$ and $N$ be subsets of a Hilbert space $\Hil$. Show that $(M\cup N)^{\perp}=M^{\perp}\cap N^{\perp}$, and that $M^{\perp}$ is a closed subspace. Deduce from the projection theorem that in $\C^n$ one has $\dim M+\dim M^{\perp}=n$ for every subspace $M$.
+\item\label{ex:07.2} In $\R^3$ let $M=\{(x,y,z):x+y+z=0\}$ and let $\psi=(1,2,3)$. Find $P_M\psi$ and check that $\psi-P_M\psi$ is orthogonal to $M$.
+\item\label{ex:07.3} In $\ell^2(\N)$ let $e'_1=(1,1,0,0,\ldots)/\sqrt2$, $e'_2=(1,-1,0,0,\ldots)/\sqrt2$, and $e'_n=e_n$ for $n\ge3$, where $e_n$ is the sequence with a single $1$ in place $n$. Show that $\{e'_n\}$ is an orthonormal basis, and verify Parseval's identity for $\psi=(\tfrac12,\tfrac12,\tfrac1{\sqrt2},0,0,\ldots)$.
+\item\label{ex:07.4} On $\C^3$ let $L(\psi)=(1+\ii)\psi_1-\psi_2+2\ii\psi_3$. Find the vector $\phi$ with $L(\psi)=\braket{\phi}{\psi}$ and compute $\norm{L}$.
+\item\label{ex:07.5} Show that the continuous functions on $[0,1]$ with the inner product $\int_0^1\bar f g\,\dd x$ do not form a Hilbert space. Say where the proof of the projection theorem fails for this space.
+\item\label{ex:07.6} Show that a subspace $M$ of a Hilbert space satisfies $M^{\perp\perp}=M$ if and only if $M$ is closed. Check this for the subspace of $\ell^2$ formed by the sequences with only finitely many non-zero terms.
+\end{exercises}

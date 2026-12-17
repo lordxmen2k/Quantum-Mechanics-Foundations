@@ -1,0 +1,27 @@
+\begin{solution}{ex:05.1}
+In $\C^2$ the inner product is $\bar\phi_1\psi_1+\bar\phi_2\psi_2$. With $\phi=(1,\ii)$ and $\psi=(2-\ii,1)$ it is $1\cdot(2-\ii)+(-\ii)\cdot1=2-2\ii$. Conjugating gives $\braket{\psi}{\phi}=2+2\ii$. The squared norms are $\norm{\phi}^2=1+1=2$ and $\norm{\psi}^2=\abs{2-\ii}^2+1=5+1=6$. The difference is $\phi-\psi=(-1+\ii,\ii-1)$, whose squared norm is $2+2=4$, so $d(\phi,\psi)=2$. As a check on Theorem~\ref{thm:05-cauchy-schwarz}, $\abs{2-2\ii}=2\sqrt2$ and $\sqrt2\sqrt6=\sqrt{12}$, and $8\le12$.
+\end{solution}
+
+\begin{solution}{ex:05.2}
+$\braket{\phi}{\psi}=1\cdot2+\bar2\cdot\ii+\bar{\ii}\cdot1=2+2\ii-\ii=2+\ii$, so $\abs{\braket{\phi}{\psi}}=\sqrt5$. Also $\norm{\phi}^2=1+4+1=6$ and $\norm{\psi}^2=4+1+1=6$, so the product of the norms is $6$. The inequality reads $\sqrt5\le6$, which holds; Theorem~\ref{thm:05-cauchy-schwarz} says equality would force dependence, and these two vectors are not dependent. For the pair $\phi$ and $3\phi$, $\braket{\phi}{3\phi}=3\braket{\phi}{\phi}=18$, the modulus is $18$, and $\norm{\phi}\,\norm{3\phi}=\sqrt6\cdot3\sqrt6=18$: equality here, as dependence requires.
+\end{solution}
+
+\begin{solution}{ex:05.3}
+$e_1=1$, since $\norm{1}^2=\int_0^1 1\dd x=1$. Next $\braket{e_1}{x}=\int_0^1x\,\dd x=\tfrac12$, so $w_2=x-\tfrac12$, and $\norm{w_2}^2=\int_0^1(x-\tfrac12)^2\dd x=\tfrac1{12}$. Hence $e_2=\sqrt{12}\,(x-\tfrac12)=\sqrt3\,(2x-1)$. For $x^2$: $\braket{e_1}{x^2}=\tfrac13$ and $\braket{e_2}{x^2}=\sqrt3\int_0^1(2x-1)x^2\dd x=\sqrt3(\tfrac12-\tfrac13)=\tfrac{\sqrt3}{6}$. Thus $w_3=x^2-\tfrac13-\tfrac12(2x-1)=x^2-x+\tfrac16$, and $\norm{w_3}^2=\int_0^1(x^2-x+\tfrac16)^2\dd x=\tfrac1{180}$, so $e_3=\sqrt{180}\,(x^2-x+\tfrac16)$.
+\end{solution}
+
+\begin{solution}{ex:05.4}
+Write $A=\begin{pmatrix}2&\ii\\-\ii&1\end{pmatrix}$. Its conjugate transpose is $\begin{pmatrix}2&\ii\\-\ii&1\end{pmatrix}$ itself, because conjugating the entries and swapping them returns $\overline{-\ii}=\ii$ to the first row; so $A$ is Hermitian. The trace is $2+1=3$ and the determinant is $2\cdot1-\ii(-\ii)=2-1=1$. The characteristic polynomial is therefore $\lambda^2-3\lambda+1$, with roots
+$\lambda=\tfrac12(3\pm\sqrt5)$. Both are real, as Theorem~\ref{thm:05-hermitian} demands; numerically they are about $2.618$ and $0.382$.
+\end{solution}
+
+\begin{solution}{ex:05.5}
+The vector $e=\tfrac{1}{\sqrt2}(1,\ii)$ has norm one, so the projection is $P=\ketbra{e}{e}$, with entries $e_i\bar e_j$. Thus
+$P=\tfrac12\begin{pmatrix}1&-\ii\\ \ii&1\end{pmatrix}$.
+Indeed $P(1,0)=\tfrac12(1,\ii)=\braket{e}{(1,0)}e$, and repeating the calculation $P^2=\tfrac14\begin{pmatrix}2&-2\ii\\2\ii&2\end{pmatrix}=\tfrac12\begin{pmatrix}1&-\ii\\ \ii&1\end{pmatrix}=P$. The complement has projection $\id-P=\tfrac12\begin{pmatrix}1&\ii\\ -\ii&1\end{pmatrix}$, and the sum of the two projections is the identity.
+\end{solution}
+
+\begin{solution}{ex:05.6}
+For every $\psi$, using $\braket{U\phi}{U\psi}=\braket{\phi}{U^*\psi}$ and $U^*U=\id$,
+$\norm{U\psi}^2=\braket{U\psi}{U\psi}=\braket{\psi}{U^*U\psi}=\braket{\psi}{\psi}=\norm{\psi}^2$, and norms are non-negative. For the displayed matrix, $U$ is real and symmetric, so $U^*=U$, and $U^2=\tfrac12\begin{pmatrix}2&0\\0&2\end{pmatrix}=\id$; hence $U$ is unitary. On a vector it acts by $U(a,b)=\tfrac{1}{\sqrt2}(a+b,a-b)$, whose squared norm is $\tfrac12(\abs{a+b}^2+\abs{a-b}^2)=\abs{a}^2+\abs{b}^2$, which is the claim.
+\end{solution}

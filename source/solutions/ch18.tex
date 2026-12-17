@@ -1,0 +1,53 @@
+\begin{solution}{ex:18.1}
+With the pointer ready in $\ket0$ and $U=\ketbra00\otimes\id+\ketbra11\otimes\sigma_x$,
+\[
+  U\ket+\ket0=2^{-1/2}U(\ket{00}+\ket{10})=2^{-1/2}(\ket{00}+\ket{11}).
+\]
+The state is the correlated sum of Definition~\ref{def:18-interaction} with $c_0=c_1=2^{-1/2}$, so by Corollary~\ref{cor:18-born} a reading of the pointer in the pointer basis reports $0$ with probability $|c_0|^2=\tfrac12$ and $1$ with probability $|c_1|^2=\tfrac12$.
+\end{solution}
+
+\begin{solution}{ex:18.2}
+Expanding the state of Exercise~\ref{ex:18.1}, $\ketbra{\Psi}{\Psi}=\tfrac12(\ketbra{00}{00}+\ketbra{00}{11}+\ketbra{11}{00}+\ketbra{11}{11})$. The partial trace over the second qubit is the sum over $j$ of $\braket{j}{\cdot}{j}$, and $\Tr\ketbra{0}{1}=0$ kills the two cross terms:
+\[
+  \rho_1=\tfrac12(\ketbra00+\ketbra11)=\tfrac12\id .
+\]
+Tracing instead over the first qubit gives the same matrix, $\rho_2=\tfrac12\id$. This is Theorem~\ref{thm:18-reduce} with $|c_n|^2=\tfrac12$: both reductions are the diagonal mixture with those weights.
+\end{solution}
+
+\begin{solution}{ex:18.3}
+Since $\sigma_x^2=\id$, $U^2=\ketbra00\otimes\id+\ketbra11\otimes\id=\id$, so $U$ is its own inverse and $U\ket\Psi=\ket+\ket0$ returns the input. To repeat a reading: the pointer outcome $0$ leaves the product state $\ket{00}$ (the conditional state of Exercise~\ref{ex:18.1}), and in that state the projection $\ketbra00$ has expectation one, so the second reading in the pointer basis returns $0$ with certainty; the outcome $1$ leaves $\ket{11}$, and the second reading returns $1$ with certainty. The certainty of the second reading is Proposition~\ref{prop:18-reading}: it requires $\langle M_n|M_m\rangle=\delta_{nm}$, which holds for $\ket{M_0}=\ket0$, $\ket{M_1}=\ket1$.
+\end{solution}
+
+\begin{solution}{ex:18.4}
+Existence: the images $\ket n\ket{M_n}$ remain orthonormal for any unit vectors, since
+\[
+  \langle n|M_n\,|\,m|M_m\rangle=\langle n|m\rangle\langle M_n|M_m\rangle=\delta_{nm}\cdot\langle M_n|M_m\rangle=\delta_{nm},
+\]
+because $\langle M_n|M_m\rangle=\gamma\ne0$ occurs only for $n\ne m$, where $\delta_{nm}=0$. Theorem~\ref{thm:18-exists} therefore applies without orthogonality: each orthonormal family extends to a basis and $U$ is the map between the bases.
+
+Reading: expand $\ket{M_1}$ in the orthonormal family $\{\ket{M_0},\ket e\}$. Since $\ket{M_1}$ is a unit vector, its coefficients are $\gamma=\langle M_0|M_1\rangle$ and $\sqrt{1-|\gamma|^2}=\langle e|M_1\rangle$. In the branch $n=1$ the apparatus is in $\ket{M_1}$ by Theorem~\ref{thm:18-reduce}, so the family reports $0$ with probability
+\[
+  |\langle M_0|M_1\rangle|^2=|\gamma|^2,
+\]
+and $\ket e$ with probability $1-|\gamma|^2$. For $\gamma$ small this is the $\delta_1$ of Proposition~\ref{prop:18-imperfect}: non-orthogonal pointers cost the certainty of the second reading by exactly the overlap.
+\end{solution}
+
+\begin{solution}{ex:18.5}
+By linearity of $U'$ the three-system state is
+\[
+  \sum_nc_n\ket n\ket{M_n}\ket{K_n}=\tfrac{1}{\sqrt2}(\ket{000}+\ket{111}),
+\]
+with $c_0=c_1=2^{-1/2}$, $\ket{M_n}=\ket{K_n}=\ket n$. Each reduction is $\tfrac12\id$: for the first system, $\Tr_{23}$ of $\ketbra{nm}\otimes\ketbra{M_n}{M_m}\otimes\ketbra{K_n}{K_m}$ is $\delta_{nm}\delta_{nm}\ketbra nm$, and similarly for the other two by permuting the factors. So $\rho_1=\rho_2=\rho_3=\tfrac12(\ketbra00+\ketbra11)$. The three-system state is not the mixture $\tfrac12(\ketbra{000}{000}+\ketbra{111}{111})$: the off-diagonal term $\tfrac12\ketbra{000}{111}$ is present, and it is invisible to all three reductions.
+\end{solution}
+
+\begin{solution}{ex:18.6}
+For the superposition, use the product basis $\ket{\pm\pm}$ with $\langle\pm|n\rangle=2^{-1/2}$ for both values of $n$:
+\[
+  \braket{++}{\Psi}=\tfrac{1}{\sqrt2}\bigl(\braket{++}{00}+\braket{++}{11}\bigr)=\tfrac{1}{\sqrt2}\Bigl(\tfrac12+\tfrac12\Bigr)=\tfrac{1}{\sqrt2},
+\]
+so the probability that both $\sigma_x$ readings are $+1$ is $1/2$. For the mixture $\tfrac12\ketbra{00}{00}+\tfrac12\ketbra{11}{11}$ the same event has probability
+\[
+  \tfrac12|\braket{++}{00}|^2+\tfrac12|\braket{++}{11}|^2=\tfrac12\cdot\tfrac14+\tfrac12\cdot\tfrac14=\tfrac14 .
+\]
+The two numbers differ, and one reason is visible: $\tfrac12\id$ for the object alone gives $\sigma_x=+1$ with probability $\tfrac12$ in both cases. What distinguishes them is a correlation of the two systems, not a statistic of either one, which is the difference that Chapter~\ref{ch:20} states as a theorem.
+\end{solution}

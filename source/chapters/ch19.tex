@@ -1,0 +1,309 @@
+\chapter{Instruments, Kraus Maps and Stinespring's Theorem}
+\label{ch:19}
+\chapterlead{The statistical rule says how often each outcome occurs and Chapter 12 says which effects report it; neither says what state the system is left in. This chapter builds the map that carries both, proves that it is made of Kraus operators, and shows that every such map is an interaction with a second system that is afterwards discarded.}
+
+\section{What the probabilities leave open}
+
+A device with finitely many outcomes is described for the purpose of frequencies by a POVM: effects $E_i$ with $0\le E_i\le\id$ and $\sum_iE_i=\id$, and the rule $p_i=\Tr(\rho E_i)$ for the probability of outcome $i$ in the state $\rho$ (Definition~\ref{def:12-povm}). That is a complete account of the frequencies; it says nothing about the state the device leaves behind.
+
+The unsharp measurement of Chapter~\ref{ch:12} makes the omission concrete. Let $E_\pm=\tfrac12(\id\pm\eta\sigma_z)$ with $\eta<1$. In the state $\rho=\tfrac12(\id+r\cdot\sigma)$ the outcome $+1$ is reported with probability $\tfrac12(1+\eta r_z)$. What is the state afterwards? A device that couples the qubit to an ancilla and reads the ancilla in the $\ket{\pm}$ basis (Theorem~\ref{thm:12-naimark}) leaves one state; a device that measures $\sigma_z$ crudely and then prepares a fresh $\ket0$ leaves another; both report $+1$ with the same probability. The POVM cannot separate them, because the POVM answers the frequency question only.
+
+An \emph{instrument}\idx{instrument} is the object that answers both questions: a finite family of operators giving the probability of each outcome and the state after it. The name and the setting are those of Davies and Lewis, who analyse an operation as a map carrying a state to a family of states indexed by the outcomes \sref{An operational approach to quantum probability}{Davies \& Lewis, 1970}. The chapter builds the class of maps a quantum operation belongs to, their representation by a finite family of operators, and the theorem that every such map is a unitary interaction.
+
+\section{Operations and complete positivity}
+
+Throughout the chapter $\Hil$ has finite dimension $n$, so every operator is bounded and every trace is a sum of $n$ terms. Write $X\ge0$ for the positive operators. A state is a density operator of trace one (Chapter~\ref{ch:14}).
+
+\begin{definition}[Operation and complete positivity]
+\label{def:19-operation}
+A map $\Phi\colon\Lop(\Hil)\to\Lop(\Hil)$ is an operation if it is linear, positive and trace-preserving: $X\ge0$ implies $\Phi(X)\ge0$, and $\Tr\Phi(X)=\Tr X$ for every $X$. It is completely positive\idx{completely positive} if $\Phi\otimes\id_k$ is positive for every $k\ge1$, where $\id_k$ is the identity map on the $k\times k$ matrices. An operation that is completely positive is a channel\idx{channel}.
+\end{definition}
+
+An operator on $\Hil\otimes\C^k$ is a matrix of $n^2$ blocks of size $k\times k$; applying $\Phi$ to each block and leaving the block positions alone gives $(\Phi\otimes\id_k)(X)$. So $\Phi\otimes\id_k$ is $\Phi$ acting on the first factor of a pair while nothing acts on the second.
+
+The first three conditions are the least for a map that carries states to states: linearity, since the image of a mixture is the mixture of the images; positivity, since a density operator is carried to a density operator; trace preservation, since a state has trace one. Complete positivity is stronger. It is the condition that $\Phi$ may be the restriction of something done to a larger system.
+
+\begin{theorem}[Transposition is positive and not completely positive]
+\label{thm:19-transpose}
+Let $T$ be transposition on the $2\times2$ matrices: in a fixed orthonormal basis, $(T(X))_{ij}=X_{ji}$. Then $T$ is linear, trace-preserving and positive, and $T\otimes\id_2$ is not positive. Indeed, with $\ket{\Phi^+}=\tfrac{1}{\sqrt2}(\ket{00}+\ket{11})$,
+\[
+  (T\otimes\id_2)\bigl(\ketbra{\Phi^+}{\Phi^+}\bigr)
+  =\tfrac12\bigl(\ketbra{00}{00}+\ketbra{01}{10}+\ketbra{10}{01}+\ketbra{11}{11}\bigr),
+\]
+which has the eigenvalue $-\tfrac12$ with eigenvector $(\ket{01}-\ket{10})/\sqrt2$.
+\end{theorem}
+
+\idx{transposition map}
+
+\begin{proof}
+Transposition permutes the entries of a matrix, so it is linear; it permutes the diagonal entries among themselves, so the trace is unchanged. For positivity let $X\ge0$ and $v\in\C^2$. For every $v$,
+\[
+  \braket{v}{X^{t}v}=\sum_{ij}\bar v_iX_{ji}v_j=\sum_{ij}v_iX_{ij}\bar v_j=\braket{\bar v}{X\bar v}\ge0,
+\]
+where the middle step is the relabelling of the two indices; the last number is non-negative because $X\ge0$. So $T(X)\ge0$.
+
+For the displayed matrix, write $\ketbra{\Phi^+}{\Phi^+}=\tfrac12(\ketbra{00}{00}+\ketbra{00}{11}+\ketbra{11}{00}+\ketbra{11}{11})$; transposing the first factor replaces $\ketbra{i}{j}$ by $\ketbra{j}{i}$ and leaves the second alone, which gives the four terms with the stated coefficients. On the span of $\ket{01}$ and $\ket{10}$ the operator is $\tfrac12\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$, with eigenvalues $\pm\tfrac12$; the vector $(\ket{01}-\ket{10})/\sqrt2$ has eigenvalue $-\tfrac12$. So the image is not positive and $T\otimes\id_2$ is not a positive map.
+\end{proof}
+
+The theorem is the reason for the extra word. Suppose that $T$ were of the form $X\mapsto\Tr_{\mathcal{K}}(W(X\otimes\ketbra{\xi}{\xi})W^{*})$ for a unitary $W$ on $\Hil\otimes\mathcal{K}$ and a unit vector $\xi$, which is the form Theorem~\ref{thm:19-stinespring} will give every channel. Then for any $k$ the operator $(T\otimes\id_k)(Y)$ is obtained by acting with $W\otimes\id_k$ and tracing out $\mathcal{K}$, and both steps carry positive operators to positive operators. Hence $T\otimes\id_k$ would be positive for every $k$, which the theorem denies.
+
+\section{The Kraus representation}
+
+The completely positive operations are exactly the maps written as a finite sum with one operator on each side.
+
+\begin{definition}[Kraus family]
+\label{def:19-kraus}
+A finite family $K_1,\dots,K_r$ of operators on $\Hil$ with
+\[
+  \sum_{i=1}^rK_i^{*}K_i=\id
+\]
+is a Kraus family\idx{Kraus operators}, and $\Phi_K(X)=\sum_iK_iXK_i^{*}$ is the map it defines.
+\end{definition}
+
+\begin{theorem}[A Kraus family defines a channel]
+\label{thm:19-kraus}
+Let $K_1,\dots,K_r$ be a Kraus family on a finite-dimensional $\Hil$. Then $\Phi_K$ is linear, completely positive and trace-preserving; and $\Phi_K(\rho)$ is a density operator whenever $\rho$ is one.
+\end{theorem}
+\begin{proof}
+Linearity is the linearity of multiplication and of the sum. If $X\ge0$ then $K_iXK_i^{*}\ge0$, since for every $v$
+\[
+  \braket{v}{K_iXK_i^{*}v}=\braket{K_i^{*}v}{XK_i^{*}v}\ge0 ;
+\]
+a sum of positive operators is positive, so $\Phi_K$ is positive. For complete positivity let $k\ge1$ and let $Y$ be a positive operator on $\Hil\otimes\C^k$. With $\tilde K_i=K_i\otimes\id_k$ the definition of the tensor map gives $(\Phi_K\otimes\id_k)(Y)=\sum_i\tilde K_iY\tilde K_i^{*}$, which is positive by the argument just used, applied on $\Hil\otimes\C^k$. For the trace,
+\[
+  \Tr\Phi_K(X)=\sum_i\Tr(K_iXK_i^{*})=\sum_i\Tr(K_i^{*}K_iX)=\Tr\bigl((\sum_iK_i^{*}K_i)X\bigr)=\Tr X
+\]
+by the cyclic property of the trace and the defining condition of the family. Taking $X=\rho$ gives trace one, and positivity gives the last sentence.
+\end{proof}
+
+The converse is Choi's theorem, and it comes with a matrix that settles the question for any map given in any form.
+
+\begin{theorem}[Choi]
+\label{thm:19-choi}
+Let $\Phi$ be a linear map on the $n\times n$ matrices and put $\ket{\Omega}=\sum_{j=1}^n\ket{jj}$ and
+\[
+  C_\Phi=(\id\otimes\Phi)\bigl(\ketbra{\Omega}{\Omega}\bigr).
+\]
+Then $\Phi$ is completely positive if and only if $C_\Phi\ge0$. In that case $\Phi$ has the Kraus form $\Phi(X)=\sum_iK_iXK_i^{*}$, and the least number of operators in such a form is the rank of $C_\Phi$. The criterion is Choi's \sref{Completely positive linear maps on complex matrices}{Choi, 1975}.
+\end{theorem}
+\begin{proof}[Proof sketch]
+If $\Phi$ is completely positive then $C_\Phi\ge0$, because $\ketbra{\Omega}{\Omega}\ge0$ and $\id\otimes\Phi$ is positive. Conversely suppose $C_\Phi\ge0$ and write $C_\Phi=\sum_{i=1}^r\ketbra{w_i}{w_i}$ with $r=\operatorname{rank}C_\Phi$. Expand each $w_i\in\Hil\otimes\Hil$ as $w_i=\sum_j\ket{j}\otimes v_{ij}$, and define $K_i$ by $K_i\ket{j}=v_{ij}$. Since $(\id\otimes\Phi)$ sends $\ketbra{j}{k}\otimes Z$ to $\ketbra{j}{k}\otimes\Phi(Z)$,
+\[
+  C_\Phi=\sum_{j,k}\ketbra{j}{k}\otimes\Phi(\ketbra{j}{k}),\qquad
+  \sum_i\ketbra{w_i}{w_i}=\sum_{j,k}\ketbra{j}{k}\otimes\sum_i\ketbra{v_{ij}}{v_{ik}} ;
+\]
+comparing the coefficient of each $\ketbra{j}{k}$ gives $\Phi(\ketbra{j}{k})=\sum_i\ketbra{v_{ij}}{v_{ik}}=\sum_iK_i\ketbra{j}{k}K_i^{*}$, and linearity extends the identity to every $X$. Trace preservation gives $\sum_iK_i^{*}K_i=\id$, because $\Tr(\sum_iK_i^{*}K_iX)=\Tr\Phi(X)=\Tr X$ for every $X$. Last, if $\Phi(X)=\sum_iL_iXL_i^{*}$ with $s$ operators, then $C_\Phi=\sum_i\ketbra{w_i'}{w_i'}$ with $w_i'=\sum_j\ket{j}\otimes L_i\ket{j}$, so $\operatorname{rank}C_\Phi\le s$; hence $r$ is minimal.
+\end{proof}
+
+The representation is not unique, and the freedom in it is a unitary.
+
+\begin{proposition}[The freedom in a Kraus family]
+\label{prop:19-krausfree}
+Let $K_1,\dots,K_r$ be a Kraus family and let $u=(u_{ij})$ be an $r\times r$ unitary matrix. Put $\tilde K_i=\sum_ju_{ij}K_j$. Then $\tilde K_1,\dots,\tilde K_r$ is a Kraus family and $\Phi_{\tilde K}=\Phi_K$.
+\end{proposition}
+\begin{proof}
+Read the two sums $\sum_i\bar u_{ij}u_{ik}=(u^{*}u)_{jk}=\delta_{jk}$ and $\sum_iu_{ij}\bar u_{ik}=(u^{*}u)_{kj}=\delta_{jk}$ off from $u^{*}u=\id$. Then
+\[
+  \sum_i\tilde K_i^{*}\tilde K_i=\sum_{j,k}\Bigl(\sum_i\bar u_{ij}u_{ik}\Bigr)K_j^{*}K_k=\sum_jK_j^{*}K_j=\id,
+\]
+and
+\[
+  \sum_i\tilde K_iX\tilde K_i^{*}=\sum_{j,k}\Bigl(\sum_iu_{ij}\bar u_{ik}\Bigr)K_jXK_k^{*}=\sum_jK_jXK_j^{*}.
+\]
+\end{proof}
+
+\section{Instruments}
+
+\begin{definition}[Instrument]
+\label{def:19-instrument}
+An instrument with $r$ outcomes on $\Hil$ is a Kraus family $K_1,\dots,K_r$. In the state $\rho$ the outcome $i$ has probability
+\[
+  p_i=\Tr(K_i\rho K_i^{*}),
+\]
+and if $p_i>0$ the state after that outcome is $\rho_i=K_i\rho K_i^{*}/p_i$.
+\end{definition}
+
+An instrument is a family of maps $\Phi_i(X)=K_iXK_i^{*}$, one for each outcome. Each $\Phi_i$ is completely positive by Theorem~\ref{thm:19-kraus}, and is not trace-preserving, since $\Tr\Phi_i(\rho)=p_i$. The channel $\Phi=\sum_i\Phi_i$ is what the device does when nobody records which outcome occurred; it is the map of a device that fires, is not read, and is forgotten.
+
+\begin{theorem}[An instrument reports a POVM]
+\label{thm:19-instrument}
+Let $\{K_i\}$ be an instrument and $\rho$ a density operator on $\Hil$. Then $p_i\ge0$, $\sum_ip_i=1$, and the operators $E_i=K_i^{*}K_i$ form a POVM with $p_i=\Tr(\rho E_i)$. For each $i$ with $p_i>0$ the conditional state $\rho_i$ is positive and of trace one.
+\end{theorem}
+\begin{proof}
+Since $\rho\ge0$ one has $K_i\rho K_i^{*}\ge0$, and the trace of a positive operator is non-negative, so $p_i\ge0$. Further
+\[
+  \sum_ip_i=\sum_i\Tr(K_i\rho K_i^{*})=\sum_i\Tr(K_i^{*}K_i\rho)=\Tr\Bigl(\rho\sum_iK_i^{*}K_i\Bigr)=\Tr\rho=1
+\]
+by the cyclic property of the trace and linearity. Each $E_i=K_i^{*}K_i$ is positive and $\sum_iE_i=\id$, so each $E_i$ is an effect and the family is a POVM; and $\Tr(\rho E_i)=\Tr(\rho K_i^{*}K_i)=\Tr(K_i\rho K_i^{*})=p_i$ by cyclicity. For $p_i>0$, $\rho_i$ is positive as a positive multiple of $K_i\rho K_i^{*}$, and $\Tr\rho_i=\Tr(K_i\rho K_i^{*})/p_i=1$.
+\end{proof}
+
+So Chapter~\ref{ch:12} is the probability part of the instrument, recovered from the definition. The state part is new, and the POVM does not determine it.
+
+\section{One POVM, many instruments}
+
+\begin{theorem}[Instruments with a given POVM]
+\label{thm:19-many}
+Let $\{E_i\}_{i=1}^r$ be a POVM and let $U_1,\dots,U_r$ be unitary operators on $\Hil$. Then $K_i=E_i^{1/2}$ and $L_i=U_iE_i^{1/2}$ are instruments, both with the POVM $\{E_i\}$; hence they give the same probabilities in every state. For the PVM $E_0=\ketbra{0}{0}$, $E_1=\ketbra{1}{1}$ of $\sigma_z$, with $U_0=U_1=\sigma_x$ and the state $\ket+$, the two instruments both report the outcome $0$ with probability $\tfrac12$, and the conditional state is $\ket0$ for the first and $\ket1$ for the second.
+\end{theorem}
+\begin{proof}
+Each $E_i^{1/2}$ is positive with $E_i^{1/2}E_i^{1/2}=E_i$, and $L_i^{*}L_i=E_i^{1/2}U_i^{*}U_iE_i^{1/2}=E_i$, so $\sum_iL_i^{*}L_i=\sum_iE_i=\id$; the family $\{L_i\}$ is a Kraus family, and by Theorem~\ref{thm:19-instrument} the POVM of either instrument is $\{E_i\}$. For the example, $E_i$ is a projection, so $E_i^{1/2}=E_i$ and $L_i=\sigma_xE_i$. In the state $\ket+$ the numbers $\braket{0}{+}$ and $\braket{1}{+}$ both have modulus $1/\sqrt2$, hence
+\[
+  p_0=\Tr(E_0\ketbra{+}{+}E_0)=\abs{\braket{0}{+}}^2=\tfrac12,\qquad
+  \Tr(L_0\ketbra{+}{+}L_0^{*})=\abs{\braket{1}{+}}^2=\tfrac12 .
+\]
+The conditional states are $E_0\ketbra{+}{+}E_0/p_0=\ketbra{0}{0}$ and $\sigma_xE_0\ketbra{+}{+}E_0\sigma_x/p_0=\ketbra{1}{1}$.
+\end{proof}
+
+The instrument $K_i=E_i^{1/2}$ is the Lüders instrument. What the POVM fixes is the product $K_i^{*}K_i$; the freedom left in $K_i$ itself is a unitary on the left of each $E_i^{1/2}$, as the theorem shows.
+
+\section{The projection case: Lüders and von Neumann}
+
+For a PVM the natural instrument is $K_i=P_i$, and the rule reads
+\[
+  \rho\mapsto P_i\rho P_i/p_i,\qquad p_i=\Tr(\rho P_i).
+\]
+That is Lüders' rule. When $P_i$ has rank one, say $P_i=\ketbra{\phi_i}{\phi_i}$ with $\phi_i$ a unit vector, the rule sends every state to $\ketbra{\phi_i}{\phi_i}$: indeed $P_i\rho P_i=\braket{\phi_i}{\rho\phi_i}\ketbra{\phi_i}{\phi_i}$ and $p_i=\braket{\phi_i}{\rho\phi_i}$, so the factor cancels. That is the form in which von Neumann's rule is stated for an observable with a simple spectrum: a measurement of $A=\sum_na_n\ketbra{\phi_n}{\phi_n}$ that returns $a_n$ leaves the state $\ketbra{\phi_n}{\phi_n}$.
+
+When an eigenvalue is degenerate, measuring $A$ and measuring a refinement of $A$ are two different devices, and the rules differ. Let $P$ project onto the eigenspace of some eigenvalue and let $P\rho P\ne0$; the Lüders instrument with $K=P$ leaves the restriction of $\rho$ to that eigenspace intact, coherence included. A device that resolves the eigenspace has the finer PVM onto an orthonormal basis of it, and destroys that coherence. In $\C^3$, let $P=\ketbra{0}{0}+\ketbra{1}{1}$ and $\rho=\ketbra{\psi}{\psi}$ with $\psi=(\ket0+\ket1)/\sqrt2$. The coarser instrument reports the outcome $0$ with certainty and returns $P\rho P/p=\rho$, the same state. The finer instrument $K_0=\ketbra{0}{0}$, $K_1=\ketbra{1}{1}$, $K_2=\ketbra{2}{2}$ reports $0$ with probability $\tfrac12$ and returns $\ketbra{0}{0}$. The two devices report the same probabilities for $A$, because they induce the same POVM.
+
+So the difference between the coarse rule and the refined rule appears only where there is degeneracy to refine, and it is a difference between devices. For a simple spectrum, von Neumann's rule, the Lüders instrument and the projection onto the eigenvector are one rule.
+
+\section{Stinespring's dilation}
+
+Every channel is an interaction with something else. That is the content of the next theorem, which Stinespring proved in the setting of $C^{*}$-algebras \sref{Positive functions on C*-algebras}{Stinespring, 1955}; in finite dimension the statement is read off from the Kraus form, as Kraus gave it \sref{General state changes in quantum theory}{Kraus, 1971}.
+
+\begin{theorem}[Stinespring, finite dimension]
+\label{thm:19-stinespring}
+Let $\Phi$ be a channel on $\Lop(\Hil)$ with $\dim\Hil=n$. Then there are a finite-dimensional Hilbert space $\mathcal{K}$, an isometry $V\colon\Hil\to\Hil\otimes\mathcal{K}$ and a unit vector $\xi\in\mathcal{K}$ with
+\[
+  \Phi(\rho)=\Tr_{\mathcal{K}}\bigl(V\rho V^{*}\bigr)
+\]
+for every density operator $\rho$, where the right side is the partial trace over the second factor. If $\Phi(X)=\sum_{i=1}^rK_iXK_i^{*}$, then $\mathcal{K}=\C^r$ serves, with any unit $\xi$ and
+\[
+  V\psi=\sum_{i=1}^rK_i\psi\otimes\ket{i}
+\]
+for an orthonormal basis $\{\ket{i}\}$ of $\C^r$. Further, $V$ extends to a unitary $W$ on $\Hil\otimes\mathcal{K}$ with $W(\psi\otimes\xi)=V\psi$ for all $\psi$, so that $\Phi(\rho)=\Tr_{\mathcal{K}}(W(\rho\otimes\ketbra{\xi}{\xi})W^{*})$.
+\end{theorem}
+\begin{proof}
+The Kraus form is Theorem~\ref{thm:19-choi}. With $V$ as displayed and $\phi,\psi\in\Hil$,
+\[
+  \braket{V\phi}{V\psi}=\sum_i\braket{K_i\phi}{K_i\psi}=\sum_i\braket{\phi}{K_i^{*}K_i\psi}=\braket{\phi}{\psi},
+\]
+so $V$ is an isometry. In the product basis, $V\rho V^{*}=\sum_{i,j}(K_i\rho K_j^{*})\otimes\ketbra{i}{j}$; the partial trace over the second factor keeps the terms with $i=j$ and gives
+\[
+  \Tr_{\mathcal{K}}(V\rho V^{*})=\sum_{i,j}K_i\rho K_j^{*}\Tr(\ketbra{i}{j})=\sum_iK_i\rho K_i^{*}=\Phi(\rho),
+\]
+because $\Tr(\ketbra{i}{j})=\delta_{ij}$. For the unitary, the map $\psi\mapsto\psi\otimes\xi$ is an isometry of $\Hil$ onto a subspace of $\Hil\otimes\mathcal{K}$, and $V$ carries that subspace isometrically onto the range of $V$. The two orthogonal complements have the same finite dimension, so an isometry between them extends $\psi\otimes\xi\mapsto V\psi$ to a unitary $W$; the extension step is the one in the proof of Theorem~\ref{thm:12-naimark}. Then $W(\rho\otimes\ketbra{\xi}{\xi})W^{*}=V\rho V^{*}$ for every density operator $\rho$, since both sides are determined by their action on product vectors, and the reduction is the same.
+\end{proof}
+
+The theorem says that the dilation is not a special construction. What it also says is that $\mathcal{K}$, $W$ and $\xi$ are choices: the dimension of $\mathcal{K}$ can be taken to be the rank of $C_\Phi$, which is the least number of Kraus operators, and different Kraus families given by Proposition~\ref{prop:19-krausfree} give different dilations of one channel. What is fixed is that there is one, and that the ancilla starts in a state independent of the system and of the outcome.
+
+The dilation applies to instruments as well as to channels, and in that form it identifies the model of Chapter~\ref{ch:18} as the general case.
+
+\begin{theorem}[Every instrument is an interaction and a read-out]
+\label{thm:19-interaction}
+Let $W$ be a unitary on $\Hil\otimes\mathcal{K}$, let $\xi\in\mathcal{K}$ be a unit vector and let $\{\ket{i}\}_{i=1}^r$ be an orthonormal basis of $\mathcal{K}$. Define $K_i$ on $\Hil$ by
+\[
+  K_i\psi=(\id\otimes\bra{i})W(\psi\otimes\xi).
+\]
+Then $\{K_i\}_{i=1}^r$ is an instrument, and the state of the object conditioned on the ancilla being read in $\ket{i}$ is $K_i\rho K_i^{*}/p_i$.
+\end{theorem}
+\begin{proof}
+For a unit $\psi$ the vector $W(\psi\otimes\xi)$ has norm one, so the squares of its coordinates in the basis $\{\ket{i}\}$ sum to one:
+\[
+  \sum_i\norm{K_i\psi}^2=\sum_i\norm{(\id\otimes\bra{i})W(\psi\otimes\xi)}^2=\norm{W(\psi\otimes\xi)}^2=1.
+\]
+Replacing $\psi$ by $a\psi+b\eta$ and comparing the coefficient of $a\bar b$ gives $\sum_i\braket{K_i\psi}{K_i\eta}=\braket{\psi}{\eta}$ for all $\psi,\eta$; that is $\sum_iK_i^{*}K_i=\id$. For the state, $W(\rho\otimes\ketbra{\xi}{\xi})W^{*}=\sum_{ij}(K_i\rho K_j^{*})\otimes\ketbra{i}{j}$; reading the ancilla in $\ket{i}$ keeps the terms with that index and tracing it out leaves $K_i\rho K_i^{*}/p_i$.
+\end{proof}
+
+What was done by hand in Chapter~\ref{ch:18} is therefore the general form: the pointer states $\ket{M_n}$ of that chapter are the read-out basis, and its interaction is the case of a unitary that leaves the object's basis states unchanged.
+
+\section{Three channels}
+
+The three channels below are used repeatedly in the later chapters. Each is given by its Kraus family; the check that $\sum_iK_i^{*}K_i=\id$ is one line.
+
+\emph{Amplitude damping}\idx{amplitude damping}, with $0\le\gamma\le1$, has
+\[
+  K_0=\ketbra{0}{0}+\sqrt{1-\gamma}\,\ketbra{1}{1},\qquad K_1=\sqrt\gamma\,\ketbra{0}{1}.
+\]
+Then $K_0^{*}K_0+K_1^{*}K_1=\ketbra{0}{0}+(1-\gamma)\ketbra{1}{1}+\gamma\ketbra{1}{1}=\id$. In particular $\ketbra{1}{1}$ goes to $(1-\gamma)\ketbra{1}{1}+\gamma\ketbra{0}{0}$: the excited state decays with probability $\gamma$, which is what the name means. With $\rho=\tfrac12(\id+r\cdot\sigma)$ the diagonal entries are $\tfrac12(1+r_z)$ and $\tfrac12(1-r_z)$, so
+\[
+  \braket{\sigma_z}=\rho_{00}-\rho_{11}
+  \longmapsto
+  \tfrac12(1+r_z)+\tfrac12\gamma(1-r_z)-\tfrac12(1-\gamma)(1-r_z)=(1-\gamma)r_z+\gamma,
+\]
+while the off-diagonal entries, and with them $r_x$ and $r_y$, are multiplied by $\sqrt{1-\gamma}$.
+
+\emph{Dephasing}\idx{dephasing}, with $0\le\lambda\le1$, has
+\[
+  K_0=\ketbra{0}{0}+\sqrt{1-\lambda}\,\ketbra{1}{1},\qquad K_1=\sqrt\lambda\,\ketbra{1}{1}.
+\]
+Again $K_0^{*}K_0+K_1^{*}K_1=\ketbra{0}{0}+(1-\lambda)\ketbra{1}{1}+\lambda\ketbra{1}{1}=\id$. The diagonal entries of $\rho$ are unchanged and the off-diagonal entries gain the factor $\sqrt{1-\lambda}$, so $r_z$ is unchanged and $r_x$, $r_y$ are multiplied by $\sqrt{1-\lambda}$. At $\lambda=1$ the image is diagonal in the basis $\ket0,\ket1$; the channel has removed the coherence between the two and has kept the populations.
+
+\emph{Measure and prepare}\idx{measure and prepare} has $K_0=\ketbra{0}{0}$ and $K_1=\ketbra{0}{1}$, whose squares sum to $\ketbra{0}{0}+\ketbra{1}{1}=\id$. The probability of outcome $i$ is $\Tr(K_i\rho K_i^{*})=\braket{i}{\rho i}$, and the conditional state is $K_i\rho K_i^{*}/p_i=\ketbra{0}{0}$ whenever $p_i>0$: the device measures $\sigma_z$ and prepares $\ket0$ whatever it found. The channel of the pair ignores the input entirely, $\rho\mapsto\ketbra{0}{0}$, and is called empty for that reason.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.25cm}XX@{}}
+\toprule
+channel & Kraus operators & Bloch vector after \\
+\midrule
+dephasing & $K_0=\ketbra{0}{0}+\sqrt{1-\lambda}\,\ketbra{1}{1}$, $K_1=\sqrt\lambda\,\ketbra{1}{1}$ & $(\sqrt{1-\lambda}\,r_x,\ \sqrt{1-\lambda}\,r_y,\ r_z)$ \\[3pt]
+amplitude damping & $K_0=\ketbra{0}{0}+\sqrt{1-\gamma}\,\ketbra{1}{1}$, $K_1=\sqrt\gamma\,\ketbra{0}{1}$ & $(\sqrt{1-\gamma}\,r_x,\ \sqrt{1-\gamma}\,r_y,\ (1-\gamma)r_z+\gamma)$ \\[3pt]
+measure and prepare & $K_0=\ketbra{0}{0}$, $K_1=\ketbra{0}{1}$ & $(0,\ 0,\ 1)$ \\
+\bottomrule
+\end{tabularx}
+\caption{Three channels of a qubit in Kraus form, with parameters in $[0,1]$. The operators of the second column satisfy $\sum_iK_i^{*}K_i=\id$; the third column gives the image of the Bloch vector $r$ of Theorem~\ref{thm:14-bloch}. The third channel ignores its input and prepares $\ket0$.}
+\label{tab:19-channels}
+\end{table}
+
+\section{Instruments in sequence}
+
+Two instruments in succession are again an instrument, and the composition records the joint outcome.
+
+\begin{theorem}[Composition of instruments]
+\label{thm:19-sequence}
+Let $\{K_i\}_{i=1}^r$ and $\{L_j\}_{j=1}^s$ be instruments on $\Hil$ and let $\rho$ be a density operator. The probability that the first reports $i$ and the second, applied to the state the first left, reports $j$ is
+\[
+  p_{ij}=\Tr(L_jK_i\rho K_i^{*}L_j^{*}),
+\]
+and the family $\{L_jK_i\}$ indexed by the pairs $(i,j)$ is an instrument.
+\end{theorem}
+\begin{proof}
+Outcome $i$ of the first has probability $p_i=\Tr(K_i\rho K_i^{*})$ and leaves $\rho_i=K_i\rho K_i^{*}/p_i$. The second then reports $j$ with probability $\Tr(L_j\rho_iL_j^{*})$, and the product is the displayed formula. For the family condition,
+\[
+  \sum_{i,j}(L_jK_i)^{*}(L_jK_i)=\sum_iK_i^{*}\Bigl(\sum_jL_j^{*}L_j\Bigr)K_i=\sum_iK_i^{*}K_i=\id .
+\]
+\end{proof}
+
+The formula is where the phrase that a measurement disturbs its system becomes arithmetic. Let the state be $\ket+$ and measure $\sigma_z$ with the Lüders instrument $K_0=\ketbra{0}{0}$, $K_1=\ketbra{1}{1}$, then $\sigma_x$ with $L_0=\ketbra{+}{+}$, $L_1=\ketbra{-}{-}$. The first reports $0$ with probability $\tfrac12$ and leaves $\ket0$; the second then reports its $+$ outcome with probability $\abs{\braket{+}{0}}^2=\tfrac12$, so the pair $(0,+)$ has probability $\tfrac14$. Had the first instrument not been applied, the second on $\ket+$ would have reported $+$ with certainty. The pair probability is not the product of the marginals $\tfrac12$ and $1$: the first measurement changed the state on which the second acts.
+
+A repeated measurement behaves in the opposite way. If the same PVM is measured twice, $K_i^{2}=K_i=P_i$, so the joint probability of $i$ twice is $\Tr(P_i\rho P_i)=p_i$: the second reading repeats the first with certainty, which is the repeatability of Chapter~\ref{ch:18}.
+
+\section{What the instrument settles}
+
+An instrument makes precise what Chapter~\ref{ch:11} left as a rule for probabilities: given the outcome $i$, the state is $K_i\rho K_i^{*}/p_i$ for the device described by $\{K_i\}$. Two devices with the same POVM are different devices, and the instrument distinguishes them.
+
+What the instrument does not settle is which outcome occurs. The family has $r$ elements and the rule assigns $r$ probabilities; it does not select one. In the form of Theorem~\ref{thm:19-interaction} the outcome is a property of the ancilla's read-out, so the question has moved to the ancilla and not disappeared. Chapter~\ref{ch:20} states it.
+
+\begin{history}
+Section 7, The Measuring Process (pages 222--237), records the rule for the change of state that a measurement makes: for an observable with a spectral resolution, an outcome belonging to a set of spectral values replaces the state by its projection onto the corresponding spectral subspace, renormalised by the probability of the outcome. The rule is written with the projections of the spectral resolution, which is the projection case of this chapter's instrument. The positive square root of a general effect does not appear, and no instrument with effects that are not projections is set up. The change of state is a principle about measurement, beside the unitary evolution.
+\end{history}
+
+\begin{warning}
+The mistake is to suppose that a POVM fixes what happens to the state. It fixes the probabilities and nothing else. For the PVM $\{\ketbra{0}{0},\ketbra{1}{1}\}$ the Lüders instrument has $K_i=P_i$, and $L_i=\sigma_xP_i$ has the same effects; on the state $\ket+$ both report $0$ with probability $\tfrac12$, and the state afterwards is $\ket0$ for one and $\ket1$ for the other. A POVM is an instrument with the state part discarded, and the statistics do not determine what was discarded.
+\end{warning}
+
+\begin{takeaway}
+An instrument is a Kraus family with $\sum_iK_i^{*}K_i=\id$: outcome $i$ has probability $\Tr(K_i\rho K_i^{*})$ and leaves $K_i\rho K_i^{*}/p_i$. Its POVM is $E_i=K_i^{*}K_i$, and one POVM admits many instruments, differing by a unitary on the left of $E_i^{1/2}$. Complete positivity, not positivity, is the condition for a map to be a physical process: transposition is positive and not completely positive. Every channel is a reduction of an isometry on $\Hil\otimes\mathcal{K}$, and every instrument is an interaction followed by a read-out.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:19.1} For the dephasing channel $K_0=\ketbra{0}{0}+\sqrt{1-\lambda}\,\ketbra{1}{1}$, $K_1=\sqrt\lambda\,\ketbra{1}{1}$, verify by matrix multiplication that $K_0^{*}K_0+K_1^{*}K_1=\id$, and compute $K_0\rho K_0^{*}+K_1\rho K_1^{*}$ for $\rho=\begin{pmatrix}a&b\\\bar b&d\end{pmatrix}$.
+\item\label{ex:19.2} For $0\le p\le1$ let $\Phi_p(\rho)=(1-p)\rho+p\,\Tr(\rho)\,\tfrac12\id$ on the $2\times2$ matrices. With $\ket{\Omega}=\ket{00}+\ket{11}$, compute $C_{\Phi_p}=(\id\otimes\Phi_p)(\ketbra{\Omega}{\Omega})$, show that its eigenvalues are $2-\tfrac32p$ once and $\tfrac12p$ three times, and find the values of $p$ for which $\Phi_p$ is completely positive.
+\item\label{ex:19.3} For $0\le\gamma\le1$ let $K_0=\ketbra{0}{0}+\sqrt{1-\gamma}\,\ketbra{1}{1}$ and $K_1=\sqrt\gamma\,\ketbra{0}{1}$. Show that $\sum_iK_i^{*}K_i=\id$, that $K_0\ketbra{1}{1}K_0^{*}+K_1\ketbra{1}{1}K_1^{*}=(1-\gamma)\ketbra{1}{1}+\gamma\ketbra{0}{0}$, and that the expectation of $\sigma_z$ in $\rho=\tfrac12(\id+r\cdot\sigma)$ becomes $(1-\gamma)r_z+\gamma$.
+\item\label{ex:19.4} Let $T$ be transposition on the $d\times d$ matrices and $\ket{\Omega}=\sum_{j=1}^d\ket{jj}$. Show that $(\id\otimes T)(\ketbra{\Omega}{\Omega})=\sum_{j,k}\ketbra{jk}{kj}$, that this operator is unitary with square $\id$, and that its eigenvalues are $+1$ and $-1$ with multiplicities $\tfrac12d(d+1)$ and $\tfrac12d(d-1)$. Conclude that $T$ is not completely positive for $d\ge2$.
+\item\label{ex:19.5} For the unsharp POVM $E_\pm=\tfrac12(\id\pm\eta\sigma_z)$ with $\eta=\tfrac12$, put $K_\pm=E_\pm^{1/2}$ and $L_\pm=\sigma_xE_\pm^{1/2}$. Compute $E_\pm^{1/2}$ as a diagonal matrix, the two probabilities and the two conditional states in the state $\ket0$, and confirm that the probabilities agree and the conditional states do not.
+\item\label{ex:19.6} For the dephasing channel of Exercise~\ref{ex:19.1} take $V\psi=K_0\psi\otimes\ket0+K_1\psi\otimes\ket1$. Show that $V^{*}V=\id$ on $\C^2$, compute $V\ket+$ in the basis $\ket{00},\ket{01},\ket{10},\ket{11}$, and trace out the ancilla to confirm the Bloch vector of the table.
+\end{exercises}

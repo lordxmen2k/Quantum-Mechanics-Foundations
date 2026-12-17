@@ -1,0 +1,38 @@
+\begin{solution}{ex:07.1}
+A vector $\phi$ is orthogonal to every element of $M\cup N$ exactly when it is orthogonal to every element of $M$ and to every element of $N$, so $(M\cup N)^{\perp}=M^{\perp}\cap N^{\perp}$. The set $M^{\perp}$ is a subspace because the inner product is conjugate-linear in its first argument and linear in its second, and it is closed because $\abs{\braket{\phi}{\eta}}\le\norm{\phi}\norm{\eta}$ for each $\eta\in M$. For the dimension in $\C^n$: every vector splits uniquely as $\varphi+\chi$ with $\varphi\in M$ and $\chi\in M^{\perp}$ by Theorem~\ref{thm:07-projection}. Union of a basis of $M$ with a basis of $M^{\perp}$ is therefore a basis of $\C^n$: it spans, because every vector is a sum, and it is independent, because a vanishing combination has its $M$ part and its $M^{\perp}$ part separately zero, the two subspaces meeting only in $0$. Hence $\dim M+\dim M^{\perp}=n$.
+\end{solution}
+
+\begin{solution}{ex:07.2}
+The vector $n=(1,1,1)$ spans $M^{\perp}$ and $\hat n=(1,1,1)/\sqrt3$ is a unit vector. Then $\braket{\hat n}{\psi}=(1+2+3)/\sqrt3=2\sqrt3$, and
+\[
+  P_M\psi=\psi-\braket{\hat n}{\psi}\hat n
+  =(1,2,3)-2\sqrt3\,\frac{(1,1,1)}{\sqrt3}=(-1,0,1).
+\]
+The vector $(-1,0,1)$ lies in $M$ since $-1+0+1=0$, and $\psi-P_M\psi=(2,2,2)=2n$ satisfies $(1,1,1)\cdot(x,y,z)=x+y+z=0$ for every $(x,y,z)\in M$, so it is orthogonal to $M$. The theorem says the projection is therefore the closest point of $M$ to $(1,2,3)$.
+\end{solution}
+
+\begin{solution}{ex:07.3}
+In $\ell^2$ the inner product is $\sum_n\bar\phi_n\psi_n$. Directly, $\braket{e'_1}{e'_1}=(1+1)/2=1$, $\braket{e'_2}{e'_2}=1$, and $\braket{e'_1}{e'_2}=(1-1)/2=0$; the $e'_n$ with $n\ge3$ are the standard basis vectors and are orthogonal to $e'_1$ and $e'_2$, whose first two coordinates are the only non-zero ones. So the set is orthonormal. It is complete because $e_1=(e'_1+e'_2)/\sqrt2$ and $e_2=(e'_1-e'_2)/\sqrt2$, so its closed span contains every $e_n$, hence all of $\ell^2$. The coefficients of $\psi=(\tfrac12,\tfrac12,\tfrac1{\sqrt2},0,\ldots)$ are
+\[
+  \braket{e'_1}{\psi}=\frac{1}{\sqrt2},\quad
+  \braket{e'_2}{\psi}=0,\quad
+  \braket{e'_3}{\psi}=\frac{1}{\sqrt2},
+\]
+and the rest are $0$. Parseval reads $\tfrac12+0+\tfrac12=1$, which equals $\norm{\psi}^2=\tfrac14+\tfrac14+\tfrac12$.
+\end{solution}
+
+\begin{solution}{ex:07.4}
+The inner product on $\C^3$ is $\braket{\phi}{\psi}=\bar\phi_1\psi_1+\bar\phi_2\psi_2+\bar\phi_3\psi_3$, so matching coefficients in $\braket{\phi}{\psi}=(1+\ii)\psi_1-\psi_2+2\ii\psi_3$ gives
+\[
+  \bar\phi_1=1+\ii,\qquad \bar\phi_2=-1,\qquad \bar\phi_3=2\ii,
+\]
+hence $\phi=(1-\ii,\,-1,\,-2\ii)$. Its norm squared is $\abs{1-\ii}^2+1+\abs{-2\ii}^2=2+1+4=7$, and Theorem~\ref{thm:07-riesz} gives $\norm{L}=\norm{\phi}=\sqrt7$. The bound is attained at the unit vector $\psi=\phi/\sqrt7$, where $\abs{L(\psi)}=\braket{\phi}{\phi}/\sqrt7=\sqrt7$.
+\end{solution}
+
+\begin{solution}{ex:07.5}
+Theorem~\ref{thm:07-continuous} supplies the Cauchy sequence $f_n$ of piecewise-linear functions that converges in the $L^2$ norm to the indicator $h$ of $[0,\tfrac12]$, which is not a.e. equal to a continuous function. So the space $V$ is not complete and by Definition~\ref{def:07-hilbert} not a Hilbert space. The proof of the projection theorem fails at two places: the minimising sequence is shown to be Cauchy by completeness of the space, and the limit is placed in the subspace by closedness. Both conditions can fail at once: here $\inf_{f\in V}\norm{h-f}=0$ because the $f_n$ lie in $V$ and tend to $h$, and no $f\in V$ attains the value $0$, since $h\notin V$.
+\end{solution}
+
+\begin{solution}{ex:07.6}
+If $M$ is closed, $(M^{\perp})^{\perp}=M$ by Theorem~\ref{thm:07-doubleorth}. Conversely $M^{\perp\perp}$ is the orthogonal complement of $M^{\perp}$, hence a closed subspace by Theorem~\ref{thm:07-orthclosed}; so $M^{\perp\perp}=M$ forces $M$ to be closed. For the space $F$ of finitely supported sequences in $\ell^2$: each standard basis vector $e_n$ lies in $F$, so a vector $\phi$ orthogonal to $F$ has $\braket{\phi}{e_n}=\bar\phi_n=0$ for every $n$, that is $F^{\perp}=\{0\}$. Therefore $F^{\perp\perp}=\{0\}^{\perp}=\ell^2$, while $F\ne\ell^2$ because $(1/n)_n$ is in $\ell^2$ and has infinitely many non-zero terms.
+\end{solution}

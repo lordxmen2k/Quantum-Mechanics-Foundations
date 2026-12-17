@@ -1,0 +1,267 @@
+\chapter{POVMs: When a Measurement Is Not a Projection}
+\label{ch:12}
+\chapterlead{A measuring device need not answer with a projection of the Hilbert space. This chapter defines the effect and the family of effects that replaces a spectral measure, proves that every such family comes from a sharp measurement on a larger system, and computes a task that no projection measurement performs.}
+
+\section{Why projections are not the end of the story}
+
+The rule of Chapter~\ref{ch:11} was stated for a spectral measure: a family of mutually orthogonal projections $P_i$ with $\sum_iP_i=\id$, and probabilities $p_i=\braket{\psi}{P_i\psi}=\norm{P_i\psi}^2$. A measurement of that kind is sharp. It asks whether the state lies in a subspace; the answer is one of the spectral values of a single self-adjoint operator; and in the eigenspace of the answer the outcome is certain. Many devices do not behave like that.
+
+A detector can be noisy: it gives the answer belonging to one eigenspace when the state is in another, with a probability that the manufacturer quotes. A device can be coarse: it reports which of two overlapping bands a value falls in and cannot resolve within a band. A device can contain a part whose state is not known: the pointer of the apparatus is itself a quantum system, prepared in some state, and the outcome is read from the pointer after an interaction. And a device can be built for a task that no sharp measurement performs at all; the section on unambiguous discrimination gives a task of that kind and a measurement that does it.
+
+In each case the operator attached to an outcome is neither zero nor a projection: $0\le E\le\id$ and $E^2\ne E$. The chapter introduces these effects, the families of them that sum to the identity, and the theorem of Naimark that every such family is the statistics of a projection measurement on the system together with an ancillary system in a fixed state. The 1932 text treats the measuring process with the sharp measurements only \sref{Mathematische Grundlagen der Quantenmechanik}{von Neumann, 1932}. The objects of this chapter entered the theory with the operational analysis of Davies and Lewis, where they appear as the probability part of an operation.
+
+\section{Effects and the order on self-adjoint operators}
+
+\begin{definition}[Positive operator and effect]
+\label{def:12-effect}
+A self-adjoint operator $E\in\Lop(\Hil)$ is positive, written $E\ge0$, if $\braket{\psi}{E\psi}\ge0$ for every $\psi\in\Hil$. For self-adjoint $A$ and $B$ the relation $A\le B$ means that $B-A$ is positive. An effect is a self-adjoint operator $E$ with $0\le E\le\id$.
+\end{definition}
+
+\idx{effect}
+
+A positive operator has non-negative eigenvalues and a positive square root $E^{1/2}$ (Chapter~\ref{ch:08}). The relation $\le$ is a partial order on the self-adjoint operators: it is reflexive and transitive, and $A\le B$ with $B\le A$ gives $\braket{\psi}{(A-B)\psi}=0$ for every $\psi$, which for a self-adjoint operator means $A=B$. An effect has spectrum in the interval $[0,1]$, so $\norm E\le1$. A projection is an effect, and among the effects a projection is exactly an operator with $E^2=E$.
+
+\begin{definition}[POVM and PVM]
+\label{def:12-povm}
+A finite family $\{E_i\}_{i=1}^n$ of effects on $\Hil$ with $\sum_iE_i=\id$ is a POVM. If in addition $E_i^2=E_i$ for every $i$, the family is a PVM. In a unit state $\psi$ the rule is
+\[
+p_i=\braket{\psi}{E_i\psi}.
+\]
+\end{definition}
+
+\idx{POVM}
+
+The names are acronyms for positive operator-valued measure and projection-valued measure; a finite family is all that is needed here. The label $i$ is part of the measurement: a family of effects without an outcome attached to each is a family of operators, not a device. The word observable stays with the self-adjoint operator of Chapter~\ref{ch:10}. An effect is one outcome of a device, and a single effect is not an observable.
+
+\begin{theorem}[The probabilities sum to one]
+\label{thm:12-sum}
+Let $\{E_i\}_{i=1}^n$ be a POVM on $\Hil$ and let $\psi$ be a unit vector. Then $p_i=\braket{\psi}{E_i\psi}$ satisfies $0\le p_i\le1$ and $\sum_ip_i=1$. If $\{P_i\}$ is a PVM, then $\{P_i\}$ is the spectral measure of the self-adjoint operator $A=\sum_ia_iP_i$ for any distinct reals $a_i$, and the rule $p_i=\braket{\psi}{P_i\psi}$ is Definition~\ref{def:11-rule} for the value $a_i$.
+\end{theorem}
+\begin{proof}
+For the sum, $\sum_i\braket{\psi}{E_i\psi}=\braket{\psi}{(\sum_iE_i)\psi}=\braket{\psi}{\psi}=1$, by linearity in the second argument and the finiteness of the sum. The lower bound is $E_i\ge0$; the upper is $E_i\le\id$, which gives $\braket{\psi}{E_i\psi}\le\braket{\psi}{\psi}=1$. For the last sentence, a PVM has $P_iP_j=0$ for $i\ne j$ by Exercise~\ref{ex:12.6}, so it is the spectral measure of $A=\sum_ia_iP_i$. Then $p_i=\braket{\psi}{E_A(\{a_i\})\psi}$, and when $P_i$ has rank one with unit eigenvector $\phi_i$ this is $\abs{\braket{\phi_i}{\psi}}^2$.
+\end{proof}
+
+A word on the hypothesis. If the effects of a POVM are projections, the family is a spectral measure: Exercise~\ref{ex:12.6} proves that the projections are then mutually orthogonal. Nothing new is obtained by keeping $E_i^2=E_i$ while dropping orthogonality; the interest is in the families with $E_i^2\ne E_i$.
+
+\section{An unsharp measurement of a spin component}
+
+The smallest example that is not a projection is a two-outcome measurement of $\sigma_z$ that does not always give the correct answer. For $0<\eta\le1$ put
+\[
+E_\pm=\tfrac12(\id\pm\eta\sigma_z).
+\]
+
+\begin{theorem}[The unsharp $\sigma_z$ family]
+\label{thm:12-unsharp}
+For $0<\eta\le1$ the operators $E_+$ and $E_-$ are effects and $\{E_+,E_-\}$ is a POVM. In the state $\ket{0}$ the probabilities are $p_+=\tfrac12(1+\eta)$ and $p_-=\tfrac12(1-\eta)$, and the expectation of the outcome label $a=\pm1$ is $\eta$. Moreover $E_\pm^2=E_\pm$ if and only if $\eta=1$.
+\end{theorem}
+\begin{proof}
+Each $E_\pm$ is self-adjoint. In the eigenbasis $\ket{0},\ket{1}$ of $\sigma_z$ the matrix of $E_+$ is diagonal with entries $\tfrac12(1+\eta)$ and $\tfrac12(1-\eta)$, both in $[0,1]$ for $0<\eta\le1$, and $E_-$ has the same two entries in the other order. A self-adjoint operator whose eigenvalues lie in $[0,1]$ satisfies $0\le E\le\id$, so both are effects. Also $E_++E_-=\id$, so the family is a POVM. In $\ket{0}$ the expectation of $\sigma_z$ is $1$, hence $p_+=\tfrac12(1+\eta)$ and $p_-=\tfrac12(1-\eta)$, and the expectation of the label is $(+1)p_++(-1)p_-=\eta$. Finally $E_+^2=\tfrac14(\id+2\eta\sigma_z+\eta^2\sigma_z^2)=\tfrac14(1+\eta^2)\id+\tfrac\eta2\sigma_z$, which equals $E_+=\tfrac12\id+\tfrac\eta2\sigma_z$ exactly when $(1+\eta^2)/4=\tfrac12$, that is $\eta=1$; and $E_-^2=E_-$ for the same reason.
+\end{proof}
+
+\idx{unsharp measurement}
+
+At $\eta=1$ this is the spectral measure of $\sigma_z$: $E_+=\tfrac12(\id+\sigma_z)=\ketbra{0}{0}$ is a projection and the outcome is certain in $\ket{0}$. At $\eta$ near zero the two probabilities are both near $\tfrac12$ in every state and the device carries almost no information. For $0<\eta<1$ the probabilities in any state are $p_\pm=\tfrac12(1\pm\eta\langle\sigma_z\rangle)\in((1-\eta)/2,(1+\eta)/2)$, so neither outcome is certain in any state and neither is impossible. The number $\eta$ measures how decisively the device answers which of the two eigenspaces the state is in, and it will decide whether two such devices for different components can be operated together.
+
+\section{Joint measurability}
+
+Two measurements can be performed together when there is one device whose outcomes carry both lists, and the statistics of each list alone are the statistics that the two devices give separately.
+
+\begin{definition}[Joint measurability]
+\label{def:12-joint}
+POVMs $\{E_i\}_{i=1}^m$ and $\{F_j\}_{j=1}^n$ on $\Hil$ are jointly measurable if there is a POVM $\{G_{ij}\}$ indexed by the pairs $(i,j)$ with $\sum_jG_{ij}=E_i$ for every $i$ and $\sum_iG_{ij}=F_j$ for every $j$. The family $\{G_{ij}\}$ is a joint measurement of the two, and the two given families are its marginals.
+\end{definition}
+
+\idx{joint measurability}
+
+\begin{lemma}
+\label{lem:12-effect}
+Let $G$ be an effect, $P$ a projection, and $G\le P$. Then $PG=GP=G$.
+\end{lemma}
+\begin{proof}
+For every $\chi$ the inequality $\braket{\chi}{G\chi}\le\braket{\chi}{P\chi}$ holds. Put $\chi=(\id-P)\psi$, for which $P\chi=0$: then $\braket{\chi}{G\chi}\le0$, and the left side is non-negative, so $\braket{\chi}{G\chi}=0$ for every $\psi$. The operator $(\id-P)G(\id-P)$ is positive and its quadratic form vanishes everywhere, so it is zero. Hence $\norm{G^{1/2}(\id-P)\psi}^2=0$ for every $\psi$, which gives $G^{1/2}(\id-P)=0$ and therefore $G(\id-P)=0$; taking adjoints gives $(\id-P)G=0$. Thus $GP=G=PG$.
+\end{proof}
+
+\begin{theorem}[Sharp joint measurability forces commutation]
+\label{thm:12-sharp}
+If the PVMs $\{P_i\}$ and $\{Q_j\}$ are jointly measurable, then $P_iQ_j=Q_jP_i$ for all $i,j$. In particular the sharp $\sigma_z$ and $\sigma_x$ measurements are not jointly measurable.
+\end{theorem}
+\begin{proof}
+Let $\{G_{ij}\}$ be a joint POVM. Since $0\le G_{ij}$ and $\sum_jG_{ij}=P_i$, one has $G_{ij}\le P_i$; in the same way $G_{ij}\le Q_j$. By Lemma~\ref{lem:12-effect}, $G_{ij}=P_iG_{ij}=G_{ij}P_i=Q_jG_{ij}=G_{ij}Q_j$. Now
+\[
+P_iQ_j=P_i\sum_kG_{kj}=\sum_kP_iG_{kj}=P_iG_{ij}=G_{ij},
+\]
+because $P_iG_{kj}=0$ for $k\ne i$: the relation $G_{kj}=P_kG_{kj}$ and $P_iP_k=0$ give it. The same calculation with the roles exchanged gives $Q_jP_i=G_{ij}$, so $P_iQ_j=Q_jP_i$. For the second sentence take $P_+^z=\tfrac12(\id+\sigma_z)$ and $P_+^x=\tfrac12(\id+\sigma_x)$: then $P_+^zP_+^x=\tfrac14(\id+\sigma_z+\sigma_x+\sigma_z\sigma_x)$ and $P_+^xP_+^z=\tfrac14(\id+\sigma_z+\sigma_x+\sigma_x\sigma_z)$, which differ because $\sigma_x\sigma_z\ket{0}=\ket{1}$ while $\sigma_z\sigma_x\ket{0}=-\ket{1}$.
+\end{proof}
+
+Two PVMs with commuting projections are jointly measurable by $G_{ij}=P_iQ_j$, so for sharp families joint measurability is commutativity, which is the statement of Chapter~\ref{ch:10} that compatible observables are measured together. For general POVMs joint measurability does not require commutation, and the next theorem supplies a joint measurement for two unsharp versions of the incompatible pair.
+
+\begin{theorem}[Two unsharp components are jointly measurable]
+\label{thm:12-joint-unsharp}
+Let $0<\eta\le1/\sqrt2$, and put $E_a=\tfrac12(\id+a\eta\sigma_z)$ and $F_b=\tfrac12(\id+b\eta\sigma_x)$ for $a,b\in\{+1,-1\}$. Then $\{E_a\}$ and $\{F_b\}$ are jointly measurable, by
+\[
+G_{ab}=\tfrac14(\id+a\eta\sigma_z+b\eta\sigma_x),\qquad a,b\in\{+1,-1\}.
+\]
+\end{theorem}
+\begin{proof}
+For the marginals, $\sum_bG_{ab}=\tfrac14(2\id+2a\eta\sigma_z)=\tfrac12(\id+a\eta\sigma_z)=E_a$ because $\sum_bb=0$; the sum over $a$ gives $F_b$ in the same way. For positivity, $(a\sigma_z+b\sigma_x)^2=2\id$, since $\sigma_z^2=\sigma_x^2=\id$ and $\sigma_z\sigma_x+\sigma_x\sigma_z=0$; so $a\sigma_z+b\sigma_x$ has eigenvalues $\pm\sqrt2$ and $G_{ab}$ has eigenvalues $\tfrac14(1\pm\eta\sqrt2)$, which are non-negative when $\eta\sqrt2\le1$. Summing the four gives $\sum_{a,b}G_{ab}=\id$, so each $G_{ab}$ also satisfies $G_{ab}\le\id$.
+\end{proof}
+
+At $\eta=1$ the formula would give the eigenvalue $\tfrac14(1-\sqrt2)<0$ and no joint family exists; this is Theorem~\ref{thm:12-sharp} again, since the sharp pair does not commute. At $\eta=1/\sqrt2$ one eigenvalue is zero and the joint family just fits. As $\eta$ rises from $0$ to $1$ the two devices become sharper and the joint measurement disappears at the critical value.
+
+The theorem of Chapter~\ref{ch:27} assumes sharpness. Kochen and Specker's argument is about projections: it excludes an assignment of zero and one to every projection of a Hilbert space of dimension three or more that adds on orthogonal families. The effects of this chapter are not projections. The jointly measurable pair above is not a counterexample to that theorem, because the family $\{G_{ab}\}$ is not a family of projections and the valuation the theorem excludes is a valuation on projections.
+
+\section{Naimark's dilation}
+
+An effect is not an addition to the theory. Every family of them is the statistics of a projection measurement on a larger system. The following theorem is the precise statement, and it is the reason the objects of this chapter are required.
+
+\begin{theorem}[Naimark's dilation, finite dimension]
+\label{thm:12-naimark}
+Let $\{E_i\}_{i=1}^n$ be a POVM on a finite-dimensional $\Hil$. Then there are a Hilbert space $\mathcal{K}$, a PVM $\{P_i\}_{i=1}^n$ on $\Hil\oplus\mathcal{K}$ and an isometry $V:\Hil\to\Hil\oplus\mathcal{K}$ with $E_i=V^*P_iV$ for every $i$. The isometry can be chosen with the ancilla in a fixed state: there are a unitary $W$ on $\Hil\otimes\C^n$ and a unit vector $\xi\in\C^n$ with
+\[
+\braket{\psi}{E_i\psi}=\norm{(\id\otimes\ketbra{e_i}{e_i})W(\psi\otimes\xi)}^2 .
+\]
+\end{theorem}
+\begin{proof}
+Let $E_i^{1/2}$ be the positive square root of $E_i$ and let $\{e_1,\dots,e_n\}$ be an orthonormal basis of $\C^n$. Define $V:\Hil\to\Hil\otimes\C^n$ by
+\[
+V\psi=\sum_{i=1}^nE_i^{1/2}\psi\otimes e_i .
+\]
+Then $\braket{V\phi}{V\psi}=\sum_i\braket{E_i^{1/2}\phi}{E_i^{1/2}\psi}=\sum_i\braket{\phi}{E_i\psi}=\braket{\phi}{\psi}$, so $V$ is an isometry. Put $P_i=\id\otimes\ketbra{e_i}{e_i}$: the $P_i$ are projections with $\sum_iP_i=\id$, a PVM. For all $\phi,\psi$,
+\[
+\braket{\phi}{V^*P_iV\psi}=\braket{V\phi}{P_iV\psi}=\braket{E_i^{1/2}\phi}{E_i^{1/2}\psi}=\braket{\phi}{E_i\psi},
+\]
+so $E_i=V^*P_iV$. This is the first statement, with $\Hil\oplus\mathcal{K}$ read as $\Hil\otimes\C^n$. For the second, take $\xi=e_1$. The map $\psi\mapsto\psi\otimes e_1$ is an isometry of $\Hil$ onto a subspace of $\Hil\otimes\C^n$, and $V$ maps that subspace onto the range of $V$; the two orthogonal complements have the same finite dimension, so an isometry between them extends $\psi\otimes e_1\mapsto V\psi$ to a unitary $W$ of $\Hil\otimes\C^n$. Then
+\[
+\norm{(\id\otimes\ketbra{e_i}{e_i})W(\psi\otimes e_1)}^2=\norm{P_iV\psi}^2=\braket{V\psi}{P_iV\psi}=\braket{\psi}{E_i\psi} .
+\]
+\end{proof}
+
+\idx{Naimark dilation}
+
+When the effects have rank one the square roots are explicit. If $E_i=\ketbra{u_i}{u_i}$ with $\norm{u_i}\le1$, then $E_i^{1/2}=\ketbra{u_i}{u_i}/\norm{u_i}$ and
+\[
+V\psi=\sum_i\frac{\braket{u_i}{\psi}}{\norm{u_i}}u_i\otimes e_i .
+\]
+It is commoner to write $E_i=w_i\ketbra{v_i}{v_i}$ with unit vectors $v_i$ and weights $w_i\ge0$; then $\sum_iE_i=\id$ is the condition $\sum_iw_i\ketbra{v_i}{v_i}=\id$, and the same construction is
+\[
+V\psi=\sum_i\sqrt{w_i}\braket{v_i}{\psi}\,v_i\otimes e_i,\qquad p_i=w_i\abs{\braket{v_i}{\psi}}^2 .
+\]
+This is the form used in Exercise~\ref{ex:12.3}.
+
+The dilation is not unique: the space, the basis and the vector $\xi$ are choices, and the same POVM arises from many. What the theorem fixes is that a POVM on the object is a PVM on the object together with an ancilla, and that the ancilla can be prepared in a state which does not depend on the object or on the outcome. That is the sense in which a general measurement is still a sharp measurement, on a larger system.
+
+\section{Unambiguous discrimination}
+
+Two non-orthogonal states cannot be told apart with certainty, but a device with a third answer can do a weaker job exactly. This is the cleanest task for which a projection measurement is not enough. Let $0<\theta<\pi/4$ and
+\[
+\ket{\psi_1}=\cos\theta\ket{0}+\sin\theta\ket{1},\qquad
+\ket{\psi_2}=\cos\theta\ket{0}-\sin\theta\ket{1}.
+\]
+Then $s=\braket{\psi_1}{\psi_2}=\cos^2\theta-\sin^2\theta=\cos2\theta$, so $0<s<1$. The two states are neither orthogonal nor equal. Let $\ket{\psi_j^\perp}$ be the unit vector orthogonal to $\ket{\psi_j}$.
+
+The device has three outcomes labelled $1$, $2$ and $0$. The answer $1$ must never be given when the state is $\psi_2$, and the answer $2$ must never be given when the state is $\psi_1$; the answer $0$ is the device declining to name a state. Define
+\[
+E_1=\frac{1}{1+s}\ketbra{\psi_2^\perp}{\psi_2^\perp},\qquad
+E_2=\frac{1}{1+s}\ketbra{\psi_1^\perp}{\psi_1^\perp},\qquad
+E_0=\id-E_1-E_2 .
+\]
+
+\begin{theorem}[Unambiguous discrimination of two states]
+\label{thm:12-discrimination}
+With $s\in(0,1)$ and these operators, $\{E_1,E_2,E_0\}$ is a POVM. It has $E_1\psi_2=0$ and $E_2\psi_1=0$; its probabilities are $p_1(\psi_1)=1-s$, $p_2(\psi_1)=0$, $p_2(\psi_2)=1-s$, $p_1(\psi_2)=0$ and $p_0(\psi_1)=p_0(\psi_2)=s$; and in the basis $\{\ket{0},\ket{1}\}$,
+\[
+E_0=(1-\tan^2\theta)\ketbra{0}{0} .
+\]
+\end{theorem}
+\begin{proof}
+Take $\ket{\psi_2^\perp}=\sin\theta\ket{0}+\cos\theta\ket{1}$ and $\ket{\psi_1^\perp}=-\sin\theta\ket{0}+\cos\theta\ket{1}$; each is orthogonal to its partner. The two rank-one projections add to
+\[
+\ketbra{\psi_2^\perp}{\psi_2^\perp}+\ketbra{\psi_1^\perp}{\psi_1^\perp}
+=2\begin{pmatrix}\sin^2\theta&0\\0&\cos^2\theta\end{pmatrix},
+\]
+and $1+s=1+\cos2\theta=2\cos^2\theta$, so $E_1+E_2=\operatorname{diag}(\tan^2\theta,1)$ and $E_0=\operatorname{diag}(1-\tan^2\theta,0)$. Since $\theta<\pi/4$ one has $\tan^2\theta<1$, so $E_0\ge0$; and $E_1,E_2\ge0$ are positive multiples of projections, so the family is a POVM. Next $E_1\psi_2=0$ because $\braket{\psi_2^\perp}{\psi_2}=0$, and $E_2\psi_1=0$ in the same way. Hence $p_0(\psi_1)=\braket{\psi_1}{E_0\psi_1}=(1-\tan^2\theta)\cos^2\theta=\cos^2\theta-\sin^2\theta=s$, and $p_0(\psi_2)=s$ by the same calculation. Also
+\[
+p_1(\psi_1)=\frac{\abs{\braket{\psi_2^\perp}{\psi_1}}^2}{1+s}
+=\frac{(2\sin\theta\cos\theta)^2}{1+s}
+=\frac{\sin^22\theta}{1+s}=\frac{1-s^2}{1+s}=1-s,
+\]
+and $p_2(\psi_2)=1-s$ in the same way. The three probabilities sum to one, as Theorem~\ref{thm:12-sum} requires.
+\end{proof}
+
+\idx{unambiguous discrimination}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{The three effects of Theorem~\ref{thm:12-discrimination} for two states with overlap $s=\braket{\psi_1}{\psi_2}\in(0,1)$, and the probability of each outcome in each state. The two definite answers never occur in the wrong state; the third outcome is the price.}
+\label{tab:12-discrimination}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+outcome & effect & $p(\cdot\mid\psi_1)$ & $p(\cdot\mid\psi_2)$\\
+\midrule
+$1$ & $\dfrac{1}{1+s}\ketbra{\psi_2^\perp}{\psi_2^\perp}$ & $1-s$ & $0$\\[4pt]
+$2$ & $\dfrac{1}{1+s}\ketbra{\psi_1^\perp}{\psi_1^\perp}$ & $0$ & $1-s$\\[4pt]
+$0$ & $\id-E_1-E_2=(1-\tan^2\theta)\ketbra{0}{0}$ & $s$ & $s$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The table collects the effects and the six probabilities. What no projection measurement does is the next theorem.
+
+\begin{theorem}[No sharp measurement is unambiguous for both]
+\label{thm:12-no-sharp}
+Let $\{P_k\}$ be a PVM on $\C^2$. There are no two distinct outcomes $k,l$ with $P_k\psi_2=0$, $P_k\psi_1\ne0$, $P_l\psi_1=0$ and $P_l\psi_2\ne0$. Hence no projection measurement gives nonzero probability to a definite answer for both states.
+\end{theorem}
+\begin{proof}
+Suppose such $k,l$ exist. The relation $P_k\psi_2=0$ says that the range of $P_k$ lies in the line spanned by $\ket{\psi_2^\perp}$; since $P_k\psi_1\ne0$ the range is not zero and it is that line. Similarly the range of $P_l$ is the line spanned by $\ket{\psi_1^\perp}$. Projections of one PVM are orthogonal, $P_kP_l=0$, so the two lines are orthogonal and $\braket{\psi_2^\perp}{\psi_1^\perp}=0$. But $\braket{\psi_2^\perp}{\psi_1^\perp}=-\sin^2\theta+\cos^2\theta=s\ne0$. The contradiction proves the theorem.
+\end{proof}
+
+A projection does do half the job. The projection onto the line $\ket{\psi_2^\perp}$ never occurs in $\psi_2$ and occurs in $\psi_1$ with probability $\sin^22\theta=1-s^2$, which is greater than $1-s$. A device that uses it can identify $\psi_1$ with that probability and can say nothing about $\psi_2$; by Theorem~\ref{thm:12-no-sharp} it cannot have a second unambiguous outcome for the other state. The POVM succeeds with the smaller probability $1-s$ for whichever state is presented. Mixing the two projections with weights would also succeed and would still be described by a POVM, since a mixture of measurements is one; the weights $1/(1+s)$ treat the two states alike.
+
+\section{Outcomes that are not values of an observable}
+
+In the sharp case the outcome labels are spectral values of one self-adjoint operator. For a general POVM this fails. If numbers $a_i$ are attached to the outcomes and $B=\sum_ia_iE_i$, then $B$ is self-adjoint and $\braket{\psi}{B\psi}=\sum_ia_ip_i$, but the $E_i$ need not be the spectral projections of $B$ and the eigenvalues of $B$ need not be the numbers $a_i$. The label $a_i$ is a mark on the device. Also the same effect can be one outcome of many devices; it is the family with its labels that is the measurement.
+
+A measurement with a POVM is therefore not in general the measurement of a single self-adjoint operator. The theorem of Naimark gives a sense in which it is still a sharp measurement: on the object together with an ancilla in a fixed state, the outcome is a projection. The sharp observable read there is an observable of the larger system and not of the object.
+
+For a qubit the effects have a picture which Chapter~\ref{ch:14} develops. Every self-adjoint $2\times2$ matrix is $\alpha\id+b\cdot\sigma$ with $\alpha\in\R$ and $b\in\R^3$ (Chapter~\ref{ch:10}), and it is an effect exactly when $\alpha\ge\abs b$ and $\alpha+\abs b\le1$. A POVM $\{E_i\}$ with $E_i=\alpha_i\id+b_i\cdot\sigma$ is thus a set of pairs with
+\[
+\alpha_i\ge\abs{b_i},\qquad \alpha_i+\abs{b_i}\le1,\qquad \sum_i\alpha_i=1,\qquad \sum_ib_i=0 .
+\]
+In the state with Bloch vector $r$ (Chapter~\ref{ch:14}) the probability is
+\[
+p_i=\alpha_i+b_i\cdot r,
+\]
+an affine function of $r$. A rank-one effect has $\alpha_i=\abs{b_i}$, so the rank-one POVMs are the sets whose pairs $(\alpha_i,b_i)$ lie on the sphere: the radii $\alpha_i$ add to one and the vectors $b_i$ balance at the centre. Exercises~\ref{ex:12.1} and \ref{ex:12.2} are computed with these formulas.
+
+\section{Where the effects come from}
+
+Davies and Lewis treat an operation on a quantum system as carrying a state to a family of output states indexed by the outcomes, with the probabilities given by effects \sref{An operational approach to quantum probability}{Davies \& Lewis, 1970}. The pair of a probability assignment and a state change for each outcome is an instrument, and the instrument is the subject of Chapter~\ref{ch:19}. A POVM is the probability part: it says how often each outcome occurs and nothing about the state afterwards. The reason it is required rather than a convenience is Theorem~\ref{thm:12-naimark}: every POVM on the object is the statistics of a projection measurement on the object and an ancilla prepared in a fixed state, and Chapter~\ref{ch:19} turns that statement into the account of what a measurement does. Until then a POVM is a family of effects with the rule of Definition~\ref{def:12-povm}.
+
+\begin{history}
+Section 7, The Measuring Process (pages 222--237), treats the measuring apparatus as a quantum system coupled to the object and follows the combined system through the interaction. The measurements the section analyses are sharp: the pointer of the apparatus has a complete family of orthogonal states, and the interaction correlates them with the eigenstates of the observable. What the section establishes is the relation between the probabilities of the object and the states of the pointer, and the consistency conditions on the statistics of outcomes. A theory of unsharp outcomes is not set up there. The effects of this chapter entered the theory thirty-eight years later; the operational treatment that pairs them with the state change of an outcome is that of Davies and Lewis \sref{An operational approach to quantum probability}{Davies \& Lewis, 1970}.
+\end{history}
+
+\begin{warning}
+An effect is not a projection onto the subspace where the answer is yes. An effect with $E^2\ne E$ has no such subspace: for $E=\tfrac12(\id+\eta\sigma_z)$ with $\eta<1$ the eigenvalues are $\tfrac12(1\pm\eta)$, neither zero nor one, and $E$ is not a projection on anything. The consequence for the rule is that $\braket{\psi}{E\psi}$ cannot be written as $\norm{P\psi}^2$ for a projection $P$, and that $E\psi$ is not a state to carry on with after the outcome. The family $\{E_i\}$ with $\sum_iE_i=\id$ is the whole object; the state after an outcome is a separate question, treated in Chapter~\ref{ch:19}.
+\end{warning}
+
+\begin{takeaway}
+A measurement with finitely many outcomes is described by a POVM: effects $E_i$ with $0\le E_i\le\id$ and $\sum_iE_i=\id$, with probabilities $\braket{\psi}{E_i\psi}$. A PVM is the sharp case $E_i^2=E_i$. An unsharp $\sigma_z$ has $E_\pm=\tfrac12(\id\pm\eta\sigma_z)$; as $\eta$ falls below one the device loses information and gains the possibility of being measured jointly with another unsharp component, which sharp components cannot be. Naimark's dilation proves that every POVM is a PVM on the object together with a fixed ancilla. Two states with overlap $s$ can be told apart unambiguously with probability $1-s$ by a three-outcome POVM, and no PVM does the same for both.
+\end{takeaway}
+
+\begin{exercises}
+\item\label{ex:12.1} On $\C^2$ let
+\[
+E_1=\tfrac13(\id+\sigma_z),\quad
+E_2=\tfrac13(\id-\tfrac12\sigma_z-\tfrac{\sqrt3}{2}\sigma_x),\quad
+E_3=\tfrac13(\id-\tfrac12\sigma_z+\tfrac{\sqrt3}{2}\sigma_x).
+\]
+Show that $\{E_1,E_2,E_3\}$ is a POVM and compute the three probabilities in the state $\ket{+}$.
+\item\label{ex:12.2} For $E_\pm=\tfrac12(\id\pm\eta\sigma_z)$ with $\eta=\tfrac12$, compute $p_+$ and $p_-$ in $\ket{0}$ and the expectation of the outcome label $a=\pm1$. Show that $E_\pm^2\ne E_\pm$.
+\item\label{ex:12.3} Carry out the Naimark construction for the POVM of Exercise~\ref{ex:12.2}: write $E_\pm^{1/2}$, give the isometry $V:\C^2\to\C^4$ from the proof of Theorem~\ref{thm:12-naimark}, and verify that it preserves norms.
+\item\label{ex:12.4} Show that every PVM is a POVM: if $P$ is a projection then $0\le P\le\id$.
+\item\label{ex:12.5} Show that $E_a=\tfrac12(\id+a\tfrac12\sigma_z)$ and $F_b=\tfrac12(\id+b\tfrac12\sigma_x)$ are jointly measurable by exhibiting a POVM $\{G_{ab}\}$ with these marginals and checking positivity.
+\item\label{ex:12.6} Show that a POVM $\{E_i\}$ with $E_i^2=E_i$ for every $i$ is a PVM: the projections are mutually orthogonal.
+\end{exercises}
